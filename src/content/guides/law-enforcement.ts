@@ -5788,7 +5788,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     furtherReading: [
       {
         kind: 'paragraph',
-        text: 'Related: [police entry requirements across systems](/law-enforcement/police-entry-requirements-across-systems), [how police selection is structured](/law-enforcement/how-police-selection-is-structured), and [what a police academy is](/law-enforcement/what-a-police-academy-is). The system that runs a national layer and a local layer at once is set out in [police recruitment in England and Wales](/law-enforcement/police-recruitment-in-england-and-wales).',
+        text: 'Related: [police entry requirements across systems](/law-enforcement/police-entry-requirements-across-systems), [how police selection is structured](/law-enforcement/how-police-selection-is-structured), and [what a police academy is](/law-enforcement/what-a-police-academy-is). The system that runs a national layer and a local layer at once is set out in [police recruitment in England and Wales](/law-enforcement/police-recruitment-in-england-and-wales). Where each researched system publishes its own joining information — and which body in it actually employs — is listed at [official police recruitment destinations](/police-recruitment).',
       },
     ],
   },
@@ -6711,7 +6711,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     furtherReading: [
       {
         kind: 'paragraph',
-        text: 'The England-and-Wales process in detail is covered by [police recruitment in England and Wales](/law-enforcement/police-recruitment-in-england-and-wales). For how entry requirements differ between countries generally, see [police entry requirements across systems](/law-enforcement/police-entry-requirements-across-systems).',
+        text: 'The England-and-Wales process in detail is covered by [police recruitment in England and Wales](/law-enforcement/police-recruitment-in-england-and-wales). For how entry requirements differ between countries generally, see [police entry requirements across systems](/law-enforcement/police-entry-requirements-across-systems). The three UK systems each publish their own recruitment information, and the pages that do are listed at [official police recruitment destinations](/police-recruitment).',
       },
     ],
   },

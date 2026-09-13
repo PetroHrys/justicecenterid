@@ -571,6 +571,58 @@ describe('Wave 44 — the declined pilot stays declined', () => {
 });
 
 /* ---------------------------------------------------------------------- */
+/* 7b. The hub is joined to the corpus, not an island                      */
+/* ---------------------------------------------------------------------- */
+
+describe('Wave 44 — the recruitment hub is reachable from the corpus', () => {
+  const hasBuild = existsSync(OUT);
+
+  it.skipIf(!hasBuild)('has inbound links from three different families', () => {
+    /*
+     * Wave 40 measured this and found every rank and heritage page had exactly ONE inbound
+     * link from outside its own family — its own hub — because the footer is chrome, not
+     * discovery. The recruitment hub shipped in the same state and this is what fixed it.
+     *
+     * Counted from MAIN content only, and required across families, because a cluster that
+     * links to itself is not connected to anything.
+     */
+    const inbound = new Set<string>();
+    for (const file of walk(OUT)) {
+      const html = readFileSync(file, 'utf8');
+      const main = /<main[\s\S]*?<\/main>/.exec(html);
+      if (!main) continue;
+      if (!/href="\/police-recruitment"/.test(main[0])) continue;
+      inbound.add(`/${file.replace(/^out\//, '').replace(/\.html$/, '')}`);
+    }
+
+    const families = {
+      'country modules': [...inbound].filter((p) => /^\/countries\/[^/]+\//.test(p)),
+      guides: [...inbound].filter((p) => /^\/law-enforcement\/[^/]+$/.test(p)),
+      'police organisations': [...inbound].filter((p) => /^\/police-organisations\//.test(p)),
+    };
+    for (const [family, pages] of Object.entries(families)) {
+      expect(pages.length, `no ${family} page links to the recruitment hub`).toBeGreaterThan(0);
+    }
+    expect(inbound.size, 'the recruitment hub is weakly linked').toBeGreaterThanOrEqual(10);
+  });
+
+  it.skipIf(!hasBuild)(
+    'every country with a destination links to the hub from its module',
+    () => {
+      for (const destination of RECRUITMENT_DESTINATIONS) {
+        if (!destination.countrySlug) continue;
+        const file = `out/countries/${destination.countrySlug}/police-recruitment.html`;
+        if (!existsSync(file)) continue;
+        expect(
+          readFileSync(file, 'utf8').includes('href="/police-recruitment"'),
+          `${destination.countrySlug} does not link back to the recruitment hub`,
+        ).toBe(true);
+      }
+    },
+  );
+});
+
+/* ---------------------------------------------------------------------- */
 /* 8. Structured data, measured on the exported output                     */
 /* ---------------------------------------------------------------------- */
 

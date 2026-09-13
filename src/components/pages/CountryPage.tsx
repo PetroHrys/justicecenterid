@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { BlockRenderer } from '@/components/content/BlockRenderer';
 import { ReviewMeta } from '@/components/content/ReviewMeta';
 import { FreshnessNote } from '@/components/content/FreshnessNote';
+import { RECRUITMENT_DESTINATIONS } from '@/content/recruitment-destinations';
 import { SourceList } from '@/components/content/SourceList';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Badge } from '@/components/ui/Badge';
@@ -495,6 +496,30 @@ export function CountryModulePage({
 
         <Uncertainty items={content.uncertainty} />
         <RelatedGuides slugs={content.relatedGuides} />
+
+        {/*
+          Wave 44/45 graph hardening, and the reciprocal of the link the recruitment hub already
+          makes to this page. The hub owns "where is this published officially"; this module
+          owns "what does it require". Each pointing at the other is what keeps them two
+          answers rather than two owners of one question.
+        */}
+        {moduleSlug === 'police-recruitment' &&
+        RECRUITMENT_DESTINATIONS.some((d) => d.countrySlug === dossier.slug) ? (
+          <section className="mt-12">
+            <SectionHeading id="official-destinations">
+              Where {dossier.name} publishes this
+            </SectionHeading>
+            <p className="max-w-measure text-ink-muted">
+              The official pages these requirements come from are listed alongside every other
+              system on{' '}
+              <Link href="/police-recruitment" className="link-inline">
+                official police recruitment destinations
+              </Link>
+              , with the body that employs named separately from the body that publishes. None
+              of it is a list of vacancies.
+            </p>
+          </section>
+        ) : null}
 
         <section className="mt-12">
           <SectionHeading id="sources">Sources</SectionHeading>

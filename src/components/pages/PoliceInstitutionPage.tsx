@@ -6,6 +6,7 @@ import { ReviewMeta } from '@/components/content/ReviewMeta';
 import { ScriptText } from '@/components/content/ScriptText';
 import { SourceList } from '@/components/content/SourceList';
 import { Connections } from '@/components/content/Connections';
+import { RECRUITMENT_DESTINATIONS } from '@/content/recruitment-destinations';
 import { ContentPage } from './ContentPage';
 import { getDossier } from '@/content/dossiers';
 import { getPoliceInstitution, policeInstitutionPath } from '@/content/police-institutions';
@@ -199,10 +200,20 @@ function AcrossTheCorpus({ institution }: { institution: PoliceInstitution }) {
   const heritage = ROUTED_HERITAGE_INSTITUTIONS.filter((h) =>
     (h.relatedInstitutions ?? []).includes(institution.slug),
   );
+  /*
+   * Wave 44/45 graph hardening. An organisation page that describes a force says nothing about
+   * where that force publishes its joining information, and the recruitment hub had exactly
+   * ONE inbound link from outside its own family — the Wave 40 failure repeating. This edge is
+   * the institution-to-recruitment half of the graph the programme requires, and it is drawn
+   * only where a verified destination for this organisation actually exists.
+   */
+  const destination = RECRUITMENT_DESTINATIONS.find(
+    (d) => d.institutionSlug === institution.slug,
+  );
   const structure = getPolicingStructure(institution.countryCode);
   const comparison = structure ? PUBLISHED_COMPARISONS[0] : undefined;
 
-  if (ranks.length === 0 && heritage.length === 0 && !comparison) return null;
+  if (ranks.length === 0 && heritage.length === 0 && !comparison && !destination) return null;
 
   return (
     <section aria-labelledby="across-the-corpus" className="mt-10">
@@ -229,6 +240,15 @@ function AcrossTheCorpus({ institution }: { institution: PoliceInstitution }) {
               {comparison.title}
             </Link>{' '}
             — how {institution.countryName} is structured, against other systems
+          </li>
+        ) : null}
+        {destination ? (
+          <li>
+            <Link href="/police-recruitment" className="link-inline">
+              Official police recruitment destinations
+            </Link>{' '}
+            — where this organisation publishes its own joining information, and what that page
+            does and does not establish. It is not a list of vacancies.
           </li>
         ) : null}
       </ul>
