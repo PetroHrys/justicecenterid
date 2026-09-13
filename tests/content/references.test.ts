@@ -3,6 +3,7 @@ import { GLOSSARY, PUBLISHED_GLOSSARY, getGlossaryTerm } from '@/content/glossar
 import { ALL_GUIDES, getGuide } from '@/content/guides';
 import { PUBLISHED_INSTITUTION_TYPES } from '@/content/institutions';
 import { PUBLISHED_POLICE_INSTITUTIONS } from '@/content/police-institutions';
+import { PUBLISHED_RANK_SYSTEMS } from '@/content/rank-systems';
 import { PUBLISHED_PROFESSIONS } from '@/content/professions';
 import { COUNTRY_DOSSIERS } from '@/content/dossiers';
 import { JURISDICTIONS } from '@/content/jurisdictions';
@@ -45,6 +46,7 @@ const ALL_SOURCE_REFERENCES = [
    * as wrong rather than itself.
    */
   ...PUBLISHED_POLICE_INSTITUTIONS.flatMap((i) => i.sources),
+  ...PUBLISHED_RANK_SYSTEMS.flatMap((s) => s.sources),
 ];
 
 describe('cross-references resolve', () => {

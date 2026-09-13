@@ -25,6 +25,7 @@ import { glossaryPath } from './glossary';
 import { ROUTED_GLOSSARY } from './glossary-routes';
 import { ROUTED_INSTITUTION_TYPES, institutionPath } from './institutions';
 import { ROUTED_POLICE_INSTITUTIONS, policeInstitutionPath } from './police-institutions';
+import { ROUTED_RANK_SYSTEMS, rankSystemPath } from './rank-systems';
 import { ROUTED_PROFESSIONS, professionPath } from './professions';
 import { SECTIONS } from './sections';
 
@@ -39,6 +40,7 @@ export type PublicRouteKind =
   | 'country-module'
   | 'institution'
   | 'police-institution'
+  | 'rank-system'
   | 'profession'
   | 'glossary-term';
 
@@ -70,6 +72,13 @@ const HUB_SLUGS = [
    * worse. See src/content/police-institutions.ts for the reasoning.
    */
   ['police-organisations', 'Police Organisations'],
+  /*
+   * Wave 37. Rank systems get their own hub rather than sitting under /police-organisations,
+   * because three of them belong to no single organisation — Berlin's tracks and Norway's
+   * position codes are properties of a system, not of a force — and because the question a
+   * reader arrives with is "how do police ranks work here", not "tell me about this force".
+   */
+  ['police-ranks', 'Police Ranks'],
   ['glossary', 'Glossary'],
   ['comparisons', 'Comparisons'],
   ['sources', 'Research and Sources'],
@@ -164,6 +173,21 @@ function buildRoutes(): PublicRoute[] {
       title: institution.officialName,
       lastModified: institution.updatedOn,
       parent: '/police-organisations',
+    });
+  }
+
+  /*
+   * Rank systems (Wave 37). One page per SYSTEM, never one page per rank: a page for
+   * "Sergeant" would be a page about a word that means different things in every system that
+   * uses it, and would be the thin-page explosion the brief warns against.
+   */
+  for (const system of ROUTED_RANK_SYSTEMS) {
+    routes.push({
+      path: rankSystemPath(system),
+      kind: 'rank-system',
+      title: system.title,
+      lastModified: system.updatedOn,
+      parent: '/police-ranks',
     });
   }
 

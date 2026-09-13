@@ -39,6 +39,7 @@ export const FOOTER_NAV: readonly NavGroup[] = [
       { href: '/countries', label: 'Countries' },
       { href: '/institutions', label: 'Institutions' },
       { href: '/police-organisations', label: 'Police Organisations' },
+      { href: '/police-ranks', label: 'Police Ranks' },
       { href: '/professions', label: 'Professions' },
       { href: '/glossary', label: 'Glossary' },
       { href: '/history', label: 'History' },

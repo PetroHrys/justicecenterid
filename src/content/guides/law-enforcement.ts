@@ -3965,7 +3965,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     definition: [
       {
         kind: 'paragraph',
-        text: 'Four things are routinely described with the same vocabulary, and they come apart: **rank** is a position of authority in a hierarchy; **role** is the kind of work a person does; **specialisation** is expertise in a particular field of that work; and **assignment** is where a person is currently posted. A single officer holds all four at once, and they can change independently.',
+        text: 'Four things are routinely described with the same vocabulary, and they come apart: **rank** is a position of authority in a hierarchy — and what that hierarchy looks like is a question answered [one system at a time](/police-ranks); **role** is the kind of work a person does; **specialisation** is expertise in a particular field of that work; and **assignment** is where a person is currently posted. A single officer holds all four at once, and they can change independently.',
       },
       {
         kind: 'callout',
@@ -4002,7 +4002,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
       },
       {
         kind: 'paragraph',
-        text: 'Berlin shows a different structure again: two tracks entered at different education levels, the mittlerer Dienst through a 2½-year Vorbereitungsdienst and the gehobener Dienst through a three-year Studium awarding a Bachelor of Arts. Which track a person enters is decided at entry and is not a promotion from one to the other.',
+        text: '[Berlin](/police-ranks/germany-berlin) shows a different structure again: two tracks entered at different education levels, the mittlerer Dienst through a 2½-year Vorbereitungsdienst and the gehobener Dienst through a three-year Studium awarding a Bachelor of Arts. Which track a person enters is decided at entry and is not a promotion from one to the other.',
         claim: 'fact',
         sources: ['de-berlin-polizei-ausbildung', 'de-berlin-polizei-studium'],
       },

@@ -19,14 +19,14 @@ fails if an `InstitutionType` ever grows an `officialUrl`.
 
 ## 2. Corpus
 
-| Measure                    | Value |
-| -------------------------- | ----: |
-| Institutions researched    |    56 |
-| Institutions published     |    56 |
-| Systems represented        |    30 |
-| Institution families used  |    12 |
-| New source records         |    21 |
-| Existing sources reused    |    25 |
+| Measure                   | Value |
+| ------------------------- | ----: |
+| Institutions researched   |    56 |
+| Institutions published    |    56 |
+| Systems represented       |    30 |
+| Institution families used |    12 |
+| New source records        |    21 |
+| Existing sources reused   |    25 |
 
 Families: national police 19, specialist national service 7, gendarmerie 6, federal police 6,
 criminal investigation agency 5, state police 4, police governance body 3, regional police 2,
@@ -73,14 +73,14 @@ established for the Federation or any part thereof." Thirty-six states, one poli
 
 ## 4. Candidate classification
 
-| Decision                | Count | Examples |
-| ----------------------- | ----: | -------- |
-| PUBLISH                 |    56 | see registry |
-| DEFER — host unreachable |    14 | Metropolitan Police Service, PSNI, Police nationale (official site), Gendarmerie nationale (official site), Polícia de Segurança Pública (own site), Mossos d'Esquadra, Ontario Provincial Police, Toronto Police Service, Queensland Police Service, NSW Police Force, Hellenic Police, Nigeria Police Force (own site), Kenya NPS (own site), SAPS (own site) |
-| DEFER — status unresolved |   1 | Guardia Nacional (Mexico): the only official page read is dated 2019 and describes the body as attached to the SSPC under civil command. A 2024 constitutional reform is widely reported to have changed that. The current position could not be verified from an official source reachable here, so nothing is published rather than something stale. |
-| DEFER — sourced only by name |  1 | Policía Nacional de Colombia: the official site confirmed the name but not the ministry or mandate, and Colombia has no country dossier. |
-| ALIAS, not a second entity |  1 | Cuerpo Nacional de Policía → Policía Nacional (Spain) |
-| NOT AN ENTITY — a family, not a body | 2 | Belgium's local police zones; Germany's sixteen Land forces as a group |
+| Decision                             | Count | Examples                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------ | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PUBLISH                              |    56 | see registry                                                                                                                                                                                                                                                                                                                                                    |
+| DEFER — host unreachable             |    14 | Metropolitan Police Service, PSNI, Police nationale (official site), Gendarmerie nationale (official site), Polícia de Segurança Pública (own site), Mossos d'Esquadra, Ontario Provincial Police, Toronto Police Service, Queensland Police Service, NSW Police Force, Hellenic Police, Nigeria Police Force (own site), Kenya NPS (own site), SAPS (own site) |
+| DEFER — status unresolved            |     1 | Guardia Nacional (Mexico): the only official page read is dated 2019 and describes the body as attached to the SSPC under civil command. A 2024 constitutional reform is widely reported to have changed that. The current position could not be verified from an official source reachable here, so nothing is published rather than something stale.          |
+| DEFER — sourced only by name         |     1 | Policía Nacional de Colombia: the official site confirmed the name but not the ministry or mandate, and Colombia has no country dossier.                                                                                                                                                                                                                        |
+| ALIAS, not a second entity           |     1 | Cuerpo Nacional de Policía → Policía Nacional (Spain)                                                                                                                                                                                                                                                                                                           |
+| NOT AN ENTITY — a family, not a body |     2 | Belgium's local police zones; Germany's sixteen Land forces as a group                                                                                                                                                                                                                                                                                          |
 
 Four institutions named in the Norwegian police's own organisation page — Kripos, Økokrim,
 Utrykningspolitiet and the others — were deliberately **not** given pages. The page lists the

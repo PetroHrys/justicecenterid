@@ -1525,3 +1525,88 @@ export interface PoliceInstitution {
   /** ISO date the institutional facts were checked against sources. Required to publish. */
   factsVerifiedOn: string;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Police rank systems (Wave 37)                                              */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * One rank inside ONE system.
+ *
+ * `order` is the position in THIS system's own ordering and means nothing outside it. There
+ * is deliberately no `equivalenceLevel`, no NATO-style code, and no field of any kind that
+ * maps a rank in one country onto a rank in another — because no such mapping is true.
+ * A Sergeant in Scotland, a Sergeant in New Zealand and a Sergeant in Japan occupy different
+ * positions in differently shaped structures, and a field that invited the comparison would
+ * be filled in eventually.
+ *
+ * `supervisory` is set only where the system itself states it. It is not inferred from where
+ * a rank sits in the list, because "the rank above the entry rank supervises" is true in some
+ * systems and false in others.
+ */
+export interface PoliceRank {
+  /** The title in the language in which it is official. */
+  title: string;
+  /** An English rendering the SYSTEM ITSELF publishes. Never a translation invented here. */
+  englishGloss?: string;
+  /** Position in this system's own ordering; 1 is the most junior. Meaningless across systems. */
+  order: number;
+  /** The grouping the system itself uses — an escala, a ruolo, a category. */
+  group?: string;
+  /** What the system says about this rank. Never inferred from the name or the position. */
+  note?: string;
+  /** Set ONLY where a source states the rank carries supervision or command. */
+  supervisory?: boolean;
+}
+
+/**
+ * How ranks work in ONE police system.
+ *
+ * The record exists because Wave 24 established the four-way rank/role/specialisation/
+ * assignment distinction and then deliberately stated no country's ladder — "rank structures
+ * differ substantially and a general one would be wrong everywhere". Wave 37 supplies the
+ * per-system detail that page refused to invent, and keeps the systems apart by construction.
+ *
+ * `ranks` MAY BE EMPTY. Some systems do not have a single ordered ladder: Norway's police
+ * salary structure uses position codes, Berlin enters officers into separate career tracks at
+ * different education levels, and Singapore runs schemes rather than one ladder. For those,
+ * `insteadOfALadder` carries what the system has instead, and an empty `ranks` array is the
+ * honest answer rather than a gap to be filled.
+ */
+export interface RankSystem {
+  slug: string;
+  /** The institution these ranks belong to, where this platform publishes it as an entity. */
+  institutionSlug?: string;
+  institutionName: string;
+  countryCode: string;
+  countryName: string;
+  countrySlug?: string;
+  title: string;
+  /** The reader's question, in the reader's words. */
+  question: string;
+  summary: string;
+  /** The shape of the structure: how many ranks, how they group, where authority changes. */
+  structureNote: string;
+  /** Ordered from most junior. Empty where the system has no single ladder. */
+  ranks: PoliceRank[];
+  /** Required when `ranks` is empty: what the system has instead of an ordered ladder. */
+  insteadOfALadder?: string;
+  /** Titles that track rank without being ranks — detective designations, for instance. */
+  designationsNote?: string;
+  /** Posts and appointments that are NOT ranks, where the system distinguishes them. */
+  postsNote?: string;
+  /**
+   * Insignia, in words only.
+   *
+   * Never an image: a force's rank chart is normally a copyrighted work, and Wave 33 made the
+   * image policy enforceable precisely so that a later wave could not quietly publish one.
+   */
+  insigniaNote?: string;
+  /** What could not be established. Rendered to the reader. */
+  uncertainty: string[];
+  sources: string[];
+  contentStatus: ContentStatus;
+  review: ReviewStatus;
+  updatedOn: string;
+  factsVerifiedOn: string;
+}
