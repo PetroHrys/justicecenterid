@@ -254,7 +254,6 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
   {
     slug: 'policia-nacional-espana',
     officialName: 'Policía Nacional',
-    acronym: 'CNP',
     countryCode: 'ES',
     countryName: 'Spain',
     countrySlug: 'spain',
@@ -282,6 +281,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     relatedInstitutions: ['guardia-civil', 'ertzaintza'],
     uncertainty: [
       'The date and instrument of the change of style from Cuerpo Nacional de Policía to Policía Nacional were not verified from a primary source and are not asserted.',
+      'No acronym is published. The familiar CNP abbreviates the former statutory name, and carrying it as the current acronym would assert something no source supports.',
     ],
     sources: ['es-lofcs', 'es-policia-nacional-home'],
     contentStatus: 'published',
@@ -653,9 +653,8 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
   },
   {
     slug: 'fedpol',
-    officialName: 'Bundesamt für Polizei (fedpol)',
+    officialName: 'fedpol',
     englishName: 'Federal Office of Police',
-    acronym: 'fedpol',
     countryCode: 'CH',
     countryName: 'Switzerland',
     countrySlug: 'switzerland',
@@ -777,8 +776,8 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
   },
   {
     slug: 'dansk-politi',
-    officialName: 'Dansk politi',
-    englishName: 'Danish Police',
+    officialName: 'Rigspolitiet',
+    englishName: 'Danish National Police',
     countryCode: 'DK',
     countryName: 'Denmark',
     countrySlug: 'denmark',
@@ -1757,7 +1756,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     whatItIs:
       'The National Police Service Act establishes an Internal Affairs Unit within the Service, headed by an assistant Inspector-General reporting directly to the Inspector-General, and provides that the Unit "shall not be subject to the control, direction or command of the Kenya Police, Administration Police or the Directorate". That provision names the three components of the Service, and shows the Service as a single structure containing them rather than as three separate forces.',
     jurisdictionNote:
-      'Kenya. Policing is a national function; the forty-seven counties do not run police forces.',
+      'Kenya, as a single national service containing the three component bodies the Act names.',
     responsibilities: [
       'National policing through the Kenya Police Service, the Administration Police Service and the Directorate of Criminal Investigations',
       'Receiving and investigating complaints against the police, through the Internal Affairs Unit',
@@ -1768,8 +1767,9 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     uncertainty: [
       'nationalpolice.go.ke was unreachable from this network this wave, so no official URL is published.',
       'The respective functions of the Kenya Police Service, the Administration Police Service and the Directorate of Criminal Investigations are not established by the section cited, and none are described here.',
+      'Whether Kenyan counties may run police forces of their own is NOT established here. The constitutional source in the registry does not cover the allocation of policing, and an earlier draft of this page claimed it from that source.',
     ],
-    sources: ['ke-nps-act-cap84-iau', 'ke-constitution'],
+    sources: ['ke-nps-act-cap84-iau'],
     contentStatus: 'published',
     review: 'fact-checked',
     updatedOn: '2026-09-13',

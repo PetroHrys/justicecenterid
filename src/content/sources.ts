@@ -1564,10 +1564,11 @@ export const SOURCES: readonly SourceRecord[] = [
     title: 'About the Danish police',
     publisher: 'Rigspolitiet (Danish National Police), politi.dk',
     url: 'https://politi.dk/en/',
-    verifiedOn: '2026-07-26',
+    accessedOn: '2026-09-13',
+    verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'DK',
-    note: 'The Danish National Police\'s own English site, read directly and re-confirmed. Supports that Denmark is organised into 12 geographical police districts, that the Faroe Islands Police and Greenland Police each form a police district, and that "the 15th police district is the Special Crime Unit", a nationwide investigative unit established in 2022. The specific sentence naming the National Commissioner (Rigspolitichef) as head of Rigspolitiet under the Ministry of Justice was not on the page fetched, so leadership is stated only to the extent the source supports it.',
+    note: 'The Danish National Police\'s own English site, read directly and re-confirmed. Supports that Denmark is organised into 12 geographical police districts, that the Faroe Islands Police and Greenland Police each form a police district, and that "the 15th police district is the Special Crime Unit, which is a nationwide investigative unit established in 2022". Re-read on 2026-09-13, when the page also gave the organisation’s name as Rigspolitiet in Danish and "Danish National Police" in English, and stated that "The Kingdom of Denmark consists of a total of 15 police districts". The specific sentence naming the National Commissioner (Rigspolitichef) as head of Rigspolitiet under the Ministry of Justice was not on the page fetched, so leadership is stated only to the extent the source supports it.',
   },
   {
     id: 'dk-police-complaints',
