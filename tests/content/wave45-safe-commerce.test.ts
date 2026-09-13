@@ -117,6 +117,29 @@ describe('Wave 45 — no commerce exists', () => {
     }
   });
 
+  it('no product registry has been added inside an existing content module', () => {
+    /*
+     * A new `products.ts` is the obvious shape and the guard above catches it. The shape a
+     * product catalogue actually arrives in is an export added to a module that already exists
+     * — which is how `PRODUCTS: string[] = []` walked past the file-existence check.
+     */
+    const files: string[] = [];
+    const collect = (dir: string): void => {
+      for (const entry of readdirSync(dir)) {
+        const path = join(dir, entry);
+        if (statSync(path).isDirectory()) collect(path);
+        else if (/\.(ts|tsx)$/.test(path)) files.push(path);
+      }
+    };
+    collect('src');
+    const REGISTRY =
+      /export (?:const|interface|type) (?:PRODUCTS?|OFFERS?|SPONSORS?|AFFILIATES?|PARTNERS?|LISTINGS?|PRICES?|DEALS?|Product|Offer|Sponsor|Affiliate)\b/;
+    for (const file of files) {
+      const match = REGISTRY.exec(readFileSync(file, 'utf8'));
+      expect(match?.[0] ?? null, `${file} declares a commercial registry`).toBeNull();
+    }
+  });
+
   it('the source vocabulary cannot express manufacturer copy as evidence', () => {
     const types = readFileSync('src/content/types.ts', 'utf8');
     const sourceTypes = /export const SOURCE_TYPES = \[([\s\S]*?)\] as const;/.exec(types);
@@ -167,7 +190,13 @@ describe('Wave 45 — the restricted categories stay restricted', () => {
       ['impersonation-enabling identification', /identification|badge/i],
       ['assessment materials', /answer key|test material|assessment material/i],
     ];
-    const text = PROHIBITED_COMMERCE_CATEGORIES.map((c) => `${c.label} ${c.reason}`).join('\n');
+    /*
+     * LABELS ONLY. Matching against label plus reason let a mutation delete the firearms
+     * CATEGORY and pass, because the reason sentence still happened to contain the word
+     * "firearms". The label is the reader-facing category; the reason is prose about it, and
+     * prose is not a prohibition.
+     */
+    const text = PROHIBITED_COMMERCE_CATEGORIES.map((c) => c.label).join('\n');
     for (const [name, pattern] of REQUIRED) {
       expect(pattern.test(text), `${name} is no longer a prohibited commerce category`).toBe(
         true,
@@ -199,8 +228,13 @@ describe('Wave 45 — the restricted categories stay restricted', () => {
 
   it('the boundary is rendered for readers, not kept for maintainers', () => {
     const page = readFileSync(EDITORIAL_POLICY, 'utf8');
+    /*
+     * The identifier must be MAPPED OVER, not merely imported. A mutation replaced the map
+     * expression with an empty array and the guard passed on the surviving import line — a
+     * page that imports a registry and renders none of it.
+     */
     expect(page, 'the editorial policy no longer renders the prohibition list').toMatch(
-      /PROHIBITED_COMMERCE_CATEGORIES/,
+      /\{PROHIBITED_COMMERCE_CATEGORIES\.map\(/,
     );
     expect(page, 'the commerce section heading has been removed').toMatch(
       /Commerce, and what can never be sold here/,
