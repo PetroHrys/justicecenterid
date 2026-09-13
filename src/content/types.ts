@@ -1378,3 +1378,150 @@ export interface ScheduledChange {
   reviewedAfterEffect?: string;
   notes?: string;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Named police institutions (Wave 36)                                        */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The status of a NAMED institution, as opposed to the `temporalScope` of a type.
+ *
+ * Specified in Wave 35 (`docs/research/training-institution-architecture.md`) before any
+ * entity existed, and adopted here unchanged. Two rules carry the weight:
+ *
+ *   1. A `historical` body must never render as current.
+ *   2. An old name and a new name must never become two entities. A directory that
+ *      double-counts is worse than one that is incomplete.
+ *
+ * `status-not-established` is deliberately NOT publishable. Knowing that a body existed is
+ * not knowing whether it still does, and a directory that cannot tell the difference is the
+ * stale directory the programme forbids.
+ */
+export const POLICE_INSTITUTION_STATUSES = [
+  'active',
+  'historical',
+  'renamed',
+  'merged',
+  'replaced',
+  'status-not-established',
+] as const;
+export type PoliceInstitutionStatus = (typeof POLICE_INSTITUTION_STATUSES)[number];
+
+/**
+ * The level of government an institution belongs to.
+ *
+ * NOT derived from the name. "Federal Police" in Germany, Belgium and Brazil denote
+ * structurally different things, and `national` and `federal` are not synonyms: a national
+ * force in a unitary state is the only police force there is, while a federal force in a
+ * federation coexists with forces it does not command.
+ */
+export const POLICING_LEVELS = [
+  'national',
+  'federal',
+  'state',
+  'provincial',
+  'regional',
+  'municipal',
+  'special-jurisdiction',
+] as const;
+export type PolicingLevel = (typeof POLICING_LEVELS)[number];
+
+/**
+ * What kind of policing body this is, by function rather than by title.
+ *
+ * `police-governance-body` exists because some of the most important institutions in a
+ * policing system do not police: Japan's National Public Safety Commission and Finland's
+ * National Police Board direct and supervise forces without being forces themselves, and
+ * flattening them into "national police" would misdescribe both systems.
+ */
+export const POLICE_INSTITUTION_FAMILIES = [
+  'national-police',
+  'federal-police',
+  'state-police',
+  'provincial-police',
+  'regional-police',
+  'municipal-police',
+  'gendarmerie',
+  'criminal-investigation-agency',
+  'transport-police',
+  'border-or-coast-enforcement',
+  'specialist-national-service',
+  'police-governance-body',
+] as const;
+export type PoliceInstitutionFamily = (typeof POLICE_INSTITUTION_FAMILIES)[number];
+
+/**
+ * A NAMED police organisation.
+ *
+ * Distinct from `InstitutionType`, which is a taxonomy of KINDS of body ("gendarmerie",
+ * "municipal police"). Wave 35 established why the two cannot share a model: a type has no
+ * website, no operator and no operating status, and a named organisation is meaningless
+ * without all three. Extending `InstitutionType` with those fields would have corrupted a
+ * clean taxonomy to store something it was not built for.
+ *
+ * EVERY FIELD THAT MAKES A CLAIM IS SOURCED. `oversightNote`, `jurisdictionNote` and
+ * `responsibilities` are the fields most likely to drift into invention, so the publication
+ * gate requires sources and the tests check that a claim's scope does not exceed its
+ * source's.
+ */
+export interface PoliceInstitution {
+  slug: string;
+  /**
+   * The name in the language in which it is official. Not an English gloss: An Garda
+   * Síochána is not "the Irish Police", and Sûreté du Québec has no official English name.
+   */
+  officialName: string;
+  /**
+   * A widely used English rendering, where one exists and is NOT the official name. Never
+   * invented, and never presented as the institution's own name.
+   */
+  englishName?: string;
+  acronym?: string;
+  /** ISO 3166-1 alpha-2, or a subdivision code such as 'GB-SCT' where the system is that. */
+  countryCode: string;
+  /** The name of the country or system, for readers and for the hub's grouping. */
+  countryName: string;
+  /**
+   * The dossier slug, where this platform publishes one. Absent for systems with no dossier
+   * — which is why it is optional rather than the primary key: the United Kingdom has no
+   * dossier, and Police Scotland exists regardless.
+   */
+  countrySlug?: string;
+  level: PolicingLevel;
+  family: PoliceInstitutionFamily;
+  status: PoliceInstitutionStatus;
+  /** One sentence. What this organisation is, in the reader's words. */
+  summary: string;
+  /** Longer. What the body is and what distinguishes it inside its own system. */
+  whatItIs: string;
+  /** The territory, estate or subject-matter it covers. Sourced. */
+  jurisdictionNote: string;
+  /** Broad responsibilities. Never tactics, never operational method. */
+  responsibilities: string[];
+  /** Which ministry, commission or authority it answers to. Only where sourced. */
+  oversightNote?: string;
+  /**
+   * Former official names. ONE entity, not two: a rename never creates a second record, and
+   * the test suite asserts that no alias is also a slug or an officialName elsewhere.
+   */
+  formerNames?: string[];
+  /** Where `status` is `renamed`, `merged` or `replaced`, the slug that now carries it. */
+  successorSlug?: string;
+  /** The institution's own official web presence. Never a guessed domain, never a social profile. */
+  officialUrl?: string;
+  /** The source record establishing `officialUrl`. Required whenever `officialUrl` is set. */
+  officialUrlSourceId?: string;
+  /** Institution-TYPE slugs this organisation is an instance of. */
+  relatedInstitutionTypes?: string[];
+  relatedProfessions?: string[];
+  /** Other named institutions in the same system, or its counterparts abroad. */
+  relatedInstitutions?: string[];
+  /** What could not be established. Rendered to the reader. */
+  uncertainty?: string[];
+  sources: string[];
+  contentStatus: ContentStatus;
+  review: ReviewStatus;
+  updatedOn: string;
+  /** ISO date the institutional facts were checked against sources. Required to publish. */
+  factsVerifiedOn: string;
+}
