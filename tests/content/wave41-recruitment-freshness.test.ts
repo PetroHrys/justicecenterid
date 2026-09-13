@@ -417,6 +417,13 @@ describe('Wave 41 — England and Wales is not the United Kingdom', () => {
 describe('Wave 41 — recruitment information, not a job board and not advice', () => {
   function moduleText(m: (typeof RECRUITMENT_MODULES)[number]['module']): string {
     return [
+      /*
+       * The TITLE is included, and was not in the first draft. A mutation proof changed a
+       * module title to "Police recruitment in Czechia — applications are now open" and the
+       * guard did not see it, because it read the summary and the blocks and never the
+       * heading the reader sees first.
+       */
+      m.title,
       m.summary,
       ...m.blocks.map((b) =>
         b.kind === 'paragraph' || b.kind === 'callout'
