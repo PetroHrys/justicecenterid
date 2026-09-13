@@ -4745,7 +4745,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'GB',
     volatility: 'procedural',
     health: 'healthy',
-    note: 'Supports the Police Constable Degree Apprenticeship route name, its three-year duration, the Level 3 entry qualification, the Level 6 Degree in Professional Policing Practice as the OUTPUT of training, employment from the first day, and the statement "You don\u2019t need a degree to join the police." Establishes nothing about Scotland or Northern Ireland, which have separate services. The College of Policing is the authoritative body for these routes and returned HTTP 403 to four separate URL forms, so the PCEP start date is recorded as partially established rather than quoted.',
+    note: 'SCOPE: the entry routes into policing in ENGLAND AND WALES, published by the national recruitment site for its 43 forces. Supports the Police Constable Degree Apprenticeship route name, its three-year duration, the Level 3 entry qualification, the Level 6 Degree in Professional Policing Practice as the OUTPUT of training, employment from the first day, and the statement "You don\u2019t need a degree to join the police." Establishes nothing about Scotland or Northern Ireland, which have separate services. The College of Policing is the authoritative body for these routes and returned HTTP 403 to four separate URL forms, so the PCEP start date is recorded as partially established rather than quoted.',
   },
   {
     id: 'ie-garda-trainee-booklet-2024',

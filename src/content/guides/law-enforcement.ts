@@ -6192,7 +6192,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     definition: [
       {
         kind: 'paragraph',
-        text: 'A comparison is only useful where the things compared are genuinely comparable. This one is confined to questions where the researched sources answer the same question — and it leaves cells empty rather than filling them, because an empty cell is information and a guessed one is not.',
+        text: 'A comparison is only useful where the things compared are genuinely comparable — which starts with knowing what each row covers, and ["the UK" covers three systems rather than one](/law-enforcement/what-uk-police-requirements-usually-means). This one is confined to questions where the researched sources answer the same question — and it leaves cells empty rather than filling them, because an empty cell is information and a guessed one is not.',
       },
       {
         kind: 'callout',
@@ -6553,7 +6553,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     definition: [
       {
         kind: 'paragraph',
-        text: 'England and Wales is a single legal system policed by 43 separate territorial forces. Recruitment is neither fully national nor fully local: a set of national eligibility criteria applies across the system, and each force recruits under them while being permitted to add its own.',
+        text: 'England and Wales is a single legal system policed by 43 separate territorial forces — one of the [three policing systems of the United Kingdom](/law-enforcement/what-uk-police-requirements-usually-means), and not the whole of it. Recruitment is neither fully national nor fully local: a set of national eligibility criteria applies across the system, and each force recruits under them while being permitted to add its own.',
       },
       {
         kind: 'callout',
