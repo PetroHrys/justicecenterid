@@ -11,17 +11,17 @@ about the guard that caught it.
 
 ## Findings by severity
 
-| Severity | Count |
-| -------- | ----: |
-| P0 | 0 |
-| P1 | 8 — all fixed |
-| P2 | 4 — all fixed |
-| P3 | 1 — accepted, recorded |
-| REFUTED | 3 |
+| Severity |                  Count |
+| -------- | ---------------------: |
+| P0       |                      0 |
+| P1       |          8 — all fixed |
+| P2       |          4 — all fixed |
+| P3       | 1 — accepted, recorded |
+| REFUTED  |                      3 |
 
 ### P1 — fixed
 
-1. **Spain carried `CNP` as a current acronym.** `CNP` abbreviates *Cuerpo Nacional de Policía*,
+1. **Spain carried `CNP` as a current acronym.** `CNP` abbreviates _Cuerpo Nacional de Policía_,
    the force's former statutory name. Presenting it as the current acronym asserts something no
    source supports. **Fixed:** acronym removed; the uncertainty note now says why no acronym is
    published.
@@ -97,28 +97,28 @@ about the guard that caught it.
 
 ## The twenty lenses
 
-| Lens | Result |
-| ---- | ------ |
-| Factual accuracy | 4 P1 findings, all fixed |
-| Current-status accuracy | Mexico deferred rather than published on a 2019 page; Garda Museum closure dated; RCMP national-museum transition recorded as an intention |
-| Geographic scope | Every entity cites a source scoped to its own system; guard |
-| Institutional taxonomy | Type taxonomy and named directory kept apart; guard |
-| Source quality | Every source content-confirmed; guard rejects `status-probe` |
-| Source-to-claim alignment | 1 P1 finding, fixed |
-| Historical accuracy | Peel attribution preserved with its hedge; guard |
-| Contradiction risk | 3 P1 findings, all fixed |
-| Unicode integrity | 638 rendered pages scanned; clean. Ten international names verified in the artefact |
-| Visual licensing | No image published anywhere. The one archive that could have supplied 200,000 publishes no licence, and the page says so |
-| Safety | Assertion-aware guards on all four families; nothing operational |
-| Commercial bias | No price, rating, review or sponsor field on any type; no commercial host linked; firewall documented and asserted |
-| Procedural-law drift | No procedural content added in any wave |
-| SEO / cannibalization | No faceted URL, no trailing slash, no duplicate title except the deliberate two |
-| Structured data | Parsed structurally; 11 types refused across four e2e suites |
-| Accessibility | 320px, 200% reflow via the same measure, heading order, keyboard focus; 1 P2 fixed |
-| Performance | +142 bytes JS, +483 bytes CSS across 96 new pages. No dependency added |
-| Graph integrity | 0 orphans, 0 weakly linked, 0 dead ends; cross-family inbound measured against `out/` |
-| UX | Entity pages carry status, level, verification date and the affiliation disclaimer above the prose |
-| Fabricated-data risk | Traced every number to a source note; 1 gap found and fixed |
+| Lens                      | Result                                                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Factual accuracy          | 4 P1 findings, all fixed                                                                                                                   |
+| Current-status accuracy   | Mexico deferred rather than published on a 2019 page; Garda Museum closure dated; RCMP national-museum transition recorded as an intention |
+| Geographic scope          | Every entity cites a source scoped to its own system; guard                                                                                |
+| Institutional taxonomy    | Type taxonomy and named directory kept apart; guard                                                                                        |
+| Source quality            | Every source content-confirmed; guard rejects `status-probe`                                                                               |
+| Source-to-claim alignment | 1 P1 finding, fixed                                                                                                                        |
+| Historical accuracy       | Peel attribution preserved with its hedge; guard                                                                                           |
+| Contradiction risk        | 3 P1 findings, all fixed                                                                                                                   |
+| Unicode integrity         | 638 rendered pages scanned; clean. Ten international names verified in the artefact                                                        |
+| Visual licensing          | No image published anywhere. The one archive that could have supplied 200,000 publishes no licence, and the page says so                   |
+| Safety                    | Assertion-aware guards on all four families; nothing operational                                                                           |
+| Commercial bias           | No price, rating, review or sponsor field on any type; no commercial host linked; firewall documented and asserted                         |
+| Procedural-law drift      | No procedural content added in any wave                                                                                                    |
+| SEO / cannibalization     | No faceted URL, no trailing slash, no duplicate title except the deliberate two                                                            |
+| Structured data           | Parsed structurally; 11 types refused across four e2e suites                                                                               |
+| Accessibility             | 320px, 200% reflow via the same measure, heading order, keyboard focus; 1 P2 fixed                                                         |
+| Performance               | +142 bytes JS, +483 bytes CSS across 96 new pages. No dependency added                                                                     |
+| Graph integrity           | 0 orphans, 0 weakly linked, 0 dead ends; cross-family inbound measured against `out/`                                                      |
+| UX                        | Entity pages carry status, level, verification date and the affiliation disclaimer above the prose                                         |
+| Fabricated-data risk      | Traced every number to a source note; 1 gap found and fixed                                                                                |
 
 ## Mutation proofs
 
