@@ -1878,7 +1878,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
       },
       {
         kind: 'paragraph',
-        text: 'Switzerland shows the same plurality without a federal apex: the country has no national police force, each canton polices its own territory under its own police law, and the federal office of police states that it is not a superordinate authority but works alongside the cantonal forces.',
+        text: 'Switzerland shows the same plurality without a federal apex: the country has no national police force, each canton polices its own territory under its own police law, and the federal office of police — [fedpol](/police-organisations/fedpol) — states that it is not a superordinate authority but works alongside the cantonal forces.',
         claim: 'fact',
         sources: ['ch-fedpol'],
       },
@@ -2419,7 +2419,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
       },
       {
         kind: 'paragraph',
-        text: 'Japan is the clearest worked example of coordination that is not command: the National Public Safety Commission supervises the National Police Agency, which together constitute the national police organisation, while policing itself is administered at prefectural level.',
+        text: 'Japan is the clearest worked example of coordination that is not command: the [National Public Safety Commission](/police-organisations/national-public-safety-commission-japan) supervises the [National Police Agency](/police-organisations/national-police-agency-japan), which together constitute the national police organisation, while policing itself is administered at prefectural level by forces such as the [Tokyo Metropolitan Police Department](/police-organisations/tokyo-metropolitan-police-department).',
         claim: 'fact',
         sources: ['jp-npa-police-of-japan-2020'],
       },
@@ -6644,7 +6644,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     howItWorks: [
       {
         kind: 'paragraph',
-        text: 'An Garda Síochána publishes what a member takes on duty. Its Uniform and Dress Code policy states that "A member going on duty will carry the appropriate PPE, in the official utility belt, and pouches issued including extendible baton, handcuffs, incapacitant spray, anti-spit guard (where applicable), a notebook, pen, medi-pouch and general purpose safety helmet."',
+        text: '[An Garda Síochána](/police-organisations/an-garda-siochana) publishes what a member takes on duty. Its Uniform and Dress Code policy states that "A member going on duty will carry the appropriate PPE, in the official utility belt, and pouches issued including extendible baton, handcuffs, incapacitant spray, anti-spit guard (where applicable), a notebook, pen, medi-pouch and general purpose safety helmet."',
         claim: 'fact',
         sources: ['ie-garda-uniform-dress-code-policy'],
       },
@@ -8621,7 +8621,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     howItWorks: [
       {
         kind: 'paragraph',
-        text: 'The force states its own distinguishing feature plainly: "We are the only police force in the country with a national footprint, operating across England, Wales and Scotland." Its estate is "over 10,000 miles of railway track and more than 3,000 stations, platforms and transport hubs", together with light rail and tram networks.',
+        text: '[British Transport Police](/police-organisations/british-transport-police) states its own distinguishing feature plainly: "We are the only police force in the country with a national footprint, operating across England, Wales and Scotland." Its estate is "over 10,000 miles of railway track and more than 3,000 stations, platforms and transport hubs", together with light rail and tram networks.',
         claim: 'fact',
         sources: ['uk-btp-what-makes-us-different'],
       },

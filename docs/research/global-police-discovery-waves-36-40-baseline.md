@@ -11,13 +11,13 @@ Measured on the merged tree at base SHA `bd758933509ba0464984fa7e4861ebc56b73eb6
 
 Verified by artifact, not by branch name, PR title or ancestry.
 
-| Wave | Representative artifact verified in merged main                                                                                      | Result |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------ | ------ |
-| 31   | `tests/content/wave31-public-participation.test.ts`; lay-judge / jury distinction carried in `guides/courts.ts`, `guides/process.ts`, `lifecycle.ts`, `glossary.ts`; Austria **Article 91** resolution present in `dossiers/austria.ts` with the correction note naming the replaced source | PASS |
-| 32   | `tests/content/wave32-police-functions.test.ts`, `e2e/wave32-police-functions.spec.ts`; 61 `specialisation` occurrences in `guides/law-enforcement.ts`; rank/role/unit distinctions and operational-detail guards | PASS |
-| 33   | `tests/content/wave33-police-mobility.test.ts`, `e2e/wave33-police-mobility.spec.ts`; 92 `vehicle` occurrences in `guides/law-enforcement.ts`; image policy enforced by `tests/content/image-policy.test.ts` rather than by document alone | PASS |
-| 34   | `tests/content/wave34-equipment-uniform.test.ts`, `e2e/wave34-equipment-uniform.spec.ts`; 169 `uniform` occurrences; internal commercial classification in `docs/`; editorial/commercial separation asserted in e2e | PASS |
-| 35   | `tests/content/wave35-training-institutions.test.ts`, `e2e/wave35-training-institutions.spec.ts`; `docs/research/training-institution-architecture.md` (architecture decision + status model + B2B evaluation); Politieacademie and Politihøgskolen evidence in `guides/law-enforcement.ts` | PASS |
+| Wave | Representative artifact verified in merged main                                                                                                                                                                                                                                             | Result |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 31   | `tests/content/wave31-public-participation.test.ts`; lay-judge / jury distinction carried in `guides/courts.ts`, `guides/process.ts`, `lifecycle.ts`, `glossary.ts`; Austria **Article 91** resolution present in `dossiers/austria.ts` with the correction note naming the replaced source | PASS   |
+| 32   | `tests/content/wave32-police-functions.test.ts`, `e2e/wave32-police-functions.spec.ts`; 61 `specialisation` occurrences in `guides/law-enforcement.ts`; rank/role/unit distinctions and operational-detail guards                                                                           | PASS   |
+| 33   | `tests/content/wave33-police-mobility.test.ts`, `e2e/wave33-police-mobility.spec.ts`; 92 `vehicle` occurrences in `guides/law-enforcement.ts`; image policy enforced by `tests/content/image-policy.test.ts` rather than by document alone                                                  | PASS   |
+| 34   | `tests/content/wave34-equipment-uniform.test.ts`, `e2e/wave34-equipment-uniform.spec.ts`; 169 `uniform` occurrences; internal commercial classification in `docs/`; editorial/commercial separation asserted in e2e                                                                         | PASS   |
+| 35   | `tests/content/wave35-training-institutions.test.ts`, `e2e/wave35-training-institutions.spec.ts`; `docs/research/training-institution-architecture.md` (architecture decision + status model + B2B evaluation); Politieacademie and Politihøgskolen evidence in `guides/law-enforcement.ts` | PASS   |
 
 Infrastructure checked and present: `src/content/public-routes.ts` route registry;
 `out/sitemap.xml` build/export parity via `scripts/verify-output.mjs`; `src/content/sources.ts`
@@ -45,30 +45,30 @@ source registry with `verificationMethod`; `scripts/link-graph-audit.mjs`;
 
 ## 3. Baseline metrics
 
-| Metric                       | Baseline  |
-| ---------------------------- | --------- |
-| Public routes (registry)     | 554       |
-| Sitemap URLs                 | 554       |
-| Exported HTML pages          | 556       |
-| — guides                     | 203       |
-| — country modules            | 254       |
-| — countries (dossiers)       | 32        |
-| — institution types (routed) | 15 of 17  |
-| — professions (routed)       | 8         |
-| — glossary terms (routed)    | 7         |
-| — history entries            | 7         |
-| — sections                   | 9         |
-| — hubs                       | 9         |
-| — platform pages             | 9         |
-| Source records               | 402       |
-| Glossary terms (total)       | 34        |
-| Scheduled changes            | 4         |
-| Vitest test files            | 93        |
-| Vitest tests                 | 9342      |
-| Playwright spec files        | 29        |
-| JS bytes (`out/_next`)       | 663,525   |
-| CSS bytes (`out/_next`)      | 30,022    |
-| Image assets in `public/`    | 1         |
+| Metric                       | Baseline                                               |
+| ---------------------------- | ------------------------------------------------------ |
+| Public routes (registry)     | 554                                                    |
+| Sitemap URLs                 | 554                                                    |
+| Exported HTML pages          | 556                                                    |
+| — guides                     | 203                                                    |
+| — country modules            | 254                                                    |
+| — countries (dossiers)       | 32                                                     |
+| — institution types (routed) | 15 of 17                                               |
+| — professions (routed)       | 8                                                      |
+| — glossary terms (routed)    | 7                                                      |
+| — history entries            | 7                                                      |
+| — sections                   | 9                                                      |
+| — hubs                       | 9                                                      |
+| — platform pages             | 9                                                      |
+| Source records               | 402                                                    |
+| Glossary terms (total)       | 34                                                     |
+| Scheduled changes            | 4                                                      |
+| Vitest test files            | 93                                                     |
+| Vitest tests                 | 9342                                                   |
+| Playwright spec files        | 29                                                     |
+| JS bytes (`out/_next`)       | 663,525                                                |
+| CSS bytes (`out/_next`)      | 30,022                                                 |
+| Image assets in `public/`    | 1                                                      |
 | Image provenance records     | 0 rendered (model exists, no verified image published) |
 
 ## 4. Police-entity references already in the corpus
