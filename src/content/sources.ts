@@ -2223,10 +2223,11 @@ export const SOURCES: readonly SourceRecord[] = [
     title: 'Police of the Czech Republic (Policie České republiky) — official site',
     publisher: 'Policie České republiky (Ministry of the Interior)',
     url: 'https://policie.gov.cz/clanek/policie-ceske-republiky.aspx',
-    verifiedOn: '2026-07-26',
+    accessedOn: '2026-09-13',
+    verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'CZ',
-    note: "The national police force's own site, read directly. Supports that the Police of the Czech Republic is a single national force under the Ministry of the Interior, organised as the Police Presidium (Policejní prezidium), nationwide/central units (celostátní útvary), and fourteen Regional Police Directorates (Krajská ředitelství policie) — the last being internal territorial units of the national force, not regionally governed police. Its governing statute is Act No. 273/2008 Coll. on the Police of the Czech Republic (the act number stated from the force's own references; the primary statutory text was not separately fetched).",
+    note: "The national police force's own site, read directly. Supports that the Police of the Czech Republic is a single national force under the Ministry of the Interior, organised as the Police Presidium (Policejní prezidium), nationwide/central units (celostátní útvary), and fourteen Regional Police Directorates (Krajská ředitelství policie) — the last being internal territorial units of the national force, not regionally governed police. Its governing statute is Act No. 273/2008 Coll. on the Police of the Czech Republic (the act number stated from the force's own references; the primary statutory text was not separately fetched). RE-READ on 2026-09-13 at policie.gov.cz, which additionally supports the citizen-facing functions the force lists for itself: the emergency line 158, searches for missing persons, traffic law enforcement, crime prevention and victim support.",
   },
   {
     id: 'cz-vezenska-sluzba',
