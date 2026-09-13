@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ContentPage } from '@/components/pages/ContentPage';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { buildMetadata } from '@/lib/metadata';
+import { PROHIBITED_COMMERCE_CATEGORIES } from '@/content/commerce-boundary';
 
 const PATH = '/editorial-policy';
 const DESCRIPTION =
@@ -241,6 +242,45 @@ export default function EditorialPolicyPage() {
               memory.
             </li>
           </ul>
+        </section>
+
+        <section aria-labelledby="commerce">
+          <SectionHeading
+            id="commerce"
+            description="Nothing on this site is for sale, and no commercial relationship exists with anyone named anywhere on it."
+          >
+            Commerce, and what can never be sold here
+          </SectionHeading>
+          <p className="text-ink-muted">
+            We carry no advertising, no affiliate links, no sponsored placement and no products.
+            There is no arrangement with any police service, government body, training
+            institution, recruitment service, manufacturer or supplier — and where a page names
+            an organisation, that is a factual description, not a relationship.
+          </p>
+          <p className="mt-4 text-ink-muted">
+            If that ever changes, the arrangement will be labelled on the page that carries it,
+            naming the party and what the arrangement is. Until it changes, no such label
+            appears anywhere, because a disclosure with nothing behind it teaches a reader that
+            the label carries no information.
+          </p>
+          <p className="mt-4 text-ink-muted">
+            Some things would stay excluded whatever the arrangement. These are not for sale
+            here, will not be recommended, ranked, reviewed or linked for purchase, and no
+            editorial page that describes them may acquire a route to buying them:
+          </p>
+          <dl className="mt-4 space-y-4">
+            {PROHIBITED_COMMERCE_CATEGORIES.map((category) => (
+              <div key={category.id}>
+                <dt className="font-medium text-ink">{category.label}</dt>
+                <dd className="mt-1 text-ink-muted">{category.reason}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6 text-ink-muted">
+            The general rule behind the list: a commercial interest may never decide what this
+            platform says is true. Where the two could ever conflict, the factual conclusion is
+            the one that stands, and the commercial possibility is the one that is dropped.
+          </p>
         </section>
 
         <section aria-labelledby="related">

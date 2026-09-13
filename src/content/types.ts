@@ -1905,3 +1905,58 @@ export interface RecruitmentDestination {
   /** Required. What this destination does not establish. */
   limits: string[];
 }
+
+/*
+ * ---------------------------------------------------------------------------
+ * THE COMMERCE BOUNDARY (Wave 45)
+ * ---------------------------------------------------------------------------
+ * Two vocabularies, and the split between them is the whole design.
+ *
+ * `ProhibitedCommerceCategory` is PUBLISHED. It is the list of things this platform will never
+ * sell, recommend, rank, review or link to for purchase, and it is rendered on the editorial
+ * policy page so a reader can hold the platform to it. A boundary nobody can see is a boundary
+ * nobody can enforce.
+ *
+ * The assessment of what might one day be SAFE is not here and must not come here. It lives in
+ * docs/research/safe-commerce-opportunity-map-wave-45.md, because an opportunity rating is
+ * internal strategy, and strategy in `src/content/` is one careless import away from a page.
+ *
+ * There is deliberately no `SafeCommerceCategory` type. Nothing is being sold, so a registry of
+ * sellable categories would be a product catalogue with the products left out — which is the
+ * shape a fake catalogue takes when it is added later.
+ */
+export const COMMERCE_PROHIBITION_GROUNDS = [
+  'weapon',
+  'restraint',
+  'protective-equipment',
+  'surveillance',
+  'entry-and-bypass',
+  'impersonation',
+  'assessment-integrity',
+] as const;
+export type CommerceProhibitionGround = (typeof COMMERCE_PROHIBITION_GROUNDS)[number];
+
+export interface ProhibitedCommerceCategory {
+  id: string;
+  /** The category as a reader would name it, not as a supplier would. */
+  label: string;
+  ground: CommerceProhibitionGround;
+  /** Why, in one sentence a reader can check the platform against. */
+  reason: string;
+}
+
+/**
+ * The labels a paid relationship would have to carry if one ever existed.
+ *
+ * Declared now, while nothing is paid, and guarded so that none of them can appear on a
+ * published page. A "Sponsored" label with no sponsor behind it is a lie in the direction
+ * nobody guards against: it makes an unpaid recommendation look bought, and it trains a reader
+ * to ignore the label when it eventually means something.
+ */
+export const DISCLOSURE_LABELS = [
+  'Affiliate link',
+  'Sponsored',
+  'Advertisement',
+  'Provided by partner',
+] as const;
+export type DisclosureLabel = (typeof DISCLOSURE_LABELS)[number];
