@@ -6366,6 +6366,159 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
    * boundary: it addresses 43 forces and mentions neither.
    */
   {
+    slug: 'what-uk-police-requirements-usually-means',
+    title: 'What "UK police requirements" usually means',
+    shortTitle: 'UK: three systems',
+    question: 'Is there such a thing as a UK-wide police recruitment requirement?',
+    summary:
+      'Almost never. The United Kingdom has three policing systems with three separate recruitment processes, and the national criteria site that most searches land on covers only England and Wales — it does not mention Scotland or Northern Ireland at all.',
+    entityType: 'concept',
+    section: 'law-enforcement',
+    jurisdiction: ['GB'],
+    temporalScope: 'current',
+    related: [
+      'police-recruitment-in-england-and-wales',
+      'police-entry-requirements-across-systems',
+      'who-recruits-police-officers',
+      'how-policing-is-divided-between-levels',
+    ],
+    sources: [
+      'ew-police-eligibility-criteria',
+      'uk-police-scotland-about',
+      'uk-scotland-police-recruitment-portal',
+      'uk-ni-policing-board-psni-recruitment',
+    ],
+    status: 'published',
+    review: 'fact-checked',
+    safetyReview: 'cleared',
+    updatedOn: '2026-09-13',
+    publishedOn: '2026-09-13',
+    reviewedOn: '2026-09-13',
+    factsVerifiedOn: '2026-09-13',
+    readingTimeMinutes: 6,
+    uncertainty: [
+      'The eligibility requirements for Scotland and for Northern Ireland were NOT established. Police Scotland publishes them across pages that could not be content-confirmed, and psni.police.uk returns HTTP 403 to automated requests. This page therefore states that the three systems recruit separately; it does not state what any of them requires except for England and Wales.',
+      'Nothing here establishes how the three systems compare on any requirement. Showing that they differ would need all three, and only one could be read.',
+      'The number of forces in Scotland and Northern Ireland is not taken from the sources cited; each is described only as a single service.',
+    ],
+    definition: [
+      {
+        kind: 'paragraph',
+        text: 'The United Kingdom is one sovereign state and three policing systems. England and Wales are policed by 43 separate territorial forces; Scotland by one service; Northern Ireland by another. They recruit separately, under separate arrangements, through separate processes.',
+      },
+      {
+        kind: 'callout',
+        variant: 'scope',
+        title: 'What this page is and is not',
+        text: 'This page is about SCOPE — which rules apply where. It sets out the requirements for England and Wales only, because those are the only ones that could be read on an official page. It is not a comparison of the three systems, and it is not advice about anyone’s eligibility.',
+      },
+    ],
+    whyItExists: [
+      {
+        kind: 'paragraph',
+        text: 'Search for police entry requirements in the UK and you will usually land on one site. It is authoritative, it is official, and it covers England and Wales. A reader in Glasgow or Belfast has no way of telling that from the page they are on.',
+        claim: 'analysis',
+      },
+      {
+        kind: 'callout',
+        variant: 'analysis',
+        title: 'The omission is the problem, not an error',
+        text: 'The England-and-Wales site is not wrong. It describes its own 43 forces accurately and never claims to cover the other two systems. The failure happens one step later, when a reader — or a writer — generalises "the police" from the only page they found.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'This matters most for the facts people act on. Someone deciding whether they are old enough, qualified enough or resident long enough to apply is reading a requirement that may not be the requirement where they live.',
+        claim: 'analysis',
+      },
+    ],
+    howItWorks: [
+      {
+        kind: 'paragraph',
+        text: 'The national England-and-Wales criteria site states its own scope by what it addresses: the 43 police forces across England and Wales. Read on 13 September 2026, it does not mention Scotland or Northern Ireland anywhere.',
+        claim: 'fact',
+        sources: ['ew-police-eligibility-criteria'],
+      },
+      {
+        kind: 'paragraph',
+        text: 'For England and Wales it states that you can apply at 17 but must wait until 18 to become a police officer; that you need no restrictions on your right to live and work in the UK; that candidates who have lived abroad may need three years’ UK residency for vetting; that the minimum education requirement is a Level 3 qualification, defined as two A levels; and, in terms, that "you don’t need to have a degree before you apply".',
+        claim: 'fact',
+        sources: ['ew-police-eligibility-criteria'],
+      },
+      {
+        kind: 'paragraph',
+        text: 'Scotland runs its own recruitment. Police Scotland polices the whole of Scotland as a single service and publishes its own police-officer recruitment, which states that applicants must have lived in the UK for at least three years. The remaining requirements sit on pages that could not be confirmed, and none is stated here.',
+        claim: 'fact',
+        sources: ['uk-police-scotland-about', 'uk-scotland-police-recruitment-portal'],
+      },
+      {
+        kind: 'paragraph',
+        text: 'Northern Ireland runs its own again. The Northern Ireland Policing Board directs anyone interested in a career with the Police Service of Northern Ireland to a dedicated recruitment site rather than to any England-and-Wales process, and holds a statutory duty to assess how far the membership of the police is representative of the community — a governance arrangement with no counterpart in the other two systems.',
+        claim: 'fact',
+        sources: ['uk-ni-policing-board-psni-recruitment'],
+      },
+      {
+        kind: 'callout',
+        variant: 'uncertainty',
+        title: 'Two of the three could not be read',
+        text: 'This page can show that the three systems recruit separately. It cannot show how their requirements differ, because only England and Wales could be content-confirmed. That gap is stated rather than filled: a comparison assembled from what is generally believed about Scottish or Northern Irish requirements would be exactly the failure this page exists to name.',
+      },
+    ],
+    variation: [
+      {
+        kind: 'paragraph',
+        text: 'The three systems are not three variants of one arrangement. England and Wales have 43 forces with national criteria that each force may add to; Scotland and Northern Ireland each have a single service. A rule that is national in one of those senses is not national in the others.',
+        claim: 'analysis',
+      },
+      {
+        kind: 'callout',
+        variant: 'note',
+        title: 'And "national" is doing different work in each case',
+        text: 'For England and Wales, national criteria are a floor across 43 employers. For Scotland or Northern Ireland, a single service’s rules are simply that service’s rules. The same word describes a shared minimum in one system and an employer’s terms in another.',
+      },
+    ],
+    rightsAndAccountability: [
+      {
+        kind: 'paragraph',
+        text: 'Governance differs too. The Northern Ireland Policing Board carries a statutory duty about the composition of the police that has no equivalent in the other two systems, which is a reminder that these are separately constituted arrangements rather than regional branches of one.',
+        claim: 'fact',
+        sources: ['uk-ni-policing-board-psni-recruitment'],
+      },
+      {
+        kind: 'paragraph',
+        text: 'Nothing on this site tells anyone whether they are eligible to join a police service. Eligibility is decided by the recruiting service against its own current rules, and the only reliable place to read those is that service’s own official recruitment pages.',
+        claim: 'analysis',
+      },
+    ],
+    misconceptions: [
+      {
+        claim: 'There are UK-wide police entry requirements.',
+        reality:
+          'The national criteria most readers find address the 43 forces of England and Wales and do not mention Scotland or Northern Ireland. Each of those systems recruits separately.',
+      },
+      {
+        claim: 'Scotland and Northern Ireland follow the England and Wales rules.',
+        reality:
+          'NOT ESTABLISHED, and not assumed either way. Each runs its own recruitment; what each requires was not confirmable from an official page and is not stated here.',
+      },
+      {
+        claim: 'The United Kingdom has one police service.',
+        reality:
+          'England and Wales are policed by 43 separate territorial forces. Scotland and Northern Ireland each have one service. That is at least 45 employers under three systems.',
+      },
+      {
+        claim: 'You need a degree to join the police in the UK.',
+        reality:
+          'For England and Wales the official criteria state directly that you do not need a degree before applying. Nothing is established here about the other two systems.',
+      },
+    ],
+    furtherReading: [
+      {
+        kind: 'paragraph',
+        text: 'The England-and-Wales process in detail is covered by [police recruitment in England and Wales](/law-enforcement/police-recruitment-in-england-and-wales). For how entry requirements differ between countries generally, see [police entry requirements across systems](/law-enforcement/police-entry-requirements-across-systems).',
+      },
+    ],
+  },
+  {
     slug: 'police-recruitment-in-england-and-wales',
     title: 'Police recruitment in England and Wales',
     shortTitle: 'Recruitment (England & Wales)',

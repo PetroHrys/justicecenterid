@@ -593,6 +593,42 @@ export interface RestrictedClaim {
 /* Sources                                                                    */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * How fast the facts a source establishes change.
+ *
+ * Named for what the facts ARE rather than for a speed, because "high volatility" invites a
+ * reader to think a fact is unreliable when what is actually true is that it belongs to a
+ * dated competition. Three states earned their place from the recruitment corpus:
+ *
+ *   - `structural`: who recruits, which body trains, how the service is constituted. Changes
+ *     when a statute changes.
+ *   - `procedural`: entry routes, qualification types, training duration, probation shape.
+ *     Changes when a policy changes — years, not decades.
+ *   - `campaign`: anything anchored to a named competition or intake. An age window closing
+ *     "at midnight on Thursday, 8th of February 2024" is not a rule about Irish policing.
+ */
+export const SOURCE_VOLATILITIES = ['structural', 'procedural', 'campaign'] as const;
+export type SourceVolatility = (typeof SOURCE_VOLATILITIES)[number];
+
+/**
+ * Whether a source URL still serves the document that was cited.
+ *
+ * `content-changed` is deliberately ABSENT. Detecting it reliably would mean distinguishing a
+ * changed cookie banner from a changed requirement, and a full-page hash monitor that calls
+ * itself intelligence is worse than no monitor: it cries wolf until it is ignored. What this
+ * platform can honestly record is whether the URL resolves, where it resolves TO, and whether
+ * a person re-read it — which is `accessedOn` plus `verificationMethod`.
+ */
+export const SOURCE_HEALTH_STATES = [
+  'healthy',
+  'redirected',
+  'unreachable',
+  'archived',
+  'no-longer-the-cited-document',
+  'unknown',
+] as const;
+export type SourceHealth = (typeof SOURCE_HEALTH_STATES)[number];
+
 export interface SourceRecord {
   id: string;
   type: SourceType;
@@ -644,6 +680,33 @@ export interface SourceRecord {
    * that, e.g., a Japanese statute cited in English English is authoritative only in Japanese.
    */
   authoritativeLanguage?: string;
+  /**
+   * How fast what this source establishes changes (Wave 41).
+   *
+   * Set on every source a recruitment module cites, and required there by test. Optional
+   * elsewhere, because most of the corpus rests on constitutions and statutes whose
+   * volatility is not an interesting question.
+   */
+  volatility?: SourceVolatility;
+  /**
+   * Whether the URL still serves the document, as last checked (Wave 41).
+   *
+   * DISTINCT FROM `verifiedOn`. `verifiedOn` is when the CONTENT was confirmed to say what the
+   * citation claims; `health` plus `accessedOn` is when the URL was last checked to still
+   * resolve to it. A page can be reachable and no longer say what it said.
+   *
+   * `accessedOn` is required whenever this is set — a health state with no date is a claim
+   * about the present made from an unknown past.
+   */
+  health?: SourceHealth;
+  /**
+   * Required when `volatility` is `campaign`: what the campaign is anchored to.
+   *
+   * Wave 25.5 recorded campaign scope in prose inside `note`, which made it unenforceable —
+   * an author who did not read the note could restate a campaign age window as a standing
+   * rule. This makes the anchor a field, so a guard can require it.
+   */
+  campaignAnchor?: string;
   /**
    * What this source actually supports, and what it does not. The most important field
    * for accuracy: it stops a source being reused for a claim it does not cover.

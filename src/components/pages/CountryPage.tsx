@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { BlockRenderer } from '@/components/content/BlockRenderer';
 import { ReviewMeta } from '@/components/content/ReviewMeta';
+import { FreshnessNote } from '@/components/content/FreshnessNote';
 import { SourceList } from '@/components/content/SourceList';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Badge } from '@/components/ui/Badge';
@@ -479,15 +480,14 @@ export function CountryModulePage({
           <IndependenceNotice demonym={independentOfDemonym(dossier)} />
         </div>
 
-        {content.factsVerifiedOn && (
-          <p className="mt-6 text-sm text-ink-subtle">
-            Facts on this page were checked against their sources on{' '}
-            <time dateTime={content.factsVerifiedOn}>
-              {formatDate(content.factsVerifiedOn)}
-            </time>
-            .
-          </p>
-        )}
+        {/*
+          Wave 41. The plain sentence this replaces stated one date and called it "checked
+          against their sources", which conflated two different claims — when a person last
+          read the sources, and when the URLs were last confirmed to still serve them. It also
+          said nothing when a page rested on a dated recruitment campaign, which is the single
+          thing a reader deciding whether they are eligible most needs to know.
+        */}
+        <FreshnessNote factsVerifiedOn={content.factsVerifiedOn} sourceIds={content.sources} />
 
         <div className="mt-10">
           <BlockRenderer blocks={content.blocks} />
