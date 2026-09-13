@@ -256,6 +256,32 @@ describe('Wave 44 — a training provider is not a recruiting authority', () => 
     );
   });
 
+  it('no destination field carries raw Markdown', () => {
+    /*
+     * These strings are rendered as TEXT. The guide layer resolves `[text](/route)` through the
+     * internal-link resolver, and nothing here does — so a Markdown link in a destination field
+     * reaches the reader as literal brackets and a URL. It is the Wave 10 misconception fault
+     * in a new registry, found by a programme-wide mutation that walked straight past every
+     * Wave 44 guard.
+     */
+    const MARKDOWN = /\[[^\]]+\]\([^)]+\)|(?:^|\s)[*_]{1,2}\w|^#{1,6}\s|^\s*[-*]\s/;
+    for (const destination of RECRUITMENT_DESTINATIONS) {
+      const fields: [string, string][] = [
+        ['title', destination.title],
+        ['publisher', destination.publisher],
+        ['whatItCovers', destination.whatItCovers],
+        ['employerNote', destination.employerNote ?? ''],
+        ...destination.limits.map((limit, i): [string, string] => [`limit ${i + 1}`, limit]),
+      ];
+      for (const [where, text] of fields) {
+        expect(
+          MARKDOWN.test(text),
+          `${destination.id} carries raw Markdown in ${where}, which renders literally`,
+        ).toBe(false);
+      }
+    }
+  });
+
   it('every destination states what it does not establish', () => {
     for (const destination of RECRUITMENT_DESTINATIONS) {
       expect(
