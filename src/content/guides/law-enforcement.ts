@@ -416,7 +416,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     howItWorks: [
       {
         kind: 'paragraph',
-        text: 'The useful way to read this history is as a series of features accumulating, in varying order, rather than as a single founding moment.',
+        text: 'The useful way to read this history is as a series of features accumulating, in varying order, rather than as a single founding moment. That is also how to read a police force’s own published history, which almost always opens centuries before anything a reader would recognise as a police force — [where a force starts its own story](/history/where-a-police-force-starts-its-own-story) works one such account through.',
       },
       {
         kind: 'definitionList',
