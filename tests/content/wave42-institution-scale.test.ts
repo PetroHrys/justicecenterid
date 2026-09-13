@@ -177,8 +177,14 @@ describe('Wave 42 — subnational facts stay subnational', () => {
     for (const slug of ['new-york-state-police', 'california-highway-patrol']) {
       const i = ROUTED_POLICE_INSTITUTIONS.find((x) => x.slug === slug)!;
       const text = [i.summary, i.whatItIs, ...i.responsibilities].join('\n');
+      /*
+       * The -ing forms are matched too. A mutation proof wrote "Supervising the municipal
+       * police of the state" into a responsibilities list — a responsibilities list is
+       * written in gerunds — and the first draft of this guard, which matched only the
+       * third-person forms, let it straight through.
+       */
       expect(
-        /\b(?:commands|directs|supervises|oversees) (?:the )?(?:municipal|local|county|other) (?:police|agencies)\b/i.test(
+        /\b(?:command|direct|supervise|oversee)(?:s|ing)? (?:the )?(?:municipal|local|county|other) (?:police|agencies)\b/i.test(
           text,
         ),
         `${slug} claims command over other agencies`,
@@ -248,6 +254,28 @@ describe('Wave 42 — the comparison grew without loosening', () => {
         ).toBe(true);
       }
     }
+  });
+});
+
+describe('Wave 42 — an acronym is read, not guessed', () => {
+  it('every institution acronym appears in a source it cites', () => {
+    /*
+     * The brief says "no guessed acronym" and Wave 36's guard checked only that an acronym was
+     * short and alphabetic — which "RP" for Ravnateljstvo policije is, and which a mutation
+     * proof duly slipped past. An acronym is a FACT about what a body calls itself, so the
+     * rule that makes it checkable is that it has to appear in the title or note of a source
+     * the entity cites.
+     */
+    const unsupported: string[] = [];
+    for (const i of ROUTED_POLICE_INSTITUTIONS) {
+      if (!i.acronym) continue;
+      const cited = i.sources
+        .map((id) => getSource(id))
+        .map((s) => `${s?.title ?? ''}\n${s?.note ?? ''}\n${s?.publisher ?? ''}`)
+        .join('\n');
+      if (!cited.includes(i.acronym)) unsupported.push(`${i.slug} (${i.acronym})`);
+    }
+    expect(unsupported, 'acronyms that appear in none of their entity’s sources').toEqual([]);
   });
 });
 
