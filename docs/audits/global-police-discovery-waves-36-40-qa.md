@@ -115,7 +115,7 @@ about the guard that caught it.
 | SEO / cannibalization     | No faceted URL, no trailing slash, no duplicate title except the deliberate two                                                            |
 | Structured data           | Parsed structurally; 11 types refused across four e2e suites                                                                               |
 | Accessibility             | 320px, 200% reflow via the same measure, heading order, keyboard focus; 1 P2 fixed                                                         |
-| Performance               | +142 bytes JS, +483 bytes CSS across 96 new pages. No dependency added                                                                     |
+| Performance               | +142 bytes JS, +483 bytes CSS across 82 new routes. No dependency added                                                                    |
 | Graph integrity           | 0 orphans, 0 weakly linked, 0 dead ends; cross-family inbound measured against `out/`                                                      |
 | UX                        | Entity pages carry status, level, verification date and the affiliation disclaimer above the prose                                         |
 | Fabricated-data risk      | Traced every number to a source note; 1 gap found and fixed                                                                                |

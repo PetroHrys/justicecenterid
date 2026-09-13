@@ -2336,7 +2336,8 @@ Delivered on `feat/police-training-institutions-wave-35`. Not merged, not deploy
 One night programme on `feat/global-police-discovery-expansion-waves-36-40`, run end to end
 without an intermediate push. Base: `bd75893` (merge of PR #49, Wave 35).
 
-**What it added.** Four route families and 96 pages, taking the site from 554 routes to 636.
+**What it added.** Four route families and 82 routes, taking the site from 554 to 636 — 78 entity pages, three
+new hubs and one history entry.
 
 - **Wave 36 — named police organisations.** 56 institutions across 30 systems at
   `/police-organisations`, the entity family Wave 35 specified and declined to build on two
@@ -2392,7 +2393,7 @@ guard.
 **Client JS +142 bytes. CSS +483 bytes. No new dependency. No image. No commercial element.**
 
 Validation: **10,564 tests / 98 files**; 2,558 e2e passed; **636 routes**, 638 pages, 636 sitemap
-URLs; 0 orphans, 0 weakly linked, 0 dead ends; **436 sources**, every new one content-confirmed.
+URLs; 0 orphans, 0 weakly linked, 0 dead ends; **442 sources**, every new one content-confirmed.
 **100/100 mutation proofs valid** across five waves. Adversarial QA: 0 P0, 0 P1 surviving.
 
 Delivered on `feat/global-police-discovery-expansion-waves-36-40`. One push. Not merged, not
