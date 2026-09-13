@@ -9,6 +9,13 @@ import { Connections } from '@/components/content/Connections';
 import { ContentPage } from './ContentPage';
 import { getDossier } from '@/content/dossiers';
 import { getPoliceInstitution, policeInstitutionPath } from '@/content/police-institutions';
+import { ROUTED_RANK_SYSTEMS, rankSystemPath } from '@/content/rank-systems';
+import {
+  ROUTED_HERITAGE_INSTITUTIONS,
+  heritageInstitutionPath,
+} from '@/content/heritage-institutions';
+import { PUBLISHED_COMPARISONS, comparisonPath } from '@/content/comparisons';
+import { getPolicingStructure } from '@/content/policing-structures';
 import { getSource } from '@/content/sources';
 import { formatDate } from '@/lib/content';
 import type { PoliceInstitution } from '@/content/types';
@@ -174,6 +181,61 @@ function RelatedOrganisations({ slugs }: { slugs?: readonly string[] }) {
   );
 }
 
+/**
+ * The other families that have something to say about this organisation.
+ *
+ * Added by Wave 40 after a crawl of the exported site found that every rank page and every
+ * heritage page had exactly one inbound link from outside its own family — its own hub. The
+ * institution pages were the natural place to close that loop: a reader on An Garda Síochána is
+ * one step from how Irish police ranks work and from the force's own museum, and before this
+ * they had no way to get to either.
+ *
+ * Everything here is derived. A rank system, a heritage institution or a comparison row appears
+ * only if it actually names this organisation or its system, so the section empties itself
+ * rather than advertising pages that do not exist.
+ */
+function AcrossTheCorpus({ institution }: { institution: PoliceInstitution }) {
+  const ranks = ROUTED_RANK_SYSTEMS.filter((s) => s.institutionSlug === institution.slug);
+  const heritage = ROUTED_HERITAGE_INSTITUTIONS.filter((h) =>
+    (h.relatedInstitutions ?? []).includes(institution.slug),
+  );
+  const structure = getPolicingStructure(institution.countryCode);
+  const comparison = structure ? PUBLISHED_COMPARISONS[0] : undefined;
+
+  if (ranks.length === 0 && heritage.length === 0 && !comparison) return null;
+
+  return (
+    <section aria-labelledby="across-the-corpus" className="mt-10">
+      <SectionHeading id="across-the-corpus">Elsewhere on this site</SectionHeading>
+      <ul className="max-w-measure list-disc space-y-2 pl-6 text-ink-muted">
+        {ranks.map((system) => (
+          <li key={system.slug}>
+            <Link href={rankSystemPath(system)} className="link-inline">
+              {system.title}
+            </Link>
+          </li>
+        ))}
+        {heritage.map((h) => (
+          <li key={h.slug}>
+            <Link href={heritageInstitutionPath(h)} className="link-inline">
+              <ScriptText text={h.officialName} />
+            </Link>{' '}
+            — the museum, archive or collection that holds this organisation’s history
+          </li>
+        ))}
+        {comparison ? (
+          <li>
+            <Link href={comparisonPath(comparison)} className="link-inline">
+              {comparison.title}
+            </Link>{' '}
+            — how {institution.countryName} is structured, against other systems
+          </li>
+        ) : null}
+      </ul>
+    </section>
+  );
+}
+
 export function PoliceInstitutionPage({ institution }: { institution: PoliceInstitution }) {
   const path = policeInstitutionPath(institution);
 
@@ -230,6 +292,7 @@ export function PoliceInstitutionPage({ institution }: { institution: PoliceInst
         </section>
       ) : null}
 
+      <AcrossTheCorpus institution={institution} />
       <RelatedOrganisations slugs={institution.relatedInstitutions} />
       <Connections
         institutions={institution.relatedInstitutionTypes}

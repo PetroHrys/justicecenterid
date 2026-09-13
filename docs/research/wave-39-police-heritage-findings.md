@@ -12,19 +12,19 @@ countries**, plus one historical synthesis entry in the existing `/history` fami
 The brief asked for 15–30 entities and 8–15 synthesis pages. Thirteen and one is what the
 evidence supported, and the shortfall has a specific cause set out in §5.
 
-| Kind | Count |
-| ---- | ----: |
-| Museum | 9 |
-| Collection | 1 |
-| Archive | 2 |
-| Photographic archive | 1 |
+| Kind                 | Count |
+| -------------------- | ----: |
+| Museum               |     9 |
+| Collection           |     1 |
+| Archive              |     2 |
+| Photographic archive |     1 |
 
-| Operator | Count |
-| -------- | ----: |
-| Police service | 7 |
-| Government body | 2 |
-| Independent non-profit | 2 |
-| Police training institution | 1 |
+| Operator                    | Count |
+| --------------------------- | ----: |
+| Police service              |     7 |
+| Government body             |     2 |
+| Independent non-profit      |     2 |
+| Police training institution |     1 |
 
 ## 2. The finding worth the whole wave
 
@@ -37,7 +37,7 @@ invisible from the name.
   an explicit commitment to "better reflect the full breadth of the RCMP's history, including
   its complex relationship with Indigenous Peoples".
 - **Politimuseet** went the other way: a collection begun in 1904 in two damp cellar rooms of
-  the Copenhagen courthouse, which an extraordinary general assembly transferred *to* the
+  the Copenhagen courthouse, which an extraordinary general assembly transferred _to_ the
   national police in 2013, making it "et egentligt etatsmuseum".
 - **Poliisimuseo** belongs to the Police University College, not to a force.
 - **The National Law Enforcement Museum** is run by a memorial fund.

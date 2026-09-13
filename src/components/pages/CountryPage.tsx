@@ -16,6 +16,16 @@ import {
 } from '@/content/dossiers';
 import { getGuide } from '@/content/guides';
 import { getJurisdiction } from '@/content/jurisdictions';
+import {
+  ROUTED_POLICE_INSTITUTIONS,
+  policeInstitutionPath,
+} from '@/content/police-institutions';
+import { ROUTED_RANK_SYSTEMS, rankSystemPath } from '@/content/rank-systems';
+import {
+  ROUTED_HERITAGE_INSTITUTIONS,
+  heritageInstitutionPath,
+} from '@/content/heritage-institutions';
+import { ScriptText } from '@/components/content/ScriptText';
 import type { CountryDossier, CountryModuleContent } from '@/content/types';
 import { formatDate } from '@/lib/content';
 import { buildBreadcrumbs } from '@/lib/breadcrumbs';
@@ -197,6 +207,82 @@ function Uncertainty({ items }: { items?: string[] }) {
 /* Country hub                                                                */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * The entity pages this platform publishes about ONE country.
+ *
+ * Wave 40. Before this, a reader on /countries/spain could reach the Spanish law-enforcement
+ * module but not the Policía Nacional, the Guardia Civil, the Ertzaintza, how Spanish police
+ * ranks work, or the Guardia Civil's museum and photographic archive — six pages about Spain,
+ * none of them reachable from the Spain page.
+ *
+ * Everything is derived from the registries by country code, so a country with no entities
+ * renders nothing rather than an empty heading.
+ */
+function CountryEntities({ dossier }: { dossier: CountryDossier }) {
+  const organisations = ROUTED_POLICE_INSTITUTIONS.filter(
+    (i) => i.countrySlug === dossier.slug,
+  );
+  const ranks = ROUTED_RANK_SYSTEMS.filter((r) => r.countrySlug === dossier.slug);
+  const heritage = ROUTED_HERITAGE_INSTITUTIONS.filter((h) => h.countrySlug === dossier.slug);
+
+  if (organisations.length === 0 && ranks.length === 0 && heritage.length === 0) return null;
+
+  return (
+    <section aria-labelledby="country-entities" className="mt-14">
+      <SectionHeading
+        id="country-entities"
+        description="Named entities this platform publishes about this country, outside the dossier modules."
+      >
+        Organisations, ranks and heritage
+      </SectionHeading>
+      <div className="max-w-measure space-y-4 text-ink-muted">
+        {organisations.length > 0 ? (
+          <p>
+            Police organisations:{' '}
+            {organisations.map((institution, index) => (
+              <span key={institution.slug}>
+                {index > 0 ? ', ' : ''}
+                <Link href={policeInstitutionPath(institution)} className="link-inline">
+                  <ScriptText text={institution.officialName} />
+                </Link>
+              </span>
+            ))}
+            .
+          </p>
+        ) : null}
+        {ranks.length > 0 ? (
+          <p>
+            Ranks:{' '}
+            {ranks.map((system, index) => (
+              <span key={system.slug}>
+                {index > 0 ? ', ' : ''}
+                <Link href={rankSystemPath(system)} className="link-inline">
+                  {system.title}
+                </Link>
+              </span>
+            ))}
+            .
+          </p>
+        ) : null}
+        {heritage.length > 0 ? (
+          <p>
+            Museums, archives and collections:{' '}
+            {heritage.map((institution, index) => (
+              <span key={institution.slug}>
+                {index > 0 ? ', ' : ''}
+                <Link href={heritageInstitutionPath(institution)} className="link-inline">
+                  <ScriptText text={institution.officialName} />
+                </Link>
+              </span>
+            ))}
+            .
+          </p>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
 export function CountryHub({ dossier }: { dossier: CountryDossier }) {
   const path = `/countries/${dossier.slug}`;
   // Grammatical form for "...in X" contexts; some country names take a definite article.
@@ -261,6 +347,8 @@ export function CountryHub({ dossier }: { dossier: CountryDossier }) {
         </div>
 
         <ModuleNav dossier={dossier} />
+
+        <CountryEntities dossier={dossier} />
 
         <section className="mt-14">
           <SectionHeading id="jurisdictions">Jurisdictions modelled</SectionHeading>
