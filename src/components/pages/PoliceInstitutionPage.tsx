@@ -130,7 +130,11 @@ function Facts({ institution }: { institution: PoliceInstitution }) {
           <div>
             <dt className="text-sm font-semibold text-ink">Official website</dt>
             <dd className="text-ink-muted">
-              <a href={institution.officialUrl} className="link-inline" rel="noopener nofollow">
+              <a
+                href={institution.officialUrl}
+                className="link-inline break-all"
+                rel="noopener nofollow"
+              >
                 {institution.officialUrl}
               </a>{' '}
               — confirmed against the organisation’s own pages on{' '}

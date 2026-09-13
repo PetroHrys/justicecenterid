@@ -39,6 +39,13 @@ const HUB_ROUTES: readonly RouteRecord[] = [
     parent: '/',
   },
   { path: '/police-ranks', title: 'Police Ranks', kind: 'hub', priority: 0.6, parent: '/' },
+  {
+    path: '/police-heritage',
+    title: 'Police Heritage',
+    kind: 'hub',
+    priority: 0.6,
+    parent: '/',
+  },
   { path: '/glossary', title: 'Glossary', kind: 'hub', priority: 0.6, parent: '/' },
   { path: '/comparisons', title: 'Comparisons', kind: 'hub', priority: 0.6, parent: '/' },
   { path: '/sources', title: 'Research and Sources', kind: 'hub', priority: 0.6, parent: '/' },
@@ -112,6 +119,8 @@ const PRIORITY: Record<PublicRouteKind, number> = {
   'rank-system': 0.6,
   /* Wave 38. A comparison sits with the other detail pages beneath a hub. */
   comparison: 0.6,
+  /* Wave 39. A heritage institution sits with the other detail pages beneath a hub. */
+  'heritage-institution': 0.6,
   /*
    * Wave 18. A history entry sits with the other detail pages beneath a hub: it answers one
    * narrow question, and /history is where a reader arrives first.

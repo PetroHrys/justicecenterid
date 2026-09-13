@@ -1690,3 +1690,95 @@ export interface PolicingStructure {
   institutionSlugs?: string[];
   factsVerifiedOn: string;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Police heritage: museums, archives and collections (Wave 39)               */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * What kind of heritage institution this is.
+ *
+ * `museum` and `archive` are deliberately separate, and the distinction is load-bearing rather
+ * than pedantic. A museum collects objects and interprets them for a public; an archive keeps
+ * records and makes them available for research. The National Archives holds police records for
+ * four forces and interprets nothing; the Victoria Police Museum interprets and holds no
+ * force's records. Conflating them would misdescribe both and would tell a researcher to go to
+ * the wrong building.
+ *
+ * `collection` covers the in-between case that turns out to be common: a body of material held
+ * by a police service itself, publicly accessible, that does not describe itself as either.
+ */
+export const HERITAGE_INSTITUTION_KINDS = [
+  'museum',
+  'archive',
+  'collection',
+  'photographic-archive',
+] as const;
+export type HeritageInstitutionKind = (typeof HERITAGE_INSTITUTION_KINDS)[number];
+
+/**
+ * WHO owns and runs a heritage institution — which turns out to be the most surprising field.
+ *
+ * Three answers appear in a corpus of thirteen. The RCMP Heritage Centre is, in the Government
+ * of Canada's own words, "a non-profit organization, not owned, operated, or funded by the
+ * RCMP". Denmark's Politimuseet was transferred to the national police in 2013 and is a state
+ * museum. Finland's Police Museum is part of the Police University College. A reader who
+ * assumes a police museum is run by the police will be wrong about a third of these.
+ */
+export const HERITAGE_OPERATOR_KINDS = [
+  'police-service',
+  'government-body',
+  'training-institution',
+  'independent-non-profit',
+  'status-not-established',
+] as const;
+export type HeritageOperatorKind = (typeof HERITAGE_OPERATOR_KINDS)[number];
+
+/**
+ * A real, verified heritage institution.
+ *
+ * NOTHING HERE IS INVENTED, AND THE FIELDS ARE CHOSEN SO THAT INVENTION WOULD BE VISIBLE.
+ * There is no rating, no "must-see", no visitor count presented as current, and no ticket link
+ * of any kind. Opening hours and admission prices are deliberately absent: they change without
+ * notice and this platform has no freshness architecture that could keep them true.
+ */
+export interface HeritageInstitution {
+  slug: string;
+  /** The name in the language in which it is official. */
+  officialName: string;
+  /** An English rendering where one exists and is not the official name. */
+  englishName?: string;
+  countryCode: string;
+  countryName: string;
+  countrySlug?: string;
+  kind: HeritageInstitutionKind;
+  operatorKind: HeritageOperatorKind;
+  /** Who operates it, named. Sourced. */
+  operator: string;
+  summary: string;
+  /** What it preserves, in its own terms where possible. */
+  whatItPreserves: string;
+  /** The span and subject of its police-history holdings, where established. */
+  scopeNote: string;
+  /** Town or city. Never a full street address — this is not a visitor directory. */
+  location?: string;
+  /**
+   * Public access AS OFFICIALLY STATED, with no hours and no prices.
+   *
+   * Carries a date because access changes: the Garda Museum closed to the public in June 2026
+   * for the duration of Ireland's EU Presidency. A page that said "open to the public" without
+   * a date would have been wrong within months of being written.
+   */
+  accessNote?: string;
+  /** Named police institutions whose history this body holds. */
+  relatedInstitutions?: string[];
+  officialUrl?: string;
+  officialUrlSourceId?: string;
+  /** What could not be established. Rendered to the reader. */
+  uncertainty: string[];
+  sources: string[];
+  contentStatus: ContentStatus;
+  review: ReviewStatus;
+  updatedOn: string;
+  factsVerifiedOn: string;
+}

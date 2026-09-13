@@ -27,6 +27,7 @@ import { ROUTED_INSTITUTION_TYPES, institutionPath } from './institutions';
 import { ROUTED_POLICE_INSTITUTIONS, policeInstitutionPath } from './police-institutions';
 import { ROUTED_RANK_SYSTEMS, rankSystemPath } from './rank-systems';
 import { PUBLISHED_COMPARISONS, comparisonPath } from './comparisons';
+import { ROUTED_HERITAGE_INSTITUTIONS, heritageInstitutionPath } from './heritage-institutions';
 import { ROUTED_PROFESSIONS, professionPath } from './professions';
 import { SECTIONS } from './sections';
 
@@ -43,6 +44,7 @@ export type PublicRouteKind =
   | 'police-institution'
   | 'rank-system'
   | 'comparison'
+  | 'heritage-institution'
   | 'profession'
   | 'glossary-term';
 
@@ -81,6 +83,12 @@ const HUB_SLUGS = [
    * reader arrives with is "how do police ranks work here", not "tell me about this force".
    */
   ['police-ranks', 'Police Ranks'],
+  /*
+   * Wave 39. Museums, archives and collections that keep police history. Separate from
+   * /police-organisations because a museum is not a force — different operator, different
+   * relationship to the public, and a different failure mode if the page is wrong.
+   */
+  ['police-heritage', 'Police Heritage'],
   ['glossary', 'Glossary'],
   ['comparisons', 'Comparisons'],
   ['sources', 'Research and Sources'],
@@ -205,6 +213,20 @@ function buildRoutes(): PublicRoute[] {
       title: comparison.title,
       lastModified: comparison.updatedOn,
       parent: '/comparisons',
+    });
+  }
+
+  /*
+   * Heritage institutions (Wave 39). Each is a real, verified body; nothing here is routed on
+   * the strength of a search result.
+   */
+  for (const institution of ROUTED_HERITAGE_INSTITUTIONS) {
+    routes.push({
+      path: heritageInstitutionPath(institution),
+      kind: 'heritage-institution',
+      title: institution.officialName,
+      lastModified: institution.updatedOn,
+      parent: '/police-heritage',
     });
   }
 

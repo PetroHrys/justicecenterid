@@ -6,8 +6,8 @@
 
 ## 1. The architecture decision, and why no new country module was built
 
-The brief's own rule decided it: *if an existing module owns the intent, expand or correct it
-rather than building a rival*. Every published dossier already carries a `law-enforcement`
+The brief's own rule decided it: _if an existing module owns the intent, expand or correct it
+rather than building a rival_. Every published dossier already carries a `law-enforcement`
 module — "which bodies enforce the law, under what legal status, and over what territory" —
 and 32 of 32 are published. A `police-system` module would have duplicated all of them.
 
@@ -25,15 +25,15 @@ enforced by test rather than stated as intentions.
 
 ## 2. Scale
 
-| Measure | Value |
-| ------- | ----: |
-| Systems in the comparison | 30 |
-| Structural questions | 5 |
-| Cells | 150 |
-| Cells answered from a source | 92 |
-| Cells left **not established** | 58 (39%) |
-| Country modules newly linked to organisations and the comparison | 29 |
-| New source records | 0 — the comparison rests entirely on sources already verified |
+| Measure                                                          |                                                         Value |
+| ---------------------------------------------------------------- | ------------------------------------------------------------: |
+| Systems in the comparison                                        |                                                            30 |
+| Structural questions                                             |                                                             5 |
+| Cells                                                            |                                                           150 |
+| Cells answered from a source                                     |                                                            92 |
+| Cells left **not established**                                   |                                                      58 (39%) |
+| Country modules newly linked to organisations and the comparison |                                                            29 |
+| New source records                                               | 0 — the comparison rests entirely on sources already verified |
 
 Thirty-nine per cent unknown is the most important number here. A guard fails if it ever drops
 below twenty per cent, because a full table is a table someone filled in from memory.

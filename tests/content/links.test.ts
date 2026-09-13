@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_GUIDES } from '@/content/guides';
 import { COUNTRY_DOSSIERS } from '@/content/dossiers';
+import { HISTORY_ENTRIES } from '@/content/history';
 import type { Block } from '@/content/types';
 import { extractInternalLinks } from '@/lib/content';
 import { isKnownRoute } from '@/lib/routes';
@@ -38,7 +39,32 @@ function allCountryBlocks(): { slug: string; blocks: Block[] }[] {
   ]);
 }
 
+/**
+ * History entries, added by Wave 39 — the same gap as the country content, found the same way.
+ */
+function allHistoryBlocks(): { slug: string; blocks: Block[] }[] {
+  return HISTORY_ENTRIES.map((entry) => ({
+    slug: entry.slug,
+    blocks: [
+      ...entry.definition,
+      ...entry.whatTheSourcesSay,
+      ...entry.whyItMatters,
+      ...(entry.furtherReading ?? []),
+    ],
+  }));
+}
+
 describe('internal links', () => {
+  it.each(allHistoryBlocks().map((entry) => [entry.slug, entry.blocks] as const))(
+    'every internal link in history entry %s resolves to a known route',
+    (slug, blocks) => {
+      for (const href of extractInternalLinks(blocks)) {
+        const path = href.split('#')[0] ?? href;
+        expect(isKnownRoute(path), `${slug} links to unknown route: ${href}`).toBe(true);
+      }
+    },
+  );
+
   it.each(allCountryBlocks().map((entry) => [entry.slug, entry.blocks] as const))(
     'every internal link in country content %s resolves to a known route',
     (slug, blocks) => {

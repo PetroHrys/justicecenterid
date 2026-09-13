@@ -5,6 +5,7 @@ import { PUBLISHED_INSTITUTION_TYPES } from '@/content/institutions';
 import { PUBLISHED_POLICE_INSTITUTIONS } from '@/content/police-institutions';
 import { PUBLISHED_RANK_SYSTEMS } from '@/content/rank-systems';
 import { POLICING_STRUCTURES } from '@/content/policing-structures';
+import { PUBLISHED_HERITAGE_INSTITUTIONS } from '@/content/heritage-institutions';
 import { POLICING_STRUCTURE_QUESTIONS } from '@/content/types';
 import { PUBLISHED_PROFESSIONS } from '@/content/professions';
 import { COUNTRY_DOSSIERS } from '@/content/dossiers';
@@ -52,6 +53,7 @@ const ALL_SOURCE_REFERENCES = [
   ...POLICING_STRUCTURES.flatMap((s) =>
     POLICING_STRUCTURE_QUESTIONS.flatMap((q) => s.answers[q].sources),
   ),
+  ...PUBLISHED_HERITAGE_INSTITUTIONS.flatMap((h) => h.sources),
 ];
 
 describe('cross-references resolve', () => {
