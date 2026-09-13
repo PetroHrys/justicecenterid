@@ -140,10 +140,19 @@ describe('Wave 39 — every institution is real and correctly classified', () =>
      * police service, someone has assumed rather than checked — three of these are not.
      */
     const kinds = new Set(ALL.map((h) => h.operatorKind));
+    /*
+     * FOUR, not three. The corpus has four distinct operator kinds, and a mutation proof that
+     * reclassified a single non-police institution as police-run slipped past a threshold of
+     * three. A guard that survives the thing it exists to catch is not a guard.
+     */
     expect(
       kinds.size,
-      'every heritage institution has the same operator kind — that is an assumption, not a finding',
-    ).toBeGreaterThanOrEqual(3);
+      'the operator kinds have collapsed — someone has assumed rather than checked',
+    ).toBeGreaterThanOrEqual(4);
+    expect(
+      ALL.filter((h) => h.operatorKind !== 'police-service').length,
+      'every institution is recorded as police-run, which is not what the research found',
+    ).toBeGreaterThanOrEqual(4);
     for (const h of ALL) {
       expect(h.operator.trim().length).toBeGreaterThan(5);
     }
@@ -293,15 +302,31 @@ describe('Wave 39 — no unsourced superlatives, no presentism', () => {
     }
   });
 
-  it('an institution claiming to be largest or oldest attributes the claim and records the doubt', () => {
+  it('an institution claiming to be largest or oldest attributes the claim where it makes it', () => {
+    /*
+     * Checked against the ASSERTING fields only. A first draft searched the whole record
+     * including `uncertainty`, so a superlative moved into the summary still passed because
+     * the uncertainty note further down mentioned the word "own". The attribution has to be
+     * where the claim is, not somewhere else on the page.
+     */
+    /*
+     * COMPARATIVE superlatives only. "The oldest image the centre holds dates from 1857" is a
+     * statement about one archive's own holdings and needs no independent verification; "the
+     * largest collection in Australia" is a claim about everyone else's, and does. A first
+     * draft failed to separate them and demanded a doubt note for a fact that carries none.
+     */
+    const COMPARATIVE =
+      /\b(largest|biggest|oldest)\b[^.]{0,60}\b(in the world|anywhere|in [A-Z][a-z]+|of any|than any)\b/;
     for (const h of ALL) {
-      const text = textOf(h);
-      if (!/\b(largest|oldest|biggest)\b/i.test(text)) continue;
+      const asserting = [h.summary, h.whatItPreserves, h.scopeNote].join('\n');
+      if (!COMPARATIVE.test(asserting)) continue;
       expect(
-        /own claim|its own|by its own account|the museum’s own|in its own words|states/i.test(
-          text,
-        ),
-        `${h.slug} claims a superlative without attributing it`,
+        /it describes as|its own|by its own account|in its own words|states|"/.test(asserting),
+        `${h.slug} claims a superlative without attributing it where it is made`,
+      ).toBe(true);
+      expect(
+        h.uncertainty.some((u) => /not independently verified|own claim|its own/i.test(u)),
+        `${h.slug} claims a superlative without recording the doubt`,
       ).toBe(true);
     }
   });
