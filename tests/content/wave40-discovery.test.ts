@@ -213,7 +213,7 @@ describe('Wave 40 — the commercial firewall, while it is still free', () => {
     'plan',
   ];
 
-  const RECORDS: { family: string; records: readonly Record<string, unknown>[] }[] = [
+  const RECORDS: { family: string; records: readonly object[] }[] = [
     { family: 'police-organisations', records: ROUTED_POLICE_INSTITUTIONS },
     { family: 'police-ranks', records: ROUTED_RANK_SYSTEMS },
     { family: 'police-heritage', records: ROUTED_HERITAGE_INSTITUTIONS },
