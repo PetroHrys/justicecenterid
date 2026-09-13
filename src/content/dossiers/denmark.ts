@@ -162,6 +162,11 @@ export const DENMARK: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes the structure of the police and its place under the Ministry of Justice. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Rigspolitiet](/police-organisations/dansk-politi), [National enhed for Særlig Kriminalitet](/police-organisations/national-enhed-for-saerlig-kriminalitet). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The specific sentence naming the National Commissioner (Rigspolitichef) as head of the Rigspolitiet was not on the fetched page; the national force and its twelve districts are stated to the extent the source supports.',

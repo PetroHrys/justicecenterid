@@ -26,6 +26,7 @@ import { ROUTED_GLOSSARY } from './glossary-routes';
 import { ROUTED_INSTITUTION_TYPES, institutionPath } from './institutions';
 import { ROUTED_POLICE_INSTITUTIONS, policeInstitutionPath } from './police-institutions';
 import { ROUTED_RANK_SYSTEMS, rankSystemPath } from './rank-systems';
+import { PUBLISHED_COMPARISONS, comparisonPath } from './comparisons';
 import { ROUTED_PROFESSIONS, professionPath } from './professions';
 import { SECTIONS } from './sections';
 
@@ -41,6 +42,7 @@ export type PublicRouteKind =
   | 'institution'
   | 'police-institution'
   | 'rank-system'
+  | 'comparison'
   | 'profession'
   | 'glossary-term';
 
@@ -188,6 +190,21 @@ function buildRoutes(): PublicRoute[] {
       title: system.title,
       lastModified: system.updatedOn,
       parent: '/police-ranks',
+    });
+  }
+
+  /*
+   * Comparisons (Wave 38). /comparisons was a policy page saying no comparison had been
+   * published and setting the standard one would have to meet. It is now a hub with children,
+   * and the standard it set is what they are checked against.
+   */
+  for (const comparison of PUBLISHED_COMPARISONS) {
+    routes.push({
+      path: comparisonPath(comparison),
+      kind: 'comparison',
+      title: comparison.title,
+      lastModified: comparison.updatedOn,
+      parent: '/comparisons',
     });
   }
 

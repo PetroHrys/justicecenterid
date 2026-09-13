@@ -1621,3 +1621,72 @@ export interface RankSystem {
   updatedOn: string;
   factsVerifiedOn: string;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Policing structure, compared (Wave 38)                                     */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The five structural questions this platform asks of every policing system.
+ *
+ * They are QUESTIONS ABOUT FUNCTION, not about names — which is the first rule `/comparisons`
+ * sets for any comparison published here. "Is there a gendarmerie?" means "is there a force
+ * with military status doing police work", not "is there a body called a gendarmerie".
+ *
+ * The set is deliberately small and deliberately closed. A comparison that grows a new column
+ * whenever a country turns out to be interesting stops being a comparison and becomes a
+ * collection of footnotes.
+ */
+export const POLICING_STRUCTURE_QUESTIONS = [
+  'nationalForce',
+  'federalForce',
+  'subNationalForces',
+  'municipalForces',
+  'gendarmerie',
+] as const;
+export type PolicingStructureQuestion = (typeof POLICING_STRUCTURE_QUESTIONS)[number];
+
+/**
+ * One answer, for one country, to one structural question.
+ *
+ * `state` uses the existing `PresenceState` vocabulary rather than a new one. `unknown` is a
+ * first-class answer and by far the most important: a comparison whose every cell is filled is
+ * a comparison someone has guessed at. `different-function` carries the cases where the honest
+ * answer is neither yes nor no — Belgium's single integrated service with a federal and a local
+ * level is not "a national force" and is not "no national force".
+ */
+export interface PolicingStructureAnswer {
+  state: PresenceState;
+  /** What the source actually establishes. Required — a bare state is not an answer. */
+  note: string;
+  /** Source ids. Required for every state except `unknown`. */
+  sources: string[];
+}
+
+/**
+ * How one country's policing is structured, in a form that can be compared.
+ *
+ * There is NO score, NO rank and NO count of "how decentralised" a system is. The whole
+ * apparatus exists to let a reader see several systems side by side without a number implying
+ * that one of them is better organised than another.
+ */
+export interface PolicingStructure {
+  countrySlug?: string;
+  countryCode: string;
+  countryName: string;
+  /** One sentence a reader could take away on its own. */
+  summary: string;
+  answers: Record<PolicingStructureQuestion, PolicingStructureAnswer>;
+  /**
+   * Where the country departs from its own general pattern.
+   *
+   * Required to exist as a field because smoothing asymmetry away for a prettier table is the
+   * single most likely way this comparison goes wrong: some Länder differ, some autonomous
+   * communities differ, a territory may be policed under contract by a force belonging to
+   * someone else.
+   */
+  asymmetryNote?: string;
+  /** Named institutions in this system that this platform publishes. */
+  institutionSlugs?: string[];
+  factsVerifiedOn: string;
+}

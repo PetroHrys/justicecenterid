@@ -89,8 +89,18 @@ test.describe('Wave 37 — a system with a rank ladder', () => {
         .locator('section[aria-labelledby="ranks"] ol > li')
         .allInnerTexts();
       expect(items.length).toBeGreaterThan(2);
+      /*
+       * The section always explains what its ordering represents, but not always with the same
+       * sentence. Spain's seven categorías are ordered as the statute sets out the escalas, and
+       * the page says so instead of calling it a ladder — an `orderNote` added during Wave 37's
+       * adversarial review, after the default wording was found to contradict the page's own
+       * uncertainty note.
+       */
       const description = await page.locator('section[aria-labelledby="ranks"]').innerText();
-      expect(description).toMatch(/from the most junior rank upward/i);
+      expect(description).toMatch(/from the most junior rank upward|in the order Ley Org/i);
+      if (path === '/police-ranks/spain') {
+        expect(description).toMatch(/single promotion ladder, and this list is not one/i);
+      }
     });
 
     test(`${path} does not turn its ladder into structured data`, async ({ page }) => {

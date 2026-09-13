@@ -159,6 +159,11 @@ export const PORTUGAL: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes which national forces exist and their statutory basis. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Guarda Nacional Republicana](/police-organisations/guarda-nacional-republicana), [Polícia de Segurança Pública](/police-organisations/policia-de-seguranca-publica), [Polícia Judiciária](/police-organisations/policia-judiciaria). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The ministerial placement of the forces is stated from general knowledge; the organic-law tutelage articles were not fetched.',

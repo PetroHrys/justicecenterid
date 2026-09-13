@@ -143,6 +143,11 @@ export const SINGAPORE: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes which national bodies exist and their ministry. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Singapore Police Force](/police-organisations/singapore-police-force). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The internal organisation of the SPF and the specialist agencies was not researched beyond the ministry placement.',

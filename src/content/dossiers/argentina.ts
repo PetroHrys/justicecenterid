@@ -146,6 +146,11 @@ export const ARGENTINA: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes which forces exist and at which tier. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Policía Federal Argentina](/police-organisations/policia-federal-argentina), [Gendarmería Nacional Argentina](/police-organisations/gendarmeria-nacional-argentina), [Prefectura Naval Argentina](/police-organisations/prefectura-naval-argentina), [Policía de Seguridad Aeroportuaria](/police-organisations/policia-de-seguridad-aeroportuaria). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The provincial police forces and their per-province investigation arrangements were not individually researched.',

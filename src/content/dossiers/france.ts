@@ -310,6 +310,11 @@ export const FRANCE: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes institutional status, mandate and accountability. It does not describe deployment patterns, patrol practice, surveillance capability, tactics, checkpoint procedure, internal communications or facility arrangements, and it will not. Those are operational matters with no educational value that outweighs their misuse.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Police nationale](/police-organisations/police-nationale-france), [Gendarmerie nationale](/police-organisations/gendarmerie-nationale-france). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The internal organisation and directorates of the Police nationale and the Gendarmerie nationale have not been researched from primary sources and are not described.',

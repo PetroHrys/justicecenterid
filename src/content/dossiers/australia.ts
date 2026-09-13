@@ -194,6 +194,11 @@ export const AUSTRALIA: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes which body polices which jurisdiction and the constitutional and contractual structure behind it. It does not describe deployment, tactics, surveillance capability, operational procedure, or anything that would help a person anticipate, frustrate or evade the police, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Australian Federal Police](/police-organisations/australian-federal-police), [Victoria Police](/police-organisations/victoria-police), [Northern Territory Police Force](/police-organisations/northern-territory-police-force). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The precise terms of the ACT policing arrangement (the Policing Arrangement and the periodically renegotiated Purchase Agreement) were not read from the agreements themselves and are described in general terms.',

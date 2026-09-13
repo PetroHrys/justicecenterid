@@ -110,6 +110,8 @@ const PRIORITY: Record<PublicRouteKind, number> = {
   'police-institution': 0.6,
   /* Wave 37. One page per rank SYSTEM, beneath the ranks hub. */
   'rank-system': 0.6,
+  /* Wave 38. A comparison sits with the other detail pages beneath a hub. */
+  comparison: 0.6,
   /*
    * Wave 18. A history entry sits with the other detail pages beneath a hub: it answers one
    * narrow question, and /history is where a reader arrives first.

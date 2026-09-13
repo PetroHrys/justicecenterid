@@ -162,6 +162,11 @@ export const NIGERIA: CountryDossier = {
           title: 'What this page does not describe',
           text: "This page describes the force's national structure and command line, and a pending constitutional reform. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.",
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Nigeria Police Force](/police-organisations/nigeria-police-force). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The state-police bill is described only as pending, by dated attribution; its final text, its prospects and the sufficiency of its safeguards are not assessed here.',

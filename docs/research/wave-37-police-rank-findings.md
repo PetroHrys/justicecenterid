@@ -12,16 +12,16 @@ ordered rank ladder and three with none.
 The brief asked for 12–20. Eight is what the evidence supported, and the shortfall is an access
 problem rather than a research one — see §5.
 
-| System | Shape | Ranks |
-| ------ | ----- | ----: |
-| Ireland (An Garda Síochána) | ladder | 9 |
-| New Zealand Police | ladder | 9 |
-| Police Scotland | ladder | 9 |
-| Japan | ladder | 9 |
-| Spain (Policía Nacional) | escalas and categorías, NOT a ladder | 7 |
-| Norway | position codes | — |
-| Singapore | schemes and tracks | — |
-| Germany (Berlin) | career tracks entered at different education levels | — |
+| System                      | Shape                                               | Ranks |
+| --------------------------- | --------------------------------------------------- | ----: |
+| Ireland (An Garda Síochána) | ladder                                              |     9 |
+| New Zealand Police          | ladder                                              |     9 |
+| Police Scotland             | ladder                                              |     9 |
+| Japan                       | ladder                                              |     9 |
+| Spain (Policía Nacional)    | escalas and categorías, NOT a ladder                |     7 |
+| Norway                      | position codes                                      |     — |
+| Singapore                   | schemes and tracks                                  |     — |
+| Germany (Berlin)            | career tracks entered at different education levels |     — |
 
 ## 2. The architecture decision
 
