@@ -6501,6 +6501,37 @@ export const SOURCES: readonly SourceRecord[] = [
     health: 'healthy',
     note: 'SCOPE: the Polícia Judiciária only. The force’s own mission page, read directly. Supports its stated mission: to "coadjuvar as autoridades judiciárias na investigação criminal que lhe esteja especificamente cometida pela Lei de Organização da Investigação Criminal ou que lhe seja delegada pelas autoridades judiciárias competentes", to develop and promote prevention, detection and criminal-investigation action within its competence, and to carry out official forensic examinations. The page does NOT state which minister the force depends on, and none is claimed from it.',
   },
+  /* ------------------------------------------------------------------ */
+  /* Wave 43 — police education and degree integrity                     */
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'fi-polamk-in-brief',
+    type: 'institutional',
+    title: 'The Police University College in brief — Poliisiammattikorkeakoulu',
+    publisher: 'Poliisiammattikorkeakoulu (Police University College, Finland)',
+    url: 'https://polamk.fi/en/the-police-university-college-in-brief',
+    accessedOn: '2026-09-13',
+    verifiedOn: '2026-09-13',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'FI',
+    volatility: 'structural',
+    health: 'healthy',
+    note: 'SCOPE: the Finnish Police University College only. The institution’s own English page, read directly. Supports its names — "Poliisiammattikorkeakoulu" in Finnish, "Police University College (Polamk)" in English; that it operates under the Ministry of the Interior and is "part of the Finnish Police"; that it describes itself as "a center of expertise in police education, research and development"; that it is a UNIVERSITY OF APPLIED SCIENCES awarding a Bachelor of Police Services, a Master of Police Services and a Bachelor of Rescue Services; that it is in Tampere; and that "All new police officers graduate from the Police University College in Tampere". Establishes nothing about police education in any other country.',
+  },
+  {
+    id: 'fi-polamk-bachelor',
+    type: 'institutional',
+    title: 'Bachelor of Police Services — Poliisiammattikorkeakoulu',
+    publisher: 'Poliisiammattikorkeakoulu (Police University College, Finland)',
+    url: 'https://polamk.fi/en/bachelor-of-police-services',
+    accessedOn: '2026-09-13',
+    verifiedOn: '2026-09-13',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'FI',
+    volatility: 'procedural',
+    health: 'healthy',
+    note: 'SCOPE: the Finnish Bachelor of Police Services only. The institution’s own page, read directly. Supports that the degree "takes three years to complete the studies"; that it "qualifies to the position of a Senior Constable"; and the exclusivity statement, verbatim: "In Finland, you can only graduate as a police officer from the Police University College in Tampere". The credit value is NOT stated on this page and is not claimed from it. Graduate destinations named on the page are possibilities it lists, not outcomes this platform reports.',
+  },
 ];
 
 const SOURCE_INDEX = new Map(SOURCES.map((source) => [source.id, source]));
