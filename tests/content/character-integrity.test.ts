@@ -8,6 +8,11 @@ import { INSTITUTION_TYPES } from '@/content/institutions';
 import { HISTORY_ENTRIES } from '@/content/history';
 import { TIMELINE } from '@/content/timeline';
 import { JURISDICTIONS } from '@/content/jurisdictions';
+import { POLICE_INSTITUTIONS } from '@/content/police-institutions';
+import { RANK_SYSTEMS } from '@/content/rank-systems';
+import { HERITAGE_INSTITUTIONS } from '@/content/heritage-institutions';
+import { POLICING_STRUCTURES } from '@/content/policing-structures';
+import { RECRUITMENT_DESTINATIONS } from '@/content/recruitment-destinations';
 
 /**
  * A PROGRAM-WIDE INVARIANT, promoted out of Wave 30.
@@ -71,6 +76,17 @@ const CORPUS: readonly { name: string; records: readonly unknown[] }[] = [
   { name: 'history', records: HISTORY_ENTRIES },
   { name: 'timeline', records: TIMELINE },
   { name: 'jurisdictions', records: JURISDICTIONS },
+  /*
+   * WAVE 44 ADDITION. The entity families of Waves 36–44 were each guarded for character
+   * integrity inside their own wave test, which is exactly the scoping this file exists to
+   * undo: a wave test is deleted or narrowed with its wave, and the invariant is
+   * programme-wide. They are registered here so the coverage assertion below carries them.
+   */
+  { name: 'police-institutions', records: POLICE_INSTITUTIONS },
+  { name: 'rank-systems', records: RANK_SYSTEMS },
+  { name: 'heritage-institutions', records: HERITAGE_INSTITUTIONS },
+  { name: 'policing-structures', records: POLICING_STRUCTURES },
+  { name: 'recruitment-destinations', records: RECRUITMENT_DESTINATIONS },
 ];
 
 const STRINGS: Found[] = (() => {
