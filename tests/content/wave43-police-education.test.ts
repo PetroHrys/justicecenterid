@@ -88,8 +88,15 @@ describe('Wave 43 — the training-institution family is still not built', () =>
     const path = 'docs/research/training-institution-architecture.md';
     expect(existsSync(path), 'the architecture decision has been deleted').toBe(true);
     const text = readFileSync(path, 'utf8');
-    expect(text).toMatch(/12 or more institutions are content-confirmed|Twelve institutions/i);
-    expect(text).toMatch(/six or more systems|6 systems/i);
+    /*
+     * BOTH statements of the threshold, not either. A mutation proof removed the Wave 43
+     * restatement and the test passed on the Wave 35 original — an alternation that let half
+     * the decision be deleted silently.
+     */
+    expect(text, 'the Wave 35 threshold').toMatch(
+      /12 or more institutions are content-confirmed/i,
+    );
+    expect(text, 'the Wave 43 restatement').toMatch(/Twelve institutions, six systems/i);
     expect(text).toMatch(/Wave 43 addendum/);
   });
 
