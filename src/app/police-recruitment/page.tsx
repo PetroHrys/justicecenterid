@@ -13,6 +13,7 @@ import {
 } from '@/content/recruitment-destinations';
 import { getPoliceInstitution, policeInstitutionPath } from '@/content/police-institutions';
 import { getSource } from '@/content/sources';
+import { verifiedMonth } from '@/content/freshness';
 import { PUBLISHED_DOSSIERS } from '@/content/dossiers';
 import { countryModulePath } from '@/content/country-modules';
 import { buildMetadata } from '@/lib/metadata';
@@ -137,9 +138,9 @@ export default function PoliceRecruitmentPage() {
                     href={countryModulePath(system.countrySlug, 'police-recruitment')}
                     className="link-inline"
                   >
-                    the {system.countryName} recruitment page
+                    this platform’s {system.countryName} recruitment page
                   </Link>
-                  . The destinations below are where {system.countryName} publishes it.
+                  . What follows is where those requirements are published officially.
                 </p>
               ) : null}
               <div className="mt-4 max-w-measure space-y-8">
@@ -167,7 +168,15 @@ export default function PoliceRecruitmentPage() {
                       </p>
                       <p className="mt-1 text-sm text-ink-subtle">
                         {KIND_LABELS[destination.kind]} · published by {destination.publisher}
-                        {freshness.verifiedOn ? ` · checked ${freshness.verifiedOn}` : ''}
+                        {/*
+                         * Month precision, matching FreshnessNote. A day-precise date beside a
+                         * destination reads as "we looked today"; the month is the resolution
+                         * the evidence supports, and the word is "verified" rather than
+                         * "checked" because that is the claim being made.
+                         */}
+                        {freshness.verifiedOn
+                          ? ` · verified ${verifiedMonth(freshness.verifiedOn)}`
+                          : ''}
                       </p>
                       <p className="mt-2 text-ink-muted">{destination.whatItCovers}</p>
                       {destination.employerNote ? (
