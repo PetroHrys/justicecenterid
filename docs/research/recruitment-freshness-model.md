@@ -91,6 +91,27 @@ The split is absolute:
 The audit exits non-zero for exactly two things, and both are wrong on _any_ as-of date: a
 classified source with no verification date, and a verification date in the future.
 
+## 4a. Every date in this corpus is a UTC date
+
+Learned the hard way, within an hour of the fields existing.
+
+Wave 42 dated eleven new sources `2026-09-14`, because that was the local date in CEST when
+they were fetched. The UTC date was still `2026-09-13`. The very first run of
+`npm run audit:freshness` after that edit reported all eleven as **"verification date is in the
+future"** and tiered them `overdue`.
+
+Nothing was wrong with the sources. What was wrong was mixing two timebases in a system that
+computes ages in days: a local date and a UTC date differ by up to a day, and a one-day error
+is the difference between `scheduled` and a data defect on a 60-day window.
+
+**The rule: `verifiedOn`, `accessedOn` and `factsVerifiedOn` are UTC dates.** The audit says so
+in its own header line, the pure function compares `Date.UTC` values, and the
+`LAST_WORKING_DATE` guard in the test suite is a UTC date with the reason recorded beside it.
+
+This is also the first thing the freshness system caught, one wave after being built, and it
+caught it in its own author's work. That is the argument for building it before the scale
+rather than after.
+
 ## 5. What the reader is told
 
 Two dates, two claims, at month precision:

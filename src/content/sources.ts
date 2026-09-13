@@ -200,6 +200,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-24',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'FR',
+    volatility: 'structural',
     note: "Supports the exact wording that the police judiciaire is exercised 'sous la direction du procureur de la République' by the officers, officials and agents designated in that title. Légifrance records the provision as in force from 8 April 1958 and as scheduled for repeal by Ordonnance n° 2025-1091 of 19 November 2025 with effect from 1 January 2029; any citation must state that it is current law carrying a scheduled end date. Does NOT support any claim about which bodies those designated officers belong to, nor about investigative practice.",
   },
   {
@@ -212,6 +213,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-24',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'FR',
+    volatility: 'structural',
     note: "Supports the exact wording 'La gendarmerie nationale est une force armée instituée pour veiller à l'exécution des lois', and that its military missions are executed throughout the national territory. Version in force from 15 July 2018, last modified by Loi n° 2018-607 of 13 July 2018, article 42. Supports the gendarmerie's legal character as an armed force ONLY; it does not support any claim about territorial allocation between the gendarmerie and the police nationale, nor about equipment, tactics or deployment.",
   },
   {
@@ -376,6 +378,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-08-10',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'FR',
+    volatility: 'structural',
     note: "Supports the exact wording of article R434-1, in force from 1 January 2014, 'Les dispositions du présent chapitre constituent le code de déontologie de la police nationale et de la gendarmerie nationale pour l'exécution de leurs missions de sécurité intérieure'; and article R434-2, that the two forces 'sont soumises à des règles déontologiques communes et à des règles propres à chacune d'elles'. Supports that one regulatory code binds both national forces. It does NOT support any claim about the content of individual duties, about enforcement of the code, or about compliance.",
   },
 
@@ -562,6 +565,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-24',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'US',
+    volatility: 'structural',
     note: "The agency's own description. Supports that the U.S. Marshals Service is the enforcement arm of the federal courts, and that its duties include protecting the federal judiciary, apprehending federal fugitives (with the broadest arrest authority among federal law-enforcement agencies), housing and transporting federal prisoners, managing seized assets and operating the Witness Security Program; and that it ASSISTS state and local agencies with fugitives rather than commanding them. Supports the federal judicial-enforcement role only; not operational detail.",
   },
   {
@@ -598,6 +602,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-24',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'US',
+    volatility: 'structural',
     note: "Reference date June 2018. Supports that 17,541 general-purpose state and local law-enforcement agencies performed law-enforcement functions in the United States, of which about 67% were local (municipal) police departments, 17% sheriffs' offices, and 15% primary state, tribal, special-jurisdiction agencies, constables and marshals, together employing about 1,214,000 full-time personnel. Supports the FRAGMENTATION of US policing across thousands of separately governed agencies. Does NOT support any per-state figure or any claim about a specific agency.",
   },
   {
@@ -706,6 +711,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-25',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'IE',
+    volatility: 'structural',
     note: "Official content obtained by search retrieval of the Irish Statute Book (WAF-blocked to direct fetch); corroborated by An Garda Síochána's own history page. Supports: that An Garda Síochána is the national police service governed by the Garda Síochána Act 2005; that its statutory function is to provide policing and security services to the State; and its origin (the Civic Guard was formed in 1922 and renamed An Garda Síochána in 1923). Supports the unitary national character of the force; it does not support any operational detail. Stated as sourced facts.",
   },
   {
@@ -814,6 +820,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verificationMethod: 'content-confirmed',
     jurisdiction: 'JP',
     translationStatus: 'not-a-translation',
+    volatility: 'structural',
     note: "The NPA's own English overview; figures and wording extracted directly from the report PDF. Supports: that the National Public Safety Commission (NPSC) and the National Police Agency (NPA) constitute the national police organisation and the NPSC supervises the NPA; that the Police Act empowers the national government to establish a central police organisation 'to control and supervise prefectural police forces on matters of national concern'; that the NPSC 'draws up basic policies and regulations, coordinates police administration on matters of national concern and sets general standards'; that each prefecture has 'the authority to carry out police duties'; that Regional Police Bureaus are subordinate to the NPA; that police boxes (Koban) and residential police boxes (Chuzaisho) are subordinate units of police stations; that the Tokyo Metropolitan Police Department is the prefectural police of Tokyo; and that 'the Prime Minister is not empowered to exercise direct command or control over the Commission'. CRUCIALLY, it supports national COORDINATION, STANDARDS and SUPERVISION ON MATTERS OF NATIONAL CONCERN, with operational policing carried out by the prefectures — NOT a single nationally commanded operational police force. Does not support operational detail. RE-READ on 2026-09-13 for its rank section, which supports verbatim: ‘Police officers are divided into nine ranks: Superintendent General, Senior Commissioner, Commissioner, Assistant Commissioner, Superintendent, Chief Inspector, Inspector, Sergeant, and Police Officer. On top of the nine ranks, the highest position in the Japanese police is held by the NPA Commissioner General.’ It also supports that newly promoted Sergeants and Inspectors train at regional police schools and that a Chief Inspector Appointment Course is run at the National Police Academy.",
   },
   {
@@ -930,6 +937,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-25',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'BR',
+    volatility: 'structural',
     note: "The Polícia Federal's own page, read in full. Supports that the PF is a Union body that exercises, 'com exclusividade, as funções de polícia judiciária da União', carries out 'polícia marítima, aeroportuária e de fronteiras', and works to 'reprimir o tráfico ilícito de entorpecentes e drogas afins, o contrabando e o descaminho' — reproducing Art. 144 §1. Establishes the PF's federal remit (federal crimes, borders, drugs); does not cover the state forces.",
   },
   {
@@ -941,6 +949,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-25',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'BR',
+    volatility: 'structural',
     note: "The Polícia Rodoviária Federal's own page, read in full. Supports that the PRF is a Union body dedicated to 'o patrulhamento ostensivo das rodovias federais' (Art. 144 §2), also enforcing the Código de Trânsito Brasileiro (Lei 9.503/97). Establishes the PRF's role; does not cover the state forces.",
   },
   {
@@ -1038,6 +1047,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-26',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'CA',
+    volatility: 'structural',
     note: "The statute constituting and governing the RCMP (English; French equally authoritative), read in full for the relevant sections. Supports: s.3 'There shall continue to be a police force for Canada ... known as the Royal Canadian Mounted Police' (a FEDERAL force); s.5 the Commissioner, 'under the direction of the Minister, has the control and management of the Force' (federal governance); and s.20(1) 'The Minister may, with the approval of the Governor in Council, enter into an arrangement with the government of any province for the use or employment of the Force ... in aiding the administration of justice in the province and in carrying into effect the laws in force therein' — the statutory basis for contract policing as a SERVICE arrangement, not a transfer of ownership.",
   },
   {
@@ -1049,6 +1059,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-26',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'CA',
+    volatility: 'structural',
     note: "The RCMP's own page, read in full. Supports: 'The RCMP currently provides contract policing services to eight provinces (Ontario and Quebec have their own provincial police service), three territories and under direct contract to some 150 municipalities in Canada'; 'Provinces and territories pay 70% of RCMP costs and the federal government pays 30%' (municipalities pay 70% under 15,000 population or 90% over 15,000); the current agreements 'expire on March 31, 2032'; and 'As Canada's national police force, the RCMP maintains national standards and policies across contract policing jurisdictions' — the Force stays federal while delivering provincial/municipal policing. Establishes the provider/client/funding/term facts; the term is a maximum, terminable earlier on notice (carried in prose).",
   },
   {
@@ -1106,6 +1117,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-26',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'CA',
+    volatility: 'structural',
     note: "The provincial police service of Quebec's own official site, read for its name. Establishes that the force's official name is the French 'Sûreté du Québec'; no official English name is asserted. Cited to support the naming choice on the law-enforcement page (Quebec runs its own provincial police, not the RCMP).",
   },
 
@@ -1135,6 +1147,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-26',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'AU',
+    volatility: 'structural',
     note: "The statute constituting the Australian Federal Police as the Commonwealth police. Supports that a function of the AFP under s.8(1)(a) is 'the provision of police services in relation to the Australian Capital Territory', subject to s.8(1A), which lets the Commonwealth Minister and the ACT arrange for that provision — the statutory hook for the AFP delivering ACT community policing. The register serves the section text through a single-page application; the section wording was obtained by search retrieval of the official page, and the arrangement itself is quoted from the AFP's own ACT-Policing page (read directly). No verbatim quotation of the Act is asserted from a page not read in full.",
   },
   {
@@ -1146,6 +1159,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-26',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'AU',
+    volatility: 'structural',
     note: "The AFP's own page, read in full. Supports that 'ACT Policing is the community policing arm of the AFP' and that its job is to provide policing services to the Australian Capital Territory 'on behalf of the ACT Government'. Establishes that the ACT runs no police force of its own — its community policing is delivered by the Commonwealth AFP under an arrangement — which is what makes the ACT's policing `contracted` rather than `own`.",
   },
   {
@@ -1179,6 +1193,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-26',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'AU',
+    volatility: 'structural',
     note: "The Northern Territory's own police page, read directly. Establishes that the Northern Territory runs its OWN police force — the Northern Territory Police Force — the contrast with the Australian Capital Territory, whose policing is delivered by the Commonwealth AFP. Supports the `own` policing scope for the NT.",
   },
   {
@@ -1226,6 +1241,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-26',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'ES',
+    volatility: 'structural',
     note: "The organic law of the security forces, read in full for the relevant articles. Supports the THREE tiers of security forces: the Fuerzas y Cuerpos de Seguridad del Estado (national), the police of the Autonomous Communities, and the local police. Names the two national forces (art. 9): 'a) El Cuerpo Nacional de Policía, que es un Instituto Armado de naturaleza civil, dependiente del Ministro del Interior. b) La Guardia Civil, que es un Instituto Armado de naturaleza militar...' — so the Guardia Civil is a militarily-organised force, not merely rural police. Provides the framework within which the Autonomous Communities that so provide in their Statutes create their own police forces.",
   },
   {
@@ -1315,6 +1331,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-26',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'CH',
+    volatility: 'structural',
     note: "fedpol's own account (official page, obtained by search retrieval; fedpol.admin.ch pages are reorganised behind a content system). Supports that 'Switzerland does not have a national police force', that each canton is responsible for policing its own territory and has its own police law, and that fedpol 'is not a superordinate authority, but works alongside these police forces' — with limited federal functions (federal-jurisdiction investigations, security duties, national coordination). Establishes that policing is primarily cantonal and fedpol does not command the cantonal police. Structural facts only.",
   },
   {
@@ -1404,6 +1421,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-26',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'NL',
+    volatility: 'structural',
     note: 'Government of the Netherlands topic page, read directly. Supports: there is one national police force, headed by one Commissioner, consisting of 10 Regional Units, the Central Unit and the Police Services Centre; and that the Minister of Justice and Security has full ministerial accountability for the proper functioning of the police. The statutory basis is the Politiewet 2012 (Police Act 2012); the exact article text was not quoted because the official consolidated-legislation site wetten.overheid.nl was unreachable, and the substance is established by this government page.',
   },
   {
@@ -1483,6 +1501,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'BE',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'fr',
+    volatility: 'structural',
     note: 'The official consolidated French text on the Justel database, fetched and text-searched. Verbatim: the title "Loi organisant un service de police intégré, structuré à deux niveaux" (Law organising an integrated police service, structured on two levels), and the operative wording that the police are "structurés à deux niveaux : le niveau fédéral et le niveau local, lesquels assurent ensemble la fonction de police intégrée" (structured on two levels — the federal level and the local level — which together provide the integrated police function). The law also modifies the earlier law on the gendarmerie, confirming that this reform merged the former forces into the integrated service. Establishes the two-level (federal + local) integrated-police structure and its statutory basis; the internal directorates of the Federal Police were NOT verified (its own website was unreachable).',
   },
   {
@@ -1569,6 +1588,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'DK',
+    volatility: 'structural',
     note: 'The Danish National Police\'s own English site, read directly and re-confirmed. Supports that Denmark is organised into 12 geographical police districts, that the Faroe Islands Police and Greenland Police each form a police district, and that "the 15th police district is the Special Crime Unit, which is a nationwide investigative unit established in 2022". Re-read on 2026-09-13, when the page also gave the organisation’s name as Rigspolitiet in Danish and "Danish National Police" in English, and stated that "The Kingdom of Denmark consists of a total of 15 police districts". The specific sentence naming the National Commissioner (Rigspolitichef) as head of Rigspolitiet under the Ministry of Justice was not on the page fetched, so leadership is stated only to the extent the source supports it.',
   },
   {
@@ -1747,6 +1767,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-26',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'SE',
+    volatility: 'structural',
     note: 'The Swedish Police Authority\'s own English page, read directly and re-confirmed. Supports that the police are a single national authority comprising "7 Police Regions", "25 Police Districts" and "95 Local Police Districts", the Office of the National Police Commissioner, and a Department of Special Investigations; that it is "led by National Police Commissioner Petra Lundh"; and that the Department of Special Investigations investigates, on the direction of the Special Prosecution Office, complaints against police officials, prosecutors, judges and members of Parliament. The single-national-authority merger (from 21 regional authorities, 2015) is well attested but only secondary-sourced, so the date is not asserted as primary-verified.',
   },
   {
@@ -1847,6 +1868,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-26',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'FI',
+    volatility: 'structural',
     note: 'The Ministry of the Interior\'s English police pages, read directly and re-confirmed. Supports that "the Ministry of the Interior guides and directs the police service, and prepares related legislation" — placing the police under a DIFFERENT ministry from the courts, prosecution and prisons (which are under the Ministry of Justice) — and that the National Police Board (Poliisihallitus) guides and directs operational police activities. Lists the police agencies: the National Police Board, the local police departments (11 on the mainland), the National Bureau of Investigation (Keskusrikospoliisi), the Police University College and the Finnish Security Intelligence Service.',
   },
   {
@@ -1943,6 +1965,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-26',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'IT',
+    volatility: 'structural',
     note: 'The Ministry of the Interior\'s own page on the Department of Public Security, read directly. Supports that the Department holds the "coordinamento tecnico-operativo delle Forze di polizia" (technical-operational coordination of the police forces) and "la direzione e amministrazione della Polizia di Stato" — establishing the central national coordination of Italy\'s several police forces from the Interior Ministry.',
   },
   {
@@ -1959,6 +1982,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'IT',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'it',
+    volatility: 'structural',
     note: 'The official government text of Law 121/1981, fetched as a PDF and text-extracted, verified verbatim in both passes. Art. 16 lists the police forces: the Polizia di Stato plus "a) l\'Arma dei carabinieri, quale forza armata in servizio permanente di pubblica sicurezza; b) il Corpo della guardia di finanza", and (Art. 16(2)) the custodial and forestry corps. Art. 17 provides that judicial-police functions "sono svolte alla dipendenza e sotto la direzione dell\'autorità giudiziaria" (are carried out under the dependence and direction of the judicial authority). Establishes the multiple national police forces and that criminal investigation is directed by the prosecuting magistracy.',
   },
   {
@@ -2018,6 +2042,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'PT',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'pt',
+    volatility: 'structural',
     note: 'The consolidated LOIC text (an official Diário da República version hosted on the Polícia Judiciária site), fetched as a PDF and text-extracted, verified verbatim. Supports Art. 2(1) ("a direcção da investigação cabe à autoridade judiciária competente em cada fase do processo" — direction of the investigation belongs to the competent judicial authority at each stage) and Art. 2(4) (the criminal-police bodies act under the direction and functional dependence of that authority); Art. 3(1) naming the three general-competence criminal-police bodies — the Polícia Judiciária (PJ), the Guarda Nacional Republicana (GNR) and the Polícia de Segurança Pública (PSP); and Art. 7(2) reserving the most serious crimes to the Polícia Judiciária.',
   },
   {
@@ -2135,6 +2160,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-26',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'AT',
+    volatility: 'structural',
     note: "The Federal Ministry of the Interior's official portal, read directly. Supports that the national police (Bundespolizei), the federal criminal police office (Bundeskriminalamt), the state-protection and intelligence directorate (DSN), the special unit Cobra, and the nine Landespolizeidirektionen all sit within the federal Ministry of the Interior — establishing that Austria has a single national police under the BMI, with the nine territorial directorates being federal authorities rather than separate Land forces.",
   },
   {
@@ -2227,6 +2253,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'CZ',
+    volatility: 'structural',
     note: "The national police force's own site, read directly. Supports that the Police of the Czech Republic is a single national force under the Ministry of the Interior, organised as the Police Presidium (Policejní prezidium), nationwide/central units (celostátní útvary), and fourteen Regional Police Directorates (Krajská ředitelství policie) — the last being internal territorial units of the national force, not regionally governed police. Its governing statute is Act No. 273/2008 Coll. on the Police of the Czech Republic (the act number stated from the force's own references; the primary statutory text was not separately fetched). RE-READ on 2026-09-13 at policie.gov.cz, which additionally supports the citizen-facing functions the force lists for itself: the emergency line 158, searches for missing persons, traffic law enforcement, crime prevention and victim support.",
   },
   {
@@ -2321,6 +2348,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'PL',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'pl',
+    volatility: 'structural',
     note: "The consolidated Law on the Police (Dz.U. 1990 nr 30 poz. 179), fetched from the Sejm's official ELI service and confirmed verbatim. Supports Art. 1(1) (the Police established as a single uniformed, armed formation to protect citizens' safety and maintain public order) and Art. 5(1) (the central organ of state administration in these matters is the Chief Commissioner of Police, Komendant Główny Policji, subordinate to the Minister of Internal Affairs) — establishing a single national police force under the interior ministry, with subordinate voivodeship and county commands that are internal territorial units of the one national Police.",
   },
   {
@@ -2508,6 +2536,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'NZ',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'en',
+    volatility: 'structural',
     note: 'The Policing Act 2008 (Public Act 2008 No 72), fetched as a PDF mirror and text-extracted; s 16 re-confirmed verbatim. Supports s 16(1) (the Commissioner of Police is responsible to the Minister for carrying out the functions of the Police, its general conduct and management, and giving effect to lawful ministerial directions) and s 16(2) (the Commissioner "must act independently of" any Minister regarding the maintenance of order, the enforcement of the law, "the investigation and prosecution of offences", and decisions about individual employees). Establishes a single national police force and its operational independence from ministers on investigations.',
   },
   {
@@ -2675,6 +2704,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-27',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'SG',
+    volatility: 'structural',
     note: 'The Singapore Police Force\'s own site, read directly. Supports that "the Singapore Police Force (SPF) is a uniformed organisation under the purview of the Ministry of Home Affairs" — a single national police force under the interior ministry, with no state or municipal police.',
   },
   {
@@ -2762,6 +2792,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'ID',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'id',
+    volatility: 'structural',
     note: 'Law No. 2 of 2002 on the Indonesian National Police, Pasal 8, confirmed verbatim in two independent passes. Supports Pasal 8(1) — "Kepolisian Negara Republik Indonesia berada di bawah Presiden" (the Indonesian National Police is under the President) — and Pasal 8(2) (the Chief of Police, Kapolri, is responsible to the President). Establishes that POLRI is a single national force reporting directly to the President rather than to a ministry.',
   },
   {
@@ -2930,6 +2961,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-27',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'AR',
+    volatility: 'structural',
     note: "The Government of Argentina's page on the federal security forces, read directly. Supports that the four national forces — the Argentine Federal Police (PFA), the National Gendarmerie (GNA), the Naval Prefecture (PNA) and the Airport Security Police (PSA) — sit under the national Ministry of Security. Establishes the federal police tier (each of the provinces additionally has its own provincial police under the reserved-powers rule).",
   },
   {
@@ -3086,6 +3118,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'NG',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'en',
+    volatility: 'structural',
     note: 'The Constitution of the Federal Republic of Nigeria 1999 (as amended, the copy carrying amendments through 2011), downloaded as the full official PDF (775,326 bytes, 137 pages) and confirmed verbatim in two independent passes. Supports: s 4 and the Second Schedule (the division of legislative power — the Exclusive Legislative List for the Federation, the Concurrent List for both, and residual matters for the States under s 4(7)); Exclusive List item 45 and s 214(1) ("There shall be a police force for Nigeria … no other police force shall be established for the Federation or any part thereof" — a single national police); Exclusive List item 48 ("Prisons" — federal corrections); s 6(5) (the superior courts of record — the federal Supreme Court, Court of Appeal, Federal High Court and FCT High Court, and the State High Courts, Sharia Courts of Appeal and Customary Courts of Appeal); s 230/233/235 (the Supreme Court as apex, its decisions final); s 237 (the Court of Appeal); s 275/280 (State Sharia and Customary Courts of Appeal, headed by a Grand Kadi); s 150/174 (the Attorney-General of the Federation, a Minister and Chief Law Officer, with power to institute, take over or discontinue federal prosecutions) and s 195/211 (each State Attorney-General with the mirror power for state offences); s 215 (the Inspector-General commanding the Nigeria Police Force, with the President\'s lawful-directions power); s 153 and the Third Schedule (the National Judicial Council, the Police Service Commission and the Nigeria Police Council); and s 81(3)/292 (judicial funding through the NJC and security of tenure). Establishes that Nigeria is a federation in which police and prisons are federal, while courts, prosecution and (residually) criminal law operate at both the federal and state levels.',
   },
   {
@@ -3206,6 +3239,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-08-10',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'GB',
+    volatility: 'structural',
     note: "The National Archives' own research guide to police records, read directly. Supports: that TNA holds police records only for the Metropolitan Police, the Royal Irish Constabulary, the Palestine Police and the transport police, and that records of other British forces are held elsewhere; that a police force specifically for transport began with the railways and the first railway police force in Britain was formed in 1830; that from as early as 1826 men were employed as \"Policemen\" on the railways whose role was to 'police' or direct trains, like a signalman, so their records sit among railway staff records; that before nationalisation the four largest railway companies each had their own force under a Chief of Police; that the British Transport Commission Police was created in 1949, incorporating the former railway forces together with several minor canal and dock forces; and that the London Transport Police was absorbed into the British Transport Police in 1958. A finding aid describing holdings and the administrative history behind them — it supports these British institutional facts and dates, and supports nothing about transport policing in any other country.",
   },
 
@@ -3282,6 +3316,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verificationMethod: 'content-confirmed',
     jurisdiction: 'KE',
     translationStatus: 'not-a-translation',
+    volatility: 'structural',
     note: 'Section 87 of the National Police Service Act, in the consolidated version as at 15 September 2023, now cited as Cap. 84. Supports: that an Internal Affairs Unit is established within the National Police Service, headed by an assistant Inspector-General and reporting through that officer directly to the Inspector-General; that its functions are to receive and investigate complaints against the police, to promote uniform standards of discipline and good order in the Service, and to keep a record of complaints and investigations; that it recommends disciplinary action to the Inspector-General and does not itself impose discipline, save that the Inspector-General may in exceptional cases authorise it to undertake disciplinary proceedings; and that "the Unit shall not be subject to the control, direction or command of the Kenya Police, Administration Police or the Directorate". Cited for the Unit’s internal position and its statutory insulation from operational command. It is the only statutory body named "Internal Affairs" established in the Wave 7 research, and is not evidence of a global institution family.',
   },
   {
@@ -5079,6 +5114,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-07',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'NZ',
+    volatility: 'structural',
     note: 'SCOPE: the organisational structure of New Zealand Police. Supports that "New Zealand Police is divided into 12 districts, 9 in the North Island and 3 in the South", and that the Commissioner of Police is the chief executive. The page does not set out in the text read what functions sit at national level or how groups relate to districts, and nothing is claimed about either from it.',
   },
   {
@@ -5447,6 +5483,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-07',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'GB',
+    volatility: 'structural',
     note: 'SCOPE: British Transport Police, across England, Wales and Scotland. Supports the force’s own account of what distinguishes it: "We are the only police force in the country with a national footprint, operating across England, Wales and Scotland"; that it polices "over 10,000 miles of railway track and more than 3,000 stations, platforms and transport hubs" together with light rail and tram networks; that "BTP is uniquely positioned under the Department for Transport rather than the Home Office"; and that it is funded primarily by the rail industry rather than directly from the public purse. The citation is used for ONE structural proposition — that a police force can be defined by an estate rather than a territory. DOES NOT SUPPORT any claim about BTP’s powers, its relationship to territorial forces in a specific incident, staffing numbers, or how any of its work is carried out. Establishes nothing about transport policing in any other country.',
   },
   {
@@ -5691,6 +5728,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'IE',
+    volatility: 'structural',
     note: "SCOPE: An Garda Síochána only. The force's own about page, read directly. Supports the official name 'An Garda Síochána' — which is the Irish-language name and is itself the official designation, not a translation of an English one — and the force's own self-description as \"Ireland's National Police and Security Service\". The page carries NO statement of the establishing statute or of jurisdiction; those rest on ie-garda-act-2005. Establishes nothing about any other force.",
   },
   {
@@ -5703,6 +5741,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'GB-SCT',
+    volatility: 'structural',
     note: 'SCOPE: Police Scotland only. The service’s own about page, read directly. Supports verbatim that "Police Scotland was established on 1 April 2013"; that it polices "the whole of Scotland, some 28,168 square miles, covering a third of the United Kingdom’s landmass"; and that "The Scottish Police Authority (SPA) was established at the same time as Police Scotland". The page does NOT name the enabling statute, and none is asserted from it. Establishes nothing about policing in England, Wales or Northern Ireland.',
   },
   {
@@ -5717,6 +5756,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'DE',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'de',
+    volatility: 'structural',
     note: 'SCOPE: the German federal police only. The force’s own site, read directly. Supports the official name "Bundespolizei"; that it sits within the Bundesministerium des Innern; and its four stated task areas in its own words — "Wir wehren Gefahren ab im Zusammenhang mit dem Grenzübertritt" (border), "Wir sorgen für Sicherheit in Zügen und Bahnanlagen" (railway), "Wir schützen vor Angriffen auf die Sicherheit des zivilen Luftverkehrs" (aviation security) and "Wir verfolgen Straftaten und Ordnungswidrigkeiten". Establishes NOTHING about the sixteen Landespolizeien, which are separate forces the Bundespolizei does not command.',
   },
   {
@@ -5731,6 +5771,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'DE',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'de',
+    volatility: 'structural',
     note: 'SCOPE: the Bundeskriminalamt only. The office’s own site, read directly. Supports the official name "Bundeskriminalamt (BKA)", the English rendering it itself uses ("Federal Criminal Police Office"), its reference to a "gesetzlicher Auftrag", and that it "übernimmt Ermittlungen im Auftrag des Generalbundesanwalts". The page did NOT state which ministry supervises it, and no ministry is asserted from this source. Establishes nothing about the Landeskriminalämter.',
   },
   {
@@ -5745,6 +5786,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'DE',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'de',
+    volatility: 'structural',
     note: 'SCOPE: the police of the Land of Berlin only. The force’s own site, read directly. Supports the official name "Polizei Berlin", that it is the police of the city-state of Berlin, and that its territorial Direktionen each carry responsibility for "530.000 bis 850.000 Menschen". Establishes NOTHING about the other fifteen Länder, each of which runs its own force under its own police law.',
   },
   {
@@ -5759,6 +5801,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'ES',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'es',
+    volatility: 'structural',
     note: 'SCOPE: the Spanish national police only. The official portal, read directly. Supports that policia.es is the official web presence, operated by the "Dirección General de la Policía de España", and the citizen-facing services it lists (DNI and passport appointments, immigration formalities, reporting offences, recruitment competitions, public-safety advice). The page did NOT state the supervising ministry; that rests on es-lofcs art. 9(a). Establishes nothing about the Guardia Civil or the autonomous-community forces.',
   },
   {
@@ -5773,6 +5816,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'ES',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'es',
+    volatility: 'structural',
     note: 'SCOPE: the Guardia Civil only. The Corps’ own institutional page, read directly. Supports verbatim that "Tal y como establece la Ley Orgánica 2/1986 tiene ‘naturaleza militar’" and that "el Instituto responde a su tradicional doble dependencia de los Ministerios de Defensa e Interior". Establishes the military character and the dual ministerial dependence. It does NOT establish the territorial division of work between the Guardia Civil and the Policía Nacional, and nothing is claimed about it here.',
   },
   {
@@ -5787,6 +5831,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'IT',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'it',
+    volatility: 'structural',
     note: 'SCOPE: the Arma dei Carabinieri only. The Arma’s own page, read directly. Supports its dual status under Decreto legislativo 66/2010 as a "Forza armata" and as a police force "in servizio permanente di pubblica sicurezza"; that as an armed force it depends "tramite il Capo di Stato Maggiore della Difesa, dal Ministro della Difesa", and functionally on the Minister of the Interior "quale Forza di polizia" for public order and security; and its stated functions including "controllo del territorio, ai servizi di ordine pubblico, alla tutela degli interessi diffusi" and judicial-police functions under the judicial authority. Does NOT support operational method of any kind.',
   },
   {
@@ -5801,6 +5846,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'IT',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'it',
+    volatility: 'structural',
     note: 'SCOPE: the Polizia di Stato and the Department that directs it. The force’s own page, read directly. Supports that it sits under "il Dipartimento della Pubblica Sicurezza" within the Ministry of the Interior; that "Al Dipartimento della Pubblica Sicurezza è preposto un prefetto con le funzioni di Capo della Polizia - direttore generale della pubblica sicurezza"; and that the Department is organised "in Direzioni centrali e in Uffici di pari livello" under "i criteri di organizzazione e le modalità stabiliti dalla legge n. 121/81". Establishes nothing about the Carabinieri or the Guardia di Finanza.',
   },
   {
@@ -5815,6 +5861,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'PT',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'pt',
+    volatility: 'structural',
     note: 'SCOPE: the Guarda Nacional Republicana only. The Guard’s own mission page, read directly. Supports verbatim that it is "uma força de segurança de natureza militar, constituída por militares organizados num corpo especial de tropas"; that its mission is to "assegurar a legalidade democrática, garantir a segurança interna e os direitos dos cidadãos, bem como colaborar na execução da política de defesa nacional"; that it depends on the government member responsible for internal administration and, in defence and emergency situations, operationally on the Chief of the General Staff of the Armed Forces; and that its areas of responsibility relative to the other security forces are fixed by ministerial instrument. Establishes nothing about the PSP.',
   },
   {
@@ -5827,6 +5874,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'GB',
+    volatility: 'structural',
     note: 'SCOPE: the National Crime Agency only. The Agency’s own page, read directly. Supports that the NCA leads "the UK’s fight to cut serious and organised crime" and that its stated purpose is "Protecting the public from serious and organised crime" by "targeting and pursuing those criminals who pose the greatest risk to the UK"; and the threat areas it names (drugs, cybercrime, child sexual abuse, modern slavery and human trafficking, money laundering and illicit finance, fraud, illegal firearms, border vulnerabilities, organised immigration crime). The page carries NO statutory citation, and none is asserted from it. It is NOT a territorial police force, and nothing here supports treating it as one.',
   },
   {
@@ -5839,6 +5887,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'US',
+    volatility: 'structural',
     note: 'SCOPE: the New York City Police Department only. The Department’s own city-government page, read directly. Supports the official name "New York City Police Department (NYPD)"; that it is "the largest and one of the oldest municipal police departments in the United States"; that it polices "an 8.5-million-person city, by performing a wide variety of public safety, law enforcement, traffic management, counterterror, and emergency response roles"; and its structure of 78 patrol precincts, 12 transit districts and nine police service areas. Staffing figures on the page are the Department’s own approximations and are NOT republished as current. Establishes nothing about any other US agency.',
   },
   {
@@ -5851,6 +5900,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'US',
+    volatility: 'structural',
     note: 'SCOPE: the California Highway Patrol only. The agency’s own page, read directly. Supports the official name "California Highway Patrol (CHP)", that it was established in 1929 "to provide uniform traffic law enforcement throughout the state", that its remit runs statewide, and its stated mission "to provide the highest level of Safety, Service, and Security". The page did NOT name the state department it sits within, and none is asserted from it. Establishes nothing about municipal or county agencies in California.',
   },
   {
@@ -5863,6 +5913,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'AU',
+    volatility: 'structural',
     note: 'SCOPE: Victoria Police only. The force’s own page, read directly. Supports the official name "Victoria Police", that it is the police force of the state of Victoria, and the functional groups it names (Crime Group, Forensic Services, Licensing and Regulation Division, Professional Standards, Public Safety and others). The page carries NO statutory citation, and none is asserted from it. Establishes nothing about the other Australian states or about the Commonwealth AFP.',
   },
   {
@@ -5877,6 +5928,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'NO',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'nb',
+    volatility: 'structural',
     note: 'SCOPE: the organisational units of the Norwegian police. The service’s own organisation page, read directly. Supports that the service comprises Politidirektoratet, twelve named politidistrikter (Agder, Finnmark, Innlandet, Møre og Romsdal, Nordland, Oslo, Sør-Vest, Sør-Øst, Troms, Trøndelag, Vest, Øst) and særorganer including Kripos, Nasjonalt ID-senter, Politiets fellestjenester, Politiets IT-enhet, Politihøgskolen, Utrykningspolitiet and Økokrim. The page lists these units WITHOUT describing what each does, so no function is asserted for any særorgan from this source, and the position of PST is not established by it.',
   },
   {
@@ -5891,6 +5943,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'ES',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'eu',
+    volatility: 'structural',
     note: 'SCOPE: the Ertzaintza only. The force’s own site, read directly. Supports the official name "Ertzaintza"; that it is the police of the Basque Autonomous Community; and that it sits within the Segurtasun Saila (Security Department) of the Eusko Jaurlaritza — the Basque Government, not the Spanish state administration. The framework under which an autonomous community may create its own force rests on es-lofcs. Establishes nothing about the Mossos d’Esquadra or about the Foral Police of Navarre.',
   },
   {
@@ -5905,6 +5958,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'NL',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'nl',
+    volatility: 'structural',
     note: 'SCOPE: the Koninklijke Marechaussee only. The Ministry of Defence’s own organisation page, read directly. Supports the official name "Koninklijke Marechaussee" and that it is a "krijgsmachtdeel van Defensie" — a component of the armed forces under the Ministry of Defence — while separately carrying police tasks, for which the Ministry directs readers to marechaussee.nl. Establishes the DUAL character and the ministry; it does NOT enumerate the police tasks, and none is asserted from it beyond their existence.',
   },
   {
@@ -5917,6 +5971,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'ZA',
+    volatility: 'structural',
     note: 'SCOPE: the South African police portfolio. The government’s own page, read directly. Supports that the Department of Police is "responsible for law-enforcement services, policy determination, direction and overall execution of the department’s mandate in relation to relevant legislation"; that section 206 of the Constitution of 1996 is the basis on which the Minister of Police determines national policing policy; and that the National Police Commissioner "answers directly to the Minister of Police". The page does NOT set out section 205 or the provincial commissioner structure, and neither is asserted from it.',
   },
   {
@@ -5929,6 +5984,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'NZ',
+    volatility: 'structural',
     note: 'SCOPE: New Zealand Police only. The organisation’s own about page, read directly. Supports the official name "New Zealand Police" and its own stated drive for "New Zealand to be the safest country in the world", with responsibilities across crime prevention, road safety and victim support. The page did not name the Commissioner, and no leadership claim is made from it.',
   },
   /* ------------------------------------------------------------------ */
@@ -5944,6 +6000,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'IE',
+    volatility: 'structural',
     note: 'SCOPE: An Garda Síochána only. The force’s own structure page, read directly. Supports the full list of ranks in the order the force gives them — "Commissioner, Deputy Commissioner, Assistant Commissioner, Chief Superintendent, Superintendent, Inspector, Sergeant, Garda, Reserve Garda" — and the command correspondence it states: a division is commanded by a Chief Superintendent, a district by a Superintendent assisted by Inspectors, and a sub-district is normally the responsibility of a Sergeant. Establishes NOTHING about promotion, time in rank, pay, or any other police service.',
   },
   {
@@ -5956,6 +6013,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'NZ',
+    volatility: 'structural',
     note: 'SCOPE: New Zealand Police only. The organisation’s own magazine article, read directly. Supports the rank order from constable to commissioner — constable, senior constable, sergeant, senior sergeant, inspector, superintendent, assistant commissioner, deputy commissioner, commissioner; that "All police officers start as a constable"; that "Appointment to senior constable is in recognition of 14 years’ good conduct and experience"; that a superintendent will "usually command one of the 12 police districts"; and that "detective, detective sergeant, detective senior sergeant, detective inspector and detective superintendent mirror the rank structure of their uniformed colleagues", CIB staff not normally wearing uniform or rank insignia. Establishes nothing about promotion criteria beyond the senior-constable sentence, and nothing about any other country.',
   },
   {
@@ -5968,6 +6026,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'NZ',
+    volatility: 'structural',
     note: 'SCOPE: New Zealand Police insignia, and the force’s own comparison with the New Zealand Army. Read directly. Supports that "the insignia of rank worn by New Zealand police officers have their origins in our colonial past", the 1846 paramilitary origin and the adoption of British military insignia; the force’s own table placing each police rank against a New Zealand ARMY rank (Commissioner–Lieutenant General, Deputy Commissioner–Major General, Assistant Commissioner–Brigadier, Superintendent–Lieutenant Colonel, Inspector–Captain, Senior Sergeant–Warrant Officer, Sergeant–Sergeant, Senior Constable–no equivalent, Constable–Private); and the stated distribution "Constables 75 percent; Sergeants 15 percent; Senior Sergeants 5 percent; Inspectors and above 5 percent". CRUCIALLY this is a comparison WITHIN ONE STATE between two of its own services, and supports no comparison between New Zealand police ranks and the police ranks of any other country. The page carries NO licence statement for its insignia image, which is therefore not reproduced.',
   },
   {
@@ -5980,6 +6039,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'GB-SCT',
+    volatility: 'procedural',
     note: 'SCOPE: Police Scotland only. The service’s own pay and grading page, read directly. Supports the officer ranks it bands — Constable, Sergeant, Inspector, Chief Inspector, Superintendent, Chief Superintendent — and that Chief Constable, Deputy Chief Constables and Assistant Chief Constables are listed separately under executive-level salaries; and that a constable moves to a second pay point "on completion of one years’ service as a constable". Pay FIGURES are deliberately not republished from this source: they change annually and this platform has no freshness architecture for them. Establishes nothing about England and Wales or Northern Ireland, which are separate services under separate arrangements.',
   },
   {
@@ -5996,6 +6056,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'ES',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'es',
+    volatility: 'structural',
     note: 'SCOPE: the personnel structure of the Policía Nacional. The official consolidated text on the BOE, read for the relevant articles. Supports art. 17.1 — the four escalas and the categorías within each: Escala Superior (Comisario Principal, Comisario), Escala Ejecutiva (Inspector Jefe, Inspector), Escala de Subinspección (Subinspector), Escala Básica (Oficial de Policía, Policía) — and art. 18.1, which assigns each escala its function: "la dirección de los servicios policiales", "el mando de los servicios policiales", "la supervisión de los servicios policiales" and "la ejecución material de las funciones encomendadas a la Policía Nacional". Establishes nothing about the Guardia Civil or the autonomous-community forces, each of which has its own personnel regime.',
   },
   {
@@ -6008,6 +6069,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'SG',
+    volatility: 'procedural',
     note: 'SCOPE: the Singapore Police Force’s published career pathways. Read directly. Supports that the Force runs entry schemes and tracks rather than presenting a single ordered ladder on this page: a Direct-Entry Sergeant scheme, an Inspector track, and a specialist track with Senior Specialist, Principal Specialist and Expert stages offered as an alternative to ordinary rank progression; and that "high-performing Direct-Entry Sergeants can be directly promoted to the rank of Inspector within the first few years in the Force, even without a degree". Does NOT establish the full SPF rank list, which the Force publishes as an image without accompanying text.',
   },
   {
@@ -6023,6 +6085,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'NO',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'nb',
+    volatility: 'structural',
     note: 'SCOPE: Norwegian police staffing and cost categories. The Police Directorate’s own annual resource analysis, fetched as a PDF and text-extracted. Supports that the analysis works in STILLINGSKODER — position codes — rather than in ranks, and names "politibetjent 1" and "politioverbetjent" as the police position codes for which annual full-time-equivalent costs are calculated, alongside civilian codes (førstekonsulent, seniorrådgiver). Cited ONLY for the existence and naming of position codes. The cost figures are deliberately not republished. The document does not set out a Norwegian police rank ladder, and none is asserted.',
   },
   /* ------------------------------------------------------------------ */
@@ -6040,6 +6103,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'CZ',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'cs',
+    volatility: 'structural',
     note: 'SCOPE: the Museum of the Police of the Czech Republic only. The museum’s own history page, read directly. Supports the official name Muzeum Policie České republiky; that the decision to establish it was taken in 1990 and the exhibition opened to the public on 12 April 1991; that it occupies the Karlov complex in Prague, founded in 1350; that the building has been overseen by the interior ministry since 1960; and that the permanent exhibition documents "historii, vývoj a činnost bezpečnostních sborů" across former Czechoslovakia and the Czech Republic, including criminology, traffic and aviation services, border and foreign police, and the former state-security apparatus. Establishes nothing about opening hours or admission, and nothing about any other museum.',
   },
   {
@@ -6052,6 +6116,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'IE',
+    volatility: 'structural',
     note: 'SCOPE: the Garda Museum and its archives. The force’s own page, read directly. Supports that the museum is "located at the Treasury Building, Dublin Castle"; that it holds "an interesting exhibition about the history of An Garda Síochána and information on policing in Ireland before 1922", with photographs, documents and a police library; that formal records are kept at the Garda National Repository under statutory record-management requirements; and — AS AT 2026-09-13 — that the museum "closed to the public for Monday 15 June 2026" for "the six-month duration of the Presidency", with the force stating "We look forward to welcoming visitors back to The Garda Museum in January 2027". The access statement is time-bound and is cited as such; no opening hours or admission prices are taken from this page.',
   },
   {
@@ -6064,6 +6129,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'NZ',
+    volatility: 'structural',
     note: 'SCOPE: the New Zealand Police Museum only. The museum’s own page, read directly. Supports the official name New Zealand Police Museum; that the collection was established in 1908; that the museum "houses and exhibits a large collection of New Zealand Police cultural property and criminal cases"; that it is operated by New Zealand Police; and that it is "Located on the campus of the Royal New Zealand Police College in Porirua". Opening hours and admission arrangements appear on the page and are deliberately NOT republished: they change without notice and this platform has no freshness architecture for them.',
   },
   {
@@ -6076,6 +6142,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'US',
+    volatility: 'structural',
     note: 'SCOPE: the National Law Enforcement Museum only. The operating body’s own page, read directly. Supports that the museum is operated by the National Law Enforcement Officers Memorial Fund — NOT by any police agency; that "The Museum’s collection includes more than 25,000 objects which span over 300 years of American law enforcement history"; the kinds of material it holds (photographs, letters, handwritten blotters, uniforms, handcuffs, radios); that "The Museum’s collection is available to borrow for exhibitions at qualifying institutions"; and that it "is accessible for research and study by appointment". Establishes nothing about any US police agency, and the object count is the museum’s own figure rather than an independently verified one.',
   },
   {
@@ -6090,6 +6157,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'DE',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'de',
+    volatility: 'structural',
     note: 'SCOPE: the Berlin police history collection only. The force’s own page, read directly. Supports the official name Polizeihistorische Sammlung; that it is operated by the Polizei Berlin and housed at the Polizeiakademie, Platz der Luftbrücke 6; that it is "öffentlich zugänglich für Jung und Alt"; that it displays uniforms, weapons and working tools of the police alongside material from criminal cases, covering "den polizeilichen Arbeitsalltag in Vergangenheit und Gegenwart"; and that it maintains archival documents, a reference library and photographs. Establishes nothing about the collections of any other Land.',
   },
   {
@@ -6102,6 +6170,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'AU',
+    volatility: 'structural',
     note: 'SCOPE: the Victoria Police Museum only. The force’s own page, read directly. Supports the official name Victoria Police Museum; that it is operated by Victoria Police; that it holds "300+ historical police objects, including: Australia’s largest collection of Kelly Gang armour" together with uniforms, equipment, forensic evidence and technology; that it is at 313 Spencer Street, Docklands; and that "Entry is free." Establishes nothing about any other Australian force’s collection.',
   },
   {
@@ -6116,6 +6185,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'CA',
+    volatility: 'structural',
     note: 'SCOPE: the RCMP Heritage Centre. An official Government of Canada news release, read directly. Supports, and this is the load-bearing fact: the Centre is "a non-profit organization, not owned, operated, or funded by the RCMP". Also supports that it was established in 2007 on the grounds of the RCMP Academy in Regina; that the Government is "supporting the RCMP Heritage Centre’s transition to a national museum", with $3 million in Budget 2024 and $12 million in the 2024 Fall Economic Statement; that as part of the transition "the museum will work to better reflect the full breadth of the RCMP’s history, including its complex relationship with Indigenous Peoples and its evolving role in reconciliation efforts"; and the visitor and student figures the release gives as the Centre’s own. The transition is a stated intention as at March 2025 and is NOT reported here as completed.',
   },
   {
@@ -6130,6 +6200,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'DK',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'da',
+    volatility: 'structural',
     note: 'SCOPE: Politimuseet only. The museum’s own history page on the Danish police site, read directly. Supports that the collection originates in 1904, when politiinspektør Henrik Madsen made "to fugtige kælderrum i Domhuset" available for a criminal collection; that Politihistorisk Museum was established in 1993 in the former Station 6 on Fælledvej, with the full building opening in 1998; that a 2013 extraordinary general assembly transferred "Politihistorisk Museum – nu benævnt Politimuseet – til Rigspolitiet"; and that it is now "et egentligt etatsmuseum" operated by Rigspolitiet. Opening hours and admission prices appear elsewhere on the site and are deliberately not republished.',
   },
   {
@@ -6144,6 +6215,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'ES',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'es',
+    volatility: 'structural',
     note: 'SCOPE: the Museo de la Guardia Civil only. The Corps’ own page, read directly. Supports the official name Museo de la Guardia Civil; that it is operated by the Guardia Civil at the Dirección General on Calle Guzmán el Bueno in Madrid; that it was inaugurated on 12 October 1982; and its stated mission as "una institución sin ánimo de lucro, permanente y al servicio de la sociedad, que investiga, colecciona, conserva, interpreta y exhibe el patrimonio material e inmaterial". Establishes nothing about the Policía Nacional or any autonomous-community force.',
   },
   {
@@ -6158,6 +6230,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'ES',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'es',
+    volatility: 'structural',
     note: 'SCOPE: the Guardia Civil’s historical photography centre only. The Corps’ own page, read directly. Supports that the centre was established on 23 March 2023 in Burgos; that it holds more than 200,000 photographs drawn from publications, public records, Guardia Civil units, private collections and members of the public, of which 16,000 have been digitised; that the oldest image it holds dates from 1857; and that its stated purpose is to build "un fondo documental y gráfico de la Guardia Civil, para ponerlo a disposición de investigadores y del público en general". CRITICALLY, the page carries NO statement of reuse rights or licensing for any image, so nothing in this holding may be reproduced by this platform.',
   },
   {
@@ -6172,6 +6245,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'SE',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'sv',
+    volatility: 'structural',
     note: 'SCOPE: Polismuseet only. The museum’s own page, read directly. Supports the official name Polismuseet; that it states "Vi är en del av polisen" — it is part of the Swedish police; that it is at Museivägen 7 in Stockholm; that it "förmedlar kunskap om polisens arbete, särskilt till barn och unga"; and that its mandate includes to "förvalta polisens kulturarv genom att utveckla, vårda och tillgängliggöra Polismuseets samlingar".',
   },
   {
@@ -6186,6 +6260,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'SE',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'sv',
+    volatility: 'structural',
     note: 'SCOPE: the Polismuseet collections only. The museum’s own page, read directly. Supports that the collections contain "mer än 10 000 föremål och omkring 6 000 fotografier"; that "Vissa föremål är flera hundra år gamla, andra är från vår tid"; that they divide into material from criminal investigations and police equipment; that the investigative material covers "förfalskning av pengar och konst, stöld, bedrägeri, mord och andra våldsbrott"; and — the historically interesting fact — that the collections were originally a STUDY COLLECTION for police officers, which is why so much of the material comes from old investigations.',
   },
   {
@@ -6198,6 +6273,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-09-13',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'FI',
+    volatility: 'structural',
     note: 'SCOPE: the Finnish Police Museum only. The museum’s own English page, read directly. Supports that it was established in 2004 and opened in its own facilities in 2008; that it is part of the Police University College; that it is in the Hervanta district of Tampere, in the College’s premises; that the collections hold "approximately 24,000 objects, 142,000 photographs, 4,000 films or multimedia presentations and 2,500 books"; and that the museum is "open to the public without an admission fee".',
   },
   {
@@ -6244,6 +6320,186 @@ export const SOURCES: readonly SourceRecord[] = [
     volatility: 'procedural',
     health: 'healthy',
     note: 'SCOPE: Northern Ireland policing governance and the route to PSNI recruitment. The Policing Board’s own page, read directly on 2026-09-13. Supports that the Board "has a duty within legislation to assess the effectiveness of measures taken to ensure that the membership of the police and the police support staff is representative of the community", and that it directs applicants to a dedicated PSNI recruitment site rather than to any England-and-Wales process: "If you are interested in a career in the Police Service of Northern Ireland visit the dedicated recruitment site". IT SETS OUT NO eligibility requirement, and none is claimed here — psni.police.uk returns HTTP 403 to automated requests and the dedicated site could not be content-confirmed for requirements.',
+  },
+  /* ------------------------------------------------------------------ */
+  /* Wave 42 — institution scale                                         */
+  /* ------------------------------------------------------------------ */
+  /*
+   * Every record below was fetched and read on 2026-09-13/14, and every one carries the
+   * Wave 41 volatility and health classification. Institution facts are `structural` by
+   * default: who a force is and who it answers to changes when a statute changes.
+   */
+  {
+    id: 'es-mossos-desquadra',
+    type: 'institutional',
+    title: 'Els Mossos d’Esquadra — Policia de la Generalitat',
+    publisher: 'Generalitat de Catalunya',
+    url: 'https://mossos.gencat.cat/ca/els_mossos_desquadra/',
+    accessedOn: '2026-09-13',
+    verifiedOn: '2026-09-13',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'ES',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'ca',
+    volatility: 'structural',
+    health: 'healthy',
+    note: 'SCOPE: the Mossos d’Esquadra only. The force’s own site on the Generalitat domain, read directly. Supports the official name "Policia de la Generalitat - Mossos d’Esquadra"; that it belongs to the Generalitat de Catalunya rather than to the Spanish state administration; that it polices Catalonia; and its own statement of mission, to work "per a la comunitat, oferint un servei de qualitat, basat en la proximitat i la responsabilitat, la professionalitat i l’eficiència". Establishes nothing about the Ertzaintza, the Policía Foral or the state security forces.',
+  },
+  {
+    id: 'hu-rendorseg-feladata',
+    type: 'government',
+    title: 'A Rendőrség feladata — A Rendőrség hivatalos honlapja',
+    publisher: 'Országos Rendőr-főkapitányság (Hungary)',
+    url: 'https://www.police.hu/hu/a-rendorsegrol/testulet/altalanosan/a-rendorseg-feladata',
+    accessedOn: '2026-09-13',
+    verifiedOn: '2026-09-13',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'HU',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'hu',
+    volatility: 'structural',
+    health: 'healthy',
+    note: 'SCOPE: the Hungarian police only. The force’s own page, read directly. Supports that the Rendőrség is an "állami, fegyveres rendvédelmi szerv" — a state armed law-enforcement body — whose basic task is the prevention and detection of crime and the protection of public safety, public order and the order of the state border; and, citing Act XXXIV of 1994 § 1(1), that beyond its constitutional duties its tasks include "a határforgalom ellenőrzése, a terrorizmus elleni küzdelem" and crime-prevention and crime-detection checks. Establishes nothing about any other Hungarian body.',
+  },
+  {
+    id: 'hu-rendorseg-szervezete',
+    type: 'government',
+    title: 'A Rendőrség szervezete — A Rendőrség hivatalos honlapja',
+    publisher: 'Országos Rendőr-főkapitányság (Hungary)',
+    url: 'https://www.police.hu/hu/a-rendorsegrol/testulet/altalanosan/a-rendorseg-szervezete',
+    accessedOn: '2026-09-13',
+    verifiedOn: '2026-09-13',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'HU',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'hu',
+    volatility: 'structural',
+    health: 'healthy',
+    note: 'SCOPE: the organisational units of the Hungarian police. Read directly. Supports that the body carrying out general police tasks is divided into a central organ, the Országos Rendőr-főkapitányság, county (and capital) police headquarters (megyei, fővárosi rendőr-főkapitányság), police captaincies (rendőrkapitányság) and branch offices (kirendeltség); and that separate bodies exist for particular tasks — the Készenléti Rendőrség, the Repülőtéri Rendőr Igazgatóság, the Rendőrségi Oktatási és Kiképző Központ, the Nemzetközi Bűnügyi Együttműködési Központ and the Nemzetközi Oktatási Központ. The page NAMES those bodies without describing what each does, and no function is asserted for any of them.',
+  },
+  {
+    id: 'no-kripos',
+    type: 'institutional',
+    title: 'Kripos — Politiet',
+    publisher: 'Politiet (Norwegian Police Service)',
+    url: 'https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos/',
+    accessedOn: '2026-09-13',
+    verifiedOn: '2026-09-13',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'NO',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'nb',
+    volatility: 'structural',
+    health: 'healthy',
+    note: 'SCOPE: Kripos only. The service’s own page, read directly. Supports that Kripos is "den nasjonale enhet for bekjempelse av organisert og annen alvorlig kriminalitet"; that it was established in 1959; that it gained prosecutorial authority in 2005; and that it sits under the Police Directorate. The staffing figure on the page is the unit’s own and is NOT republished.',
+  },
+  {
+    id: 'no-okokrim',
+    type: 'institutional',
+    title: 'Økokrim — Politiet',
+    publisher: 'Politiet (Norwegian Police Service)',
+    url: 'https://www.politiet.no/om-politiet/organisasjonen/sarorganene/okokrim/',
+    accessedOn: '2026-09-13',
+    verifiedOn: '2026-09-13',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'NO',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'nb',
+    volatility: 'structural',
+    health: 'healthy',
+    note: 'SCOPE: Økokrim only. The service’s own page, read directly. Supports that Økokrim is "den sentrale enhet for etterforsking og påtale av økonomisk kriminalitet og miljøkriminalitet" — a single body that is both an investigating unit and a prosecuting authority — and that it takes the most significant and precedent-setting cases in those fields itself.',
+  },
+  {
+    id: 'no-utrykningspolitiet',
+    type: 'institutional',
+    title: 'Utrykningspolitiet — Politiet',
+    publisher: 'Politiet (Norwegian Police Service)',
+    url: 'https://www.politiet.no/om-politiet/organisasjonen/sarorganene/utrykningspolitiet/',
+    accessedOn: '2026-09-13',
+    verifiedOn: '2026-09-13',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'NO',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'nb',
+    volatility: 'structural',
+    health: 'healthy',
+    note: 'SCOPE: Utrykningspolitiet only. The service’s own page, read directly. Supports that "Utrykningspolitiet (UP) har hovedansvaret for politiets trafikktjeneste" — it holds the main responsibility for the police traffic service — covering "trafikksikkerhetsinnsats, kriminalitetsbekjempelse på vei samt bistand og beredskap", and that it is the police’s specialist body for developing methods and equipment used in traffic-safety work. Nothing about enforcement method or deployment is supported or claimed.',
+  },
+  {
+    id: 'no-nasjonalt-id-senter',
+    type: 'institutional',
+    title: 'Nasjonalt ID-senter — Politiet',
+    publisher: 'Politiet (Norwegian Police Service)',
+    url: 'https://www.politiet.no/om-politiet/organisasjonen/sarorganene/nasjonalt-id-senter/',
+    accessedOn: '2026-09-13',
+    verifiedOn: '2026-09-13',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'NO',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'nb',
+    volatility: 'structural',
+    health: 'healthy',
+    note: 'SCOPE: Nasjonalt ID-senter only. The service’s own page, read directly. Supports that it is "et ekspertorgan som arbeider med utlendingers identitet og ID-dokumenter", and that its purpose is to "bidra til å høyne kvaliteten, kompetansen, informasjonsutvekslingen og metodeutviklingen innenfor identitetsarbeidet". It is an expert body rather than an operational police unit, and nothing here supports treating it as one.',
+  },
+  {
+    id: 'us-ny-state-police',
+    type: 'institutional',
+    title: 'About the New York State Police',
+    publisher: 'New York State Police',
+    url: 'https://troopers.ny.gov/about-new-york-state-police',
+    accessedOn: '2026-09-13',
+    verifiedOn: '2026-09-13',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'US',
+    volatility: 'structural',
+    health: 'healthy',
+    note: 'SCOPE: the New York State Police only. The agency’s own page, read directly. Supports the official name "New York State Police"; that it serves New York State; and its own account of its functions — it "works to ensure the safety of the state’s roadways, prevent and investigate crime, prepare for and respond to emergencies and disasters and provide support to other law enforcement agencies". The support formulation matters: it assists other agencies rather than commanding them. Establishes nothing about any municipal or county agency in New York.',
+  },
+  {
+    id: 'ee-politsei-piirivalveamet',
+    type: 'institutional',
+    title: 'The story and values — Police and Border Guard Board',
+    publisher: 'Politsei- ja Piirivalveamet (Estonia)',
+    url: 'https://www.politsei.ee/en/the-story-and-values',
+    accessedOn: '2026-09-13',
+    verifiedOn: '2026-09-13',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'EE',
+    volatility: 'structural',
+    health: 'healthy',
+    note: 'SCOPE: the Estonian Police and Border Guard Board only. The Board’s own English page, read directly. Supports the official name — "Politsei ja Piirivalveamet" in Estonian, "Police and Border Guard Board" in English — and the combined remit it states for itself: "preserving law and order, investigating and preventing crimes and misdemeanours, guarding the border, rescue at sea, determining the grounds and status for people staying in Estonia, and issuing identity documents". That combination of policing, border control, maritime rescue AND identity documents in one board is the structurally distinctive fact. Staffing and volunteer figures on the page are the Board’s own and are NOT republished.',
+  },
+  {
+    id: 'hr-ravnateljstvo-policije',
+    type: 'institutional',
+    title: 'Ravnateljstvo policije — official site',
+    publisher: 'Ravnateljstvo policije, Ministarstvo unutarnjih poslova (Croatia)',
+    url: 'https://policija.gov.hr/about-us/23',
+    accessedOn: '2026-09-13',
+    verifiedOn: '2026-09-13',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'HR',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'hr',
+    volatility: 'structural',
+    health: 'healthy',
+    note: 'SCOPE: the Croatian Police Directorate only. Its own site, read directly. Supports the official name "Ravnateljstvo policije"; that it sits within the Ministarstvo unutarnjih poslova; that it is headed by a Director General; and that it operates through regional police administrations (policijske uprave) with a Police Academy and a forensic centre among its units. The DJELOKRUG — the statement of its statutory tasks — sits on a further page that served navigation only, so no task list is claimed here.',
+  },
+  {
+    id: 'pt-policia-judiciaria-missao',
+    type: 'institutional',
+    title: 'Missão — Polícia Judiciária',
+    publisher: 'Polícia Judiciária (Portugal)',
+    url: 'https://www.policiajudiciaria.pt/missao/',
+    accessedOn: '2026-09-13',
+    verifiedOn: '2026-09-13',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'PT',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'pt',
+    volatility: 'structural',
+    health: 'healthy',
+    note: 'SCOPE: the Polícia Judiciária only. The force’s own mission page, read directly. Supports its stated mission: to "coadjuvar as autoridades judiciárias na investigação criminal que lhe esteja especificamente cometida pela Lei de Organização da Investigação Criminal ou que lhe seja delegada pelas autoridades judiciárias competentes", to develop and promote prevention, detection and criminal-investigation action within its competence, and to carry out official forensic examinations. The page does NOT state which minister the force depends on, and none is claimed from it.',
   },
 ];
 

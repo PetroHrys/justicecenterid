@@ -923,6 +923,87 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
     institutionSlugs: ['nigeria-police-force'],
     factsVerifiedOn: '2026-09-13',
   },
+  /* ==================================================================== */
+  /* Wave 42 — systems added with their first published institution        */
+  /* ==================================================================== */
+  /*
+   * Three rows added because Wave 42 published a police force in each, and an institution
+   * page with no country page to sit beside it is the discovery failure Wave 40 measured.
+   *
+   * These rows are STRICTER than the Wave 38 rows above. Several of those assert "X is a
+   * unitary state" from a national-police source, which is true but is not what the source
+   * establishes. These three mark anything the source does not say as `unknown`, which is the
+   * standard the rest of the comparison should be brought to rather than relaxed from.
+   */
+  {
+    countryCode: 'HU',
+    countryName: 'Hungary',
+    summary:
+      'One state armed law-enforcement body, organised as a national headquarters with county and capital commands beneath it, and with border control written into its statutory task.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Rendőrség is an "állami, fegyveres rendvédelmi szerv" whose basic task covers crime, public order and the order of the state border.',
+        sources: ['hu-rendorseg-feladata'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: {
+        state: 'absent',
+        note: 'The county and capital police headquarters are commands of the one national body, not forces belonging to the counties.',
+        sources: ['hu-rendorseg-szervezete'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'Separate bodies exist for particular tasks — a Készenléti Rendőrség, an airport police directorate, a training centre and two international centres. The force names them without describing them, so what any of them does is NOT established here.',
+    institutionSlugs: ['rendorseg'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countryCode: 'EE',
+    countryName: 'Estonia',
+    summary:
+      'One board that polices, guards the border, runs rescue at sea and issues identity documents — functions that sit in three or four separate institutions everywhere else in this comparison.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Police and Border Guard Board states its own remit as law and order, investigating and preventing crimes and misdemeanours, guarding the border, rescue at sea, residence status and identity documents.',
+        sources: ['ee-politsei-piirivalveamet'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'The interesting fact about Estonia does not fit any of the five columns. Border enforcement and maritime rescue are inside the police board rather than in separate bodies, which is a structural choice the questions asked here cannot express — and saying so is better than answering a question that was not asked.',
+    institutionSlugs: ['politsei-ja-piirivalveamet'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countryCode: 'HR',
+    countryName: 'Croatia',
+    summary:
+      'A police directorate inside the interior ministry, operating through regional police administrations that belong to it.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Ravnateljstvo policije sits within the Ministarstvo unutarnjih poslova, is headed by a Director General, and operates through regional police administrations.',
+        sources: ['hr-ravnateljstvo-policije'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: {
+        state: 'absent',
+        note: 'The policijske uprave are administrations of the Directorate rather than forces belonging to regions.',
+        sources: ['hr-ravnateljstvo-policije'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    institutionSlugs: ['ravnateljstvo-policije'],
+    factsVerifiedOn: '2026-09-13',
+  },
 ];
 
 export function getPolicingStructure(countryCode: string): PolicingStructure | undefined {

@@ -84,11 +84,21 @@ describe('Wave 41 — a verification date means a person read something', () => 
      * Time-independent: a date after the latest date anything in this corpus could have been
      * verified is a data error whenever it is read. The bound is the programme date, not today.
      */
-    const PROGRAMME_DATE = '2026-09-13';
-    const future = SOURCES.filter((s) => (s.verifiedOn ?? '') > PROGRAMME_DATE).map(
+    /*
+     * An explicit constant, updated deliberately when a programme works past it. That is a
+     * visible edit in a diff, which is the point: a bound derived from the clock could not
+     * catch the thing this guard exists for, which is a typo like 2027-06-01.
+     *
+     * IT IS A UTC DATE. Wave 42 dated eleven sources 2026-09-14 because that was the local
+     * date in CEST; the UTC date was still 2026-09-13, and the freshness audit reported all
+     * eleven as "verification date is in the future" within an hour of the field existing.
+     * Every date in this corpus is a UTC date, because the freshness model is.
+     */
+    const LAST_WORKING_DATE = '2026-09-13';
+    const future = SOURCES.filter((s) => (s.verifiedOn ?? '') > LAST_WORKING_DATE).map(
       (s) => s.id,
     );
-    expect(future, 'sources verified after the programme date').toEqual([]);
+    expect(future, 'sources verified after the last date this programme worked').toEqual([]);
   });
 
   it('a source that was accessed was also verified, and not the other way round', () => {

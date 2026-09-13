@@ -118,13 +118,17 @@ describe('Wave 40 — the new families are discoverable', () => {
     expect(orphaned, 'entities name a country slug with no dossier').toEqual([]);
   });
 
-  it('the entities without a country dossier are known, and are only the UK ones', () => {
+  it('the entities without a country dossier are an explicit, deliberate list', () => {
     /*
-     * A limitation recorded rather than papered over. Police Scotland, British Transport
-     * Police, the National Crime Agency and The National Archives have no country page to link
-     * them because there is no United Kingdom dossier. The fix is a research wave, not more
-     * links — and if this list ever grows, someone has added an entity for a system the
-     * platform does not cover.
+     * A limitation recorded rather than papered over, and it GREW in Wave 42 — which is the
+     * guard working. Police Scotland, British Transport Police, the National Crime Agency and
+     * The National Archives have no country page because there is no United Kingdom dossier.
+     * Hungary, Estonia and Croatia joined them when Wave 42 published a police force in a
+     * system this platform has never researched at country level.
+     *
+     * That is a defensible trade — an accurate institution page in an uncovered system beats
+     * no page — but it has to be a DECISION each time rather than a drift, so the list is
+     * enumerated and adding to it requires editing this test.
      */
     const withoutDossier = [
       ...ROUTED_POLICE_INSTITUTIONS.filter((i) => !i.countrySlug).map((i) => i.slug),
@@ -135,6 +139,9 @@ describe('Wave 40 — the new families are discoverable', () => {
       'british-transport-police',
       'national-crime-agency',
       'police-scotland',
+      'politsei-ja-piirivalveamet',
+      'ravnateljstvo-policije',
+      'rendorseg',
       'scotland',
       'the-national-archives-police-records',
     ]);
