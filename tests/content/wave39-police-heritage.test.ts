@@ -317,17 +317,27 @@ describe('Wave 39 — no unsourced superlatives, no presentism', () => {
      */
     const COMPARATIVE =
       /\b(largest|biggest|oldest)\b[^.]{0,60}\b(in the world|anywhere|in [A-Z][a-z]+|of any|than any)\b/;
+    const ATTRIBUTED = /it describes as|its own|by its own account|in its own words|states|"/;
     for (const h of ALL) {
-      const asserting = [h.summary, h.whatItPreserves, h.scopeNote].join('\n');
-      if (!COMPARATIVE.test(asserting)) continue;
-      expect(
-        /it describes as|its own|by its own account|in its own words|states|"/.test(asserting),
-        `${h.slug} claims a superlative without attributing it where it is made`,
-      ).toBe(true);
-      expect(
-        h.uncertainty.some((u) => /not independently verified|own claim|its own/i.test(u)),
-        `${h.slug} claims a superlative without recording the doubt`,
-      ).toBe(true);
+      const sentences = [h.summary, h.whatItPreserves, h.scopeNote]
+        .join('\n')
+        .split(/(?<=[.!?])\s+|\n+/);
+      /*
+       * Checked SENTENCE BY SENTENCE. A record-level check passed a mutation that moved an
+       * unattributed superlative into one field while another field kept the attribution —
+       * the guard read the whole record and found the word somewhere.
+       */
+      for (const sentence of sentences) {
+        if (!COMPARATIVE.test(sentence)) continue;
+        expect(
+          ATTRIBUTED.test(sentence),
+          `${h.slug} claims a superlative without attributing it in the same sentence: ${sentence}`,
+        ).toBe(true);
+        expect(
+          h.uncertainty.some((u) => /not independently verified|own claim|its own/i.test(u)),
+          `${h.slug} claims a superlative without recording the doubt`,
+        ).toBe(true);
+      }
     }
   });
 
