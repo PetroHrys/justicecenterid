@@ -5693,6 +5693,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'NL',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'nl',
+    volatility: 'structural',
     note: 'SCOPE: the constitutional position of one named training institution, on its own organisation page. Supports the pairing that is the point of the citation: "De Politieacademie is sinds 2017 onderdeel van de politie." and "Maar het is wel een zelfstandig bestuursorgaan (zbo). Dit betekent dat de Politieacademie zelf beleid maakt en haar taken uitvoert." Supports that "De Politieacademie valt direct onder het ministerie van Justitie en Veiligheid.". Supports the dual quality oversight: the Inspectie Justitie en Veiligheid "controleert de kwaliteit van onze opleidingen en examens", and the NVAO "is verantwoordelijk voor het beoordelen van de kwaliteit van het hoger onderwijs". Supports the existence of a Raad van Advies advising the director. DOES NOT SUPPORT any claim about what the zbo form legally entails beyond the page’s own gloss, about student numbers, about admission, or about any other country. No quality judgement about this institution is made or supported.',
   },
   {
@@ -5707,6 +5708,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'NO',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'no',
+    volatility: 'structural',
     note: 'SCOPE: one named training institution, on its own about page. Supports its self-description "Politihøgskolen er politiets utdanningsinstitusjon" and its stated mandate "Vårt samfunnsoppdrag er å sikre rettssikkerhet, trygghet, lov og orden gjennom utdanning, forskning og formidling". Supports the STUDENT DISTRIBUTION, which is the point of the citation: approximately 5,190 students in total, of whom roughly 3,600 are in post- and continuing education, 1,490 in bachelor studies and 100 in master’s programmes. Supports that the institution traces its origins to 1920, when a first cohort of 24 students enrolled at Statens politiskole. IMPORTANT LIMIT: the page does NOT describe the institution as a "høgskole" in its self-description, so no degree-awarding or university-status claim rests on this record beyond the named bachelor and master programmes it reports. Establishes nothing about admission, cost or outcomes, and supports no comparison with any other institution.',
   },
   /* ------------------------------------------------------------------ */
