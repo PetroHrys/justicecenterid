@@ -171,7 +171,12 @@ describe('Wave 45 — the restricted categories stay restricted', () => {
      * prohibition. Each pattern is the thing the brief forbids commerce in.
      */
     const REQUIRED: [string, RegExp][] = [
-      ['firearms', /firearm/i],
+      /*
+       * Plural. The singular matches "firearm accessories", which is a DIFFERENT prohibition —
+       * so a mutation could delete the firearms category itself and still satisfy the pattern
+       * through the accessories one.
+       */
+      ['firearms', /\bfirearms\b/i],
       ['ammunition', /ammunition/i],
       ['silencers', /silencer/i],
       ['batons', /baton/i],
