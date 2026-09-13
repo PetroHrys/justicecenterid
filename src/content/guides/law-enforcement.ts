@@ -2464,7 +2464,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
       },
       {
         kind: 'paragraph',
-        text: 'Australia illustrates a federal force whose own authority is statutory and bounded rather than supervisory over the state forces.',
+        text: 'Australia illustrates a federal force whose own authority is statutory and bounded rather than supervisory over the state forces. The United Kingdom shows the same shape under a different name: the [National Crime Agency](/police-organisations/national-crime-agency) leads the response to serious and organised crime across the country and is not a territorial police force, so it sits alongside the forces rather than above them.',
         claim: 'fact',
         sources: ['au-afp-act'],
       },

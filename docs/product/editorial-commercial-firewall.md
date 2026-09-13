@@ -59,16 +59,16 @@ directory becomes worth nothing precisely to the people it was built for.
 
 Mapped against what now exists, with the risk each carries.
 
-| Layer | Attaches to | User value | Risk | Verdict |
-| ----- | ----------- | ---------- | ---- | ------- |
-| Official recruitment links | `/police-organisations/{slug}` | High — the reader already wants it | Low, if the link is to the force | **Best candidate.** Needs freshness architecture first. |
-| Books and study resources | `/police-ranks`, career guides | Medium | Low | Viable. Must be labelled and must not sit inside an editorial conclusion. |
-| Verified institution profiles | `/police-organisations` | High | Medium — the line between "verified" and "endorsed" is thin | Viable only with rule 4 enforced by test. |
-| Recruitment advertising | A recruitment surface that does not exist yet | Medium | Medium | Later. Requires the surface first. |
-| Safe general accessories (bags, notebooks, footwear, flashlights) | A separate shop surface | Low | Low **if fully separated** | Viable, and only on its own routes. Never on an entity page. |
-| Sponsored profile enhancement | `/police-organisations` | Low | **High** | **Reject.** The easiest to build and the one that destroys the asset. |
-| Education-provider advertising | Training-institution pages | Low | **High** | **Reject.** Nearest thing to selling a ranking. |
-| Museum ticketing and travel | `/police-heritage` | Low | **High** | **Reject.** Wave 39 built that family with no hours, no prices and no booking links precisely so this could not creep in. |
+| Layer                                                             | Attaches to                                   | User value                         | Risk                                                        | Verdict                                                                                                                   |
+| ----------------------------------------------------------------- | --------------------------------------------- | ---------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Official recruitment links                                        | `/police-organisations/{slug}`                | High — the reader already wants it | Low, if the link is to the force                            | **Best candidate.** Needs freshness architecture first.                                                                   |
+| Books and study resources                                         | `/police-ranks`, career guides                | Medium                             | Low                                                         | Viable. Must be labelled and must not sit inside an editorial conclusion.                                                 |
+| Verified institution profiles                                     | `/police-organisations`                       | High                               | Medium — the line between "verified" and "endorsed" is thin | Viable only with rule 4 enforced by test.                                                                                 |
+| Recruitment advertising                                           | A recruitment surface that does not exist yet | Medium                             | Medium                                                      | Later. Requires the surface first.                                                                                        |
+| Safe general accessories (bags, notebooks, footwear, flashlights) | A separate shop surface                       | Low                                | Low **if fully separated**                                  | Viable, and only on its own routes. Never on an entity page.                                                              |
+| Sponsored profile enhancement                                     | `/police-organisations`                       | Low                                | **High**                                                    | **Reject.** The easiest to build and the one that destroys the asset.                                                     |
+| Education-provider advertising                                    | Training-institution pages                    | Low                                | **High**                                                    | **Reject.** Nearest thing to selling a ranking.                                                                           |
+| Museum ticketing and travel                                       | `/police-heritage`                            | Low                                | **High**                                                    | **Reject.** Wave 39 built that family with no hours, no prices and no booking links precisely so this could not creep in. |
 
 ## 4. What is structurally true today, and worth keeping true
 

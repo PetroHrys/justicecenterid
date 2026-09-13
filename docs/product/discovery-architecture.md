@@ -11,12 +11,12 @@ families added by Waves 36–39, how many pages **outside its own family** link 
 
 **Before Wave 40:**
 
-| Family | Pages | Cross-family inbound links, each |
-| ------ | ----: | -------------------------------- |
-| `/police-organisations/` | 56 | 1–3 (country modules, the comparison) |
-| `/police-ranks/` | 8 | **1** — its own hub, and nothing else |
-| `/police-heritage/` | 13 | **1** — its own hub, and nothing else |
-| `/comparisons/` | 1 | 29 (country modules) |
+| Family                   | Pages | Cross-family inbound links, each      |
+| ------------------------ | ----: | ------------------------------------- |
+| `/police-organisations/` |    56 | 1–3 (country modules, the comparison) |
+| `/police-ranks/`         |     8 | **1** — its own hub, and nothing else |
+| `/police-heritage/`      |    13 | **1** — its own hub, and nothing else |
+| `/comparisons/`          |     1 | 29 (country modules)                  |
 
 The hubs themselves showed 638 inbound links each — which is site chrome, not discovery. They
 are in the footer, so every page links to them, and that tells a reader nothing.
