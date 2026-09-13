@@ -320,12 +320,27 @@ describe('Wave 44 — a campaign never becomes permanent recruitment', () => {
      * explicit date in `whatItCovers` — the field that describes what the reader will find —
      * is treated as a restatement.
      */
+    /*
+     * EVERY reader-facing field, not just `whatItCovers`. A mutation put "aged 18 to 35 on 8
+     * February 2024" into a `limits` entry and walked past a guard that was only reading the
+     * description — and `limits` is the worse place for it, because a reader takes that field
+     * as the qualification on everything else.
+     *
+     * The campaign-document kind is exempt by design: its whole purpose is to say that a dated
+     * competition existed and has closed, which cannot be done without the date.
+     */
     for (const destination of RECRUITMENT_DESTINATIONS) {
       if (destination.kind === 'campaign-document') continue;
-      expect(
-        destination.whatItCovers,
-        `${destination.id} puts a dated condition in what it covers`,
-      ).not.toMatch(/\b(19|20)\d{2}\b/);
+      const fields: [string, string][] = [
+        ['what it covers', destination.whatItCovers],
+        ['its employer note', destination.employerNote ?? ''],
+        ...destination.limits.map((limit, i): [string, string] => [`limit ${i + 1}`, limit]),
+      ];
+      for (const [where, text] of fields) {
+        expect(text, `${destination.id} puts a dated condition in ${where}`).not.toMatch(
+          /\b(19|20)\d{2}\b/,
+        );
+      }
     }
   });
 });
@@ -476,7 +491,18 @@ describe('Wave 44 — the declined pilot stays declined', () => {
   it('the decision document exists and records the decline in terms', () => {
     expect(existsSync(DECISION_DOC), 'the vacancy decision has been deleted').toBe(true);
     const text = readFileSync(DECISION_DOC, 'utf8');
-    expect(text, 'the decline is no longer stated').toMatch(/LIVE VACANCY PILOT DECLINED/);
+    /*
+     * BOTH statements, not either. A mutation replaced the stated decision in the body and the
+     * guard passed on the document's own TITLE — the same alternation failure the Wave 43
+     * threshold guard was rewritten for. A document may not keep a decisive heading over a
+     * body that no longer decides anything.
+     */
+    expect(text, 'the title no longer states the decline').toMatch(
+      /^# LIVE VACANCY PILOT DECLINED$/m,
+    );
+    expect(text, 'the decision is no longer stated in the body').toMatch(
+      /^\*\*LIVE VACANCY PILOT DECLINED\.\*\*$/m,
+    );
     expect(text, 'the deciding condition is no longer named').toMatch(
       /stale listing cannot remain silently open/i,
     );

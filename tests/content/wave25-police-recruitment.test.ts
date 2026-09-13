@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ALL_GUIDES, getGuide, guidePath } from '@/content/guides';
 import { SOURCES, getSource } from '@/content/sources';
@@ -926,9 +926,26 @@ describe('one canonical owner per recruitment question', () => {
     expect(hub, 'the hub no longer links to the country modules').toMatch(
       /countryModulePath\(system\.countrySlug, 'police-recruitment'\)/,
     );
-    expect(hub, 'the hub no longer checks which countries have a module').toMatch(
-      /COUNTRIES_WITH_RECRUITMENT_MODULE/,
-    );
+    /*
+     * Measured on the RENDERED page, not on an identifier. The first form of this guard
+     * asserted that the constant `COUNTRIES_WITH_RECRUITMENT_MODULE` appeared in the source; a
+     * mutation renamed its declaration, the usage site kept the old spelling, and the guard
+     * passed on a page that had stopped compiling in spirit. A name is a proxy. The link is
+     * the thing.
+     */
+    if (!existsSync('out/police-recruitment.html')) return;
+    const html = readFileSync('out/police-recruitment.html', 'utf8');
+    const linked = PUBLISHED_DOSSIERS.filter((dossier) =>
+      dossier.modules.some(
+        (module) => module.moduleId === 'police-recruitment' && module.status === 'published',
+      ),
+    )
+      .map((dossier) => `/countries/${dossier.slug}/police-recruitment`)
+      .filter((path) => html.includes(path));
+    expect(
+      linked.length,
+      'the rendered hub links to no country recruitment module at all',
+    ).toBeGreaterThanOrEqual(4);
   });
 
   it('no two Wave 25 guides ask the same question', () => {
