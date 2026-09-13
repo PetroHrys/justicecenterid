@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ALL_GUIDES, getGuide, guidePath } from '@/content/guides';
 import { SOURCES, getSource } from '@/content/sources';
@@ -892,7 +893,42 @@ describe('one canonical owner per recruitment question', () => {
 
   it('no /careers or duplicate recruitment route family exists', () => {
     expect(PUBLIC_ROUTE_PATHS.filter((p) => p.startsWith('/careers'))).toEqual([]);
-    expect(PUBLIC_ROUTE_PATHS.filter((p) => /^\/police-recruitment/.test(p))).toEqual([]);
+    /*
+     * WAVE 44 AMENDMENT, and the same narrowing the guard above already went through: the
+     * first form banned the PATH, which was a proxy for the rule rather than the rule.
+     *
+     * The rule is that two pages must not own one country's recruitment question. Wave 25
+     * banned a top-level `/police-recruitment` because at that time anything put there would
+     * have been a thinner copy of the country modules. Wave 44 put something there that no
+     * country module contains and no country module could contain: a cross-system registry of
+     * official recruitment DESTINATIONS — which body publishes the joining information, and
+     * which body actually employs. The hub links to each country's module for the
+     * requirements, rather than restating them.
+     *
+     * What stays banned is the thing that would genuinely collide: a per-country page beneath
+     * the hub. `/police-recruitment/ireland` would own the same question as
+     * `/countries/ireland/police-recruitment`, and one of the two would be the copy.
+     */
+    const family = PUBLIC_ROUTE_PATHS.filter((p) => /^\/police-recruitment/.test(p));
+    expect(family, 'the recruitment hub has grown a route family').toEqual([
+      '/police-recruitment',
+    ]);
+  });
+
+  it('the recruitment hub defers to every country module rather than restating it', () => {
+    /*
+     * The collision test that matters, run against the hub's own source. For every country
+     * that HAS a published recruitment module, the hub must link to that module. A hub that
+     * describes a country's requirements without pointing at the page that owns them is the
+     * duplicate this guard family exists to prevent.
+     */
+    const hub = readFileSync('src/app/police-recruitment/page.tsx', 'utf8');
+    expect(hub, 'the hub no longer links to the country modules').toMatch(
+      /countryModulePath\(system\.countrySlug, 'police-recruitment'\)/,
+    );
+    expect(hub, 'the hub no longer checks which countries have a module').toMatch(
+      /COUNTRIES_WITH_RECRUITMENT_MODULE/,
+    );
   });
 
   it('no two Wave 25 guides ask the same question', () => {

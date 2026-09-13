@@ -231,6 +231,12 @@ test.describe('the recruitment layer is joined to the corpus', () => {
         '/law-enforcement/how-police-selection-is-structured',
       ],
       ['/professions/patrol-officer', '/law-enforcement/who-recruits-police-officers'],
+      /*
+       * Wave 44. The hub is the newest page in the recruitment layer and the one most able to
+       * become an island, because everything it links to is on someone else's host. This edge
+       * asserts it defers inward as well as outward.
+       */
+      ['/police-recruitment', '/countries/ireland/police-recruitment'],
     ];
     for (const [from, to] of EDGES) {
       await page.goto(from);
@@ -250,10 +256,21 @@ test.describe('the recruitment layer is joined to the corpus', () => {
      *
      * The rule this list enforces is unchanged: a country deferred for want of a current source
      * must not have a route. France, still unresearched, stays.
+     *
+     * WAVE 44 AMENDMENT. `/police-recruitment` was on this list because Wave 25 had nothing to
+     * put there that would not have been a thinner copy of the country modules. Wave 44 built
+     * the thing that is not a copy — a cross-system registry of official recruitment
+     * DESTINATIONS, which body publishes the joining information and which body employs — and
+     * the hub links to each country module rather than restating it.
+     *
+     * What replaces it on this list is the collision that would be real: a per-country page
+     * beneath the hub. `/police-recruitment/ireland` would own the same question as
+     * `/countries/ireland/police-recruitment`, so it must 404 and must keep 404ing.
      */
     for (const rejected of [
       '/careers',
-      '/police-recruitment',
+      '/police-recruitment/ireland',
+      '/police-recruitment/czechia',
       '/law-enforcement/how-to-become-a-police-officer-in-ireland',
       '/law-enforcement/police-salary',
       '/countries/france/police-recruitment',

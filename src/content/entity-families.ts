@@ -2,6 +2,7 @@ import type { SectionId } from './types';
 import { ROUTED_POLICE_INSTITUTIONS } from './police-institutions';
 import { ROUTED_RANK_SYSTEMS } from './rank-systems';
 import { ROUTED_HERITAGE_INSTITUTIONS } from './heritage-institutions';
+import { RECRUITMENT_DESTINATIONS } from './recruitment-destinations';
 import { POLICING_STRUCTURES } from './policing-structures';
 import { PUBLISHED_COMPARISONS, comparisonPath } from './comparisons';
 
@@ -71,6 +72,16 @@ export function entityFamiliesForSection(section: SectionId): EntityFamily[] {
         'Museums, archives and collections that hold police history — and, more surprisingly than it sounds, who runs each of them.',
       count: ROUTED_HERITAGE_INSTITUTIONS.length,
       countLabel: 'institutions',
+    },
+    {
+      section: 'law-enforcement',
+      path: '/police-recruitment',
+      title: 'Police recruitment',
+      question: 'Where does each system publish its own joining information?',
+      description:
+        'Official recruitment destinations, and which of them is the employer — because the body that trains, the body that publishes the criteria and the body that hires are often three different bodies. No vacancies.',
+      count: RECRUITMENT_DESTINATIONS.length,
+      countLabel: 'destinations',
     },
     {
       section: 'law-enforcement',

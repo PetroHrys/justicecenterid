@@ -89,6 +89,16 @@ const HUB_SLUGS = [
    * relationship to the public, and a different failure mode if the page is wrong.
    */
   ['police-heritage', 'Police Heritage'],
+  /*
+   * Wave 44. Official recruitment DESTINATIONS — where each system publishes its own joining
+   * information. It is a separate hub from /police-organisations because the question is not
+   * "what is this force" but "who decides whether I can join it", and those have different
+   * answers: in England and Wales a national service publishes the criteria while 43 forces do
+   * the employing, and in Norway a university college admits students that the police does not
+   * employ. It is NOT a job board, and the content model cannot express a vacancy — see
+   * docs/research/wave-44-vacancy-decision.md.
+   */
+  ['police-recruitment', 'Police Recruitment'],
   ['glossary', 'Glossary'],
   ['comparisons', 'Comparisons'],
   ['sources', 'Research and Sources'],

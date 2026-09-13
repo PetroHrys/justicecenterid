@@ -1845,3 +1845,63 @@ export interface HeritageInstitution {
   updatedOn: string;
   factsVerifiedOn: string;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Official recruitment destinations (Wave 44)                                */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * What KIND of thing an official recruitment destination is.
+ *
+ * The distinctions here are the ones the platform keeps getting wrong elsewhere, made typed:
+ *
+ *   - A TRAINING INSTITUTION IS NOT A RECRUITING AUTHORITY. Politihøgskolen admits students to
+ *     a degree; the Norwegian police employs officers. Someone reading an admissions page has
+ *     not read a recruitment page, and a registry that files both under "recruitment" tells
+ *     them they have.
+ *   - A NATIONAL SERVICE IS NOT AN EMPLOYER. joiningthepolice.co.uk publishes criteria for 43
+ *     separate forces and employs nobody.
+ *   - A REFERRAL IS NOT A DESTINATION. The Northern Ireland Policing Board points at a
+ *     recruitment site; it is not one.
+ *   - A CAMPAIGN DOCUMENT IS NOT A STANDING PAGE. The 2024 Garda booklet describes one closed
+ *     competition.
+ */
+export const RECRUITMENT_DESTINATION_KINDS = [
+  'force-recruitment-portal',
+  'national-recruitment-service',
+  'training-institution-admissions',
+  'governance-referral',
+  'campaign-document',
+] as const;
+export type RecruitmentDestinationKind = (typeof RECRUITMENT_DESTINATION_KINDS)[number];
+
+/**
+ * One official place a person can go to find out about joining a police service.
+ *
+ * IT IS NOT A VACANCY, AND THE MODEL CANNOT EXPRESS ONE. There is no `openingDate`, no
+ * `closingDate`, no `status`, no `vacancyCount` and no `salary`, because Wave 44 declined the
+ * live-vacancy pilot — see docs/research/wave-44-vacancy-decision.md. Adding any of those
+ * fields would be the visible architectural change that decision requires.
+ */
+export interface RecruitmentDestination {
+  id: string;
+  kind: RecruitmentDestinationKind;
+  /** What a reader would call it. */
+  title: string;
+  /** The body that publishes it, named. */
+  publisher: string;
+  /** ISO 3166-1 alpha-2, or a subdivision code where the system is that. */
+  countryCode: string;
+  countryName: string;
+  countrySlug?: string;
+  /** The police organisation this destination recruits for, where this platform publishes it. */
+  institutionSlug?: string;
+  /** The source record establishing the URL and what the page says. Required. */
+  sourceId: string;
+  /** What a reader will find there, and what they will not. */
+  whatItCovers: string;
+  /** Who the employer would be, where that is established. Never inferred from the publisher. */
+  employerNote?: string;
+  /** Required. What this destination does not establish. */
+  limits: string[];
+}
