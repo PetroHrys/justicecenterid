@@ -178,13 +178,14 @@ describe('Wave 42 — subnational facts stay subnational', () => {
       const i = ROUTED_POLICE_INSTITUTIONS.find((x) => x.slug === slug)!;
       const text = [i.summary, i.whatItIs, ...i.responsibilities].join('\n');
       /*
-       * The -ing forms are matched too. A mutation proof wrote "Supervising the municipal
-       * police of the state" into a responsibilities list — a responsibilities list is
-       * written in gerunds — and the first draft of this guard, which matched only the
-       * third-person forms, let it straight through.
+       * The -ing forms are matched too, and the stems are spelled out. A mutation proof wrote
+       * "Supervising the municipal police of the state" into a responsibilities list — which
+       * is written in gerunds — and walked past this guard TWICE: first because it matched
+       * only third-person forms, then because `(?:supervise)(?:ing)?` cannot match
+       * "supervising", the silent -e being dropped.
        */
       expect(
-        /\b(?:command|direct|supervise|oversee)(?:s|ing)? (?:the )?(?:municipal|local|county|other) (?:police|agencies)\b/i.test(
+        /\b(?:command(?:s|ing)?|direct(?:s|ing)?|supervis(?:e|es|ing)|overse(?:e|es|eing)) (?:the )?(?:municipal|local|county|other) (?:police|agencies)\b/i.test(
           text,
         ),
         `${slug} claims command over other agencies`,
