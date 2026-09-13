@@ -1589,6 +1589,17 @@ export interface RankSystem {
   structureNote: string;
   /** Ordered from most junior. Empty where the system has no single ladder. */
   ranks: PoliceRank[];
+  /**
+   * What the ordering of `ranks` actually represents, where it is NOT a promotion ladder.
+   *
+   * Forced by Spain. Ley Orgánica 9/2015 sets out four escalas and the categorías inside
+   * them; it does not present the seven categorías as a single ladder. Rendering them under
+   * the default "from the most junior rank upward" would have asserted a structure the
+   * statute does not, while the page's own uncertainty note said the opposite — a
+   * contradiction between the rendering and the caveat, which is exactly the failure mode the
+   * programme's contradiction guards exist for.
+   */
+  orderNote?: string;
   /** Required when `ranks` is empty: what the system has instead of an ordered ladder. */
   insteadOfALadder?: string;
   /** Titles that track rank without being ranks — detective designations, for instance. */

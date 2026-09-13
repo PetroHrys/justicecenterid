@@ -64,7 +64,7 @@ export const RANK_SYSTEMS: readonly RankSystem[] = [
       {
         title: 'Reserve Garda',
         order: 1,
-        note: 'Listed by the force at the foot of its own rank list. What the reserve role involves is not established here.',
+        note: 'The force lists this LAST in its own rank list. It is placed first here only because this page reads from the most junior upward, and nothing establishes that a Reserve Garda is junior to a Garda in the sense the rest of the list uses. The two should not be read as consecutive rungs.',
       },
       {
         title: 'Garda',
@@ -208,28 +208,18 @@ export const RANK_SYSTEMS: readonly RankSystem[] = [
         group: 'Officer bandings',
         note: 'The entry rank. A constable moves to a second pay point "on completion of one years’ service as a constable" — a step within the rank, not a promotion out of it.',
       },
-      { title: 'Sergeant', order: 2, group: 'Officer bandings', supervisory: true },
-      { title: 'Inspector', order: 3, group: 'Officer bandings', supervisory: true },
-      { title: 'Chief Inspector', order: 4, group: 'Officer bandings', supervisory: true },
-      { title: 'Superintendent', order: 5, group: 'Officer bandings', supervisory: true },
-      { title: 'Chief Superintendent', order: 6, group: 'Officer bandings', supervisory: true },
-      {
-        title: 'Assistant Chief Constable',
-        order: 7,
-        group: 'Executive level',
-        supervisory: true,
-      },
-      {
-        title: 'Deputy Chief Constable',
-        order: 8,
-        group: 'Executive level',
-        supervisory: true,
-      },
-      { title: 'Chief Constable', order: 9, group: 'Executive level', supervisory: true },
+      { title: 'Sergeant', order: 2, group: 'Officer bandings' },
+      { title: 'Inspector', order: 3, group: 'Officer bandings' },
+      { title: 'Chief Inspector', order: 4, group: 'Officer bandings' },
+      { title: 'Superintendent', order: 5, group: 'Officer bandings' },
+      { title: 'Chief Superintendent', order: 6, group: 'Officer bandings' },
+      { title: 'Assistant Chief Constable', order: 7, group: 'Executive level' },
+      { title: 'Deputy Chief Constable', order: 8, group: 'Executive level' },
+      { title: 'Chief Constable', order: 9, group: 'Executive level' },
     ],
     uncertainty: [
       'Pay figures are published by the service and are deliberately not reproduced here: they change annually and this platform has no freshness architecture for them.',
-      'Whether each rank carries supervision is inferred from the banding order for the six banded ranks, and the source does not state it in terms; the entry made for Constable is what the source does state.',
+      'NO rank here is marked as carrying supervision or command. The pay and grading page does not state it, and an earlier draft of this page inferred it from the banding order — which is the inference this whole family exists to avoid.',
       'This establishes nothing about England and Wales or Northern Ireland. Those are separate services under separate arrangements, and neither was researched.',
     ],
     sources: ['uk-police-scotland-pay-grading', 'uk-police-scotland-about'],
@@ -288,6 +278,8 @@ export const RANK_SYSTEMS: readonly RankSystem[] = [
       'Not a ladder but four escalas, each with a function the statute assigns it — direction, command, supervision and material execution — and seven categorías distributed among them.',
     structureNote:
       'Ley Orgánica 9/2015 does not organise the Policía Nacional as a single ordered ladder. It establishes four escalas and puts the categorías inside them, and article 18.1 gives each escala a job: the Escala Superior has "la dirección de los servicios policiales", the Escala Ejecutiva "el mando de los servicios policiales", the Escala de Subinspección "la supervisión de los servicios policiales", and the Escala Básica "la ejecución material de las funciones encomendadas a la Policía Nacional". A reader who flattens this into a nine-step ladder loses the thing that makes it intelligible: the escala, not the categoría, is what determines the kind of authority a member holds.',
+    orderNote:
+      'Listed in the order Ley Orgánica 9/2015 sets out the escalas, and the categorías within each. The statute assigns functions to ESCALAS; it does not present these seven categorías as a single promotion ladder, and this list is not one.',
     ranks: [
       { title: 'Policía', order: 1, group: 'Escala Básica' },
       { title: 'Oficial de Policía', order: 2, group: 'Escala Básica' },

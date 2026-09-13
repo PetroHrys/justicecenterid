@@ -62,7 +62,10 @@ export function RankSystemPage({ system }: { system: RankSystem }) {
         <section aria-labelledby="ranks" className="mt-10">
           <SectionHeading
             id="ranks"
-            description="Listed from the most junior rank upward, in the order this system itself gives them."
+            description={
+              system.orderNote ??
+              'Listed from the most junior rank upward, in the order this system itself gives them.'
+            }
           >
             The ranks
           </SectionHeading>
