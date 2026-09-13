@@ -47,30 +47,40 @@ describe('Wave 40 — the new families are discoverable', () => {
     const families = entityFamiliesForSection('law-enforcement');
     expect(families.length).toBeGreaterThanOrEqual(4);
 
-    const byPath = new Map(families.map((f) => [f.path, f]));
-    expect(byPath.get('/police-organisations')?.count).toBe(ROUTED_POLICE_INSTITUTIONS.length);
-    expect(byPath.get('/police-ranks')?.count).toBe(ROUTED_RANK_SYSTEMS.length);
-    expect(byPath.get('/police-heritage')?.count).toBe(ROUTED_HERITAGE_INSTITUTIONS.length);
-
+    /*
+     * Validity before quantity. A first draft checked the counts first, so a mutation that
+     * pointed a family at a path with no route failed on "expected undefined to be 13" — a
+     * true failure for the wrong reason, which is not a proof.
+     */
     for (const family of families) {
-      expect(family.count, `${family.path} is offered with nothing in it`).toBeGreaterThan(0);
-      expect(family.question.trim().endsWith('?')).toBe(true);
       expect(
         PUBLIC_ROUTE_PATHS.includes(family.path),
         `${family.path} is offered but is not a route`,
       ).toBe(true);
+      expect(family.count, `${family.path} is offered with nothing in it`).toBeGreaterThan(0);
+      expect(family.question.trim().endsWith('?')).toBe(true);
     }
+
+    const byPath = new Map(families.map((f) => [f.path, f]));
+    expect(byPath.get('/police-organisations')?.count).toBe(ROUTED_POLICE_INSTITUTIONS.length);
+    expect(byPath.get('/police-ranks')?.count).toBe(ROUTED_RANK_SYSTEMS.length);
+    expect(byPath.get('/police-heritage')?.count).toBe(ROUTED_HERITAGE_INSTITUTIONS.length);
   });
 
-  it('a family with nothing in it is never offered', () => {
+  it('no other section is offered a family it does not own', () => {
     /*
-     * The counts are derived, so this cannot be asserted by inspection — it is asserted by
-     * construction, and checked here so the construction is not quietly replaced with markup.
+     * An earlier version of this test asserted only that every offered family has a non-zero
+     * count — which, with every family non-empty, proved nothing and survived a mutation that
+     * removed the filter entirely. The check that has content is that the families belong to
+     * the section that owns them, and that no other section acquires them.
      */
     for (const section of SECTION_IDS) {
-      for (const family of entityFamiliesForSection(section)) {
-        expect(family.count).toBeGreaterThan(0);
+      const families = entityFamiliesForSection(section);
+      if (section === 'law-enforcement') {
+        expect(families.length).toBeGreaterThanOrEqual(4);
+        continue;
       }
+      expect(families, `${section} is offered families it does not own`).toEqual([]);
     }
   });
 
