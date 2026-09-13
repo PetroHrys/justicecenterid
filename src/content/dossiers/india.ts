@@ -152,6 +152,11 @@ export const INDIA: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes which tier holds the police function and which agencies exist. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'No Indian police organisation has an entity page on this platform yet — police is an exclusive State subject, so the bodies that police India are the states’ own and none was researched. How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "The CBI and NIA statutory bases are described from reputable secondary sources; the bare Acts were not primary-fetched, and no individual State force's organisation was researched.",

@@ -236,6 +236,11 @@ export const BRAZIL: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes the constitutional structure of Brazilian policing and the division of functions between the forces. It does not describe deployment, tactics, surveillance capability, operational procedure, or anything that would help a person anticipate, frustrate or evade the police, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Polícia Federal](/police-organisations/policia-federal-brasil), [Polícia Rodoviária Federal](/police-organisations/policia-rodoviaria-federal). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The internal organisation, ranks and specialised units of the federal and state forces have not been researched and are not described.',

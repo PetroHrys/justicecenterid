@@ -2330,3 +2330,71 @@ Phase 45. Details in `docs/research/knowledge-expansion-wave-35-qa.md`,
   proofs valid**, four caught only after the fixes they forced. Adversarial QA: 0 P0, 0 P1, 0 P2.
 
 Delivered on `feat/police-training-institutions-wave-35`. Not merged, not deployed.
+
+## Phase 50 — Global police discovery, Waves 36–40 (delivered 2026-09-13)
+
+One night programme on `feat/global-police-discovery-expansion-waves-36-40`, run end to end
+without an intermediate push. Base: `bd75893` (merge of PR #49, Wave 35).
+
+**What it added.** Four route families and 82 routes, taking the site from 554 to 636 — 78 entity pages, three
+new hubs and one history entry.
+
+- **Wave 36 — named police organisations.** 56 institutions across 30 systems at
+  `/police-organisations`, the entity family Wave 35 specified and declined to build on two
+  verified records. `/institutions` stays a taxonomy of kinds of body; this is the directory of
+  named ones, and a guard fails if the taxonomy ever grows an `officialUrl`.
+- **Wave 37 — police ranks.** 8 systems at `/police-ranks`, **three of them with no rank ladder
+  at all**. The data model has no field that could express a cross-country equivalence, and four
+  mutation proofs add one to confirm it.
+- **Wave 38 — who polices what.** The platform's **first published comparison**, at
+  `/comparisons/who-polices-what`. 30 systems, 5 structural questions, 150 cells, **58 of them
+  left visibly not established**. `/comparisons` had said since it was written that none had been
+  published; it is now a hub with a child.
+- **Wave 39 — police heritage.** 13 verified museums, archives and collections at
+  `/police-heritage`, grouped by who keeps the material. **No image anywhere in the family.**
+- **Wave 40 — discovery and the firewall.** A crawl of the exported site found 21 of the 78 new
+  entity pages reachable only through their own hub. Three derived additions closed it.
+
+**Findings worth keeping.**
+
+- **A name never tells you what a body does.** Germany and Austria each have a Bundespolizei and
+  a Bundeskriminalamt, and in each pair the two are different kinds of body. Guards assert the
+  rows stay opposite and that both pages say so.
+- **Federations do not imply state police, and the clearest two cases are inverted.** Nigeria's
+  Constitution forbids any other force — thirty-six states, one police force. India's Seventh
+  Schedule makes police an exclusive State subject.
+- **Japan separates rank from post and says so**: nine ranks, and "on top of the nine ranks" a
+  position that is not one of them.
+- **A rank can be granted for service rather than promotion.** New Zealand's senior constable is
+  "in recognition of 14 years' good conduct", and 75 per cent of the service never leaves the
+  first rung.
+- **Who runs a police museum has four answers in thirteen institutions.** The RCMP Heritage
+  Centre is "not owned, operated, or funded by the RCMP"; Denmark's went the other way in 2013.
+- **A national archive is not a national collection.** The National Archives holds police records
+  for four forces and states that local forces' records "are not public records".
+
+**What was deleted rather than published.** A Czech rank list from 1992 was fully drafted and
+removed: its only source was an archive host, and Wave 25.5 banned those corpus-wide. Narrowing a
+working guard so new content can pass it is the wrong move. Wave 39 then established that the ban
+targets web-CACHING hosts and not archival institutions, so no guard was changed at all.
+
+**What was narrowed, and why it is different.** Two Wave 18 tests pinned the history corpus at
+exactly seven entries. That encoded a snapshot of a corpus that was always going to grow, not a
+rule about evidence. Narrowed, with the distinction recorded in both files.
+
+**Guards that failed their own mutation proofs.** Six, across the programme, and every one was
+fixed rather than excused: an operator-variety threshold a mutation walked past, a superlative
+check that read the whole record instead of the sentence, a score check that read a Spanish
+statute number as a fraction, a detective check that punished a page for saying it established
+nothing, a personal-name check that matched two adjacent rank titles, and a discovery check that
+failed for the wrong reason. A guard that survives the mutation written to catch it is not a
+guard.
+
+**Client JS +142 bytes. CSS +483 bytes. No new dependency. No image. No commercial element.**
+
+Validation: **10,564 tests / 98 files**; 2,558 e2e passed; **636 routes**, 638 pages, 636 sitemap
+URLs; 0 orphans, 0 weakly linked, 0 dead ends; **442 sources**, every new one content-confirmed.
+**100/100 mutation proofs valid** across five waves. Adversarial QA: 0 P0, 0 P1 surviving.
+
+Delivered on `feat/global-police-discovery-expansion-waves-36-40`. One push. Not merged, not
+deployed.

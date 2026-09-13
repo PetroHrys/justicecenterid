@@ -153,6 +153,11 @@ export const KENYA: CountryDossier = {
           title: 'What this page does not describe',
           text: "This page describes the service's national structure and command line. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.",
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [National Police Service](/police-organisations/national-police-service-kenya). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The internal structure of the National Police Service was not researched beyond the constitutional command line and the two services.',

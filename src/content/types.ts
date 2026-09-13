@@ -1378,3 +1378,407 @@ export interface ScheduledChange {
   reviewedAfterEffect?: string;
   notes?: string;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Named police institutions (Wave 36)                                        */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The status of a NAMED institution, as opposed to the `temporalScope` of a type.
+ *
+ * Specified in Wave 35 (`docs/research/training-institution-architecture.md`) before any
+ * entity existed, and adopted here unchanged. Two rules carry the weight:
+ *
+ *   1. A `historical` body must never render as current.
+ *   2. An old name and a new name must never become two entities. A directory that
+ *      double-counts is worse than one that is incomplete.
+ *
+ * `status-not-established` is deliberately NOT publishable. Knowing that a body existed is
+ * not knowing whether it still does, and a directory that cannot tell the difference is the
+ * stale directory the programme forbids.
+ */
+export const POLICE_INSTITUTION_STATUSES = [
+  'active',
+  'historical',
+  'renamed',
+  'merged',
+  'replaced',
+  'status-not-established',
+] as const;
+export type PoliceInstitutionStatus = (typeof POLICE_INSTITUTION_STATUSES)[number];
+
+/**
+ * The level of government an institution belongs to.
+ *
+ * NOT derived from the name. "Federal Police" in Germany, Belgium and Brazil denote
+ * structurally different things, and `national` and `federal` are not synonyms: a national
+ * force in a unitary state is the only police force there is, while a federal force in a
+ * federation coexists with forces it does not command.
+ */
+export const POLICING_LEVELS = [
+  'national',
+  'federal',
+  'state',
+  'provincial',
+  'regional',
+  'municipal',
+  'special-jurisdiction',
+] as const;
+export type PolicingLevel = (typeof POLICING_LEVELS)[number];
+
+/**
+ * What kind of policing body this is, by function rather than by title.
+ *
+ * `police-governance-body` exists because some of the most important institutions in a
+ * policing system do not police: Japan's National Public Safety Commission and Finland's
+ * National Police Board direct and supervise forces without being forces themselves, and
+ * flattening them into "national police" would misdescribe both systems.
+ */
+export const POLICE_INSTITUTION_FAMILIES = [
+  'national-police',
+  'federal-police',
+  'state-police',
+  'provincial-police',
+  'regional-police',
+  'municipal-police',
+  'gendarmerie',
+  'criminal-investigation-agency',
+  'transport-police',
+  'border-or-coast-enforcement',
+  'specialist-national-service',
+  'police-governance-body',
+] as const;
+export type PoliceInstitutionFamily = (typeof POLICE_INSTITUTION_FAMILIES)[number];
+
+/**
+ * A NAMED police organisation.
+ *
+ * Distinct from `InstitutionType`, which is a taxonomy of KINDS of body ("gendarmerie",
+ * "municipal police"). Wave 35 established why the two cannot share a model: a type has no
+ * website, no operator and no operating status, and a named organisation is meaningless
+ * without all three. Extending `InstitutionType` with those fields would have corrupted a
+ * clean taxonomy to store something it was not built for.
+ *
+ * EVERY FIELD THAT MAKES A CLAIM IS SOURCED. `oversightNote`, `jurisdictionNote` and
+ * `responsibilities` are the fields most likely to drift into invention, so the publication
+ * gate requires sources and the tests check that a claim's scope does not exceed its
+ * source's.
+ */
+export interface PoliceInstitution {
+  slug: string;
+  /**
+   * The name in the language in which it is official. Not an English gloss: An Garda
+   * Síochána is not "the Irish Police", and Sûreté du Québec has no official English name.
+   */
+  officialName: string;
+  /**
+   * A widely used English rendering, where one exists and is NOT the official name. Never
+   * invented, and never presented as the institution's own name.
+   */
+  englishName?: string;
+  acronym?: string;
+  /** ISO 3166-1 alpha-2, or a subdivision code such as 'GB-SCT' where the system is that. */
+  countryCode: string;
+  /** The name of the country or system, for readers and for the hub's grouping. */
+  countryName: string;
+  /**
+   * The dossier slug, where this platform publishes one. Absent for systems with no dossier
+   * — which is why it is optional rather than the primary key: the United Kingdom has no
+   * dossier, and Police Scotland exists regardless.
+   */
+  countrySlug?: string;
+  level: PolicingLevel;
+  family: PoliceInstitutionFamily;
+  status: PoliceInstitutionStatus;
+  /** One sentence. What this organisation is, in the reader's words. */
+  summary: string;
+  /** Longer. What the body is and what distinguishes it inside its own system. */
+  whatItIs: string;
+  /** The territory, estate or subject-matter it covers. Sourced. */
+  jurisdictionNote: string;
+  /** Broad responsibilities. Never tactics, never operational method. */
+  responsibilities: string[];
+  /** Which ministry, commission or authority it answers to. Only where sourced. */
+  oversightNote?: string;
+  /**
+   * Former official names. ONE entity, not two: a rename never creates a second record, and
+   * the test suite asserts that no alias is also a slug or an officialName elsewhere.
+   */
+  formerNames?: string[];
+  /** Where `status` is `renamed`, `merged` or `replaced`, the slug that now carries it. */
+  successorSlug?: string;
+  /** The institution's own official web presence. Never a guessed domain, never a social profile. */
+  officialUrl?: string;
+  /** The source record establishing `officialUrl`. Required whenever `officialUrl` is set. */
+  officialUrlSourceId?: string;
+  /** Institution-TYPE slugs this organisation is an instance of. */
+  relatedInstitutionTypes?: string[];
+  relatedProfessions?: string[];
+  /** Other named institutions in the same system, or its counterparts abroad. */
+  relatedInstitutions?: string[];
+  /** What could not be established. Rendered to the reader. */
+  uncertainty?: string[];
+  sources: string[];
+  contentStatus: ContentStatus;
+  review: ReviewStatus;
+  updatedOn: string;
+  /** ISO date the institutional facts were checked against sources. Required to publish. */
+  factsVerifiedOn: string;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Police rank systems (Wave 37)                                              */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * One rank inside ONE system.
+ *
+ * `order` is the position in THIS system's own ordering and means nothing outside it. There
+ * is deliberately no `equivalenceLevel`, no NATO-style code, and no field of any kind that
+ * maps a rank in one country onto a rank in another — because no such mapping is true.
+ * A Sergeant in Scotland, a Sergeant in New Zealand and a Sergeant in Japan occupy different
+ * positions in differently shaped structures, and a field that invited the comparison would
+ * be filled in eventually.
+ *
+ * `supervisory` is set only where the system itself states it. It is not inferred from where
+ * a rank sits in the list, because "the rank above the entry rank supervises" is true in some
+ * systems and false in others.
+ */
+export interface PoliceRank {
+  /** The title in the language in which it is official. */
+  title: string;
+  /** An English rendering the SYSTEM ITSELF publishes. Never a translation invented here. */
+  englishGloss?: string;
+  /** Position in this system's own ordering; 1 is the most junior. Meaningless across systems. */
+  order: number;
+  /** The grouping the system itself uses — an escala, a ruolo, a category. */
+  group?: string;
+  /** What the system says about this rank. Never inferred from the name or the position. */
+  note?: string;
+  /** Set ONLY where a source states the rank carries supervision or command. */
+  supervisory?: boolean;
+}
+
+/**
+ * How ranks work in ONE police system.
+ *
+ * The record exists because Wave 24 established the four-way rank/role/specialisation/
+ * assignment distinction and then deliberately stated no country's ladder — "rank structures
+ * differ substantially and a general one would be wrong everywhere". Wave 37 supplies the
+ * per-system detail that page refused to invent, and keeps the systems apart by construction.
+ *
+ * `ranks` MAY BE EMPTY. Some systems do not have a single ordered ladder: Norway's police
+ * salary structure uses position codes, Berlin enters officers into separate career tracks at
+ * different education levels, and Singapore runs schemes rather than one ladder. For those,
+ * `insteadOfALadder` carries what the system has instead, and an empty `ranks` array is the
+ * honest answer rather than a gap to be filled.
+ */
+export interface RankSystem {
+  slug: string;
+  /** The institution these ranks belong to, where this platform publishes it as an entity. */
+  institutionSlug?: string;
+  institutionName: string;
+  countryCode: string;
+  countryName: string;
+  countrySlug?: string;
+  title: string;
+  /** The reader's question, in the reader's words. */
+  question: string;
+  summary: string;
+  /** The shape of the structure: how many ranks, how they group, where authority changes. */
+  structureNote: string;
+  /** Ordered from most junior. Empty where the system has no single ladder. */
+  ranks: PoliceRank[];
+  /**
+   * What the ordering of `ranks` actually represents, where it is NOT a promotion ladder.
+   *
+   * Forced by Spain. Ley Orgánica 9/2015 sets out four escalas and the categorías inside
+   * them; it does not present the seven categorías as a single ladder. Rendering them under
+   * the default "from the most junior rank upward" would have asserted a structure the
+   * statute does not, while the page's own uncertainty note said the opposite — a
+   * contradiction between the rendering and the caveat, which is exactly the failure mode the
+   * programme's contradiction guards exist for.
+   */
+  orderNote?: string;
+  /** Required when `ranks` is empty: what the system has instead of an ordered ladder. */
+  insteadOfALadder?: string;
+  /** Titles that track rank without being ranks — detective designations, for instance. */
+  designationsNote?: string;
+  /** Posts and appointments that are NOT ranks, where the system distinguishes them. */
+  postsNote?: string;
+  /**
+   * Insignia, in words only.
+   *
+   * Never an image: a force's rank chart is normally a copyrighted work, and Wave 33 made the
+   * image policy enforceable precisely so that a later wave could not quietly publish one.
+   */
+  insigniaNote?: string;
+  /** What could not be established. Rendered to the reader. */
+  uncertainty: string[];
+  sources: string[];
+  contentStatus: ContentStatus;
+  review: ReviewStatus;
+  updatedOn: string;
+  factsVerifiedOn: string;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Policing structure, compared (Wave 38)                                     */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The five structural questions this platform asks of every policing system.
+ *
+ * They are QUESTIONS ABOUT FUNCTION, not about names — which is the first rule `/comparisons`
+ * sets for any comparison published here. "Is there a gendarmerie?" means "is there a force
+ * with military status doing police work", not "is there a body called a gendarmerie".
+ *
+ * The set is deliberately small and deliberately closed. A comparison that grows a new column
+ * whenever a country turns out to be interesting stops being a comparison and becomes a
+ * collection of footnotes.
+ */
+export const POLICING_STRUCTURE_QUESTIONS = [
+  'nationalForce',
+  'federalForce',
+  'subNationalForces',
+  'municipalForces',
+  'gendarmerie',
+] as const;
+export type PolicingStructureQuestion = (typeof POLICING_STRUCTURE_QUESTIONS)[number];
+
+/**
+ * One answer, for one country, to one structural question.
+ *
+ * `state` uses the existing `PresenceState` vocabulary rather than a new one. `unknown` is a
+ * first-class answer and by far the most important: a comparison whose every cell is filled is
+ * a comparison someone has guessed at. `different-function` carries the cases where the honest
+ * answer is neither yes nor no — Belgium's single integrated service with a federal and a local
+ * level is not "a national force" and is not "no national force".
+ */
+export interface PolicingStructureAnswer {
+  state: PresenceState;
+  /** What the source actually establishes. Required — a bare state is not an answer. */
+  note: string;
+  /** Source ids. Required for every state except `unknown`. */
+  sources: string[];
+}
+
+/**
+ * How one country's policing is structured, in a form that can be compared.
+ *
+ * There is NO score, NO rank and NO count of "how decentralised" a system is. The whole
+ * apparatus exists to let a reader see several systems side by side without a number implying
+ * that one of them is better organised than another.
+ */
+export interface PolicingStructure {
+  countrySlug?: string;
+  countryCode: string;
+  countryName: string;
+  /** One sentence a reader could take away on its own. */
+  summary: string;
+  answers: Record<PolicingStructureQuestion, PolicingStructureAnswer>;
+  /**
+   * Where the country departs from its own general pattern.
+   *
+   * Required to exist as a field because smoothing asymmetry away for a prettier table is the
+   * single most likely way this comparison goes wrong: some Länder differ, some autonomous
+   * communities differ, a territory may be policed under contract by a force belonging to
+   * someone else.
+   */
+  asymmetryNote?: string;
+  /** Named institutions in this system that this platform publishes. */
+  institutionSlugs?: string[];
+  factsVerifiedOn: string;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Police heritage: museums, archives and collections (Wave 39)               */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * What kind of heritage institution this is.
+ *
+ * `museum` and `archive` are deliberately separate, and the distinction is load-bearing rather
+ * than pedantic. A museum collects objects and interprets them for a public; an archive keeps
+ * records and makes them available for research. The National Archives holds police records for
+ * four forces and interprets nothing; the Victoria Police Museum interprets and holds no
+ * force's records. Conflating them would misdescribe both and would tell a researcher to go to
+ * the wrong building.
+ *
+ * `collection` covers the in-between case that turns out to be common: a body of material held
+ * by a police service itself, publicly accessible, that does not describe itself as either.
+ */
+export const HERITAGE_INSTITUTION_KINDS = [
+  'museum',
+  'archive',
+  'collection',
+  'photographic-archive',
+] as const;
+export type HeritageInstitutionKind = (typeof HERITAGE_INSTITUTION_KINDS)[number];
+
+/**
+ * WHO owns and runs a heritage institution — which turns out to be the most surprising field.
+ *
+ * Three answers appear in a corpus of thirteen. The RCMP Heritage Centre is, in the Government
+ * of Canada's own words, "a non-profit organization, not owned, operated, or funded by the
+ * RCMP". Denmark's Politimuseet was transferred to the national police in 2013 and is a state
+ * museum. Finland's Police Museum is part of the Police University College. A reader who
+ * assumes a police museum is run by the police will be wrong about a third of these.
+ */
+export const HERITAGE_OPERATOR_KINDS = [
+  'police-service',
+  'government-body',
+  'training-institution',
+  'independent-non-profit',
+  'status-not-established',
+] as const;
+export type HeritageOperatorKind = (typeof HERITAGE_OPERATOR_KINDS)[number];
+
+/**
+ * A real, verified heritage institution.
+ *
+ * NOTHING HERE IS INVENTED, AND THE FIELDS ARE CHOSEN SO THAT INVENTION WOULD BE VISIBLE.
+ * There is no rating, no "must-see", no visitor count presented as current, and no ticket link
+ * of any kind. Opening hours and admission prices are deliberately absent: they change without
+ * notice and this platform has no freshness architecture that could keep them true.
+ */
+export interface HeritageInstitution {
+  slug: string;
+  /** The name in the language in which it is official. */
+  officialName: string;
+  /** An English rendering where one exists and is not the official name. */
+  englishName?: string;
+  countryCode: string;
+  countryName: string;
+  countrySlug?: string;
+  kind: HeritageInstitutionKind;
+  operatorKind: HeritageOperatorKind;
+  /** Who operates it, named. Sourced. */
+  operator: string;
+  summary: string;
+  /** What it preserves, in its own terms where possible. */
+  whatItPreserves: string;
+  /** The span and subject of its police-history holdings, where established. */
+  scopeNote: string;
+  /** Town or city. Never a full street address — this is not a visitor directory. */
+  location?: string;
+  /**
+   * Public access AS OFFICIALLY STATED, with no hours and no prices.
+   *
+   * Carries a date because access changes: the Garda Museum closed to the public in June 2026
+   * for the duration of Ireland's EU Presidency. A page that said "open to the public" without
+   * a date would have been wrong within months of being written.
+   */
+  accessNote?: string;
+  /** Named police institutions whose history this body holds. */
+  relatedInstitutions?: string[];
+  officialUrl?: string;
+  officialUrlSourceId?: string;
+  /** What could not be established. Rendered to the reader. */
+  uncertainty: string[];
+  sources: string[];
+  contentStatus: ContentStatus;
+  review: ReviewStatus;
+  updatedOn: string;
+  factsVerifiedOn: string;
+}

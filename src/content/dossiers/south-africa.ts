@@ -147,6 +147,11 @@ export const SOUTH_AFRICA: CountryDossier = {
           title: 'What this page does not describe',
           text: "This page describes the force's national structure and command line. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.",
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [South African Police Service](/police-organisations/south-african-police-service). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The internal structure of SAPS was not researched beyond the constitutional command line.',

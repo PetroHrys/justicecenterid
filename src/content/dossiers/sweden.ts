@@ -162,6 +162,11 @@ export const SWEDEN: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes the structure of the police and its constitutional position. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Polismyndigheten](/police-organisations/polismyndigheten). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The 2015 merger date is well attested but rests on secondary sources; only the current single-authority structure is asserted as primary-verified.',

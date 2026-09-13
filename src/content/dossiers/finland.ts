@@ -168,6 +168,11 @@ export const FINLAND: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes the structure of the police and its ministry. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Poliisihallitus](/police-organisations/poliisihallitus), [Keskusrikospoliisi](/police-organisations/keskusrikospoliisi), [Suojelupoliisi](/police-organisations/suojelupoliisi). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The name and administration of a distinct Åland police organisation were not confirmed from a primary source; only the competence allocation (Autonomy Act Section 18(6)) is stated.',

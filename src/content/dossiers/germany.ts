@@ -297,6 +297,11 @@ export const GERMANY: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes constitutional allocation and institutional status. It does not describe deployment, patrol practice, surveillance capability, tactics, border procedure, facility arrangements or investigative countermeasures, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Bundespolizei](/police-organisations/bundespolizei-deutschland), [Bundeskriminalamt](/police-organisations/bundeskriminalamt), [Polizei Berlin](/police-organisations/polizei-berlin). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The statutory competences of the Bundeskriminalamt and the Bundespolizei have not been researched from the BKA-Gesetz or the Bundespolizeigesetz. Only their constitutional basis is stated.',

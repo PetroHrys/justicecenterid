@@ -271,7 +271,9 @@ describe('the three waves leave the corpus consistent', () => {
 
   it('is not vacuous — the corpus is large enough for these checks to mean something', () => {
     expect(ALL_GUIDES.filter((g) => g.status === 'published').length).toBeGreaterThan(100);
-    expect(HISTORY_ENTRIES.length).toBe(7);
+    /* A floor rather than an equality: the check is that the corpus is big enough for these
+     * assertions to mean something, and pinning the exact count froze the family instead. */
+    expect(HISTORY_ENTRIES.length).toBeGreaterThanOrEqual(7);
     expect(CORPUS.length).toBeGreaterThan(700_000);
   });
 });

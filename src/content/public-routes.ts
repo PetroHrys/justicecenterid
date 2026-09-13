@@ -24,6 +24,10 @@ import { PUBLISHED_HISTORY, historyPath } from './history';
 import { glossaryPath } from './glossary';
 import { ROUTED_GLOSSARY } from './glossary-routes';
 import { ROUTED_INSTITUTION_TYPES, institutionPath } from './institutions';
+import { ROUTED_POLICE_INSTITUTIONS, policeInstitutionPath } from './police-institutions';
+import { ROUTED_RANK_SYSTEMS, rankSystemPath } from './rank-systems';
+import { PUBLISHED_COMPARISONS, comparisonPath } from './comparisons';
+import { ROUTED_HERITAGE_INSTITUTIONS, heritageInstitutionPath } from './heritage-institutions';
 import { ROUTED_PROFESSIONS, professionPath } from './professions';
 import { SECTIONS } from './sections';
 
@@ -37,6 +41,10 @@ export type PublicRouteKind =
   | 'country'
   | 'country-module'
   | 'institution'
+  | 'police-institution'
+  | 'rank-system'
+  | 'comparison'
+  | 'heritage-institution'
   | 'profession'
   | 'glossary-term';
 
@@ -61,6 +69,26 @@ const HUB_SLUGS = [
   ['timeline', 'Timeline'],
   ['professions', 'Professions'],
   ['institutions', 'Institutions'],
+  /*
+   * Wave 36. A hub of NAMED police organisations, kept separate from /institutions, which is
+   * a taxonomy of kinds of body. The two answer different questions — "what is a gendarmerie"
+   * against "what is the Guarda Nacional Republicana" — and merging them would have made both
+   * worse. See src/content/police-institutions.ts for the reasoning.
+   */
+  ['police-organisations', 'Police Organisations'],
+  /*
+   * Wave 37. Rank systems get their own hub rather than sitting under /police-organisations,
+   * because three of them belong to no single organisation — Berlin's tracks and Norway's
+   * position codes are properties of a system, not of a force — and because the question a
+   * reader arrives with is "how do police ranks work here", not "tell me about this force".
+   */
+  ['police-ranks', 'Police Ranks'],
+  /*
+   * Wave 39. Museums, archives and collections that keep police history. Separate from
+   * /police-organisations because a museum is not a force — different operator, different
+   * relationship to the public, and a different failure mode if the page is wrong.
+   */
+  ['police-heritage', 'Police Heritage'],
   ['glossary', 'Glossary'],
   ['comparisons', 'Comparisons'],
   ['sources', 'Research and Sources'],
@@ -143,6 +171,65 @@ function buildRoutes(): PublicRoute[] {
    * rather than from a flag — see src/content/glossary-routes.ts — so a term appears here
    * only if it actually carries the substance a page needs.
    */
+  /*
+   * Named police organisations (Wave 36). Only `active` records are routed: a body whose
+   * current status is unresolved does not get a page, and a historical body must never be
+   * reachable at a URL that presents it as current.
+   */
+  for (const institution of ROUTED_POLICE_INSTITUTIONS) {
+    routes.push({
+      path: policeInstitutionPath(institution),
+      kind: 'police-institution',
+      title: institution.officialName,
+      lastModified: institution.updatedOn,
+      parent: '/police-organisations',
+    });
+  }
+
+  /*
+   * Rank systems (Wave 37). One page per SYSTEM, never one page per rank: a page for
+   * "Sergeant" would be a page about a word that means different things in every system that
+   * uses it, and would be the thin-page explosion the brief warns against.
+   */
+  for (const system of ROUTED_RANK_SYSTEMS) {
+    routes.push({
+      path: rankSystemPath(system),
+      kind: 'rank-system',
+      title: system.title,
+      lastModified: system.updatedOn,
+      parent: '/police-ranks',
+    });
+  }
+
+  /*
+   * Comparisons (Wave 38). /comparisons was a policy page saying no comparison had been
+   * published and setting the standard one would have to meet. It is now a hub with children,
+   * and the standard it set is what they are checked against.
+   */
+  for (const comparison of PUBLISHED_COMPARISONS) {
+    routes.push({
+      path: comparisonPath(comparison),
+      kind: 'comparison',
+      title: comparison.title,
+      lastModified: comparison.updatedOn,
+      parent: '/comparisons',
+    });
+  }
+
+  /*
+   * Heritage institutions (Wave 39). Each is a real, verified body; nothing here is routed on
+   * the strength of a search result.
+   */
+  for (const institution of ROUTED_HERITAGE_INSTITUTIONS) {
+    routes.push({
+      path: heritageInstitutionPath(institution),
+      kind: 'heritage-institution',
+      title: institution.officialName,
+      lastModified: institution.updatedOn,
+      parent: '/police-heritage',
+    });
+  }
+
   for (const term of ROUTED_GLOSSARY) {
     routes.push({
       path: glossaryPath(term),

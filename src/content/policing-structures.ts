@@ -1,0 +1,936 @@
+import type { PolicingStructure } from './types';
+
+/**
+ * Who polices what — the platform's first published comparison.
+ *
+ * ---------------------------------------------------------------------------
+ * WHY THIS IS A COMPARISON AND NOT THIRTY-TWO MORE PAGES
+ * ---------------------------------------------------------------------------
+ * Every published country dossier already carries a `law-enforcement` module answering "who
+ * polices this country". A second per-country page would duplicate it, and the Wave 38 brief
+ * forbids exactly that: where an existing module owns the intent, expand it rather than
+ * building a rival.
+ *
+ * What no country page can do is show one country against another. `/comparisons` has said
+ * since it was written that no comparison had been published and set out the standard one
+ * would have to meet. This is the first that meets it.
+ *
+ * ---------------------------------------------------------------------------
+ * THE RULES THAT MAKE IT DEFENSIBLE
+ * ---------------------------------------------------------------------------
+ * 1. **`unknown` is an answer, and there are many of them.** A full table is a guessed table.
+ *    Every non-`unknown` cell carries at least one source, enforced by test.
+ *
+ * 2. **Function, not name.** "Is there a gendarmerie?" asks whether a force with military
+ *    status does police work. The Dutch Koninklijke Marechaussee answers yes and is not called
+ *    a gendarmerie; a body called a gendarmerie in some other country might answer no.
+ *
+ * 3. **No score, no rank, no count.** There is no "decentralisation index" here and no field
+ *    that could hold one. Comparing structures is useful; scoring them is a different product,
+ *    and one this platform has no methodology for.
+ *
+ * 4. **Asymmetry survives.** `asymmetryNote` exists because the failure mode of any table is
+ *    that the interesting exception gets rounded away to make the column tidy.
+ */
+export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
+  {
+    countrySlug: 'czechia',
+    countryCode: 'CZ',
+    countryName: 'Czechia',
+    summary:
+      'One national police force. The fourteen regional directorates share boundaries with the self-governing regions and are internal units of the national force, not police run by the regions.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Police of the Czech Republic is a single national force under the Ministry of the Interior.',
+        sources: ['cz-police'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'Czechia is a unitary state and the national force is the only police corps of general jurisdiction.',
+        sources: ['cz-police'],
+      },
+      subNationalForces: {
+        state: 'absent',
+        note: 'The fourteen Krajská ředitelství policie are internal territorial units of the national force, not regionally governed police.',
+        sources: ['cz-police'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    institutionSlugs: ['policie-ceske-republiky'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'germany',
+    countryCode: 'DE',
+    countryName: 'Germany',
+    summary:
+      'No single national police force. Sixteen Land forces do the general policing, and the federal Bundespolizei has a defined remit it cannot extend over them.',
+    answers: {
+      nationalForce: {
+        state: 'absent',
+        note: 'Everyday policing is carried out by sixteen Land forces which the federal police neither commands nor directs.',
+        sources: ['de-bundespolizei-home'],
+      },
+      federalForce: {
+        state: 'present',
+        note: 'The Bundespolizei has a defined federal remit — borders, railways, aviation security — and the Basic Law provides for federal border-police authorities and central police offices, including a Federal Criminal Police Office.',
+        sources: ['de-bundespolizei-home', 'de-grundgesetz', 'de-bka-home'],
+      },
+      subNationalForces: {
+        state: 'present',
+        note: 'Sixteen Länder each run their own force under their own police law, recruiting separately.',
+        sources: ['de-bundespolizei-home', 'de-polizei-berlin-dienststellen'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'Berlin is a city-state, so its Land force is also the police of a single city. That is not the arrangement in the territorial Länder, and nothing established for Berlin carries to any of the other fifteen.',
+    institutionSlugs: ['bundespolizei-deutschland', 'bundeskriminalamt', 'polizei-berlin'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'austria',
+    countryCode: 'AT',
+    countryName: 'Austria',
+    summary:
+      'A federal republic with a single national police force. The nine Landespolizeidirektionen are federal authorities, so Austria has no Land police in the German sense.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Bundespolizei is the general police force for the whole country, within the federal Ministry of the Interior.',
+        sources: ['at-bmi'],
+      },
+      federalForce: {
+        state: 'different-function',
+        note: 'The force is named Bundespolizei, but it is the national police rather than a federal force operating alongside separately governed sub-national ones. The shared word with Germany is misleading.',
+        sources: ['at-bmi'],
+      },
+      subNationalForces: {
+        state: 'absent',
+        note: 'The nine Landespolizeidirektionen are federal authorities under the interior ministry, not forces belonging to the Länder.',
+        sources: ['at-bmi'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    institutionSlugs: ['bundespolizei-osterreich', 'bundeskriminalamt-osterreich'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'switzerland',
+    countryCode: 'CH',
+    countryName: 'Switzerland',
+    summary:
+      'The clearest case of the negative. fedpol states outright that Switzerland has no national police force and that it is not a superordinate authority over the cantonal forces.',
+    answers: {
+      nationalForce: {
+        state: 'absent',
+        note: 'In fedpol’s own words, "Switzerland does not have a national police force".',
+        sources: ['ch-fedpol'],
+      },
+      federalForce: {
+        state: 'present',
+        note: 'fedpol exists at federal level with limited functions — federal-jurisdiction investigations, security duties, national coordination — and "is not a superordinate authority, but works alongside these police forces".',
+        sources: ['ch-fedpol'],
+      },
+      subNationalForces: {
+        state: 'present',
+        note: 'Each canton is responsible for policing its own territory and has its own police law.',
+        sources: ['ch-fedpol'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'Twenty-six cantons means twenty-six police laws. Nothing established about one canton carries to another, and no cantonal force was researched.',
+    institutionSlugs: ['fedpol'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'spain',
+    countryCode: 'ES',
+    countryName: 'Spain',
+    summary:
+      'Three tiers by statute: the state security forces, the police of the autonomous communities, and the local police. A claim true of one tier is not true of the others.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'Two state security forces — the civil Policía Nacional and the military-status Guardia Civil — under Ley Orgánica 2/1986.',
+        sources: ['es-lofcs', 'es-policia-nacional-home'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'Spain is not a federation; the three tiers are established by organic law rather than by a federal division of powers.',
+        sources: ['es-lofcs'],
+      },
+      subNationalForces: {
+        state: 'present',
+        note: 'Autonomous communities whose statutes so provide create their own forces. The Ertzaintza belongs to the Basque Government, not to the Spanish state administration.',
+        sources: ['es-lofcs', 'es-ertzaintza-home'],
+      },
+      municipalForces: {
+        state: 'present',
+        note: 'Local police form the third tier under the same organic law.',
+        sources: ['es-lofcs'],
+      },
+      gendarmerie: {
+        state: 'present',
+        note: 'The Guardia Civil is an armed institute of military nature with a dual dependence on the Interior and Defence ministries.',
+        sources: ['es-guardia-civil-naturaleza-militar', 'es-lofcs'],
+      },
+    },
+    asymmetryNote:
+      'Not every autonomous community has its own force. The tier exists where a community’s statute provides for it, which is why "Spain has regional police" is true of the country and false of most of its territory.',
+    institutionSlugs: ['policia-nacional-espana', 'guardia-civil', 'ertzaintza'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'france',
+    countryCode: 'FR',
+    countryName: 'France',
+    summary:
+      'Two national forces — one civil, one an armed force — bound by a single regulatory code of ethics, with a municipal tier added by law rather than substituting for them.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Police nationale and the Gendarmerie nationale are both national forces, subject to common ethical rules and to rules particular to each.',
+        sources: ['fr-csi-r434-1'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'France is a unitary state; neither national force is federal.',
+        sources: ['fr-csi-r434-1'],
+      },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: {
+        state: 'present',
+        note: 'Municipal police agents act under the mayor’s authority for prevention and surveillance of public order — expressly without prejudice to the general competence of the national police, so the tier is an addition rather than a local substitute.',
+        sources: ['fr-csi-l511-1'],
+      },
+      gendarmerie: {
+        state: 'present',
+        note: 'Article L3211-3 of the Code de la défense: "la gendarmerie nationale est une force armée instituée pour veiller à l’exécution des lois".',
+        sources: ['fr-code-defense-l3211-3'],
+      },
+    },
+    asymmetryNote:
+      'How territory is divided between the Police nationale and the Gendarmerie nationale was NOT established. Nothing here says which force polices which part of France.',
+    institutionSlugs: ['police-nationale-france', 'gendarmerie-nationale-france'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'italy',
+    countryCode: 'IT',
+    countryName: 'Italy',
+    summary:
+      'Several national police forces, coordinated from the interior ministry rather than merged into one: the Polizia di Stato, the Arma dei Carabinieri and the Guardia di Finanza.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'Law 121/1981 art. 16 lists the forces of public security: the Polizia di Stato, the Arma dei Carabinieri "quale forza armata in servizio permanente di pubblica sicurezza", and the Corpo della guardia di finanza.',
+        sources: ['it-legge-121-1981', 'it-interno-pubblica-sicurezza'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'Italy is a unitary state; the several national forces are coordinated centrally by the Department of Public Security.',
+        sources: ['it-interno-pubblica-sicurezza'],
+      },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: {
+        state: 'present',
+        note: 'The Arma dei Carabinieri is an armed force in permanent public-security service, depending on the Defence Minister as a military service and on the Interior Minister as a police force.',
+        sources: ['it-carabinieri-compiti-funzioni-dipendenze', 'it-legge-121-1981'],
+      },
+    },
+    institutionSlugs: ['polizia-di-stato', 'arma-dei-carabinieri', 'guardia-di-finanza'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'portugal',
+    countryCode: 'PT',
+    countryName: 'Portugal',
+    summary:
+      'Three general-competence criminal-police bodies named by statute, one of them a military-status force, with the gravest offences reserved to the Polícia Judiciária.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'Law 49/2008 art. 3(1) names the Polícia Judiciária, the Guarda Nacional Republicana and the Polícia de Segurança Pública as the bodies of general competence in criminal investigation.',
+        sources: ['pt-loic'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'Portugal is a unitary state.',
+        sources: ['pt-loic'],
+      },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: {
+        state: 'present',
+        note: 'The GNR is "uma força de segurança de natureza militar, constituída por militares organizados num corpo especial de tropas".',
+        sources: ['pt-gnr-missao'],
+      },
+    },
+    institutionSlugs: [
+      'guarda-nacional-republicana',
+      'policia-de-seguranca-publica',
+      'policia-judiciaria',
+    ],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'netherlands',
+    countryCode: 'NL',
+    countryName: 'Netherlands',
+    summary:
+      'One national force of ten regional units, plus a component of the armed forces that also carries police tasks.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'One national police force headed by one Commissioner, comprising ten Regional Units, the Central Unit and the Police Services Centre.',
+        sources: ['nl-gov-police'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'The Netherlands is a unitary state.',
+        sources: ['nl-gov-police'],
+      },
+      subNationalForces: {
+        state: 'absent',
+        note: 'The ten Regional Units are parts of the one national force, not police services belonging to regions.',
+        sources: ['nl-gov-police'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: {
+        state: 'present',
+        note: 'The Koninklijke Marechaussee is a component of the armed forces under the Ministry of Defence and separately carries police tasks — the gendarmerie pattern under a different name.',
+        sources: ['nl-marechaussee-defensie'],
+      },
+    },
+    institutionSlugs: ['politie-nederland', 'koninklijke-marechaussee'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'belgium',
+    countryCode: 'BE',
+    countryName: 'Belgium',
+    summary:
+      'One integrated police service structured on two levels — federal and local — which together provide the police function. Neither "national force" nor "local forces" describes it.',
+    answers: {
+      nationalForce: {
+        state: 'different-function',
+        note: 'The Law of 7 December 1998 created a single INTEGRATED service "structurés à deux niveaux : le niveau fédéral et le niveau local, lesquels assurent ensemble la fonction de police intégrée". That is neither one national force nor a set of independent local ones.',
+        sources: ['be-police-law-1998'],
+      },
+      federalForce: {
+        state: 'present',
+        note: 'The federal level is one of the two levels of the integrated service. The same law merged the former gendarmerie into it.',
+        sources: ['be-police-law-1998'],
+      },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: {
+        state: 'present',
+        note: 'The local level consists of separately constituted police zones, and is a level of the integrated service rather than a separate tier of government policing.',
+        sources: ['be-police-law-1998'],
+      },
+      gendarmerie: {
+        state: 'historical',
+        note: 'The 1998 law modified the earlier law on the gendarmerie, merging the former force into the integrated service. Belgium no longer has a separate gendarmerie.',
+        sources: ['be-police-law-1998'],
+      },
+    },
+    institutionSlugs: ['police-federale-belgique'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'poland',
+    countryCode: 'PL',
+    countryName: 'Poland',
+    summary:
+      'A single uniformed, armed national formation under the Minister of Internal Affairs, with voivodeship and county commands that are its own territorial units.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Law of 6 April 1990 establishes the Police as a single uniformed and armed formation, with the Chief Commissioner subordinate to the Minister of Internal Affairs.',
+        sources: ['pl-police'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'Poland is a unitary state.',
+        sources: ['pl-police'],
+      },
+      subNationalForces: {
+        state: 'absent',
+        note: 'The voivodeship and county commands are internal territorial units of the one national Police.',
+        sources: ['pl-police'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    institutionSlugs: ['policja'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'ireland',
+    countryCode: 'IE',
+    countryName: 'Ireland',
+    summary:
+      'A single unitary national force that is also the state security service, with no regional or municipal tier alongside it.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'An Garda Síochána is the national police and security service, governed by the Garda Síochána Act 2005 with the statutory function of providing policing and security services to the State.',
+        sources: ['ie-garda-act-2005', 'ie-garda-about-us'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'Ireland is a unitary state.',
+        sources: ['ie-garda-act-2005'],
+      },
+      subNationalForces: {
+        state: 'absent',
+        note: 'The regions, divisions and districts are the internal command structure of the one force.',
+        sources: ['ie-garda-organisational-structure'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    institutionSlugs: ['an-garda-siochana'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countryCode: 'GB-SCT',
+    countryName: 'Scotland',
+    summary:
+      'One service for the whole of Scotland since 2013, in a United Kingdom where England and Wales are policed by dozens of separate territorial forces.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'Police Scotland was established on 1 April 2013 and polices the whole of Scotland.',
+        sources: ['uk-police-scotland-about'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'British Transport Police operates across England, Wales and Scotland under the Department for Transport, so a force defined by an estate crosses the boundary this row is drawn around.',
+    institutionSlugs: ['police-scotland', 'british-transport-police'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'norway',
+    countryCode: 'NO',
+    countryName: 'Norway',
+    summary:
+      'One national service of twelve police districts, with national functions carried out by special agencies rather than by separate forces.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The service comprises the Police Directorate, twelve police districts and a set of national special agencies.',
+        sources: ['no-politiet-organisasjonen'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'Norway is a unitary state.',
+        sources: ['no-politiet-organisasjonen'],
+      },
+      subNationalForces: {
+        state: 'absent',
+        note: 'The twelve districts are units of the national service.',
+        sources: ['no-politiet-organisasjonen'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    institutionSlugs: ['politiet-norge'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'sweden',
+    countryCode: 'SE',
+    countryName: 'Sweden',
+    summary:
+      'A single national police authority organised into seven regions, twenty-five police districts and ninety-five local police districts — all of them internal.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Swedish Police Authority is one authority comprising seven police regions, twenty-five police districts and ninety-five local police districts.',
+        sources: ['se-polisen'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'Sweden is a unitary state.',
+        sources: ['se-polisen'],
+      },
+      subNationalForces: {
+        state: 'absent',
+        note: 'The regions and districts are subdivisions of the one authority.',
+        sources: ['se-polisen'],
+      },
+      municipalForces: {
+        state: 'absent',
+        note: 'The ninety-five "local police districts" are the authority’s own lowest tier, not police belonging to municipalities.',
+        sources: ['se-polisen'],
+      },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    institutionSlugs: ['polismyndigheten'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'denmark',
+    countryCode: 'DK',
+    countryName: 'Denmark',
+    summary:
+      'Twelve geographical police districts, plus the Faroe Islands and Greenland as districts of their own, plus a nationwide investigative unit that counts as the fifteenth.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Danish police are organised as a single service of fifteen police districts.',
+        sources: ['dk-politi'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'Denmark is a unitary state.',
+        sources: ['dk-politi'],
+      },
+      subNationalForces: {
+        state: 'absent',
+        note: 'The districts are geographical units of the one service.',
+        sources: ['dk-politi'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'The Faroe Islands and Greenland are self-governing and are each policed as a Danish police district rather than by forces of their own — the kind of arrangement a tidy table would lose.',
+    institutionSlugs: ['dansk-politi', 'national-enhed-for-saerlig-kriminalitet'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'finland',
+    countryCode: 'FI',
+    countryName: 'Finland',
+    summary:
+      'One police service directed on two levels — a ministry that guides and legislates, and a National Police Board that directs operations — with the security intelligence service inside the police structure.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Ministry of the Interior guides and directs the police service; the National Police Board directs operational activity, with eleven local police departments on the mainland beneath it.',
+        sources: ['fi-intermin-police'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'Finland is a unitary state.',
+        sources: ['fi-intermin-police'],
+      },
+      subNationalForces: {
+        state: 'absent',
+        note: 'The local police departments are agencies of the national service.',
+        sources: ['fi-intermin-police'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    institutionSlugs: ['poliisihallitus', 'keskusrikospoliisi', 'suojelupoliisi'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'united-states',
+    countryCode: 'US',
+    countryName: 'United States',
+    summary:
+      'No national police force and roughly 17,500 separately governed state and local agencies, about two thirds of them municipal police departments.',
+    answers: {
+      nationalForce: {
+        state: 'absent',
+        note: 'Federal investigative authority is tied to offences against the United States. No federal agency polices the country generally, and the Marshals Service assists state and local agencies rather than commanding them.',
+        sources: ['us-fbi-28usc533', 'us-usmarshals-duties'],
+      },
+      federalForce: {
+        state: 'present',
+        note: 'Federal law-enforcement agencies exist with remits defined by federal offences and by the federal courts.',
+        sources: ['us-usmarshals-duties', 'us-fbi-28usc533'],
+      },
+      subNationalForces: {
+        state: 'present',
+        note: 'Primary state agencies, sheriffs’ offices, tribal and special-jurisdiction agencies make up about a third of the 17,541 general-purpose agencies counted in 2018.',
+        sources: ['us-bjs-csllea-2018'],
+      },
+      municipalForces: {
+        state: 'present',
+        note: 'About 67 per cent of the 17,541 general-purpose agencies were local (municipal) police departments.',
+        sources: ['us-bjs-csllea-2018', 'us-nypd-about'],
+      },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'Thousands of separately governed agencies means nothing established about one carries to another. The New York City Police Department is the largest municipal department in the country and is therefore the least representative of them.',
+    institutionSlugs: [
+      'united-states-marshals-service',
+      'new-york-city-police-department',
+      'california-highway-patrol',
+    ],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'canada',
+    countryCode: 'CA',
+    countryName: 'Canada',
+    summary:
+      'A federal force that also delivers provincial and municipal policing under contract — to eight provinces, not ten, because Ontario and Quebec run their own.',
+    answers: {
+      nationalForce: {
+        state: 'different-function',
+        note: 'The RCMP Act constitutes "a police force for Canada", but it is federal and delivers provincial and municipal policing under contract rather than by right.',
+        sources: ['ca-rcmp-act', 'ca-rcmp-contract'],
+      },
+      federalForce: {
+        state: 'present',
+        note: 'The RCMP is the federal force; the Commissioner has control and management of it under the direction of the Minister.',
+        sources: ['ca-rcmp-act'],
+      },
+      subNationalForces: {
+        state: 'present',
+        note: 'Ontario and Quebec run their own provincial police services; the RCMP contracts to the other eight provinces and three territories.',
+        sources: ['ca-rcmp-contract', 'ca-sq'],
+      },
+      municipalForces: {
+        state: 'unknown',
+        note: 'The RCMP contracts directly to some 150 municipalities. Whether and where municipalities also run forces of their own was NOT RESEARCHED.',
+        sources: ['ca-rcmp-contract'],
+      },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'Contract policing is a SERVICE arrangement, not a transfer of ownership: the Force stays federal and maintains national standards while delivering provincial and municipal policing. A table cell saying "provincial police: yes" would hide that.',
+    institutionSlugs: ['royal-canadian-mounted-police', 'surete-du-quebec'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'australia',
+    countryCode: 'AU',
+    countryName: 'Australia',
+    summary:
+      'State and territory forces do the general policing, with a Commonwealth force that also delivers community policing to one territory under an arrangement.',
+    answers: {
+      nationalForce: {
+        state: 'absent',
+        note: 'The Australian Federal Police is the Commonwealth force; general policing belongs to the states and territories.',
+        sources: ['au-afp-act', 'au-victoria-police-about'],
+      },
+      federalForce: {
+        state: 'present',
+        note: 'The Australian Federal Police Act 1979 constitutes the AFP as the Commonwealth police.',
+        sources: ['au-afp-act'],
+      },
+      subNationalForces: {
+        state: 'present',
+        note: 'Victoria and the Northern Territory each run their own force.',
+        sources: ['au-victoria-police-about', 'au-nt-police'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'Two territories, two different answers. The Northern Territory runs its own force; the Australian Capital Territory does not, and its community policing is delivered by the AFP on the ACT Government’s behalf. Being a territory does not decide it.',
+    institutionSlugs: [
+      'australian-federal-police',
+      'victoria-police',
+      'northern-territory-police-force',
+    ],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'new-zealand',
+    countryCode: 'NZ',
+    countryName: 'New Zealand',
+    summary:
+      'A single national force of twelve districts whose Commissioner must act independently of ministers on investigations and prosecutions.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'New Zealand Police is one national force; s 16 of the Policing Act 2008 makes the Commissioner responsible to the Minister for management while requiring independence on investigation and prosecution.',
+        sources: ['nz-policing-act', 'nz-police-structure'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'New Zealand is a unitary state.',
+        sources: ['nz-policing-act'],
+      },
+      subNationalForces: {
+        state: 'absent',
+        note: 'The twelve districts are units of the national force.',
+        sources: ['nz-police-structure'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    institutionSlugs: ['new-zealand-police'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'japan',
+    countryCode: 'JP',
+    countryName: 'Japan',
+    summary:
+      'National coordination, standards and supervision — carried out by the prefectures. The central organisation controls and supervises on matters of national concern; it does not police.',
+    answers: {
+      nationalForce: {
+        state: 'different-function',
+        note: 'The National Public Safety Commission and the National Police Agency constitute the national police organisation, empowered "to control and supervise prefectural police forces on matters of national concern". Operational policing is carried out by the prefectures.',
+        sources: ['jp-npa-police-of-japan-2020'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: {
+        state: 'present',
+        note: 'Each prefecture has the authority to carry out police duties; the Tokyo Metropolitan Police Department is the prefectural police of Tokyo.',
+        sources: ['jp-npa-police-of-japan-2020'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    institutionSlugs: [
+      'national-police-agency-japan',
+      'national-public-safety-commission-japan',
+      'tokyo-metropolitan-police-department',
+    ],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'singapore',
+    countryCode: 'SG',
+    countryName: 'Singapore',
+    summary: 'One national force under the Ministry of Home Affairs, with no tier beneath it.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Singapore Police Force is "a uniformed organisation under the purview of the Ministry of Home Affairs".',
+        sources: ['sg-spf'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'Singapore is a unitary city-state.',
+        sources: ['sg-spf'],
+      },
+      subNationalForces: {
+        state: 'absent',
+        note: 'There is no state police.',
+        sources: ['sg-spf'],
+      },
+      municipalForces: {
+        state: 'absent',
+        note: 'There is no municipal police.',
+        sources: ['sg-spf'],
+      },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    institutionSlugs: ['singapore-police-force'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'indonesia',
+    countryCode: 'ID',
+    countryName: 'Indonesia',
+    summary:
+      'A single national force that reports directly to the President rather than to a ministry.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'Law No. 2 of 2002 art. 8(1): the Indonesian National Police is under the President, and the Kapolri is responsible to the President.',
+        sources: ['id-polri-law'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    institutionSlugs: ['polri'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'india',
+    countryCode: 'IN',
+    countryName: 'India',
+    summary:
+      'Police is an exclusive State subject under the Constitution’s Seventh Schedule. The states police India, not the Union.',
+    answers: {
+      nationalForce: {
+        state: 'absent',
+        note: 'List II (State List) Entry 2 is "Police (including railway and village police)" — an exclusive state subject under Article 246.',
+        sources: ['in-constitution'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: {
+        state: 'present',
+        note: 'Police and public order are exclusive State subjects, so each state legislates for and runs its own police.',
+        sources: ['in-constitution'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'brazil',
+    countryCode: 'BR',
+    countryName: 'Brazil',
+    summary:
+      'A federal tier with the Union’s judicial-police function held exclusively, and a highway force dedicated to the federal roads.',
+    answers: {
+      nationalForce: {
+        state: 'absent',
+        note: 'The Polícia Federal holds the Union’s judicial-police function exclusively; it is not a general national police.',
+        sources: ['br-pf-competencias'],
+      },
+      federalForce: {
+        state: 'present',
+        note: 'The Polícia Federal and the Polícia Rodoviária Federal are Union bodies under Article 144 of the Constitution.',
+        sources: ['br-pf-competencias', 'br-prf-competencias'],
+      },
+      subNationalForces: {
+        state: 'unknown',
+        note: 'The federal sources are explicit that they do not cover the state forces, and no state-force source was verified. NOT ESTABLISHED here.',
+        sources: [],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    institutionSlugs: ['policia-federal-brasil', 'policia-rodoviaria-federal'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'argentina',
+    countryCode: 'AR',
+    countryName: 'Argentina',
+    summary:
+      'Four federal security forces under one national ministry, with each province additionally running its own police under the reserved-powers rule.',
+    answers: {
+      nationalForce: {
+        state: 'absent',
+        note: 'The federal tier is four forces rather than one, and the provinces police their own territory.',
+        sources: ['ar-forces'],
+      },
+      federalForce: {
+        state: 'present',
+        note: 'The Policía Federal Argentina, the Gendarmería Nacional, the Prefectura Naval and the Policía de Seguridad Aeroportuaria all sit under the national Ministry of Security.',
+        sources: ['ar-forces'],
+      },
+      subNationalForces: {
+        state: 'present',
+        note: 'Each province has its own police force under the reserved-powers rule.',
+        sources: ['ar-forces'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: {
+        state: 'present',
+        note: 'The Gendarmería Nacional is one of the four federal security forces. Its specific competences and its military or civil status were NOT established.',
+        sources: ['ar-forces'],
+      },
+    },
+    institutionSlugs: [
+      'policia-federal-argentina',
+      'gendarmeria-nacional-argentina',
+      'prefectura-naval-argentina',
+      'policia-de-seguridad-aeroportuaria',
+    ],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'south-africa',
+    countryCode: 'ZA',
+    countryName: 'South Africa',
+    summary:
+      'A national police service whose Commissioner answers directly to the Minister of Police, with national policing policy set under section 206 of the Constitution.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The National Police Commissioner answers directly to the Minister of Police, who determines national policing policy under section 206.',
+        sources: ['za-gov-police-portfolio'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: {
+        state: 'unknown',
+        note: 'The provincial commissioner structure is NOT established by the source read.',
+        sources: [],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    institutionSlugs: ['south-african-police-service'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'kenya',
+    countryCode: 'KE',
+    countryName: 'Kenya',
+    summary:
+      'One National Police Service containing three bodies — the Kenya Police Service, the Administration Police Service and the Directorate of Criminal Investigations.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The National Police Service Act constitutes a single service containing the three named bodies, with an Internal Affairs Unit insulated by statute from their command.',
+        sources: ['ke-nps-act-cap84-iau'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: {
+        state: 'unknown',
+        note: 'Whether Kenyan counties may run police forces of their own is NOT ESTABLISHED. The constitutional source in the registry does not cover the allocation of policing.',
+        sources: [],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    institutionSlugs: ['national-police-service-kenya'],
+    factsVerifiedOn: '2026-09-13',
+  },
+  {
+    countrySlug: 'nigeria',
+    countryCode: 'NG',
+    countryName: 'Nigeria',
+    summary:
+      'A federation of thirty-six states with one police force, because the Constitution forbids any other: "no other police force shall be established for the Federation or any part thereof".',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'Section 214(1) of the Constitution: "there shall be a police force for Nigeria".',
+        sources: ['ng-constitution'],
+      },
+      federalForce: {
+        state: 'different-function',
+        note: 'Nigeria is a federation, but policing is on the Exclusive Legislative List and the single force is the Federation’s — there is no federal force operating alongside state ones.',
+        sources: ['ng-constitution'],
+      },
+      subNationalForces: {
+        state: 'absent',
+        note: 'The Constitution states it in terms: "no other police force shall be established for the Federation or any part thereof".',
+        sources: ['ng-constitution'],
+      },
+      municipalForces: {
+        state: 'absent',
+        note: 'The same constitutional provision forecloses any other force for any part of the Federation.',
+        sources: ['ng-constitution'],
+      },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'The constitutional text verified carries amendments through 2011. Later statutory change to the force’s governing Act is not established here.',
+    institutionSlugs: ['nigeria-police-force'],
+    factsVerifiedOn: '2026-09-13',
+  },
+];
+
+export function getPolicingStructure(countryCode: string): PolicingStructure | undefined {
+  return POLICING_STRUCTURES.find((s) => s.countryCode === countryCode);
+}
+
+export function policingStructuresByCountry(): PolicingStructure[] {
+  return [...POLICING_STRUCTURES].sort((a, b) =>
+    a.countryName.localeCompare(b.countryName, 'en'),
+  );
+}

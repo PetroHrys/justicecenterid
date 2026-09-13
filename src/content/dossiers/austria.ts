@@ -148,6 +148,11 @@ export const AUSTRIA: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes which national bodies exist and their constitutional basis. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Bundespolizei](/police-organisations/bundespolizei-osterreich), [Bundeskriminalamt](/police-organisations/bundeskriminalamt-osterreich). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "The internal organisation of the federal police bodies was not researched beyond the Ministry's own listing.",

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CoverageNotice } from '@/components/content/CoverageNotice';
 import { ContentPage } from '@/components/pages/ContentPage';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { PUBLISHED_COMPARISONS, comparisonPath } from '@/content/comparisons';
 import { buildMetadata } from '@/lib/metadata';
 
 const PATH = '/comparisons';
@@ -24,21 +24,31 @@ export default function ComparisonsPage() {
       lead={DESCRIPTION}
       description={DESCRIPTION}
     >
-      <CoverageNotice title="No comparisons have been published">
-        <p>
-          A comparison requires researched, sourced material on both sides and must meet the
-          standard set out below. Individual country dossiers now exist, but no side-by-side
-          comparison has yet been published — this page states the standard one will have to
-          meet, and points to the researched country pages any comparison would draw on.
+      <section aria-labelledby="published" className="mt-2">
+        <SectionHeading
+          id="published"
+          description="Each one is checked against the rules below before it is published, and each says on its face what it does not establish."
+        >
+          Published comparisons
+        </SectionHeading>
+        <dl className="max-w-measure space-y-5">
+          {PUBLISHED_COMPARISONS.map((comparison) => (
+            <div key={comparison.slug}>
+              <dt className="text-lg font-semibold">
+                <Link href={comparisonPath(comparison)} className="link-inline">
+                  {comparison.title}
+                </Link>
+              </dt>
+              <dd className="mt-1 text-ink-muted">{comparison.summary}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 max-w-measure text-ink-muted">
+          One comparison, published in Wave 38. This page previously said that none had been
+          published and set out the standard one would have to meet; that standard is the list
+          below, and it is what the comparison above was built against.
         </p>
-        <p>
-          See the{' '}
-          <Link href="/countries" className="link-inline">
-            country model and coverage status
-          </Link>
-          .
-        </p>
-      </CoverageNotice>
+      </section>
 
       <section aria-labelledby="rules" className="mt-14">
         <SectionHeading
@@ -94,9 +104,9 @@ export default function ComparisonsPage() {
       <section aria-labelledby="candidates" className="mt-14">
         <SectionHeading
           id="candidates"
-          description="Genuine institutional questions, listed so the direction is visible. None is published."
+          description="Genuine institutional questions, listed so the direction is visible. None of these is published yet."
         >
-          Comparisons worth making
+          Comparisons still worth making
         </SectionHeading>
         <ul className="max-w-measure list-disc space-y-2 pl-6 text-ink-muted">
           <li>
@@ -109,7 +119,7 @@ export default function ComparisonsPage() {
           <li>Whether courts may set aside primary legislation, and through which court.</li>
         </ul>
         <p className="mt-6 max-w-measure text-ink-muted">
-          In the meantime, every guide on this site contains a required section on how the topic
+          Alongside those, every guide on this site contains a required section on how the topic
           varies between jurisdictions — see, for example,{' '}
           <Link href="/prosecution/what-does-a-prosecutor-do" className="link-inline">
             what a prosecutor does

@@ -251,6 +251,11 @@ export const UNITED_STATES: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes constitutional allocation, institutional status and the fragmentation of US policing. It does not describe deployment, tactics, surveillance capability, jurisdictional gaps that could be exploited, checkpoint procedure or investigative countermeasures, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [United States Marshals Service](/police-organisations/united-states-marshals-service), [New York City Police Department](/police-organisations/new-york-city-police-department), [California Highway Patrol](/police-organisations/california-highway-patrol). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The statutory competences of individual federal agencies (FBI, DEA, ATF and others) have not been researched beyond the general investigative basis in 28 U.S.C. § 533.',

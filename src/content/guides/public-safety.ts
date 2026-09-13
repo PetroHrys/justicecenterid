@@ -530,7 +530,7 @@ export const PUBLIC_SAFETY_GUIDES: Guide[] = [
       },
       {
         kind: 'paragraph',
-        text: 'Ireland describes its own arrangements as resting on three designated Principal Response Agencies — An Garda Síochána, the Health Service Executive and the Local Authorities — any one of which may declare a major emergency. The Department that operates the framework describes the National Directorate for Fire and Emergency Management as a section within the Department rather than a free-standing agency.',
+        text: 'Ireland describes its own arrangements as resting on three designated Principal Response Agencies — [An Garda Síochána](/police-organisations/an-garda-siochana), the Health Service Executive and the Local Authorities — any one of which may declare a major emergency. The Department that operates the framework describes the National Directorate for Fire and Emergency Management as a section within the Department rather than a free-standing agency.',
         claim: 'fact',
         sources: ['ie-emergency-management'],
       },
@@ -1918,7 +1918,7 @@ export const PUBLIC_SAFETY_GUIDES: Guide[] = [
       },
       {
         kind: 'paragraph',
-        text: 'New Zealand Police distinguish a 105 non-emergency communicator from a 111 emergency communicator, and state that for the emergency role "The first six weeks of your employment will be fulltime training". The published requirements are "Outstanding communication skills, including excellent written and spoken English" and the capacity to manage shift work, on a roster that "covers 24 hours a day, 365 days including public holidays and weekends".',
+        text: '[New Zealand Police](/police-organisations/new-zealand-police) distinguish a 105 non-emergency communicator from a 111 emergency communicator, and state that for the emergency role "The first six weeks of your employment will be fulltime training". The published requirements are "Outstanding communication skills, including excellent written and spoken English" and the capacity to manage shift work, on a roster that "covers 24 hours a day, 365 days including public holidays and weekends".',
         claim: 'fact',
         sources: ['nz-police-comms-roles'],
       },

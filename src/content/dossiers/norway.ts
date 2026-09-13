@@ -163,6 +163,11 @@ export const NORWAY: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes the structure of the police and the reform that produced it. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Politiet](/police-organisations/politiet-norge). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "Several of the police's own pages are client-side rendered; the twelve-district figure is confirmed across official descriptions and the reform is confirmed from the Storting case page, but the police's own site did not yield a directly-fetched paragraph.",

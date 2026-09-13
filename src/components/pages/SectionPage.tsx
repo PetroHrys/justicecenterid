@@ -8,6 +8,7 @@ import { PageIntro } from '@/components/ui/PageIntro';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { getGuidesForSection, guidePath } from '@/content/guides';
 import { getSection } from '@/content/sections';
+import { entityFamiliesForSection } from '@/content/entity-families';
 import type { SectionId } from '@/content/types';
 import { buildBreadcrumbs } from '@/lib/breadcrumbs';
 import { breadcrumbSchema, collectionPageSchema, jsonLdGraph } from '@/lib/jsonld';
@@ -27,6 +28,7 @@ export function SectionPage({ id }: { id: SectionId }) {
   const section = getSection(id);
   const path = `/${id}`;
   const guides = getGuidesForSection(id);
+  const families = entityFamiliesForSection(id);
 
   return (
     <>
@@ -97,6 +99,30 @@ export function SectionPage({ id }: { id: SectionId }) {
               </p>
             </CoverageNotice>
           )}
+
+          {families.length > 0 ? (
+            <section aria-labelledby="browse-entities" className="mt-16">
+              <SectionHeading
+                id="browse-entities"
+                description="Reference families in this section. A guide explains how something works; these answer what exists."
+              >
+                Browse what exists
+              </SectionHeading>
+              <ul className="grid gap-5 sm:grid-cols-2">
+                {families.map((family) => (
+                  <li key={family.path}>
+                    <Card
+                      href={family.path}
+                      title={family.question}
+                      footer={`${family.count} ${family.countLabel}`}
+                    >
+                      {family.description}
+                    </Card>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           <section aria-labelledby="key-ideas" className="mt-16">
             <SectionHeading

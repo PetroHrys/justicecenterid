@@ -158,6 +158,11 @@ export const POLAND: CountryDossier = {
           title: 'What this page does not describe',
           text: "This page describes the force's national structure and statutory basis. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.",
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Policja](/police-organisations/policja). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'Specialised armed services outside the general-competence Police (for example the Border Guard) exist under separate statutes and were not researched.',

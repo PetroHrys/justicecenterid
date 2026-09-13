@@ -157,6 +157,11 @@ export const CZECHIA: CountryDossier = {
           title: 'What this page does not describe',
           text: "This page describes the force's national structure and statutory basis. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.",
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Policie České republiky](/police-organisations/policie-ceske-republiky). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "The Police Act (No. 273/2008) is named from the force's own references; the primary statute was not separately fetched.",

@@ -163,6 +163,11 @@ export const ITALY: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes which national forces exist and their legal status. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Polizia di Stato](/police-organisations/polizia-di-stato), [Arma dei Carabinieri](/police-organisations/arma-dei-carabinieri), [Corpo della guardia di finanza](/police-organisations/guardia-di-finanza). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The precise division of labour among the Polizia di Stato, the Carabinieri and the Guardia di Finanza was not researched from the primary statutes beyond their statutory listing.',

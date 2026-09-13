@@ -52,8 +52,13 @@ export default function InstitutionsPage() {
           and does not exist.
         </p>
         <p className="mt-4 text-ink-muted">
-          Named institutions are covered under their country, where a jurisdiction and dated
-          official sources are mandatory. Each type below links onward to the{' '}
+          Named organisations — An Garda Síochána, the Guarda Nacional Republicana, the
+          Bundeskriminalamt — have their own family at{' '}
+          <Link href="/police-organisations" className="link-inline">
+            police organisations
+          </Link>
+          , where a jurisdiction, a current status and dated official sources are mandatory.
+          Each type below also links onward to the{' '}
           <Link href="/countries" className="link-inline">
             country dossiers
           </Link>{' '}

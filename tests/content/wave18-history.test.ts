@@ -142,8 +142,27 @@ function catches(patterns: RegExp[], planted: string): boolean {
 /* -------------------------------------------------------------------------- */
 
 describe('the history registry is well formed and routed', () => {
-  it('publishes exactly the seven Wave 18 entries', () => {
-    expect(PUBLISHED_HISTORY.map((e) => e.slug).sort()).toEqual([...WAVE_18].sort());
+  it('publishes all seven Wave 18 entries', () => {
+    /*
+     * NARROWED BY WAVE 39, deliberately and with the reasoning recorded.
+     *
+     * This was an equality: the published history had to be exactly Wave 18's seven slugs. That
+     * asserted a project-wide fact from a wave-local one, and it made the history family
+     * closed — no later wave could add an entry without editing a test that looks like a
+     * correctness check.
+     *
+     * The assertion that was actually worth keeping is that Wave 18's seven are all still
+     * published. That is now what it says.
+     *
+     * This is NOT the same move as filing down a guard to let new content through. Wave 25.5's
+     * archive-host ban encodes a RULE about evidence, and Wave 37 deleted content rather than
+     * narrow it. This one encoded a SNAPSHOT of a corpus that was always going to grow.
+     */
+    const published = new Set(PUBLISHED_HISTORY.map((e) => e.slug));
+    for (const slug of WAVE_18) {
+      expect(published.has(slug), `${slug} is no longer published`).toBe(true);
+    }
+    expect(published.size).toBeGreaterThanOrEqual(WAVE_18.length);
   });
 
   it.each(WAVE_18)('%s is routed under /history/', (slug) => {

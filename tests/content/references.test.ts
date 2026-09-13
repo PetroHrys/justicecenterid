@@ -2,6 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { GLOSSARY, PUBLISHED_GLOSSARY, getGlossaryTerm } from '@/content/glossary';
 import { ALL_GUIDES, getGuide } from '@/content/guides';
 import { PUBLISHED_INSTITUTION_TYPES } from '@/content/institutions';
+import { PUBLISHED_POLICE_INSTITUTIONS } from '@/content/police-institutions';
+import { PUBLISHED_RANK_SYSTEMS } from '@/content/rank-systems';
+import { POLICING_STRUCTURES } from '@/content/policing-structures';
+import { PUBLISHED_HERITAGE_INSTITUTIONS } from '@/content/heritage-institutions';
+import { POLICING_STRUCTURE_QUESTIONS } from '@/content/types';
 import { PUBLISHED_PROFESSIONS } from '@/content/professions';
 import { COUNTRY_DOSSIERS } from '@/content/dossiers';
 import { JURISDICTIONS } from '@/content/jurisdictions';
@@ -38,6 +43,17 @@ const ALL_SOURCE_REFERENCES = [
    * this line existed.
    */
   ...HISTORY_ENTRIES.flatMap((e) => e.sources),
+  /*
+   * Named police institutions, added by Wave 36. The same lesson a third time: an
+   * "unused source" check that does not know about every content family reports the content
+   * as wrong rather than itself.
+   */
+  ...PUBLISHED_POLICE_INSTITUTIONS.flatMap((i) => i.sources),
+  ...PUBLISHED_RANK_SYSTEMS.flatMap((s) => s.sources),
+  ...POLICING_STRUCTURES.flatMap((s) =>
+    POLICING_STRUCTURE_QUESTIONS.flatMap((q) => s.answers[q].sources),
+  ),
+  ...PUBLISHED_HERITAGE_INSTITUTIONS.flatMap((h) => h.sources),
 ];
 
 describe('cross-references resolve', () => {

@@ -416,7 +416,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     howItWorks: [
       {
         kind: 'paragraph',
-        text: 'The useful way to read this history is as a series of features accumulating, in varying order, rather than as a single founding moment.',
+        text: 'The useful way to read this history is as a series of features accumulating, in varying order, rather than as a single founding moment. That is also how to read a police force’s own published history, which almost always opens centuries before anything a reader would recognise as a police force — [where a force starts its own story](/history/where-a-police-force-starts-its-own-story) works one such account through.',
       },
       {
         kind: 'definitionList',
@@ -1878,7 +1878,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
       },
       {
         kind: 'paragraph',
-        text: 'Switzerland shows the same plurality without a federal apex: the country has no national police force, each canton polices its own territory under its own police law, and the federal office of police states that it is not a superordinate authority but works alongside the cantonal forces.',
+        text: 'Switzerland shows the same plurality without a federal apex: the country has no national police force, each canton polices its own territory under its own police law, and the federal office of police — [fedpol](/police-organisations/fedpol) — states that it is not a superordinate authority but works alongside the cantonal forces.',
         claim: 'fact',
         sources: ['ch-fedpol'],
       },
@@ -2419,7 +2419,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
       },
       {
         kind: 'paragraph',
-        text: 'Japan is the clearest worked example of coordination that is not command: the National Public Safety Commission supervises the National Police Agency, which together constitute the national police organisation, while policing itself is administered at prefectural level.',
+        text: 'Japan is the clearest worked example of coordination that is not command: the [National Public Safety Commission](/police-organisations/national-public-safety-commission-japan) supervises the [National Police Agency](/police-organisations/national-police-agency-japan), which together constitute the national police organisation, while policing itself is administered at prefectural level by forces such as the [Tokyo Metropolitan Police Department](/police-organisations/tokyo-metropolitan-police-department).',
         claim: 'fact',
         sources: ['jp-npa-police-of-japan-2020'],
       },
@@ -2464,7 +2464,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
       },
       {
         kind: 'paragraph',
-        text: 'Australia illustrates a federal force whose own authority is statutory and bounded rather than supervisory over the state forces.',
+        text: 'Australia illustrates a federal force whose own authority is statutory and bounded rather than supervisory over the state forces. The United Kingdom shows the same shape under a different name: the [National Crime Agency](/police-organisations/national-crime-agency) leads the response to serious and organised crime across the country and is not a territorial police force, so it sits alongside the forces rather than above them.',
         claim: 'fact',
         sources: ['au-afp-act'],
       },
@@ -3965,7 +3965,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     definition: [
       {
         kind: 'paragraph',
-        text: 'Four things are routinely described with the same vocabulary, and they come apart: **rank** is a position of authority in a hierarchy; **role** is the kind of work a person does; **specialisation** is expertise in a particular field of that work; and **assignment** is where a person is currently posted. A single officer holds all four at once, and they can change independently.',
+        text: 'Four things are routinely described with the same vocabulary, and they come apart: **rank** is a position of authority in a hierarchy — and what that hierarchy looks like is a question answered [one system at a time](/police-ranks); **role** is the kind of work a person does; **specialisation** is expertise in a particular field of that work; and **assignment** is where a person is currently posted. A single officer holds all four at once, and they can change independently.',
       },
       {
         kind: 'callout',
@@ -4002,7 +4002,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
       },
       {
         kind: 'paragraph',
-        text: 'Berlin shows a different structure again: two tracks entered at different education levels, the mittlerer Dienst through a 2½-year Vorbereitungsdienst and the gehobener Dienst through a three-year Studium awarding a Bachelor of Arts. Which track a person enters is decided at entry and is not a promotion from one to the other.',
+        text: '[Berlin](/police-ranks/germany-berlin) shows a different structure again: two tracks entered at different education levels, the mittlerer Dienst through a 2½-year Vorbereitungsdienst and the gehobener Dienst through a three-year Studium awarding a Bachelor of Arts. Which track a person enters is decided at entry and is not a promotion from one to the other.',
         claim: 'fact',
         sources: ['de-berlin-polizei-ausbildung', 'de-berlin-polizei-studium'],
       },
@@ -6644,7 +6644,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     howItWorks: [
       {
         kind: 'paragraph',
-        text: 'An Garda Síochána publishes what a member takes on duty. Its Uniform and Dress Code policy states that "A member going on duty will carry the appropriate PPE, in the official utility belt, and pouches issued including extendible baton, handcuffs, incapacitant spray, anti-spit guard (where applicable), a notebook, pen, medi-pouch and general purpose safety helmet."',
+        text: '[An Garda Síochána](/police-organisations/an-garda-siochana) publishes what a member takes on duty. Its Uniform and Dress Code policy states that "A member going on duty will carry the appropriate PPE, in the official utility belt, and pouches issued including extendible baton, handcuffs, incapacitant spray, anti-spit guard (where applicable), a notebook, pen, medi-pouch and general purpose safety helmet."',
         claim: 'fact',
         sources: ['ie-garda-uniform-dress-code-policy'],
       },
@@ -8621,7 +8621,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     howItWorks: [
       {
         kind: 'paragraph',
-        text: 'The force states its own distinguishing feature plainly: "We are the only police force in the country with a national footprint, operating across England, Wales and Scotland." Its estate is "over 10,000 miles of railway track and more than 3,000 stations, platforms and transport hubs", together with light rail and tram networks.',
+        text: '[British Transport Police](/police-organisations/british-transport-police) states its own distinguishing feature plainly: "We are the only police force in the country with a national footprint, operating across England, Wales and Scotland." Its estate is "over 10,000 miles of railway track and more than 3,000 stations, platforms and transport hubs", together with light rail and tram networks.',
         claim: 'fact',
         sources: ['uk-btp-what-makes-us-different'],
       },

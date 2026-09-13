@@ -223,6 +223,11 @@ export const CANADA: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes the constitutional and contractual structure of Canadian policing. It does not describe deployment, tactics, surveillance capability, operational procedure, or anything that would help a person anticipate, frustrate or evade the police, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Royal Canadian Mounted Police](/police-organisations/royal-canadian-mounted-police), [Sûreté du Québec](/police-organisations/surete-du-quebec). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The Police Service Agreements run to 2032 but are terminable earlier on notice and are renewable; the exact notice and renewal terms were not read from the agreements themselves and are stated only in general terms.',

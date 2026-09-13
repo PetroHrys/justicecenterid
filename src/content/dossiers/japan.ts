@@ -206,6 +206,11 @@ export const JAPAN: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes the legal structure of policing in Japan and the division between national coordination and prefectural administration. It does not describe police tactics, deployment, surveillance or investigative capability, or operational procedure, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [National Police Agency](/police-organisations/national-police-agency-japan), [National Public Safety Commission](/police-organisations/national-public-safety-commission-japan), [Tokyo Metropolitan Police Department](/police-organisations/tokyo-metropolitan-police-department). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The internal organisation, ranks and units of the prefectural police, and the detail of the national/prefectural funding and appointment arrangements, have not been researched and are not described.',

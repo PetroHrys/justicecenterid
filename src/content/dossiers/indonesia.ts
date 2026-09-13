@@ -147,6 +147,11 @@ export const INDONESIA: CountryDossier = {
           title: 'What this page does not describe',
           text: "This page describes the force's national structure and reporting line. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.",
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Kepolisian Negara Republik Indonesia](/police-organisations/polri). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The internal command structure of POLRI was not researched beyond the statutory reporting line.',

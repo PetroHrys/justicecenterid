@@ -188,6 +188,11 @@ export const NETHERLANDS: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes the legal status and national structure of the police. It does not describe deployment, tactics, surveillance, intelligence capability or operational procedure, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Politie](/police-organisations/politie-nederland), [Koninklijke Marechaussee](/police-organisations/koninklijke-marechaussee). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The exact statutory text of the Police Act 2012, including the articles establishing the dual authority (gezag), was not quoted because the official legislation site was unreachable; the substance rests on the Government of the Netherlands and e-Justice pages.',

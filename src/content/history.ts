@@ -690,7 +690,7 @@ export const HISTORY_ENTRIES: readonly HistoryEntry[] = [
     definition: [
       {
         kind: 'paragraph',
-        text: 'Nine statements about policing by consent circulate under Robert Peel’s name, and they are quoted in police training, in political speeches and in journalism as his. The government department responsible for policing has published a statement saying there is no evidence connecting them to him.',
+        text: 'Nine statements about policing by consent circulate under Robert Peel’s name, and they are quoted in police training, in political speeches and in journalism as his. Where a claim like that can be checked at all, it is checked in [an archive](/police-heritage). The government department responsible for policing has published a statement saying there is no evidence connecting them to him.',
       },
       {
         kind: 'callout',
@@ -891,7 +891,7 @@ export const HISTORY_ENTRIES: readonly HistoryEntry[] = [
     whyItMatters: [
       {
         kind: 'paragraph',
-        text: 'Institutional history is usually written from names, because names are what survive in indexes. This page is a warning about the method: a job title in 1826, a force in 1830, and a statute in 1829 look like a sequence, and two of the three are about different things.',
+        text: 'Institutional history is usually written from names, because names are what survive in indexes — and where the names came from is a question for [the museums and archives that keep police records](/police-heritage). This page is a warning about the method: a job title in 1826, a force in 1830, and a statute in 1829 look like a sequence, and two of the three are about different things.',
         claim: 'analysis',
       },
       {
@@ -939,6 +939,140 @@ export const HISTORY_ENTRIES: readonly HistoryEntry[] = [
     publishedOn: '2026-08-26',
     reviewedOn: '2026-08-26',
     factsVerifiedOn: '2026-08-26',
+    readingTimeMinutes: 8,
+  },
+  {
+    slug: 'where-a-police-force-starts-its-own-story',
+    title: 'Where a police force starts its own story',
+    shortTitle: 'Where a force starts its story',
+    question: 'When a police force dates its own history, what is it actually dating?',
+    summary:
+      'The Dutch police begin their published history in 1581, at the founding of the Republic of the Seven United Netherlands — and then record six reorganisations between 1814 and 2024. The first date and the rest are different kinds of claim, and telling them apart is the whole skill of reading an institutional history.',
+    period: {
+      fromYear: 1581,
+      toYear: 2024,
+      display: '1581 to 2024',
+      precision: 'exact',
+      datingNote:
+        'The endpoints are the two the force itself gives: the start of its narrative at the formation of the Republic in 1581, and the 2024 division of the Landelijke Eenheid into two units. Neither is a claim by this platform about when policing began.',
+    },
+    scope:
+      'The Netherlands, and specifically the account the national police publishes of itself. Not Dutch legal history, and not policing generally.',
+    continuity: [
+      {
+        modernCounterpart: 'The Dutch national police of today',
+        relationship: 'documented',
+        basis:
+          'From 1814 the force records datable institutional events: the Corps de Maréchaussée established as part of the armed forces, a rural corps added in 1858, reorganisation into municipal and national forces after 1945, consolidation into twenty-five regional corps plus a national service in 1994, unification into one organisation of ten regional units in 2013, and the division of the Landelijke Eenheid into two units in 2024. Each is a change to a body that continued to exist.',
+      },
+      {
+        modernCounterpart: 'A police force in 1581',
+        relationship: 'none-established',
+        basis:
+          'The force begins its narrative at the formation of the Republic and describes an organisation without clear tasks or authority. Beginning a story somewhere is not the same as asserting that the thing existed there. Nothing in the account establishes that a body recognisable as a police force operated in 1581, and this page asserts none.',
+      },
+    ],
+    definition: [
+      {
+        kind: 'paragraph',
+        text: 'Almost every police service publishes a history of itself, and almost every one of them opens with a date centuries before anything most readers would call a police force. Those opening dates are doing something different from the dates that follow, and an institutional history is much easier to read once the two are separated.',
+      },
+      {
+        kind: 'callout',
+        variant: 'scope',
+        title: 'What this page is and is not',
+        text: 'This reads one published institutional history — the Dutch police’s own — as a worked example of the form. It is not a history of Dutch policing, and nothing here establishes what any other force’s published history is doing.',
+      },
+    ],
+    whatTheSourcesSay: [
+      {
+        kind: 'paragraph',
+        text: 'The force states its own starting point plainly: "De Nederlandse politiegeschiedenis begint in 1581", at the formation of the Republic of the Seven United Netherlands, and describes an organisation at that point without clear tasks or authority.',
+        claim: 'fact',
+        sources: ['nl-politie-geschiedenis'],
+      },
+      {
+        kind: 'callout',
+        variant: 'analysis',
+        title: 'Read what that sentence claims, and what it does not',
+        text: 'It says the HISTORY begins in 1581. It does not say a police force existed in 1581, and the same sentence records that whatever existed had no clear tasks or authority. A reader who converts "the history begins" into "the force was founded" has added the claim themselves.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'From 1814 the account becomes datable and institutional. King William I established the Corps de Maréchaussée as part of the armed forces; a rural police corps was added in 1858; the post-war years brought a reorganisation into municipal and national forces; 1994 consolidated operations into twenty-five regional corps plus a national service; 2013 unified them into one organisation of ten regional units under a single chief; and in 2024 the Landelijke Eenheid was divided into two new units.',
+        claim: 'fact',
+        sources: ['nl-politie-geschiedenis'],
+      },
+      {
+        kind: 'callout',
+        variant: 'note',
+        title: 'Three reorganisations in thirty years',
+        text: '1994, 2013 and 2024 are all within living memory, and the last of them is recent enough that a reader may have learned the previous arrangement. An institutional history is not only a record of the distant past; it is also the reason a description of a police force can be out of date within a decade.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'The Corps de Maréchaussée of 1814 is where a gendarmerie enters the Dutch story. Today the Koninklijke Marechaussee is a component of the armed forces under the Ministry of Defence that also carries police tasks, alongside the civil national force — so a body established within the armed forces in 1814 has a counterpart, under a related name, in the same position today.',
+        claim: 'fact',
+        sources: ['nl-politie-geschiedenis', 'nl-marechaussee-defensie'],
+      },
+      {
+        kind: 'callout',
+        variant: 'uncertainty',
+        title: 'A related name is not an established line',
+        text: 'This platform has not examined whether the modern Koninklijke Marechaussee is institutionally continuous with the Corps de Maréchaussée of 1814. The two sources establish that each existed and where each sat; neither establishes descent, and none is claimed.',
+      },
+    ],
+    whyItMatters: [
+      {
+        kind: 'paragraph',
+        text: 'Published institutional histories are among the most useful sources a platform like this has, and among the easiest to over-read. They are written by the institution, for the institution, and their opening move is almost always to reach as far back as the evidence will bear. That is not dishonesty; it is what a history of an organisation is for.',
+        claim: 'analysis',
+      },
+      {
+        kind: 'paragraph',
+        text: 'The practical test is whether a date has an event attached to it. 1814, 1858, 1994, 2013 and 2024 each name something that happened to a body: it was established, it was added to, it was consolidated, it was unified, it was divided. 1581 names a context. The first kind supports a claim about continuity; the second supports a claim about where a story starts — and the [museums and archives](/police-heritage) that hold the underlying material are where the difference can actually be tested.',
+        claim: 'analysis',
+      },
+    ],
+    misconceptions: [
+      {
+        claim: 'The Dutch police were founded in 1581.',
+        reality:
+          'The force states that its HISTORY begins in 1581, at the formation of the Republic, and describes an organisation at that point without clear tasks or authority. Nothing in the account establishes a police force in 1581.',
+      },
+      {
+        claim: 'A long published history means a long institutional line.',
+        reality:
+          'The same account records reorganisations in 1945, 1994, 2013 and 2024. A continuous narrative and a continuous institution are different things, and the second has to be shown event by event.',
+      },
+      {
+        claim: 'The modern Koninklijke Marechaussee is the Corps de Maréchaussée of 1814.',
+        reality:
+          'NOT ESTABLISHED. The sources show a body established within the armed forces in 1814 and a component of the armed forces carrying police tasks today. Neither establishes descent from one to the other.',
+      },
+      {
+        claim: 'An institutional history published by a police force is a neutral account.',
+        reality:
+          'It is the institution’s own account of itself, which makes it authoritative about events it records and not a disinterested history. This platform cites it for what happened to the organisation, and not for how the organisation should be judged.',
+      },
+    ],
+    uncertainty: [
+      'This page rests on one force’s published history and one ministry page. It establishes nothing about how any other police service narrates its own past.',
+      'Personnel figures appear on the source page and are the force’s own; none is republished here.',
+      'What the organisation of 1581 actually did was NOT RESEARCHED, and the force’s own account describes it only as lacking clear tasks and authority.',
+      'Whether the modern Koninklijke Marechaussee is institutionally continuous with the Corps de Maréchaussée of 1814 was NOT ESTABLISHED.',
+    ],
+    relatedGuides: [
+      'how-policing-institutions-changed',
+      'police-and-law-enforcement-difference',
+    ],
+    sources: ['nl-politie-geschiedenis', 'nl-marechaussee-defensie'],
+    status: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-13',
+    publishedOn: '2026-09-13',
+    reviewedOn: '2026-09-13',
+    factsVerifiedOn: '2026-09-13',
     readingTimeMinutes: 8,
   },
 ];

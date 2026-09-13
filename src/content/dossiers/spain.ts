@@ -175,6 +175,11 @@ export const SPAIN: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes the constitutional and statutory structure of Spanish policing and how it varies between communities. It does not describe deployment, tactics, surveillance capability, operational procedure, or anything that would help a person anticipate, frustrate or evade the police, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The named organisations in this system have pages of their own: [Policía Nacional](/police-organisations/policia-nacional-espana), [Guardia Civil](/police-organisations/guardia-civil), [Ertzaintza](/police-organisations/ertzaintza). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The precise division of "own" and "reserved" functions between the autonomous and national forces varies by Statute and was not researched in detail.',
