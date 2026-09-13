@@ -31,6 +31,13 @@ const HUB_ROUTES: readonly RouteRecord[] = [
   { path: '/timeline', title: 'Timeline', kind: 'hub', priority: 0.6, parent: '/' },
   { path: '/professions', title: 'Professions', kind: 'hub', priority: 0.6, parent: '/' },
   { path: '/institutions', title: 'Institutions', kind: 'hub', priority: 0.6, parent: '/' },
+  {
+    path: '/police-organisations',
+    title: 'Police Organisations',
+    kind: 'hub',
+    priority: 0.6,
+    parent: '/',
+  },
   { path: '/glossary', title: 'Glossary', kind: 'hub', priority: 0.6, parent: '/' },
   { path: '/comparisons', title: 'Comparisons', kind: 'hub', priority: 0.6, parent: '/' },
   { path: '/sources', title: 'Research and Sources', kind: 'hub', priority: 0.6, parent: '/' },
@@ -98,6 +105,8 @@ const PRIORITY: Record<PublicRouteKind, number> = {
    * point a reader arrives at first.
    */
   institution: 0.6,
+  /* Wave 36. A named organisation sits with the other detail pages beneath a hub. */
+  'police-institution': 0.6,
   /*
    * Wave 18. A history entry sits with the other detail pages beneath a hub: it answers one
    * narrow question, and /history is where a reader arrives first.

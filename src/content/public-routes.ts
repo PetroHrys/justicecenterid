@@ -24,6 +24,7 @@ import { PUBLISHED_HISTORY, historyPath } from './history';
 import { glossaryPath } from './glossary';
 import { ROUTED_GLOSSARY } from './glossary-routes';
 import { ROUTED_INSTITUTION_TYPES, institutionPath } from './institutions';
+import { ROUTED_POLICE_INSTITUTIONS, policeInstitutionPath } from './police-institutions';
 import { ROUTED_PROFESSIONS, professionPath } from './professions';
 import { SECTIONS } from './sections';
 
@@ -37,6 +38,7 @@ export type PublicRouteKind =
   | 'country'
   | 'country-module'
   | 'institution'
+  | 'police-institution'
   | 'profession'
   | 'glossary-term';
 
@@ -61,6 +63,13 @@ const HUB_SLUGS = [
   ['timeline', 'Timeline'],
   ['professions', 'Professions'],
   ['institutions', 'Institutions'],
+  /*
+   * Wave 36. A hub of NAMED police organisations, kept separate from /institutions, which is
+   * a taxonomy of kinds of body. The two answer different questions — "what is a gendarmerie"
+   * against "what is the Guarda Nacional Republicana" — and merging them would have made both
+   * worse. See src/content/police-institutions.ts for the reasoning.
+   */
+  ['police-organisations', 'Police Organisations'],
   ['glossary', 'Glossary'],
   ['comparisons', 'Comparisons'],
   ['sources', 'Research and Sources'],
@@ -143,6 +152,21 @@ function buildRoutes(): PublicRoute[] {
    * rather than from a flag — see src/content/glossary-routes.ts — so a term appears here
    * only if it actually carries the substance a page needs.
    */
+  /*
+   * Named police organisations (Wave 36). Only `active` records are routed: a body whose
+   * current status is unresolved does not get a page, and a historical body must never be
+   * reachable at a URL that presents it as current.
+   */
+  for (const institution of ROUTED_POLICE_INSTITUTIONS) {
+    routes.push({
+      path: policeInstitutionPath(institution),
+      kind: 'police-institution',
+      title: institution.officialName,
+      lastModified: institution.updatedOn,
+      parent: '/police-organisations',
+    });
+  }
+
   for (const term of ROUTED_GLOSSARY) {
     routes.push({
       path: glossaryPath(term),
