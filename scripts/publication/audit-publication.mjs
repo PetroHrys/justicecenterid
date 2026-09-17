@@ -3,6 +3,7 @@
  *
  *   node scripts/publication/audit-publication.mjs
  *   node scripts/publication/audit-publication.mjs --json
+ *   node scripts/publication/audit-publication.mjs --out=<directory>
  *
  * Deterministic and offline. Two halves:
  *
@@ -31,6 +32,14 @@ const { PUBLICATION_STATE, BUILD_INSTANT, manifestVerdict, MANIFEST_PATH } = awa
 );
 
 const asJson = process.argv.includes('--json');
+/*
+ * `--out` exists so the detector itself can be put in front of a failure. Everything below is a
+ * check; until Wave 55 nothing ever ran it against output that was actually unsafe, so deleting
+ * the FAIL-OPEN branch changed no test result. A check nobody has seen fail is a check nobody
+ * has tested. Production always uses the default.
+ */
+const OUT_DIR =
+  process.argv.find((a) => a.startsWith('--out='))?.slice('--out='.length) ?? 'out';
 const findings = [];
 const verdict = manifestVerdict();
 
@@ -47,7 +56,7 @@ const NOTICES = [
   'could not be re-checked',
 ];
 
-const outExists = existsSync('out');
+const outExists = existsSync(OUT_DIR);
 const byRoute = new Map();
 if (outExists) {
   const walk = (dir, out = []) => {
@@ -58,8 +67,8 @@ if (outExists) {
     }
     return out;
   };
-  for (const file of walk('out')) {
-    const route = `/${file.replace(/^out\//, '').replace(/\.html$/, '')}`;
+  for (const file of walk(OUT_DIR)) {
+    const route = `/${file.slice(OUT_DIR.length + 1).replace(/\.html$/, '')}`;
     const main = /<main[\s\S]*?<\/main>/.exec(readFileSync(file, 'utf8'));
     byRoute.set(route === '/index' ? '/' : route, main ? main[0] : '');
   }
@@ -140,7 +149,7 @@ const text = asJson
       `  revocations:   ${verdict.entries.length}`,
       `  dependencies:  ${PUBLICATION_DEPENDENCIES.length}   checked in output: ${checked}`,
       `  not presentable: ${notPresentable}`,
-      outExists ? '' : '  (out/ absent — output checks skipped; run npm run build first)',
+      outExists ? '' : `  (${OUT_DIR}/ absent — output checks skipped; run npm run build first)`,
       findings.length === 0
         ? '\n✓ Every non-presentable dependant carries its notice in the exported HTML.'
         : '',
