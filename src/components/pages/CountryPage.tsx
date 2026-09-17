@@ -3,6 +3,8 @@ import { BlockRenderer } from '@/components/content/BlockRenderer';
 import { ReviewMeta } from '@/components/content/ReviewMeta';
 import { FreshnessNote } from '@/components/content/FreshnessNote';
 import { RECRUITMENT_DESTINATIONS } from '@/content/recruitment-destinations';
+import { PublicationNotice } from '@/components/content/PublicationNotice';
+import { publicationStateOf } from '@/lib/publication';
 import { SourceList } from '@/components/content/SourceList';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Badge } from '@/components/ui/Badge';
@@ -488,6 +490,16 @@ export function CountryModulePage({
           said nothing when a page rested on a dated recruitment campaign, which is the single
           thing a reader deciding whether they are eligible most needs to know.
         */}
+        {/*
+          Wave 53. Above the content, not below it: a reader must know what we are and are not
+          vouching for BEFORE they read the requirements, not after. The notice renders only
+          when this module declares a publication dependency and its evidence is no longer good.
+        */}
+        {(() => {
+          const publication = publicationStateOf(`module:${dossier.slug}/${moduleSlug}`);
+          return publication ? <PublicationNotice state={publication} /> : null;
+        })()}
+
         <FreshnessNote factsVerifiedOn={content.factsVerifiedOn} sourceIds={content.sources} />
 
         <div className="mt-10">

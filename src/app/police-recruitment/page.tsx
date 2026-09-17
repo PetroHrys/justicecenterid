@@ -17,6 +17,8 @@ import { verifiedMonth } from '@/content/freshness';
 import { PUBLISHED_DOSSIERS } from '@/content/dossiers';
 import { countryModulePath } from '@/content/country-modules';
 import { buildMetadata } from '@/lib/metadata';
+import { PublicationNotice } from '@/components/content/PublicationNotice';
+import { publicationStateOf } from '@/lib/publication';
 
 const PATH = '/police-recruitment';
 const DESCRIPTION =
@@ -145,6 +147,20 @@ export default function PoliceRecruitmentPage() {
               ) : null}
               <div className="mt-4 max-w-measure space-y-8">
                 {system.destinations.map((destination) => {
+                  /*
+                   * Wave 53. A destination whose evidence has been revoked, or whose
+                   * confirmation has lapsed, is not rendered as a live pointer. When the
+                   * declared fallback is `suppress-record` it is omitted entirely; otherwise
+                   * it carries the notice its class calls for.
+                   */
+                  const publication = publicationStateOf(`destination:${destination.id}`);
+                  if (
+                    publication &&
+                    !publication.presentable &&
+                    publication.fallback === 'suppress-record'
+                  ) {
+                    return null;
+                  }
                   const source = getSource(destination.sourceId);
                   const freshness = destinationFreshness(destination);
                   /*
@@ -190,6 +206,11 @@ export default function PoliceRecruitmentPage() {
                           <li key={limit}>{limit}</li>
                         ))}
                       </ul>
+                      {publication ? (
+                        <div className="mt-3">
+                          <PublicationNotice state={publication} />
+                        </div>
+                      ) : null}
                       {institution ? (
                         <p className="mt-2 text-sm">
                           <Link

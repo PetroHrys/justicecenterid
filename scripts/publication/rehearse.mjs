@@ -1,0 +1,177 @@
+/**
+ * Deterministic publication-safety rehearsal.
+ *
+ *   npm run rehearse:publication
+ *
+ * ---------------------------------------------------------------------------
+ * WHAT IT PROVES, AND WHY IT IS A SCRIPT RATHER THAN A TEST
+ * ---------------------------------------------------------------------------
+ * The programme's central claim is that a static artefact built on the far side of a lease
+ * boundary DIFFERS from one built before it. Proving that requires rebuilding, and `out/` is
+ * shared state that every structural test reads — a test that rebuilds leaves the next one
+ * reading an artefact from a different instant. That coupling is real and it already broke a
+ * suite once, so the proof lives here, runs both builds, and restores an ordinary artefact.
+ *
+ * Four rehearsals:
+ *
+ *   1. LEASE EXPIRY      — a build four years on renders notices; a build today does not.
+ *   2. REVOCATION        — a manifest revoking one source marks exactly its declared dependants.
+ *   3. DEGRADE           — a corrupt manifest makes every declared dependant unpresentable.
+ *   4. NO JAVASCRIPT     — every notice is in the served markup, not in a script payload.
+ *
+ * Exit codes: 0 all rehearsals passed, 1 a rehearsal failed, 3 setup failed.
+ */
+import { execFileSync } from 'node:child_process';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { join } from 'node:path';
+
+const MANIFEST = join('data', 'publication', 'revocations.json');
+const BACKUP = join('data', 'publication', '.revocations.rehearsal-backup');
+const NOTICES = [
+  'Not being presented as current',
+  'describes a past competition',
+  'could not be re-checked',
+];
+
+/** Every rehearsal builds at this instant, and every manifest is dated relative to it. */
+const BUILD_AT = '2026-09-17T00:00:00.000Z';
+
+const results = [];
+const record = (name, passed, detail) => {
+  results.push({ name, passed, detail });
+  process.stdout.write(`${passed ? '  ✓' : '  ✖'} ${name}${detail ? ` — ${detail}` : ''}\n`);
+};
+
+function build(instant) {
+  execFileSync('npm', ['run', 'build'], {
+    env: { ...process.env, PUBLICATION_BUILD_INSTANT: instant },
+    stdio: ['ignore', 'pipe', 'pipe'],
+    maxBuffer: 64 * 1024 * 1024,
+  });
+}
+
+function mainOf(route) {
+  const file = join('out', `${route.replace(/^\//, '')}.html`);
+  if (!existsSync(file)) return '';
+  const match = /<main[\s\S]*?<\/main>/.exec(readFileSync(file, 'utf8'));
+  return match ? match[0] : '';
+}
+
+const noticed = (route) => NOTICES.some((n) => mainOf(route).includes(n));
+
+/* Preserve any real manifest so a rehearsal never destroys operational state. */
+const hadManifest = existsSync(MANIFEST);
+if (hadManifest) copyFileSync(MANIFEST, BACKUP);
+
+const SAMPLE = '/countries/ireland/police-recruitment';
+const UNRELATED = '/law-enforcement/police-use-of-force';
+const NORWAY = '/countries/norway/police-recruitment';
+
+try {
+  /* ---------------------------------------------------------------- 1. lease expiry */
+  if (hadManifest) rmSync(MANIFEST);
+  build(BUILD_AT);
+  const currentClean = !noticed(SAMPLE);
+  build('2030-09-17T00:00:00.000Z');
+  const expiredNoticed = noticed(SAMPLE);
+  record(
+    'an expired lease renders a notice that a current build does not',
+    currentClean && expiredNoticed,
+    `current=${currentClean ? 'clean' : 'NOTICED'} expired=${expiredNoticed ? 'noticed' : 'FAIL-OPEN'}`,
+  );
+
+  /* ---------------------------------------------------------------- 4. no javascript */
+  const html = readFileSync(join('out', 'countries/ireland/police-recruitment.html'), 'utf8');
+  const inMarkup = NOTICES.some((n) => mainOf(SAMPLE).includes(n));
+  const scriptOnly = NOTICES.some((n) => html.includes(n)) && !inMarkup;
+  record('the notice is served in the markup, not by a script', inMarkup && !scriptOnly);
+
+  /* ---------------------------------------------------------------- 2. revocation */
+  mkdirSync('data/publication', { recursive: true });
+  /*
+   * Dated just BEFORE the build instant, not "now".
+   *
+   * The first version used the wall clock while building at 2026-09-17T00:00:00Z, so the
+   * manifest was twenty hours in the future relative to the build — correctly rejected as
+   * future-dated, correctly degraded, and correctly reported by the rehearsal as over-broad.
+   * The rehearsal was wrong, the system was right, and the failure is worth recording because
+   * it is exactly the mistake an operator would make running a manifest generator and a build
+   * with different clocks.
+   */
+  const generatedAt = new Date(Date.parse(BUILD_AT) - 60_000).toISOString();
+  writeFileSync(
+    MANIFEST,
+    `${JSON.stringify(
+      {
+        entries: [
+          {
+            contentId: 'module:ireland/police-recruitment',
+            effectiveFrom: generatedAt,
+            evidence: { runId: 'rehearsal' },
+            reason: 'evidence-changed',
+            restorationRequirement: 'human-acceptance',
+            sourceId: 'ie-garda-eligibility-regulations',
+            state: 'awaiting-review',
+          },
+        ],
+        generatedAt,
+        policyVersion: 'publication-policy-1',
+        runId: 'rehearsal',
+        schema: 1,
+      },
+      null,
+      2,
+    )}\n`,
+  );
+  build(BUILD_AT);
+  const revokedMarked = noticed(SAMPLE);
+  const neighbourClean = !noticed(NORWAY) && !noticed(UNRELATED);
+  record(
+    'a revocation marks its declared dependant and nothing else',
+    revokedMarked && neighbourClean,
+    `target=${revokedMarked ? 'marked' : 'FAIL-OPEN'} neighbours=${neighbourClean ? 'clean' : 'OVER-BROAD'}`,
+  );
+
+  /* ---------------------------------------------------------------- 3. degrade */
+  writeFileSync(MANIFEST, '{"schema":1,"policyVersion":"publication-policy-1","entr');
+  build(BUILD_AT);
+  const degraded = noticed(SAMPLE) && noticed(NORWAY);
+  const stillNarrow = !noticed(UNRELATED);
+  record(
+    'a corrupt manifest degrades every declared dependant',
+    degraded && stillNarrow,
+    `declared=${degraded ? 'degraded' : 'FAIL-OPEN'} undeclared=${stillNarrow ? 'untouched' : 'OVER-BROAD'}`,
+  );
+} catch (error) {
+  process.stderr.write(
+    `✖ rehearsal setup failed: ${error?.message?.slice(0, 200) ?? 'unknown'}\n`,
+  );
+  process.exit(3);
+} finally {
+  /* Restore operational state and leave an ordinary artefact behind. */
+  if (existsSync(MANIFEST)) rmSync(MANIFEST);
+  if (hadManifest && existsSync(BACKUP)) {
+    copyFileSync(BACKUP, MANIFEST);
+    rmSync(BACKUP);
+  }
+  try {
+    build(BUILD_AT);
+  } catch {
+    process.stderr.write('✖ could not restore an ordinary build\n');
+  }
+}
+
+const failed = results.filter((r) => !r.passed);
+process.stdout.write(
+  failed.length === 0
+    ? `\n✓ ${results.length} publication-safety rehearsals passed.\n`
+    : `\n✖ ${failed.length} of ${results.length} rehearsals FAILED.\n`,
+  () => process.exit(failed.length === 0 ? 0 : 1),
+);

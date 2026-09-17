@@ -6,6 +6,8 @@ import { MisconceptionList } from '@/components/content/MisconceptionList';
 import { RelatedTopics } from '@/components/content/RelatedTopics';
 import { Connections } from '@/components/content/Connections';
 import { ReviewMeta } from '@/components/content/ReviewMeta';
+import { PublicationNotice } from '@/components/content/PublicationNotice';
+import { publicationStateOf } from '@/lib/publication';
 import { SourceList } from '@/components/content/SourceList';
 import { getDossier } from '@/content/dossiers';
 import type { CountryExample } from '@/content/types';
@@ -99,6 +101,17 @@ export async function GuidePage({
       <Container width="measure">
         <div className="py-12">
           <Prose>
+            {/*
+              Wave 53. Above everything, because a reader must know what we are vouching for
+              before they read it. Renders only for guides that declare a publication dependency
+              and whose evidence is no longer good — which is a small, declared set, not every
+              page.
+            */}
+            {(() => {
+              const publication = publicationStateOf(`guide:${guide.slug}`);
+              return publication ? <PublicationNotice state={publication} /> : null;
+            })()}
+
             {guide.review === 'needs-update' && (
               <Callout variant="uncertainty" title="This page needs updating">
                 We know this page is out of date. It is kept online with this notice rather than
