@@ -168,6 +168,35 @@ describe('Wave 58 - a provider is not a recruiting authority', () => {
     }
   });
 
+  it.skipIf(!hasBuild)(
+    'every page states who runs the institution, in its exported HTML',
+    () => {
+      /*
+       * `operator` is the field the threshold would not bend on — five reachable academies are
+       * absent from this corpus because no page said who runs them. Requiring it in the record
+       * and then not rendering it would make that refusal pointless: the reader would be in
+       * exactly the position the missing five were rejected for.
+       */
+      for (const i of ROUTED_TRAINING_INSTITUTIONS) {
+        const main =
+          /<main[\s\S]*?<\/main>/.exec(
+            readFileSync(join(OUT, `${trainingInstitutionPath(i).slice(1)}.html`), 'utf8'),
+          )?.[0] ?? '';
+        expect(main, `${i.slug} does not tell a reader who runs it`).toContain('Who runs it');
+        /* And the operator's own words, not just the label. */
+        const words = i.operator
+          .replace(/[^A-Za-z ]/g, ' ')
+          .split(/\s+/)
+          .filter((w) => w.length > 5);
+        expect(
+          words.length,
+          `${i.slug} has an operator with nothing to match on`,
+        ).toBeGreaterThan(0);
+        expect(main, `${i.slug} renders the label without the operator`).toContain(words[0]!);
+      }
+    },
+  );
+
   it.skipIf(!hasBuild)('every page states the recruitment answer in its exported HTML', () => {
     for (const i of ROUTED_TRAINING_INSTITUTIONS) {
       const file = join(OUT, `${trainingInstitutionPath(i).slice(1)}.html`);
