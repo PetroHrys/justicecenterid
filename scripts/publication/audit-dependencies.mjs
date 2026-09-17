@@ -84,13 +84,13 @@ for (const destination of RECRUITMENT_DESTINATIONS) {
   }
 }
 for (const dossier of PUBLISHED_DOSSIERS) {
-  for (const module of dossier.modules) {
-    if (module.status !== 'published') continue;
+  for (const content of dossier.modules) {
+    if (content.status !== 'published') continue;
     const needed = requiresDeclaration({
-      sourceIds: module.sources,
-      isRecruitmentSurface: module.moduleId === 'police-recruitment',
+      sourceIds: content.sources,
+      isRecruitmentSurface: content.moduleId === 'police-recruitment',
     });
-    const id = `module:${dossier.slug}/${module.moduleId}`;
+    const id = `module:${dossier.slug}/${content.moduleId}`;
     if (needed && !declared.has(id)) findings.push(`${id} requires a declaration and has none`);
   }
 }

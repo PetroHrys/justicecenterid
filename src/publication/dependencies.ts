@@ -146,19 +146,22 @@ function destinationDependencies(): PublicationDependency[] {
 function recruitmentModuleDependencies(): PublicationDependency[] {
   const out: PublicationDependency[] = [];
   for (const dossier of PUBLISHED_DOSSIERS) {
-    for (const module of dossier.modules) {
-      if (module.status !== 'published') continue;
-      const isRecruitment = module.moduleId === 'police-recruitment';
+    for (const content of dossier.modules) {
+      if (content.status !== 'published') continue;
+      const isRecruitment = content.moduleId === 'police-recruitment';
       if (
-        !requiresDeclaration({ sourceIds: module.sources, isRecruitmentSurface: isRecruitment })
+        !requiresDeclaration({
+          sourceIds: content.sources,
+          isRecruitmentSurface: isRecruitment,
+        })
       ) {
         continue;
       }
-      const contentClass = classOf(module.sources);
+      const contentClass = classOf(content.sources);
       out.push({
-        contentId: `module:${dossier.slug}/${module.moduleId}`,
-        route: countryModulePath(dossier.slug, module.moduleId),
-        sourceIds: module.sources,
+        contentId: `module:${dossier.slug}/${content.moduleId}`,
+        route: countryModulePath(dossier.slug, content.moduleId),
+        sourceIds: content.sources,
         /*
          * A module states many things from many sources, and losing one does not falsify the
          * rest — but it does mean the module can no longer be presented as wholly current.
@@ -166,7 +169,7 @@ function recruitmentModuleDependencies(): PublicationDependency[] {
         mode: 'all-required' as const,
         contentClass,
         fallback: fallbackFor(contentClass, 'all-required'),
-        claim: module.title,
+        claim: content.title,
       });
     }
   }
