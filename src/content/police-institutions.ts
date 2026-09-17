@@ -2998,6 +2998,58 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     updatedOn: '2026-09-17',
     factsVerifiedOn: '2026-09-17',
   },
+
+  /* ==================================================================== */
+  /* Wave 64 — candidate recovery                                         */
+  /* ==================================================================== */
+  /*
+   * One institution, from sixty-four retries of candidates that failed in Wave 57. The retry
+   * set excluded every HTTP 403: a bot wall is a refusal, not a transient failure, and retrying
+   * one is hammering it.
+   *
+   * What recovered was not what was expected. The failures that looked transient — twenty-five
+   * connection errors and timeouts — almost all failed again, which says they were never
+   * transient. The one that worked was a path that had moved: the service's own host did not
+   * answer, and the government portal carries a page about it that quotes the establishing Act.
+   */
+  {
+    slug: 'botswana-police-service',
+    officialName: 'Botswana Police Service',
+    acronym: 'BPS',
+    countryCode: 'BW',
+    countryName: 'Botswana',
+    level: 'national',
+    family: 'national-police',
+    status: 'active',
+    summary:
+      'Botswana’s national police service, established by Act of Parliament, with a statutory mandate the government quotes in full rather than summarises.',
+    whatItIs:
+      'The Government of Botswana states that the service is established by an Act of Parliament under Section 6 of the Police Act, Cap. 21:01, and then quotes what that Act requires of it: to be employed throughout Botswana to protect life and property, prevent and detect crime, repress internal disturbances, maintain security and public tranquility, apprehend offenders, bring offenders to justice, enforce the written laws with which it is directly charged, and generally maintain peace. Publishing the statutory wording rather than a paraphrase is unusual among the bodies in this corpus, and it is why this record can state the mandate in the terms the law uses.',
+    jurisdictionNote:
+      'The whole territory of Botswana, which is the extent the quoted statutory mandate names.',
+    responsibilities: [
+      'Protecting life and property',
+      'Preventing and detecting crime',
+      'Maintaining security and public order',
+      'Apprehending offenders and bringing them to justice',
+      'Enforcing the written laws with which the service is directly charged',
+    ],
+    oversightNote:
+      'The page read does not name a supervising ministry, and none is claimed here. The statutory basis it does name is Section 6 of the Police Act, Cap. 21:01.',
+    officialUrl: 'https://www.gov.bw/ministries/botswana-police-service',
+    officialUrlSourceId: 'bw-police-gov',
+    relatedInstitutionTypes: ['national-police'],
+    relatedInstitutions: ['south-african-police-service', 'zambia-police-service'],
+    uncertainty: [
+      'The Police Act, Cap. 21:01 was not fetched. The section number and the quoted wording rest on the government’s own citation of them.',
+      'The service publishes no website of its own that could be verified — the only presence the government page offers is a social profile, which this platform does not treat as an official destination.',
+    ],
+    sources: ['bw-police-gov'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
 ];
 
 export const PUBLISHED_POLICE_INSTITUTIONS: readonly PoliceInstitution[] =

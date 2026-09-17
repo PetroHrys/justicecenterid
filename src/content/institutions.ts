@@ -1320,9 +1320,9 @@ export const INSTITUTION_TYPES: readonly InstitutionType[] = [
     ],
     status: 'published',
     review: 'fact-checked',
-    updatedOn: '2026-09-18',
-    reviewedOn: '2026-09-18',
-    factsVerifiedOn: '2026-09-18',
+    updatedOn: '2026-09-17',
+    reviewedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
   },
   {
     slug: 'coast-guard',

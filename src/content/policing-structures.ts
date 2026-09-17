@@ -1273,6 +1273,35 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
     institutionSlugs: ['trinidad-and-tobago-police-service'],
     factsVerifiedOn: '2026-09-17',
   },
+
+  /* ==================================================================== */
+  /* Wave 64 — the system reached by candidate recovery                   */
+  /* ==================================================================== */
+  {
+    countryCode: 'BW',
+    countryName: 'Botswana',
+    summary:
+      'One national police service established by Act of Parliament, whose statutory mandate the government quotes rather than summarises. Nothing else about the structure was established.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Botswana Police Service is established under Section 6 of the Police Act, Cap. 21:01 and is, in the words the government quotes from that Act, employed throughout Botswana.',
+        sources: ['bw-police-gov'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: {
+        state: 'absent',
+        note: 'The divisions the government lists — Southern, Northern, North West, South Central and North Central — are commands of the one service, not forces belonging to a subdivision.',
+        sources: ['bw-police-gov'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'The page lists an International Law Enforcement Agency among the service’s own departments. What that department does was NOT established, and it is not described here.',
+    institutionSlugs: ['botswana-police-service'],
+    factsVerifiedOn: '2026-09-17',
+  },
 ];
 
 export function getPolicingStructure(countryCode: string): PolicingStructure | undefined {
