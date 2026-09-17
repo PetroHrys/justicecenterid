@@ -55,6 +55,21 @@ describe('the public claim is about method, never about state', () => {
     expect(page).toMatch(/proves nothing about whether the document still says/);
   });
 
+  it('it attaches the verified date to a person, not to a check', () => {
+    /*
+     * The sentence that does the most work on the page, and it was only asserted in the e2e
+     * spec — so a mutation reattributing the date to "the most recent automated check" passed
+     * the unit suite completely. That is the exact claim this wave exists to refuse.
+     */
+    const page = methodology();
+    expect(page, 'the verified date is no longer attributed to a person').toMatch(
+      /always refers to a person having read it/,
+    );
+    expect(page, 'the denial of automated attribution has been removed').toMatch(
+      /never to an automated check/,
+    );
+  });
+
   it('it states that a refusal tells us about our access, not about the document', () => {
     const page = methodology();
     expect(page).toMatch(/decline automated requests/);
