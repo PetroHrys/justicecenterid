@@ -54,6 +54,9 @@ const {
   HISTORY_LIMIT,
 } = await import(pathToFileURL('./src/monitoring/history.ts').href);
 const { readBaseline, writeBaseline, BASELINE_PATH } = await import('./store.mjs');
+const { buildQueue, queueSummary } = await import(
+  pathToFileURL('./src/monitoring/queue.ts').href
+);
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
@@ -297,6 +300,23 @@ const byOutcome = observations.reduce((acc, o) => {
 const attention = observations.filter((o) => OUTCOME_SEVERITY[o.outcome] === 'attention');
 const inconclusive = observations.filter((o) => OUTCOME_SEVERITY[o.outcome] === 'inconclusive');
 
+/*
+ * The editorial queue. Built from the SAME observations and changes the report carries, so the
+ * two can never disagree, and deduplicated to one entry per source — a source that is 404,
+ * overdue and blocked at once is one problem to a person.
+ */
+const observationById = new Map(observations.map((o) => [o.sourceId, o]));
+const changeLookup = new Map(changes.map((c) => [c.sourceId, c]));
+const queue = buildQueue(
+  plan.map(({ source }) => ({
+    source,
+    observation: observationById.get(source.id),
+    change: changeLookup.get(source.id),
+  })),
+  asOf,
+);
+const queueCounts = queueSummary(queue);
+
 const knownSourceIds = new Set(SOURCES.map((s) => s.id));
 const orphans = orphanedEntries(baselineState.baseline, knownSourceIds);
 
@@ -322,6 +342,7 @@ const report = {
   attention: attention.length,
   inconclusive: inconclusive.length,
   needsReview: review.length,
+  queue: { asOf, counts: queueCounts, entries: queue },
   changes,
   observations,
 };
@@ -390,6 +411,18 @@ if (asJson) {
     out.push(`    ${cls.padEnd(32)} ${n}`);
   }
 
+  if (queue.length > 0) {
+    out.push('', `Review queue as of ${asOf} — ${queue.length} source(s):`);
+    out.push(
+      `    broken ${queueCounts.broken}   changed ${queueCounts.changed}   blocked ${queueCounts.blocked}   stale ${queueCounts.none}`,
+    );
+    for (const entry of queue.slice(0, 40)) {
+      out.push(`  [${entry.severity}/${entry.urgency}] ${entry.sourceId}`);
+      out.push(`      ${entry.reason}`);
+      out.push(`      → ${entry.action}`);
+    }
+    if (queue.length > 40) out.push(`  … and ${queue.length - 40} more (use --json)`);
+  }
   if (review.length > 0) {
     out.push('', 'Needs editorial review — a difference, not a conclusion:');
     for (const c of review) {
