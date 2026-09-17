@@ -23,6 +23,13 @@ const run = (args: string[]): { status: number; stdout: string } => {
     const stdout = execFileSync('node', ['scripts/monitoring/run.mjs', ...args], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
+      /*
+       * Well above any honest report. The default megabyte truncated stdout mid-JSON when a
+       * mutation made the runner observe the whole registry, so the suite failed on a parse
+       * error instead of on the assertion that was supposed to catch it — a test that fails
+       * for the wrong reason proves nothing.
+       */
+      maxBuffer: 64 * 1024 * 1024,
     });
     return { status: 0, stdout };
   } catch (error) {
