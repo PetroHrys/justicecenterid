@@ -94,6 +94,47 @@ describe('Wave 58 - the publication threshold, both halves', () => {
   });
 });
 
+describe('Wave 58 - the hub states counts it derives', () => {
+  it.skipIf(!hasBuild)('the hub reports the real institution and system counts', () => {
+    /*
+     * A hub that says "12 institutions across 12 systems" from a literal, or that groups by
+     * the wrong field, tells a reader the family is broader than it is. Both are single-edit
+     * changes and neither was caught: the counts are the only place on the page where the
+     * threshold is visible to somebody who will never read a test.
+     */
+    const html = readFileSync(join(OUT, 'police-training-institutions.html'), 'utf8');
+    const main = /<main[\s\S]*?<\/main>/.exec(html)?.[0] ?? '';
+    const systems = new Set(ROUTED_TRAINING_INSTITUTIONS.map((i) => i.countryCode)).size;
+    expect(
+      main,
+      `the hub does not state ${ROUTED_TRAINING_INSTITUTIONS.length} institutions across ${systems} systems`,
+    ).toContain(
+      `${ROUTED_TRAINING_INSTITUTIONS.length} institutions across ${systems} systems`,
+    );
+  });
+
+  it.skipIf(!hasBuild)('the hub carries no application or fee call to action either', () => {
+    /*
+     * The per-page check below covered the twelve detail pages and not the hub, which is the
+     * page a reader reaches first and the one most likely to acquire a call to action.
+     */
+    const main =
+      /<main[\s\S]*?<\/main>/.exec(
+        readFileSync(join(OUT, 'police-training-institutions.html'), 'utf8'),
+      )?.[0] ?? '';
+    const FORBIDDEN =
+      /apply now|enrol now|enroll now|tuition|course fee|scholarship|book your place/gi;
+    const affirmative = [...main.matchAll(FORBIDDEN)].filter((m) => {
+      const before = main.slice(Math.max(0, m.index - 80), m.index);
+      return !/\b(?:no|not|never|without)\b/i.test(before);
+    });
+    expect(
+      affirmative.map((m) => m[0]),
+      'the hub reads like a prospectus',
+    ).toEqual([]);
+  });
+});
+
 describe('Wave 58 - a provider is not a recruiting authority', () => {
   it('every record answers the recruitment question explicitly', () => {
     /*
@@ -105,7 +146,13 @@ describe('Wave 58 - a provider is not a recruiting authority', () => {
     }
   });
 
-  it('a claimed recruiting role is evidenced rather than assumed', () => {
+  it('a claimed recruiting role says what it rests on', () => {
+    /*
+     * Requiring a source was not enough: every record cites sources, so the check passed for a
+     * mutation that simply flipped Denmark's school to `yes-stated`. A claim that an institution
+     * recruits is the one claim on these pages that can send a person to the wrong place, so it
+     * has to be explained in the record and not merely accompanied by a citation.
+     */
     const claiming = ROUTED_TRAINING_INSTITUTIONS.filter(
       (i) => i.recruitingAuthority === 'yes-stated',
     );
@@ -114,6 +161,10 @@ describe('Wave 58 - a provider is not a recruiting authority', () => {
         i.sources.length,
         `${i.slug} claims a recruiting role with no source`,
       ).toBeGreaterThan(0);
+      expect(
+        i.admissionsNote,
+        `${i.slug} claims a recruiting role without saying what the claim rests on`,
+      ).toBeTruthy();
     }
   });
 
@@ -375,5 +426,38 @@ describe('Wave 58 - nothing operational, nothing personal', () => {
     for (const i of ROUTED_TRAINING_INSTITUTIONS) {
       expect(CONTROL.test(JSON.stringify(i)), `${i.slug} carries mojibake`).toBe(false);
     }
+  });
+});
+
+describe('Wave 58 - the decision record keeps its verdict', () => {
+  /*
+   * Wave 35 and Wave 43 both refused to build this family, and both wrote down why. A reader
+   * who finds those refusals and no record of the threshold being met has to re-derive the
+   * whole question. The same guard shape as the condition 10 verdict in Wave 55, for the same
+   * reason: a verdict with no test is a sentence somebody deletes while tidying.
+   */
+  const prose = (path: string) => readFileSync(path, 'utf8').replace(/\s+/g, ' ');
+
+  it('the architecture record says the threshold was met and the family built', () => {
+    const text = prose('docs/research/training-institution-architecture.md');
+    expect(text, 'the architecture record no longer says the threshold was met').toMatch(
+      /Wave 58: the threshold was met, and the family is built/,
+    );
+    expect(text, 'the count that cleared it is gone').toMatch(
+      /Twelve institutions across twelve systems/,
+    );
+  });
+
+  it('the threshold itself is still written down, unchanged', () => {
+    const text = prose('docs/research/training-institution-architecture.md');
+    expect(text).toMatch(/12 or more institutions are content-confirmed on official sources/);
+    expect(text).toMatch(/across at least 6 systems/);
+  });
+
+  it('the wave record states what was refused rather than only what was published', () => {
+    const text = prose('docs/research/wave-58-training-institutions.md');
+    expect(text, 'the operator requirement is no longer recorded as the binding one').toMatch(
+      /The \*\*operator\*\* requirement was not dropped/,
+    );
   });
 });
