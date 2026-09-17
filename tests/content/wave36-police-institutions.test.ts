@@ -76,7 +76,18 @@ describe('Wave 36 — the registry is structurally sound', () => {
       expect(i.jurisdictionNote.trim().length).toBeGreaterThan(0);
       expect(i.responsibilities.length).toBeGreaterThan(0);
       expect(i.sources.length).toBeGreaterThan(0);
-      expect(i.factsVerifiedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      /*
+       * Stated rather than asserted through toMatch: an absent date made this fail with
+       * "toMatch expects a string, but got undefined", which names neither the field nor the
+       * record. A guard that cannot say what is missing costs whoever hits it an hour.
+       */
+      expect(
+        i.factsVerifiedOn,
+        `${i.slug} is published with no date on which its facts were verified`,
+      ).toBeDefined();
+      expect(i.factsVerifiedOn, `${i.slug} has a malformed facts-verified date`).toMatch(
+        /^\d{4}-\d{2}-\d{2}$/,
+      );
     },
   );
 });
