@@ -73,6 +73,12 @@ if (hadManifest) copyFileSync(MANIFEST, BACKUP);
 const SAMPLE = '/countries/ireland/police-recruitment';
 const UNRELATED = '/law-enforcement/police-use-of-force';
 const NORWAY = '/countries/norway/police-recruitment';
+/*
+ * A PROCEDURAL dependant, whose fallback is `neutral-notice` rather than `render-historical`.
+ * Without it the rehearsal exercised only campaign-class pages, and a mutation that deleted the
+ * neutral notice entirely — fifteen of the thirty declared dependants — passed unnoticed.
+ */
+const PROCEDURAL = '/countries/czechia/police-recruitment';
 
 try {
   /* ---------------------------------------------------------------- 1. lease expiry */
@@ -169,12 +175,21 @@ try {
   /* ---------------------------------------------------------------- 3. degrade */
   writeFileSync(MANIFEST, '{"schema":1,"policyVersion":"publication-policy-1","entr');
   build(BUILD_AT);
-  const degraded = noticed(SAMPLE) && noticed(NORWAY);
+  const degraded = noticed(SAMPLE) && noticed(NORWAY) && noticed(PROCEDURAL);
   const stillNarrow = !noticed(UNRELATED);
   record(
-    'a corrupt manifest degrades every declared dependant',
+    'a corrupt manifest degrades every declared dependant, of every class',
     degraded && stillNarrow,
     `declared=${degraded ? 'degraded' : 'FAIL-OPEN'} undeclared=${stillNarrow ? 'untouched' : 'OVER-BROAD'}`,
+  );
+
+  /* The procedural fallback reads differently from the campaign one, and both must appear. */
+  const neutral = /Not being presented as current/.test(mainOf(PROCEDURAL));
+  const historical = /describes a past competition/.test(mainOf(SAMPLE));
+  record(
+    'each class renders the notice its fallback calls for, not one universal warning',
+    neutral && historical,
+    `neutral=${neutral ? 'yes' : 'MISSING'} historical=${historical ? 'yes' : 'MISSING'}`,
   );
 } catch (error) {
   process.stderr.write(
