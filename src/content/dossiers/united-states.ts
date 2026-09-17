@@ -253,7 +253,7 @@ export const UNITED_STATES: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'The named organisations in this system have pages of their own: [United States Marshals Service](/police-organisations/united-states-marshals-service), [New York City Police Department](/police-organisations/new-york-city-police-department), [California Highway Patrol](/police-organisations/california-highway-patrol). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          text: 'The named organisations in this system have pages of their own: [United States Marshals Service](/police-organisations/united-states-marshals-service), [New York City Police Department](/police-organisations/new-york-city-police-department), [California Highway Patrol](/police-organisations/california-highway-patrol), [U.S. Customs and Border Protection](/police-organisations/us-customs-and-border-protection), [United States Secret Service](/police-organisations/united-states-secret-service), [United States Capitol Police](/police-organisations/united-states-capitol-police), [United States Postal Inspection Service](/police-organisations/united-states-postal-inspection-service), [United States Park Police](/police-organisations/united-states-park-police). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what). The body that trains them has a page of its own: [Federal Law Enforcement Training Centers](/police-training-institutions/federal-law-enforcement-training-centers).',
           claim: 'fact',
         },
       ],

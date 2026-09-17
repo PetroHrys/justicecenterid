@@ -149,7 +149,7 @@ export const INDONESIA: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'The named organisations in this system have pages of their own: [Kepolisian Negara Republik Indonesia](/police-organisations/polri). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          text: 'The named organisations in this system have pages of their own: [Kepolisian Negara Republik Indonesia](/police-organisations/polri), [Badan Narkotika Nasional](/police-organisations/badan-narkotika-nasional). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
           claim: 'fact',
         },
       ],

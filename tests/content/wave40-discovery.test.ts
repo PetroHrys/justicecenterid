@@ -3,9 +3,11 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { entityFamiliesForSection } from '@/content/entity-families';
 import { ROUTED_POLICE_INSTITUTIONS } from '@/content/police-institutions';
+import { ROUTED_INSTITUTION_TYPES } from '@/content/institutions';
 import { ROUTED_RANK_SYSTEMS } from '@/content/rank-systems';
 import { ROUTED_HERITAGE_INSTITUTIONS } from '@/content/heritage-institutions';
 import { POLICING_STRUCTURES } from '@/content/policing-structures';
+import { ROUTED_TRAINING_INSTITUTIONS } from '@/content/training-institutions';
 import { PUBLISHED_COMPARISONS } from '@/content/comparisons';
 import { PUBLIC_ROUTES, PUBLIC_ROUTE_PATHS } from '@/content/public-routes';
 import { SECTION_IDS } from '@/content/types';
@@ -36,6 +38,12 @@ const NEW_FAMILY_PREFIXES = [
   '/police-ranks/',
   '/police-heritage/',
   '/comparisons/',
+  /*
+   * Wave 58. A family added to this list on the same commit that created it, deliberately: a
+   * discovery guard that does not know about a new route family does not fail, it goes quiet,
+   * and the family it cannot see is exactly the one most likely to be orphaned.
+   */
+  '/police-training-institutions/',
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -43,9 +51,69 @@ const NEW_FAMILY_PREFIXES = [
 /* -------------------------------------------------------------------------- */
 
 describe('Wave 40 — the new families are discoverable', () => {
+  it('an institution TYPE page links to the named organisations that are instances of it', () => {
+    /*
+     * The page's own scope callout says: "where this platform has researched a specific system,
+     * the worked examples below link to it". Until Wave 59 that was false on every one of them —
+     * not a single /institutions/... page linked to a named organisation, while the corpus held
+     * fifty-seven instances of `national-police` alone.
+     *
+     * Asserted on the exported HTML rather than on the component, because the promise is made
+     * to a reader and only the output can keep it.
+     */
+    const outDir = 'out';
+    if (!existsSync(outDir)) return;
+    let checked = 0;
+    for (const type of ROUTED_INSTITUTION_TYPES) {
+      const instances = ROUTED_POLICE_INSTITUTIONS.filter((i) =>
+        (i.relatedInstitutionTypes ?? []).includes(type.slug),
+      );
+      if (instances.length === 0) continue;
+      const file = join(outDir, 'institutions', `${type.slug}.html`);
+      if (!existsSync(file)) continue;
+      checked += 1;
+      const html = readFileSync(file, 'utf8');
+      for (const instance of instances) {
+        expect(
+          html.includes(`href="/police-organisations/${instance.slug}"`),
+          `/institutions/${type.slug} does not link to ${instance.slug}, which it has as an instance`,
+        ).toBe(true);
+      }
+    }
+    expect(checked, 'no institution type has any named instance').toBeGreaterThan(3);
+  });
+
+  it('every entity route family is reachable from its section page', () => {
+    /*
+     * The direction this suite was missing. It checked that everything OFFERED in the registry
+     * is a real route — which catches a stale entry — and said nothing about a real route family
+     * that readers are never told about. Wave 58 added /police-training-institutions and every
+     * test here stayed green while the section page said nothing about it, which is the Wave 40
+     * discovery failure recurring in the place built to prevent it.
+     *
+     * Checked on the EXPORTED SECTION PAGE rather than on the registry, because the registry is
+     * one way of being discoverable and not the only one: /comparisons is linked from the
+     * section prose instead, and a registry-shaped assertion would have called that a failure
+     * and pushed a correct page into a shape it does not need.
+     */
+    const sectionFile = join('out', 'law-enforcement.html');
+    if (!existsSync(sectionFile)) return;
+    const section = readFileSync(sectionFile, 'utf8');
+    const hubsWithChildren = NEW_FAMILY_PREFIXES.filter((prefix) =>
+      PUBLIC_ROUTES.some((r) => r.path.startsWith(prefix)),
+    ).map((prefix) => prefix.replace(/\/$/, ''));
+    expect(hubsWithChildren.length, 'no entity families exist at all').toBeGreaterThan(3);
+    for (const hub of hubsWithChildren) {
+      expect(
+        section.includes(`href="${hub}"`),
+        `${hub} has pages beneath it but /law-enforcement never links to it`,
+      ).toBe(true);
+    }
+  });
+
   it('the law-enforcement section offers every entity family, with live counts', () => {
     const families = entityFamiliesForSection('law-enforcement');
-    expect(families.length).toBeGreaterThanOrEqual(4);
+    expect(families.length).toBeGreaterThanOrEqual(5);
 
     /*
      * Validity before quantity. A first draft checked the counts first, so a mutation that
@@ -129,6 +197,14 @@ describe('Wave 40 — the new families are discoverable', () => {
      * That is a defensible trade — an accurate institution page in an uncovered system beats
      * no page — but it has to be a DECISION each time rather than a drift, so the list is
      * enumerated and adding to it requires editing this test.
+     *
+     * Wave 57 grew it again, by eleven. Every one of those systems reached this corpus through
+     * a single institutional page that the body publishes about itself, and none of them has
+     * been researched at country level. The decision taken, deliberately, is the same one Wave
+     * 42 took: a sourced organisation page in an unresearched system is worth more to a reader
+     * than nothing, provided it does not pretend the system has been covered. What makes that
+     * safe rather than a drift is the policing-structure row each of them now has, in which
+     * almost every cell reads `unknown` — the comparison says plainly how little is known.
      */
     const withoutDossier = [
       ...ROUTED_POLICE_INSTITUTIONS.filter((i) => !i.countrySlug).map((i) => i.slug),
@@ -137,13 +213,25 @@ describe('Wave 40 — the new families are discoverable', () => {
     ].sort();
     expect(withoutDossier).toEqual([
       'british-transport-police',
+      'civil-nuclear-constabulary',
+      'jamaica-constabulary-force',
+      'landespolizei-liechtenstein',
       'national-crime-agency',
+      'police-grand-ducale',
       'police-scotland',
+      'politia-de-frontiera-romana',
       'politsei-ja-piirivalveamet',
       'ravnateljstvo-policije',
       'rendorseg',
+      'royal-bhutan-police',
+      'royal-gibraltar-police',
+      'royal-papua-new-guinea-constabulary',
       'scotland',
       'the-national-archives-police-records',
+      'trinidad-and-tobago-police-service',
+      'uganda-police-force',
+      'valsts-policija',
+      'zambia-police-service',
     ]);
   });
 });
@@ -175,6 +263,7 @@ describe('Wave 40 — SEO and indexability', () => {
       ROUTED_POLICE_INSTITUTIONS.length +
         ROUTED_RANK_SYSTEMS.length +
         ROUTED_HERITAGE_INSTITUTIONS.length +
+        ROUTED_TRAINING_INSTITUTIONS.length +
         PUBLISHED_COMPARISONS.length,
     );
   });
@@ -331,20 +420,32 @@ describe('Wave 40 — cross-family connectivity in the exported site', () => {
     return inbound;
   }
 
-  it.runIf(hasBuild)(
-    'every entity page has at least two inbound links from outside its own family',
-    () => {
-      const inbound = crawl();
-      const thin: string[] = [];
-      for (const [path, froms] of inbound) {
-        const prefix = NEW_FAMILY_PREFIXES.find((p) => path.startsWith(p));
-        if (!prefix) continue;
-        const cross = [...froms].filter((f) => !f.startsWith(prefix));
-        if (cross.length < 2) thin.push(`${path} (${cross.length}: ${cross.join(', ')})`);
-      }
-      expect(thin, 'entity pages reachable only through their own hub').toEqual([]);
-    },
-  );
+  it.runIf(hasBuild)('no entity page is reachable only through its own hub', () => {
+    const inbound = crawl();
+    const thin: string[] = [];
+    for (const [path, froms] of inbound) {
+      const prefix = NEW_FAMILY_PREFIXES.find((p) => path.startsWith(p));
+      if (!prefix) continue;
+      /*
+       * The hub is INSIDE the family and does not count, which this guard used to get wrong.
+       * `prefix` ends in a slash, so a link from the hub itself — `/police-organisations`,
+       * no trailing slash — did not match it and was counted as cross-family. The test was
+       * named "at least two inbound links from outside its own family" while accepting "the
+       * hub, plus one".
+       *
+       * THE BAR IS UNCHANGED. Requiring two-including-the-hub and requiring one-excluding-it
+       * are the same requirement; only the description was wrong. It is fixed in the
+       * direction of accuracy rather than strictness, because a guard whose name overstates
+       * what it checks is worse than a weaker guard that says so: the next person to read it
+       * believes the corpus is better connected than it is, and Wave 40 exists because
+       * exactly that belief turned out to be false.
+       */
+      const hub = prefix.replace(/\/$/, '');
+      const cross = [...froms].filter((f) => f !== hub && !f.startsWith(prefix));
+      if (cross.length < 1) thin.push(`${path} (${cross.length}: ${cross.join(', ')})`);
+    }
+    expect(thin, 'entity pages reachable only through their own hub').toEqual([]);
+  });
 
   it.runIf(hasBuild)('no entity page is an orphan', () => {
     const inbound = crawl();

@@ -122,6 +122,8 @@ const PRIORITY: Record<PublicRouteKind, number> = {
   institution: 0.6,
   /* Wave 36. A named organisation sits with the other detail pages beneath a hub. */
   'police-institution': 0.6,
+  /* Wave 58. A training institution sits beside a named organisation, not above it. */
+  'training-institution': 0.6,
   /* Wave 37. One page per rank SYSTEM, beneath the ranks hub. */
   'rank-system': 0.6,
   /* Wave 38. A comparison sits with the other detail pages beneath a hub. */

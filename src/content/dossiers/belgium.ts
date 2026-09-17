@@ -165,7 +165,7 @@ export const BELGIUM: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'The named organisations in this system have pages of their own: [Police Fédérale / Federale Politie](/police-organisations/police-federale-belgique). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          text: 'The named organisations in this system have pages of their own: [Police Fédérale / Federale Politie](/police-organisations/police-federale-belgique), [Comité P](/police-organisations/comite-permanent-de-controle-des-services-de-police). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
           claim: 'fact',
         },
       ],

@@ -145,7 +145,7 @@ export const SINGAPORE: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'The named organisations in this system have pages of their own: [Singapore Police Force](/police-organisations/singapore-police-force). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          text: 'The named organisations in this system have pages of their own: [Singapore Police Force](/police-organisations/singapore-police-force). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what). The body that trains them has a page of its own: [Home Team Academy](/police-training-institutions/home-team-academy).',
           claim: 'fact',
         },
       ],

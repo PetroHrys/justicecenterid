@@ -1,5 +1,6 @@
 import type { SectionId } from './types';
 import { ROUTED_POLICE_INSTITUTIONS } from './police-institutions';
+import { ROUTED_TRAINING_INSTITUTIONS } from './training-institutions';
 import { ROUTED_RANK_SYSTEMS } from './rank-systems';
 import { ROUTED_HERITAGE_INSTITUTIONS } from './heritage-institutions';
 import { RECRUITMENT_DESTINATIONS } from './recruitment-destinations';
@@ -52,6 +53,16 @@ export function entityFamiliesForSection(section: SectionId): EntityFamily[] {
         'Named police organisations with their level of government, what they cover, who they answer to, and the official source each fact was checked against.',
       count: ROUTED_POLICE_INSTITUTIONS.length,
       countLabel: 'organisations',
+    },
+    {
+      section: 'law-enforcement',
+      path: '/police-training-institutions',
+      title: 'Police training institutions',
+      question: 'Which bodies train police officers, and what is each one?',
+      description:
+        'Named training institutions with who runs each one, what kind of training it provides, whether it awards degrees, and — explicitly — whether it recruits. Most do not.',
+      count: ROUTED_TRAINING_INSTITUTIONS.length,
+      countLabel: 'institutions',
     },
     {
       section: 'law-enforcement',

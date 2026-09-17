@@ -17,6 +17,10 @@ import {
 } from '@/content/heritage-institutions';
 import { PUBLISHED_COMPARISONS, comparisonPath } from '@/content/comparisons';
 import { getPolicingStructure } from '@/content/policing-structures';
+import {
+  ROUTED_TRAINING_INSTITUTIONS,
+  trainingInstitutionPath,
+} from '@/content/training-institutions';
 import { getSource } from '@/content/sources';
 import { formatDate } from '@/lib/content';
 import type { PoliceInstitution } from '@/content/types';
@@ -196,6 +200,15 @@ function RelatedOrganisations({ slugs }: { slugs?: readonly string[] }) {
  * rather than advertising pages that do not exist.
  */
 function AcrossTheCorpus({ institution }: { institution: PoliceInstitution }) {
+  /*
+   * Training institutions this organisation OPERATES, resolved from the training registry's own
+   * `operatorInstitutionSlug` rather than from a list kept here. A force that gains a school
+   * gains the link; a school that changes hands loses it, without anyone remembering to edit
+   * this component.
+   */
+  const trainedBy = ROUTED_TRAINING_INSTITUTIONS.filter(
+    (t) => t.operatorInstitutionSlug === institution.slug,
+  );
   const ranks = ROUTED_RANK_SYSTEMS.filter((s) => s.institutionSlug === institution.slug);
   const heritage = ROUTED_HERITAGE_INSTITUTIONS.filter((h) =>
     (h.relatedInstitutions ?? []).includes(institution.slug),
@@ -251,6 +264,15 @@ function AcrossTheCorpus({ institution }: { institution: PoliceInstitution }) {
             does and does not establish. It is not a list of vacancies.
           </li>
         ) : null}
+        {trainedBy.map((school) => (
+          <li key={school.slug}>
+            <Link href={trainingInstitutionPath(school)} className="link-inline">
+              <ScriptText text={school.officialName} />
+            </Link>{' '}
+            — the training institution this organisation runs. It trains; it does not decide who
+            joins.
+          </li>
+        ))}
       </ul>
     </section>
   );

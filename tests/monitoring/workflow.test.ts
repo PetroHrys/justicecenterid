@@ -428,6 +428,37 @@ describe('the workflow verifies itself before trusting the internet', () => {
     expect(commit, 'the manifest is committed before it is proved').toBeGreaterThan(audit);
   });
 
+  it('the sweep skips cleanly while its secret is absent, rather than failing or firing blind', () => {
+    /*
+     * The activation state this repository is actually in. NETLIFY_BUILD_HOOK_URL does not
+     * exist, and the correct behaviour with it missing is not "fail" and not "POST to an empty
+     * URL" — it is to skip, say so, and exit 0. A workflow that goes red every week because a
+     * secret an owner has not created yet is still not created teaches everyone to ignore it,
+     * and then the sweep is not a dead-man switch, it is a decoration.
+     *
+     * A mutation that replaced the emptiness check with `if false` passed every other guard in
+     * this file: the step would have run `curl` against an empty URL on every scheduled run.
+     */
+    const publisher = workflows.find((w) => w.name === 'publication-safety.yml')!;
+    const sweep = publisher.text.slice(publisher.text.indexOf('  sweep:'));
+    expect(sweep.length, 'the sweep job is gone').toBeGreaterThan(0);
+
+    /* It tests the secret itself, not a constant. */
+    expect(sweep, 'the sweep no longer checks whether the hook is set').toMatch(
+      /if \[ -z "\$\{HOOK\}" \]; then/,
+    );
+    /* And the branch that takes ends the step successfully. */
+    const guarded = sweep.slice(sweep.indexOf('if [ -z "${HOOK}"'));
+    const branch = guarded.slice(0, guarded.indexOf('fi'));
+    expect(branch, 'the unset branch does not exit successfully').toMatch(/exit 0/);
+    expect(branch, 'the unset branch does not say why it skipped').toMatch(/not activated/i);
+    /* The curl must come after the guard, never before it. */
+    expect(
+      sweep.indexOf('curl'),
+      'the hook is called before the guard that checks it exists',
+    ).toBeGreaterThan(sweep.indexOf('if [ -z "${HOOK}"'));
+  });
+
   it('installs with npm ci, so the run is reproducible', () => {
     for (const { name, text } of workflows) {
       expect(text, `${name} does not use npm ci`).toMatch(/npm ci/);

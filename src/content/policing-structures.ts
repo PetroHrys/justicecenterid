@@ -88,7 +88,12 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
     },
     asymmetryNote:
       'Berlin is a city-state, so its Land force is also the police of a single city. That is not the arrangement in the territorial Länder, and nothing established for Berlin carries to any of the other fifteen.',
-    institutionSlugs: ['bundespolizei-deutschland', 'bundeskriminalamt', 'polizei-berlin'],
+    institutionSlugs: [
+      'bundespolizei-deutschland',
+      'bundeskriminalamt',
+      'polizei-berlin',
+      'bayerische-polizei',
+    ],
     factsVerifiedOn: '2026-09-13',
   },
   {
@@ -310,7 +315,7 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
         sources: ['nl-marechaussee-defensie'],
       },
     },
-    institutionSlugs: ['politie-nederland', 'koninklijke-marechaussee'],
+    institutionSlugs: ['politie-nederland', 'koninklijke-marechaussee', 'fiod'],
     factsVerifiedOn: '2026-09-13',
   },
   {
@@ -342,7 +347,10 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
         sources: ['be-police-law-1998'],
       },
     },
-    institutionSlugs: ['police-federale-belgique'],
+    institutionSlugs: [
+      'police-federale-belgique',
+      'comite-permanent-de-controle-des-services-de-police',
+    ],
     factsVerifiedOn: '2026-09-13',
   },
   {
@@ -419,7 +427,11 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
     },
     asymmetryNote:
       'British Transport Police operates across England, Wales and Scotland under the Department for Transport, so a force defined by an estate crosses the boundary this row is drawn around.',
-    institutionSlugs: ['police-scotland', 'british-transport-police'],
+    institutionSlugs: [
+      'police-scotland',
+      'british-transport-police',
+      'civil-nuclear-constabulary',
+    ],
     factsVerifiedOn: '2026-09-13',
   },
   {
@@ -575,6 +587,11 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
       'united-states-marshals-service',
       'new-york-city-police-department',
       'california-highway-patrol',
+      'us-customs-and-border-protection',
+      'united-states-secret-service',
+      'united-states-capitol-police',
+      'united-states-postal-inspection-service',
+      'united-states-park-police',
     ],
     factsVerifiedOn: '2026-09-13',
   },
@@ -597,19 +614,24 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
       },
       subNationalForces: {
         state: 'present',
-        note: 'Ontario and Quebec run their own provincial police services; the RCMP contracts to the other eight provinces and three territories.',
+        note: 'Ontario and Quebec run their own provincial police services; the RCMP contracts to the other eight provinces and three territories, and directly to some 150 municipalities.',
         sources: ['ca-rcmp-contract', 'ca-sq'],
       },
       municipalForces: {
         state: 'unknown',
-        note: 'The RCMP contracts directly to some 150 municipalities. Whether and where municipalities also run forces of their own was NOT RESEARCHED.',
-        sources: ['ca-rcmp-contract'],
+        note: 'Whether and where municipalities also run forces of their own was NOT RESEARCHED. What the RCMP contracts to them is recorded in the row above, where it is answered rather than left open.',
+        sources: [],
       },
       gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
     },
     asymmetryNote:
       'Contract policing is a SERVICE arrangement, not a transfer of ownership: the Force stays federal and maintains national standards while delivering provincial and municipal policing. A table cell saying "provincial police: yes" would hide that.',
-    institutionSlugs: ['royal-canadian-mounted-police', 'surete-du-quebec'],
+    institutionSlugs: [
+      'royal-canadian-mounted-police',
+      'surete-du-quebec',
+      'ontario-provincial-police',
+      'canada-border-services-agency',
+    ],
     factsVerifiedOn: '2026-09-13',
   },
   {
@@ -643,6 +665,7 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
       'australian-federal-police',
       'victoria-police',
       'northern-territory-police-force',
+      'tasmania-police',
     ],
     factsVerifiedOn: '2026-09-13',
   },
@@ -671,7 +694,7 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
       municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
       gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
     },
-    institutionSlugs: ['new-zealand-police'],
+    institutionSlugs: ['new-zealand-police', 'new-zealand-customs-service'],
     factsVerifiedOn: '2026-09-13',
   },
   {
@@ -750,7 +773,7 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
       municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
       gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
     },
-    institutionSlugs: ['polri'],
+    institutionSlugs: ['polri', 'badan-narkotika-nasional'],
     factsVerifiedOn: '2026-09-13',
   },
   {
@@ -1003,6 +1026,252 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
     },
     institutionSlugs: ['ravnateljstvo-policije'],
     factsVerifiedOn: '2026-09-13',
+  },
+
+  /* ==================================================================== */
+  /* Wave 57 — systems reached by institution coverage                    */
+  /* ==================================================================== */
+  /*
+   * Eleven rows, added because Wave 57 published an institution in each of these systems and
+   * a system with an institution and no comparison row has no cross-family home — the Wave 40
+   * discovery failure, which this file exists to prevent recurring.
+   *
+   * Almost every cell below is `unknown`, and that is the honest state of it. These rows were
+   * built from ONE institutional page each, and one force describing itself establishes that
+   * the force exists and what it says it does. It does not establish what else exists beside
+   * it. Filling `municipalForces` for Luxembourg from general knowledge would make the
+   * comparison look complete and make it worthless.
+   */
+  {
+    countryCode: 'LU',
+    countryName: 'Luxembourg',
+    summary:
+      'One national police service presenting itself as responsible for internal security across the Grand Duchy. Nothing else about the structure was established this wave.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The force states that it is a national service charged with ensuring internal security for the country.',
+        sources: ['lu-police-about'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'Whether any municipal or regional force exists beside the Police Grand-Ducale is NOT established here: the page read describes the national service and does not say what else exists.',
+    institutionSlugs: ['police-grand-ducale'],
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    countryCode: 'LV',
+    countryName: 'Latvia',
+    summary:
+      'One national police force stating its own responsibility for public order and for the internal security of the state. The rest of the structure was not researched this wave.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Valsts policija states that it ensures public order and takes responsibility for the internal security of the state.',
+        sources: ['lv-valsts-policija-mission'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'Latvia also maintains municipal police in some local governments; that arrangement was NOT researched and is not answered above.',
+    institutionSlugs: ['valsts-policija'],
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    countryCode: 'LI',
+    countryName: 'Liechtenstein',
+    summary:
+      'A single national force publishing a task list that runs from criminal investigation to disaster assistance. In a state of this size the whole of policing is one body with named internal units.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Landespolizei publishes a task list covering public safety and order, criminal investigation, traffic supervision, prevention, missing persons and disaster assistance.',
+        sources: ['li-landespolizei-organisation'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: {
+        state: 'absent',
+        note: 'The units the force names — Polizeikommando, Sicherheits- und Verkehrspolizei and the others — are internal divisions of the one force, not forces belonging to a subdivision.',
+        sources: ['li-landespolizei-organisation'],
+      },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'Liechtenstein has no subnational tier of government of the kind that would maintain a separate force, but that was not the question researched: what the source establishes is that the named units are internal to the one body.',
+    institutionSlugs: ['landespolizei-liechtenstein'],
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    countryCode: 'GI',
+    countryName: 'Gibraltar',
+    summary:
+      'A single territorial force for Gibraltar, operational since 1830 and granted the Royal prefix in 1992. Gibraltar is a British Overseas Territory with its own force rather than a district of a United Kingdom force.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Royal Gibraltar Police states that it became operational in 1830 and that the Royal prefix was conferred in 1992; it names the Gibraltar Police Authority in its own organisational account.',
+        sources: ['gi-royal-gibraltar-police-organisation'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'The relationship between the Royal Gibraltar Police and United Kingdom policing bodies is NOT established here.',
+    institutionSlugs: ['royal-gibraltar-police'],
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    countryCode: 'RO',
+    countryName: 'Romania',
+    summary:
+      'A border force constituted as a specialised state institution for the crossing of the state border, listed here because it is the part of the Romanian structure this wave established. The general police force was not researched this wave.',
+    answers: {
+      nationalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'Romania also maintains the Poliția Română as a general police force; it was NOT researched this wave and no claim is made about how the two relate.',
+    institutionSlugs: ['politia-de-frontiera-romana'],
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    countryCode: 'PG',
+    countryName: 'Papua New Guinea',
+    summary:
+      'One national constabulary, formed by the 1942 amalgamation of the separate forces of Papua and New Guinea, with its primary functions written into the Constitution.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Royal Papua New Guinea Constabulary describes itself as the national police force, subject under the Constitution to the control of the National Executive Government through a minister.',
+        sources: ['pg-rpngc-about'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'Provincial arrangements within Papua New Guinea were NOT researched. The constabulary describes itself as national without saying what else exists.',
+    institutionSlugs: ['royal-papua-new-guinea-constabulary'],
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    countryCode: 'UG',
+    countryName: 'Uganda',
+    summary:
+      'One national police force describing itself as constitutionally mandated, with an account of its own passage from colonial constabulary to national institution.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Uganda Police Force describes itself as constitutionally mandated under the 1995 Constitution, with the tasks of protecting life and property, preserving law and order, preventing and detecting crime, and maintaining internal security.',
+        sources: ['ug-police-history'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'Whether any local or specialised force exists beside the Uganda Police Force was NOT researched this wave.',
+    institutionSlugs: ['uganda-police-force'],
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    countryCode: 'ZM',
+    countryName: 'Zambia',
+    summary:
+      'One national police service whose establishment, functions and chain of command the service itself sets out from the Constitution and the Zambia Police Act.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Zambia Police Service states that its establishment and functions are governed by the Constitution and the Zambia Police Act, Chapter 107, and that the Inspector-General has overall command subject to the direction of the President.',
+        sources: ['zm-police-about'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'The service publishes a divisional structure by province. Those divisions are commands of the one service as the source presents them, but whether any separate local force exists was NOT researched.',
+    institutionSlugs: ['zambia-police-service'],
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    countryCode: 'BT',
+    countryName: 'Bhutan',
+    summary:
+      'One national police force publishing a mission of maintaining law and order, preventing crime and protecting life and property. The statutory basis was not established this wave.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Royal Bhutan Police publishes a mission of maintaining law and order, prevention of crime and protection of life and property.',
+        sources: ['bt-royal-bhutan-police-home'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'No governing statute is stated on the site read, and no subnational or municipal arrangement was researched.',
+    institutionSlugs: ['royal-bhutan-police'],
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    countryCode: 'JM',
+    countryName: 'Jamaica',
+    summary:
+      'One national constabulary stating a commitment to protecting lives and property, preventing crime, and strengthening public confidence.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Jamaica Constabulary Force states a commitment to protecting lives and property, preventing crime and strengthening public confidence through partnership with communities.',
+        sources: ['jm-jcf-home'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'No governing statute was read, and no local or parish-level arrangement was researched.',
+    institutionSlugs: ['jamaica-constabulary-force'],
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    countryCode: 'TT',
+    countryName: 'Trinidad and Tobago',
+    summary:
+      'One national police service covering both islands of the state, publishing a vision and mission built around partnership with citizens.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Trinidad and Tobago Police Service publishes a mission of providing, in partnership with citizens, for safe and secure communities through professional policing.',
+        sources: ['tt-ttps-about'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'Whether Tobago has any separate policing arrangement within the service was NOT researched this wave.',
+    institutionSlugs: ['trinidad-and-tobago-police-service'],
+    factsVerifiedOn: '2026-09-17',
   },
 ];
 

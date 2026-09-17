@@ -196,7 +196,7 @@ export const AUSTRALIA: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'The named organisations in this system have pages of their own: [Australian Federal Police](/police-organisations/australian-federal-police), [Victoria Police](/police-organisations/victoria-police), [Northern Territory Police Force](/police-organisations/northern-territory-police-force). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          text: 'The named organisations in this system have pages of their own: [Australian Federal Police](/police-organisations/australian-federal-police), [Victoria Police](/police-organisations/victoria-police), [Northern Territory Police Force](/police-organisations/northern-territory-police-force), [Tasmania Police](/police-organisations/tasmania-police). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
           claim: 'fact',
         },
       ],

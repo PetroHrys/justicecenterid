@@ -323,6 +323,74 @@ describe('Wave 36 — a name is not a function', () => {
 /* 12-13. No invented acronym, no invented parent                          */
 /* ---------------------------------------------------------------------- */
 
+describe('Wave 57 — a territorial family names its own level', () => {
+  /*
+   * Six of the twelve families are named after a tier of government, and for those the family
+   * and the level are the same fact stated twice. The other six — gendarmerie, border or coast
+   * enforcement, criminal investigation, specialist national service, transport police,
+   * governance body — legitimately span levels, and forcing them into this rule would be
+   * asserting something false about Germany's Bundespolizei and Ireland's Garda alike.
+   *
+   * Found by a mutation that moved the Ontario Provincial Police to `level: 'national'` while
+   * leaving `family: 'provincial-police'`. Every other guard passed, and the page would have
+   * told a reader that a provincial service polices Canada.
+   */
+  const TERRITORIAL: Record<string, string> = {
+    'national-police': 'national',
+    'federal-police': 'federal',
+    'state-police': 'state',
+    'provincial-police': 'provincial',
+    'regional-police': 'regional',
+    'municipal-police': 'municipal',
+  };
+
+  it('covers a real share of the corpus, so the rule is not vacuous', () => {
+    const covered = ALL.filter((i) => TERRITORIAL[i.family]);
+    expect(covered.length, 'no institution is in a territorial family').toBeGreaterThan(30);
+  });
+
+  it.each(ALL.map((i) => [i.slug, i] as const))(
+    '%s does not claim a level its family contradicts',
+    (_slug, i) => {
+      const expected = TERRITORIAL[i.family];
+      if (!expected) return;
+      expect(
+        i.level,
+        `${i.slug} is a ${i.family} at level ${i.level}, which says two different things about the same body`,
+      ).toBe(expected);
+    },
+  );
+});
+
+describe('Wave 57 — a body that supervises the police is not filed as one', () => {
+  /*
+   * The distinction Japan's National Public Safety Commission and Finland's National Police
+   * Board forced into the model, asserted from the records' own prose rather than from a list.
+   * A mutation refiled Belgium's Comité P — which describes itself as the external oversight
+   * body for the police services — as `national-police`, and nothing objected.
+   */
+  const OVERSIGHT =
+    /\b(?:external (?:oversight|control) body|oversight body|monitoring committee|supervises the police|complaints? body)\b/i;
+
+  it('at least one record describes itself in oversight terms, so the rule bites', () => {
+    const described = ALL.filter((i) => OVERSIGHT.test(`${i.summary} ${i.whatItIs}`));
+    expect(described.length, 'no record describes itself as an oversight body').toBeGreaterThan(
+      0,
+    );
+  });
+
+  it.each(ALL.map((i) => [i.slug, i] as const))(
+    '%s is filed as a governance body if it describes itself as one',
+    (_slug, i) => {
+      if (!OVERSIGHT.test(`${i.summary} ${i.whatItIs}`)) return;
+      expect(
+        i.family,
+        `${i.slug} describes itself as an oversight body but is filed as ${i.family}`,
+      ).toBe('police-governance-body');
+    },
+  );
+});
+
 describe('Wave 36 — nothing invented', () => {
   it('an acronym is short and alphabetic, never a coined label', () => {
     for (const i of ALL) {
@@ -490,6 +558,17 @@ describe('Wave 36 — rendering and routing integrity', () => {
     expect(names).toContain('Pol\u00edcia Judici\u00e1ria');
     expect(names).toContain('Gendarmer\u00eda Nacional Argentina');
     expect(names).toContain('Kepolisian Negara Republik Indonesia');
+    /*
+     * Wave 57's additions. A canary list only works if it grows with the corpus: a mutation
+     * that stripped the diacritics from Poliția de Frontieră Română passed every check here,
+     * because the guard was watching six names chosen in Wave 36 and the registry had since
+     * more than doubled.
+     */
+    expect(names).toContain('Poli\u021bia de Frontier\u0103 Rom\u00e2n\u0103');
+    expect(names).toContain('Landespolizei');
+    expect(names).toContain('Bayerische Polizei');
+    expect(names).toContain('Fiscale Inlichtingen- en Opsporingsdienst');
+    expect(names).toContain('Comit\u00e9 permanent de contr\u00f4le des services de police');
   });
 
   it('every routed institution has a registry route, and nothing else does', () => {

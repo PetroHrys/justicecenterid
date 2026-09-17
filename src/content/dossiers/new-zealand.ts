@@ -148,7 +148,7 @@ export const NEW_ZEALAND: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'The named organisations in this system have pages of their own: [New Zealand Police](/police-organisations/new-zealand-police). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          text: 'The named organisations in this system have pages of their own: [New Zealand Police](/police-organisations/new-zealand-police), [New Zealand Customs Service](/police-organisations/new-zealand-customs-service). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
           claim: 'fact',
         },
       ],

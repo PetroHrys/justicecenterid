@@ -168,6 +168,19 @@ different arrangements — plus England and Wales, where the degree is what trai
 rather than what it requires, and Berlin, where two entry routes into the same force produce a
 Bachelor of Arts and a professional appointment respectively.
 
+## Wave 58: the threshold was met, and the family is built
+
+Twelve institutions across twelve systems, every one with a canonical name, a stated operator, an
+official URL, active status and at least one training function. The record is
+`docs/research/wave-58-training-institutions.md`; the model is `src/content/types.ts`; the data
+is `src/content/training-institutions.ts`; the route family is `/police-training-institutions`.
+
+Nothing below was relaxed to get there. The operator requirement in particular held, and it is
+the reason five reachable and plainly genuine academies are still absent.
+
+The section that follows is left exactly as Waves 35 and 43 wrote it, because the reasoning is
+what a later wave needs if the family ever has to be re-examined.
+
 ## The threshold is unchanged
 
 Twelve institutions, six systems, each with canonical name, operator, official URL, active
