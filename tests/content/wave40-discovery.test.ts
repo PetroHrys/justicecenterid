@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { entityFamiliesForSection } from '@/content/entity-families';
 import { ROUTED_POLICE_INSTITUTIONS } from '@/content/police-institutions';
+import { ROUTED_INSTITUTION_TYPES } from '@/content/institutions';
 import { ROUTED_RANK_SYSTEMS } from '@/content/rank-systems';
 import { ROUTED_HERITAGE_INSTITUTIONS } from '@/content/heritage-institutions';
 import { POLICING_STRUCTURES } from '@/content/policing-structures';
@@ -50,6 +51,38 @@ const NEW_FAMILY_PREFIXES = [
 /* -------------------------------------------------------------------------- */
 
 describe('Wave 40 — the new families are discoverable', () => {
+  it('an institution TYPE page links to the named organisations that are instances of it', () => {
+    /*
+     * The page's own scope callout says: "where this platform has researched a specific system,
+     * the worked examples below link to it". Until Wave 59 that was false on every one of them —
+     * not a single /institutions/... page linked to a named organisation, while the corpus held
+     * fifty-seven instances of `national-police` alone.
+     *
+     * Asserted on the exported HTML rather than on the component, because the promise is made
+     * to a reader and only the output can keep it.
+     */
+    const outDir = 'out';
+    if (!existsSync(outDir)) return;
+    let checked = 0;
+    for (const type of ROUTED_INSTITUTION_TYPES) {
+      const instances = ROUTED_POLICE_INSTITUTIONS.filter((i) =>
+        (i.relatedInstitutionTypes ?? []).includes(type.slug),
+      );
+      if (instances.length === 0) continue;
+      const file = join(outDir, 'institutions', `${type.slug}.html`);
+      if (!existsSync(file)) continue;
+      checked += 1;
+      const html = readFileSync(file, 'utf8');
+      for (const instance of instances) {
+        expect(
+          html.includes(`href="/police-organisations/${instance.slug}"`),
+          `/institutions/${type.slug} does not link to ${instance.slug}, which it has as an instance`,
+        ).toBe(true);
+      }
+    }
+    expect(checked, 'no institution type has any named instance').toBeGreaterThan(3);
+  });
+
   it('every entity route family is reachable from its section page', () => {
     /*
      * The direction this suite was missing. It checked that everything OFFERED in the registry
