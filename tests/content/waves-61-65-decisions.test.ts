@@ -256,6 +256,49 @@ describe('Wave 64 - supranational bodies stay out, and stay out for the stated r
   });
 });
 
+describe('Waves 61-65 - a country code and a country name agree, corpus-wide', () => {
+  /*
+   * A cheap integrity rule that nothing was enforcing. `countryCode` and `countryName` are two
+   * statements of the same fact, and there is no check that they agree — a record can say `NO`
+   * and "Denmark" and every other guard passes, because each field is individually valid and
+   * the threshold that counts systems only cares how many there are.
+   *
+   * Checked ACROSS both registries rather than within each, because the failure that matters is
+   * one registry drifting from the other: a training institution filed under a code that means
+   * something else in the institution registry would put it on the wrong system's page.
+   */
+  const pairs = [
+    ...ROUTED_POLICE_INSTITUTIONS.map((i) => [i.countryCode, i.countryName, i.slug] as const),
+    ...ROUTED_TRAINING_INSTITUTIONS.map((i) => [i.countryCode, i.countryName, i.slug] as const),
+  ];
+
+  it('covers both registries, so the rule is not vacuous', () => {
+    expect(pairs.length).toBeGreaterThan(90);
+  });
+
+  it('one code never means two systems', () => {
+    const byCode = new Map<string, Set<string>>();
+    for (const [code, name] of pairs) {
+      byCode.set(code, (byCode.get(code) ?? new Set()).add(name));
+    }
+    const conflicting = [...byCode.entries()]
+      .filter(([, names]) => names.size > 1)
+      .map(([code, names]) => `${code} -> ${[...names].join(' / ')}`);
+    expect(conflicting, 'a country code names more than one system').toEqual([]);
+  });
+
+  it('one system never has two codes', () => {
+    const byName = new Map<string, Set<string>>();
+    for (const [code, name] of pairs) {
+      byName.set(name, (byName.get(name) ?? new Set()).add(code));
+    }
+    const conflicting = [...byName.entries()]
+      .filter(([, codes]) => codes.size > 1)
+      .map(([name, codes]) => `${name} -> ${[...codes].join(' / ')}`);
+    expect(conflicting, 'a system is filed under more than one country code').toEqual([]);
+  });
+});
+
 describe('Waves 61-65 - every source added is official and content-confirmed', () => {
   it('the source added by candidate recovery is content-confirmed on an official host', () => {
     const source = getSource('bw-police-gov');
