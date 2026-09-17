@@ -1,0 +1,445 @@
+import type { Observation } from './types';
+
+/**
+ * The observation store: what is kept, for how long, and what "comparable" means.
+ *
+ * ---------------------------------------------------------------------------
+ * WHERE HISTORY LIVES, AND WHY
+ * ---------------------------------------------------------------------------
+ * Four options were considered. The decision and its reasoning are in
+ * docs/monitoring/observation-history.md; the short version is that this is a **committed
+ * baseline**, not a log, and the distinction carries the whole design.
+ *
+ * A committed log would grow without bound and would need a scheduled job with write access to
+ * the repository, producing a commit of pure timestamp churn every night. CI artifacts alone
+ * expire, so after the retention window the system could never establish a change again — the
+ * first run after an artifact expires has nothing to compare against and must stay silent.
+ *
+ * So: one entry per source, holding the last observation an EDITOR ACCEPTED, plus a short ring
+ * of the fingerprints it superseded. The scheduled job never writes it. It compares against it,
+ * reports, and stops. The baseline advances when a person runs the accept command and commits
+ * the diff.
+ *
+ * That has a property worth stating plainly: a detected change STAYS detected until somebody
+ * looks at it. It does not evaporate on the next run, it does not depend on an artifact
+ * surviving, and it cannot be cleared by a robot.
+ *
+ * ---------------------------------------------------------------------------
+ * COMPARABILITY IS THE HARD PART, NOT COMPARISON
+ * ---------------------------------------------------------------------------
+ * Two fingerprints differing is easy. Knowing whether they were *entitled* to be compared is
+ * the part that decides whether this system tells the truth. Two observations are comparable
+ * only when they are of the same source, produced by the same normalizer version, of the same
+ * content type, and both actually observed content. Anything else is `not-comparable`, which is
+ * a real answer and is never reported as a change.
+ */
+
+/** Bump when the stored shape changes. Migration behaviour is in `readBaseline`. */
+export const BASELINE_SCHEMA_VERSION = 1;
+
+/**
+ * How many superseded fingerprints are kept per source.
+ *
+ * Small on purpose. The value of history here is "has this moved recently, and how often",
+ * which four prior points answer as well as four hundred. A larger ring would make the
+ * committed file grow with time rather than with the corpus, which is the property that turns
+ * a baseline back into a log.
+ */
+export const HISTORY_LIMIT = 4;
+
+/** One superseded state, kept so a reviewer can see churn without storing the page. */
+export interface HistoryEntry {
+  fingerprint: string;
+  observedAt: string;
+  /** The normalizer that produced it; a fingerprint is meaningless without one. */
+  normalizerVersion: string;
+  /** When an editor accepted this as the reference state. */
+  acceptedOn: string;
+}
+
+/** The accepted reference state for one source. */
+export interface BaselineEntry {
+  sourceId: string;
+  /** The URL as it was when accepted, so a later redirect is visible as a destination change. */
+  url: string;
+  finalUrl?: string;
+  contentType?: string;
+  fingerprint?: string;
+  normalizerVersion?: string;
+  /** The outcome of the observation that was accepted. */
+  outcome: Observation['outcome'];
+  observedAt: string;
+  acceptedOn: string;
+  /** Most recent first, bounded by HISTORY_LIMIT. */
+  history: HistoryEntry[];
+}
+
+export interface Baseline {
+  schema: number;
+  /** When the file was last written. A single date, not one per entry, to keep diffs small. */
+  updatedOn: string;
+  entries: Record<string, BaselineEntry>;
+}
+
+export function emptyBaseline(updatedOn: string): Baseline {
+  return { schema: BASELINE_SCHEMA_VERSION, updatedOn, entries: {} };
+}
+
+/* -------------------------------------------------------------------------- */
+/* Comparability                                                              */
+/* -------------------------------------------------------------------------- */
+
+export const COMPARABILITY_REASONS = [
+  'comparable',
+  'no-baseline',
+  'baseline-not-content',
+  'observation-not-content',
+  'normalizer-version-differs',
+  'content-type-differs',
+  'source-differs',
+] as const;
+export type ComparabilityReason = (typeof COMPARABILITY_REASONS)[number];
+
+/**
+ * Whether these two observations may be compared at all.
+ *
+ * Every `false` here is a case where a naive monitor would have reported a change. The
+ * normalizer one is the most important: after an upgrade, every fingerprint in the corpus
+ * differs from every stored fingerprint, and a system that called that "changed" would file
+ * one hundred spurious reviews in a single night and be switched off by the second.
+ */
+export function comparability(
+  baseline: BaselineEntry | undefined,
+  observation: Observation,
+): ComparabilityReason {
+  if (!baseline) return 'no-baseline';
+  if (baseline.sourceId !== observation.sourceId) return 'source-differs';
+  if (!baseline.fingerprint || baseline.outcome !== 'content-observed') {
+    return 'baseline-not-content';
+  }
+  if (!observation.fingerprint || observation.outcome !== 'content-observed') {
+    return 'observation-not-content';
+  }
+  if (baseline.normalizerVersion !== observation.normalizerVersion) {
+    return 'normalizer-version-differs';
+  }
+  if (baseline.contentType !== observation.contentType) return 'content-type-differs';
+  return 'comparable';
+}
+
+/* -------------------------------------------------------------------------- */
+/* Change classification                                                      */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * What changed, at the only resolution this system can honestly report.
+ *
+ * Note what is NOT here: anything semantic. There is no `requirement-changed`, no
+ * `deadline-changed`, no `minor` and no `major`. This system compares a digest of normalized
+ * text; it has no idea what a sentence means, and a label implying otherwise would be the most
+ * damaging thing it could publish. Whether a text difference matters is an editorial question,
+ * and the queue exists to put it in front of a person.
+ */
+export const CHANGE_CLASSES = [
+  /** First comparable observation of this source. Never a change. */
+  'first-observation',
+  /** Same normalized content, same destination. */
+  'unchanged',
+  /** Same content, but it now answers from a different URL. */
+  'destination-changed',
+  /** The normalized text differs. What that means is for a person to say. */
+  'content-differs',
+  /** Content differs AND it moved. */
+  'content-and-destination-differ',
+  /** The two observations were not entitled to be compared. */
+  'not-comparable',
+  /** The observation established nothing about the document. */
+  'inconclusive',
+] as const;
+export type ChangeClass = (typeof CHANGE_CLASSES)[number];
+
+export interface ChangeAssessment {
+  sourceId: string;
+  class: ChangeClass;
+  /** Why, in terms a reviewer can act on. */
+  reason: string;
+  comparability: ComparabilityReason;
+  /** Only ever set for the two `differ` classes. */
+  previousFingerprint?: string;
+  currentFingerprint?: string;
+  /** Bounded, and only when both sides carried signals. */
+  delta?: { textLength: number; headingCount: number; linkCount: number };
+  /** Set when the destination moved. */
+  previousUrl?: string;
+  currentUrl?: string;
+}
+
+const CONCLUSIVE = new Set(['content-observed', 'availability-observed']);
+
+/** Where an observation actually landed. */
+function destinationOf(observation: Observation): string {
+  return observation.finalUrl ?? observation.requestedUrl;
+}
+
+function destinationOfBaseline(baseline: BaselineEntry): string {
+  return baseline.finalUrl ?? baseline.url;
+}
+
+/**
+ * Compare one observation against the accepted baseline. Pure, and total: every input produces
+ * a class, and the ones that mean "I cannot say" are first-class answers rather than an absence.
+ */
+export function classifyChange(
+  baseline: BaselineEntry | undefined,
+  observation: Observation,
+): ChangeAssessment {
+  const reason = comparability(baseline, observation);
+  const base: Pick<ChangeAssessment, 'sourceId' | 'comparability'> = {
+    sourceId: observation.sourceId,
+    comparability: reason,
+  };
+
+  if (!CONCLUSIVE.has(observation.outcome)) {
+    return {
+      ...base,
+      class: 'inconclusive',
+      reason: `the observation was ${observation.outcome}, which says nothing about the document`,
+    };
+  }
+
+  if (reason === 'no-baseline') {
+    return {
+      ...base,
+      class: 'first-observation',
+      reason: 'no accepted baseline exists, so there is nothing to compare against',
+    };
+  }
+
+  if (reason !== 'comparable') {
+    /*
+     * A destination change is still worth reporting even when the content is not comparable —
+     * a source that started redirecting elsewhere is a fact about the source, and it is exactly
+     * the case a normalizer upgrade would otherwise have hidden.
+     */
+    const moved = baseline && destinationOfBaseline(baseline) !== destinationOf(observation);
+    return {
+      ...base,
+      class: 'not-comparable',
+      reason:
+        reason === 'normalizer-version-differs'
+          ? 'the normalizer changed, so old and new fingerprints are not comparable — re-accept the baseline'
+          : `not comparable: ${reason}`,
+      ...(moved
+        ? {
+            previousUrl: destinationOfBaseline(baseline),
+            currentUrl: destinationOf(observation),
+          }
+        : {}),
+    };
+  }
+
+  const accepted = baseline!;
+  const moved = destinationOfBaseline(accepted) !== destinationOf(observation);
+  const differs = accepted.fingerprint !== observation.fingerprint;
+
+  if (!differs && !moved) {
+    return { ...base, class: 'unchanged', reason: 'the normalized content is identical' };
+  }
+
+  const movement = moved
+    ? { previousUrl: destinationOfBaseline(accepted), currentUrl: destinationOf(observation) }
+    : {};
+
+  if (!differs) {
+    return {
+      ...base,
+      class: 'destination-changed',
+      reason: 'the content is identical but it now answers from a different URL',
+      ...movement,
+    };
+  }
+
+  return {
+    ...base,
+    class: moved ? 'content-and-destination-differ' : 'content-differs',
+    reason: moved
+      ? 'the normalized text differs and the destination moved'
+      : 'the normalized text differs',
+    previousFingerprint: accepted.fingerprint,
+    currentFingerprint: observation.fingerprint,
+    ...movement,
+  };
+}
+
+/** Whether a class is something a person has to look at. */
+export function needsReview(change: ChangeClass): boolean {
+  return (
+    change === 'content-differs' ||
+    change === 'content-and-destination-differ' ||
+    change === 'destination-changed'
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Accepting a new reference state                                            */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Fold an observation into the baseline as the new accepted state.
+ *
+ * Pure: it returns a new baseline rather than mutating one, which is what lets the atomic-write
+ * layer be a thin shell around it and lets every retention rule be asserted without a disk.
+ *
+ * An inconclusive observation is NEVER accepted. A 403 must not be allowed to overwrite a good
+ * fingerprint with nothing — that would erase the evidence needed to detect the next real
+ * change, and it would do so silently, which is the worst combination available.
+ */
+export function acceptObservation(
+  baseline: Baseline,
+  observation: Observation,
+  acceptedOn: string,
+): Baseline {
+  if (!CONCLUSIVE.has(observation.outcome)) return baseline;
+
+  const previous = baseline.entries[observation.sourceId];
+
+  /*
+   * ACCEPTING AN UNCHANGED SOURCE IS A NO-OP, and this is what keeps the baseline reviewable.
+   *
+   * Without it, every accept rewrites `observedAt` and `acceptedOn` on all hundred-odd entries,
+   * so the diff of a run in which exactly one page changed is a hundred changed entries with
+   * the real one buried inside. A changed line in this file now always means a changed state.
+   *
+   * The consequence, stated so nobody has to infer it: the baseline records the state that was
+   * accepted and when it was first observed. It does NOT record when we last looked — that
+   * belongs to the run report, which is an artifact, not to a reviewed artefact.
+   */
+  if (
+    previous &&
+    previous.fingerprint === observation.fingerprint &&
+    previous.outcome === observation.outcome &&
+    previous.contentType === observation.contentType &&
+    previous.normalizerVersion === observation.normalizerVersion &&
+    previous.finalUrl === observation.finalUrl &&
+    previous.url === observation.requestedUrl
+  ) {
+    return baseline;
+  }
+  const history: HistoryEntry[] = [];
+
+  if (previous?.fingerprint && previous.normalizerVersion) {
+    /* Only record the superseded state when it actually differs; re-accepting an unchanged
+       source must not fill the ring with identical entries. */
+    if (previous.fingerprint !== observation.fingerprint) {
+      history.push({
+        fingerprint: previous.fingerprint,
+        observedAt: previous.observedAt,
+        normalizerVersion: previous.normalizerVersion,
+        acceptedOn: previous.acceptedOn,
+      });
+    }
+  }
+  for (const entry of previous?.history ?? []) {
+    if (history.length >= HISTORY_LIMIT) break;
+    history.push(entry);
+  }
+
+  const entry: BaselineEntry = {
+    sourceId: observation.sourceId,
+    url: observation.requestedUrl,
+    outcome: observation.outcome,
+    observedAt: observation.observedAt,
+    acceptedOn,
+    history: history.slice(0, HISTORY_LIMIT),
+  };
+  if (observation.finalUrl) entry.finalUrl = observation.finalUrl;
+  if (observation.contentType) entry.contentType = observation.contentType;
+  if (observation.fingerprint) entry.fingerprint = observation.fingerprint;
+  if (observation.normalizerVersion) entry.normalizerVersion = observation.normalizerVersion;
+
+  return {
+    schema: BASELINE_SCHEMA_VERSION,
+    updatedOn: acceptedOn,
+    entries: { ...baseline.entries, [observation.sourceId]: entry },
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/* Validation                                                                  */
+/* -------------------------------------------------------------------------- */
+
+export type BaselineProblem = { path: string; problem: string };
+
+/**
+ * Whether a parsed object really is a baseline.
+ *
+ * Corrupt state must fail LOUDLY and must never be silently replaced with an empty one: an
+ * empty baseline looks exactly like a first run, so every source would report
+ * `first-observation`, every change in flight would be forgotten, and the report would say
+ * "nothing to see" with total confidence.
+ */
+export function validateBaseline(value: unknown): BaselineProblem[] {
+  const problems: BaselineProblem[] = [];
+  if (typeof value !== 'object' || value === null) {
+    return [{ path: '.', problem: 'not an object' }];
+  }
+  const baseline = value as Partial<Baseline>;
+  if (baseline.schema !== BASELINE_SCHEMA_VERSION) {
+    problems.push({
+      path: '.schema',
+      problem: `expected schema ${BASELINE_SCHEMA_VERSION}, found ${String(baseline.schema)}`,
+    });
+  }
+  if (
+    typeof baseline.updatedOn !== 'string' ||
+    !/^\d{4}-\d{2}-\d{2}/.test(baseline.updatedOn)
+  ) {
+    problems.push({ path: '.updatedOn', problem: 'missing or not an ISO date' });
+  }
+  if (typeof baseline.entries !== 'object' || baseline.entries === null) {
+    problems.push({ path: '.entries', problem: 'missing' });
+    return problems;
+  }
+  for (const [key, entry] of Object.entries(baseline.entries)) {
+    const at = `.entries["${key}"]`;
+    if (typeof entry !== 'object' || entry === null) {
+      problems.push({ path: at, problem: 'not an object' });
+      continue;
+    }
+    const e = entry as Partial<BaselineEntry>;
+    if (e.sourceId !== key)
+      problems.push({ path: at, problem: 'sourceId does not match its key' });
+    if (typeof e.url !== 'string') problems.push({ path: `${at}.url`, problem: 'missing' });
+    if (typeof e.observedAt !== 'string') {
+      problems.push({ path: `${at}.observedAt`, problem: 'missing' });
+    }
+    if (typeof e.acceptedOn !== 'string') {
+      problems.push({ path: `${at}.acceptedOn`, problem: 'missing' });
+    }
+    if (e.fingerprint !== undefined && !/^[0-9a-f]{64}$/.test(e.fingerprint)) {
+      problems.push({ path: `${at}.fingerprint`, problem: 'not a sha256 digest' });
+    }
+    if (e.fingerprint !== undefined && typeof e.normalizerVersion !== 'string') {
+      problems.push({
+        path: `${at}.normalizerVersion`,
+        problem: 'a fingerprint without a normalizer version cannot be compared',
+      });
+    }
+    if (!Array.isArray(e.history)) {
+      problems.push({ path: `${at}.history`, problem: 'missing' });
+    } else if (e.history.length > HISTORY_LIMIT) {
+      problems.push({
+        path: `${at}.history`,
+        problem: `${e.history.length} entries exceeds the retention limit of ${HISTORY_LIMIT}`,
+      });
+    }
+  }
+  return problems;
+}
+
+/** Entries no longer backed by a source, which is how a baseline stops growing forever. */
+export function orphanedEntries(baseline: Baseline, knownSourceIds: Set<string>): string[] {
+  return Object.keys(baseline.entries)
+    .filter((id) => !knownSourceIds.has(id))
+    .sort();
+}

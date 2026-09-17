@@ -176,6 +176,40 @@ export default function MethodologyPage() {
           </p>
         </section>
 
+        <section aria-labelledby="monitoring">
+          <SectionHeading id="monitoring">
+            8. What happens to a source after it is recorded
+          </SectionHeading>
+          <p className="text-ink-muted">
+            An automated process re-checks the URLs behind our citations on a weekly schedule.
+            It confirms that each one still answers, records where it answers from after any
+            redirect, and compares the page against the last version an editor accepted. When
+            something differs, it puts the source in a queue for a person to read.
+          </p>
+          <p className="mt-4 text-ink-muted">
+            <strong>
+              That process does not verify anything, and nothing it observes is published.
+            </strong>{' '}
+            A successful request proves a server responded; it proves nothing about whether the
+            document still says what we cite it for. Only a person reading a source can
+            establish that, and the &ldquo;facts verified&rdquo; date on a page always refers to
+            a person having read it — never to an automated check.
+          </p>
+          <p className="mt-4 text-ink-muted">
+            The same rule works in the other direction. Some publishers decline automated
+            requests and serve their documents normally to a browser; a refusal like that tells
+            us about our own access and nothing about the document, so it never changes how a
+            source is described here. Where a publisher declines, we stop asking and re-read by
+            hand instead.
+          </p>
+          <p className="mt-4 text-ink-muted">
+            The checking is not comprehensive. It covers the sources whose facts we have
+            committed to re-reading on a schedule, not every source on the site, and a source
+            that is being watched is not thereby more current than one that is not — currency
+            comes from the date a person last read it, which every page states.
+          </p>
+        </section>
+
         <section aria-labelledby="not">
           <SectionHeading id="not">What research is not</SectionHeading>
           <ul className="list-disc space-y-2 pl-6 text-ink-muted">

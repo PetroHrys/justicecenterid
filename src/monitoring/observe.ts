@@ -1,0 +1,194 @@
+import { fingerprint, isNormalizable, normalizeHtml, NORMALIZER_VERSION } from './normalize';
+import type { MonitoringPolicy, Observation, ObservationOutcome } from './types';
+
+/**
+ * Turning a transport result into an observation. Pure, and this is where the honesty lives.
+ *
+ * ---------------------------------------------------------------------------
+ * THE TWO MISREADINGS THIS FILE EXISTS TO PREVENT
+ * ---------------------------------------------------------------------------
+ * 1. "It answered 200, so the source is verified." It is not. A 200 proves a server responded;
+ *    it proves nothing about whether the document still says what the citation claims. This
+ *    file never emits anything called `verified`, and the word does not appear in the outcome
+ *    vocabulary at all.
+ *
+ * 2. "It answered 403, so the source is dead." It is not. Several publishers in this corpus
+ *    serve their documents to a browser and refuse an automated request. That outcome is
+ *    `access-blocked`, whose severity is `inconclusive`, and nothing downstream may act on it
+ *    as if the document had gone.
+ *
+ * The runner passes time in. Nothing here reads a clock, opens a socket, or touches a disk,
+ * which is what lets the whole state machine be driven from fixtures.
+ */
+
+/** What the transport layer managed to obtain. */
+export interface TransportResult {
+  /** HTTP status, when a response was received at all. */
+  status?: number;
+  /** Raw `content-type` header, parameters included. */
+  contentType?: string;
+  /** Decoded body. Absent when the policy asked only for availability, or on failure. */
+  body?: string;
+  /** Whether the byte ceiling stopped the read before the body ended. */
+  truncated?: boolean;
+  /** Where the request ended after redirects. */
+  finalUrl?: string;
+  /** Redirect hops followed. */
+  redirects?: number;
+  /**
+   * A short transport failure code — `timeout`, `dns`, `connection`, `decode`, or an
+   * unsafe-URL reason. Never a message from an exception: those carry paths and hostnames,
+   * and this string is written to a report.
+   */
+  failure?: 'timeout' | 'dns' | 'connection' | 'decode' | 'unsafe-url' | 'too-large';
+  /** The safety reason, when `failure` is `unsafe-url`. */
+  unsafeReason?: string;
+}
+
+/**
+ * Bodies that are a challenge page rather than the document.
+ *
+ * Narrow on purpose. A broad heuristic here would reclassify real documents — plenty of
+ * legitimate pages mention "captcha" — so this matches only the interstitial markers that no
+ * editorial page carries, and it applies only when the status was otherwise a success.
+ */
+const CHALLENGE_MARKERS = [
+  'cf-browser-verification',
+  'cf_chl_opt',
+  'just a moment...',
+  '/cdn-cgi/challenge-platform/',
+  'incapsula incident id',
+  '_incapsula_resource',
+  'attention required! | cloudflare',
+];
+
+function looksLikeChallenge(body: string): boolean {
+  const head = body.slice(0, 4096).toLowerCase();
+  return CHALLENGE_MARKERS.some((marker) => head.includes(marker));
+}
+
+function mediaType(contentType: string | undefined): string | undefined {
+  return contentType?.split(';')[0]?.trim().toLowerCase();
+}
+
+/** The outcome, from status and content type alone. */
+export function classifyOutcome(
+  result: TransportResult,
+  policy: MonitoringPolicy,
+): { outcome: ObservationOutcome; diagnostic?: string } {
+  if (!policy.eligible) {
+    return { outcome: 'not-eligible', diagnostic: policy.mode };
+  }
+
+  if (result.failure === 'unsafe-url') {
+    return { outcome: 'rejected-unsafe-url', diagnostic: result.unsafeReason ?? 'unsafe-url' };
+  }
+  if (result.failure === 'timeout') return { outcome: 'timeout', diagnostic: 'deadline' };
+  if (result.failure === 'too-large') {
+    return { outcome: 'malformed-response', diagnostic: 'byte-ceiling' };
+  }
+  if (result.failure === 'decode') {
+    return { outcome: 'malformed-response', diagnostic: 'undecodable-body' };
+  }
+  if (result.failure === 'dns') return { outcome: 'unreachable', diagnostic: 'dns' };
+  if (result.failure === 'connection') {
+    return { outcome: 'unreachable', diagnostic: 'connection' };
+  }
+
+  const status = result.status;
+  if (status === undefined) return { outcome: 'unreachable', diagnostic: 'no-response' };
+
+  if (status === 429) return { outcome: 'rate-limited', diagnostic: 'status-429' };
+  if (status === 401 || status === 403 || status === 451) {
+    return { outcome: 'access-blocked', diagnostic: `status-${status}` };
+  }
+  if (status === 404 || status === 410) {
+    return { outcome: 'not-found', diagnostic: `status-${status}` };
+  }
+  if (status >= 500) return { outcome: 'unreachable', diagnostic: `status-${status}` };
+  /*
+   * A 3xx reaching classification means the transport could not follow it — a redirect with no
+   * Location header. Falling through to the content branch would have classified it on its
+   * (absent) content type and reported `unsupported-content`, which is a statement about a
+   * document that was never served. An integration test caught exactly that.
+   */
+  if (status >= 300 && status < 400) {
+    return { outcome: 'unreachable', diagnostic: 'redirect-without-location' };
+  }
+  if (status < 200 || status >= 400) {
+    return { outcome: 'unreachable', diagnostic: `status-${status}` };
+  }
+
+  /*
+   * A challenge page arrives as a 200 with a body that is not the document. Treating it as
+   * content would fingerprint the challenge and report a change the moment the challenge
+   * rotates its token — a monitor reporting on its own blocking.
+   */
+  if (result.body && looksLikeChallenge(result.body)) {
+    return { outcome: 'access-blocked', diagnostic: 'bot-challenge' };
+  }
+
+  if (result.truncated) return { outcome: 'malformed-response', diagnostic: 'byte-ceiling' };
+
+  const media = mediaType(result.contentType);
+  if (policy.mode === 'availability') {
+    if (media && !policy.expectedContentTypes.includes(media)) {
+      return { outcome: 'unsupported-content', diagnostic: media };
+    }
+    return { outcome: 'availability-observed' };
+  }
+
+  if (!isNormalizable(result.contentType)) {
+    return { outcome: 'unsupported-content', diagnostic: media ?? 'no-content-type' };
+  }
+  if (result.body === undefined) {
+    return { outcome: 'malformed-response', diagnostic: 'no-body' };
+  }
+
+  return { outcome: 'content-observed' };
+}
+
+/**
+ * The stored record.
+ *
+ * `observedAt` is a parameter. That is the whole determinism rule in one signature: every test
+ * in this system passes a frozen instant, so an unchanged commit produces an identical record
+ * today and in five years.
+ */
+export function buildObservation(
+  policy: MonitoringPolicy,
+  requestedUrl: string,
+  result: TransportResult,
+  observedAt: string,
+): Observation {
+  const { outcome, diagnostic } = classifyOutcome(result, policy);
+
+  const observation: Observation = {
+    sourceId: policy.sourceId,
+    requestedUrl,
+    observedAt,
+    outcome,
+  };
+
+  if (result.finalUrl && result.finalUrl !== requestedUrl)
+    observation.finalUrl = result.finalUrl;
+  if (result.redirects) observation.redirects = result.redirects;
+  if (result.status !== undefined) observation.status = result.status;
+  const media = mediaType(result.contentType);
+  if (media) observation.contentType = media;
+  if (diagnostic) observation.diagnostic = diagnostic;
+
+  if (outcome === 'content-observed' && result.body !== undefined) {
+    const normalized = normalizeHtml(result.body);
+    observation.fingerprint = fingerprint(normalized.text);
+    observation.normalizerVersion = NORMALIZER_VERSION;
+    observation.signals = normalized.signals;
+  }
+
+  return observation;
+}
+
+/** Whether an outcome says anything at all about the document. */
+export function isConclusive(outcome: ObservationOutcome): boolean {
+  return outcome === 'content-observed' || outcome === 'availability-observed';
+}

@@ -46,6 +46,13 @@ const HUB_ROUTES: readonly RouteRecord[] = [
     priority: 0.6,
     parent: '/',
   },
+  {
+    path: '/police-recruitment',
+    title: 'Police Recruitment',
+    kind: 'hub',
+    priority: 0.6,
+    parent: '/',
+  },
   { path: '/glossary', title: 'Glossary', kind: 'hub', priority: 0.6, parent: '/' },
   { path: '/comparisons', title: 'Comparisons', kind: 'hub', priority: 0.6, parent: '/' },
   { path: '/sources', title: 'Research and Sources', kind: 'hub', priority: 0.6, parent: '/' },

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { BlockRenderer } from '@/components/content/BlockRenderer';
 import { ReviewMeta } from '@/components/content/ReviewMeta';
+import { FreshnessNote } from '@/components/content/FreshnessNote';
+import { RECRUITMENT_DESTINATIONS } from '@/content/recruitment-destinations';
 import { SourceList } from '@/components/content/SourceList';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Badge } from '@/components/ui/Badge';
@@ -479,15 +481,14 @@ export function CountryModulePage({
           <IndependenceNotice demonym={independentOfDemonym(dossier)} />
         </div>
 
-        {content.factsVerifiedOn && (
-          <p className="mt-6 text-sm text-ink-subtle">
-            Facts on this page were checked against their sources on{' '}
-            <time dateTime={content.factsVerifiedOn}>
-              {formatDate(content.factsVerifiedOn)}
-            </time>
-            .
-          </p>
-        )}
+        {/*
+          Wave 41. The plain sentence this replaces stated one date and called it "checked
+          against their sources", which conflated two different claims — when a person last
+          read the sources, and when the URLs were last confirmed to still serve them. It also
+          said nothing when a page rested on a dated recruitment campaign, which is the single
+          thing a reader deciding whether they are eligible most needs to know.
+        */}
+        <FreshnessNote factsVerifiedOn={content.factsVerifiedOn} sourceIds={content.sources} />
 
         <div className="mt-10">
           <BlockRenderer blocks={content.blocks} />
@@ -495,6 +496,30 @@ export function CountryModulePage({
 
         <Uncertainty items={content.uncertainty} />
         <RelatedGuides slugs={content.relatedGuides} />
+
+        {/*
+          Wave 44/45 graph hardening, and the reciprocal of the link the recruitment hub already
+          makes to this page. The hub owns "where is this published officially"; this module
+          owns "what does it require". Each pointing at the other is what keeps them two
+          answers rather than two owners of one question.
+        */}
+        {moduleSlug === 'police-recruitment' &&
+        RECRUITMENT_DESTINATIONS.some((d) => d.countrySlug === dossier.slug) ? (
+          <section className="mt-12">
+            <SectionHeading id="official-destinations">
+              Where {dossier.name} publishes this
+            </SectionHeading>
+            <p className="max-w-measure text-ink-muted">
+              The official pages these requirements come from are listed alongside every other
+              system on{' '}
+              <Link href="/police-recruitment" className="link-inline">
+                official police recruitment destinations
+              </Link>
+              , with the body that employs named separately from the body that publishes. None
+              of it is a list of vacancies.
+            </p>
+          </section>
+        ) : null}
 
         <section className="mt-12">
           <SectionHeading id="sources">Sources</SectionHeading>

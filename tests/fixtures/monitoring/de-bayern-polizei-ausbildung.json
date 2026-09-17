@@ -1,0 +1,8 @@
+{
+  "sourceId": "de-bayern-polizei-ausbildung",
+  "transport": {
+    "failure": "timeout",
+    "finalUrl": "https://team.polizei.bayern.de/deine-ausbildung/",
+    "redirects": 0
+  }
+}

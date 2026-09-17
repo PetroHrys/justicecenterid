@@ -1,0 +1,10 @@
+{
+  "sourceId": "uk-ni-policing-board-psni-recruitment",
+  "transport": {
+    "status": 200,
+    "contentType": "text/html",
+    "body": "<!doctype html><html><body><div id=\"cf-browser-verification\">Just a moment...</div></body></html>",
+    "finalUrl": "https://www.nipolicingboard.org.uk/psni-recruitment",
+    "redirects": 0
+  }
+}

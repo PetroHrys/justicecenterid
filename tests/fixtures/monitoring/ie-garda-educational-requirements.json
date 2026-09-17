@@ -1,0 +1,10 @@
+{
+  "sourceId": "ie-garda-educational-requirements",
+  "transport": {
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "body": "<!doctype html><html><head><title>Fixture</title></head><body><main><p>You must be 18.</p></main></body></html>",
+    "finalUrl": "https://www.garda.ie/en/careers/career-faqs/what-are-the-educational-requirements-.html",
+    "redirects": 0
+  }
+}

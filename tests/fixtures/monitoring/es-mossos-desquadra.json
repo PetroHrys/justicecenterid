@@ -1,0 +1,7 @@
+{
+  "sourceId": "es-mossos-desquadra",
+  "transport": {
+    "failure": "dns",
+    "redirects": 0
+  }
+}

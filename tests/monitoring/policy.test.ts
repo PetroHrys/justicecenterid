@@ -1,0 +1,172 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import {
+  KNOWN_ACCESS_LIMITATIONS,
+  LIMITS,
+  accessLimitation,
+  monitoredSources,
+  monitoringPlan,
+  policyFor,
+} from '@/monitoring/policy';
+import { SOURCES } from '@/content/sources';
+import type { SourceRecord } from '@/content/types';
+
+/**
+ * Which sources are observed, how, and — the part that matters most — which are deliberately
+ * not observed at all.
+ *
+ * ---------------------------------------------------------------------------
+ * A LIMITATION IS A RECORD, NOT A PROBLEM TO SOLVE
+ * ---------------------------------------------------------------------------
+ * Several publishers in this corpus answer 403 to an automated request and serve the document
+ * normally to a browser. There is an obvious way to "fix" that and it is forbidden: a browser
+ * user agent, a headless browser, a proxy. Using any of them would mean every freshness claim
+ * on this platform rested on having ignored a publisher's stated wish, which is a worse
+ * position than having a gap.
+ *
+ * So those hosts are `manual-only`, the reason is carried into the report, and the guard below
+ * asserts that the list is populated and reasoned rather than empty.
+ */
+
+const source = (over: Partial<SourceRecord> = {}): SourceRecord => ({
+  id: 'test',
+  type: 'government',
+  title: 'T',
+  publisher: 'P',
+  url: 'https://example.gov/doc',
+  volatility: 'procedural',
+  ...over,
+});
+
+describe('eligibility', () => {
+  it('an ordinary HTTPS HTML source is observed in content mode', () => {
+    const policy = policyFor(source());
+    expect(policy.eligible).toBe(true);
+    expect(policy.mode).toBe('content');
+    expect(policy.expectedContentTypes).toContain('text/html');
+  });
+
+  it('a source with no URL is not eligible and says why', () => {
+    const policy = policyFor(source({ url: undefined }));
+    expect(policy.eligible).toBe(false);
+    expect(policy.mode).toBe('manual-only');
+    expect(policy.limitation).toMatch(/No URL/);
+  });
+
+  it('a source whose URL fails the safety policy is refused before any request', () => {
+    const policy = policyFor(source({ url: 'http://example.gov/doc' }));
+    expect(policy.eligible).toBe(false);
+    expect(policy.limitation).toMatch(/non-https-protocol/);
+  });
+
+  it('a source verified offline is never fetched', () => {
+    const policy = policyFor(source({ verificationMethod: 'offline' }));
+    expect(policy.eligible).toBe(false);
+    expect(policy.limitation).toMatch(/offline/i);
+  });
+
+  it('a PDF is availability-only, with the reason stated', () => {
+    const policy = policyFor(source({ url: 'https://example.gov/booklet.pdf' }));
+    expect(policy.mode).toBe('availability');
+    expect(policy.eligible).toBe(true);
+    expect(policy.expectedContentTypes).toEqual(['application/pdf']);
+    expect(policy.limitation).toMatch(/generation timestamp/);
+  });
+
+  it('a PDF behind a query string is still recognised as a PDF', () => {
+    expect(policyFor(source({ url: 'https://example.gov/b.pdf?v=2' })).mode).toBe(
+      'availability',
+    );
+  });
+});
+
+describe('access limitations are recorded, never routed around', () => {
+  it('the limitation list is populated and every entry explains itself', () => {
+    expect(KNOWN_ACCESS_LIMITATIONS.length).toBeGreaterThanOrEqual(3);
+    for (const limitation of KNOWN_ACCESS_LIMITATIONS) {
+      expect(limitation.host, 'a limitation with no host matches nothing').toMatch(/\w\.\w/);
+      expect(limitation.behaviour.length).toBeGreaterThan(20);
+      expect(
+        limitation.editorialAction.length,
+        `${limitation.host} tells nobody what to do instead`,
+      ).toBeGreaterThan(20);
+    }
+  });
+
+  it('matches a host and its subdomains, but not a lookalike suffix', () => {
+    expect(accessLimitation('www.legifrance.gouv.fr')?.host).toBe('legifrance.gouv.fr');
+    expect(accessLimitation('legifrance.gouv.fr')?.host).toBe('legifrance.gouv.fr');
+    expect(accessLimitation('notlegifrance.gouv.fr')).toBeUndefined();
+    expect(accessLimitation('example.gov')).toBeUndefined();
+  });
+
+  it('a limited host is manual-only and carries the publisher behaviour into the policy', () => {
+    const policy = policyFor(source({ url: 'https://www.legifrance.gouv.fr/codes/x' }));
+    expect(policy.eligible).toBe(false);
+    expect(policy.mode).toBe('manual-only');
+    expect(policy.limitation).toMatch(/403/);
+  });
+
+  it('no limitation is worked around by pretending to be a browser', () => {
+    /*
+     * Guarded on the transport source itself: the one place a browser user agent could be
+     * introduced. A monitor that impersonates a browser to defeat a block has stopped being an
+     * observer and started being an intruder.
+     */
+    const transport = readFileSync('scripts/monitoring/fetch.mjs', 'utf8');
+    expect(transport).not.toMatch(/Mozilla\/5\.0/);
+    expect(transport).not.toMatch(/\bpuppeteer\b|\bplaywright\b|headless/i);
+    expect(transport, 'the user agent must identify this system').toMatch(
+      /JusticeCenterID-SourceMonitor/,
+    );
+  });
+});
+
+describe('budgets are declared, not improvised', () => {
+  it('every limit is finite and small enough to be safe', () => {
+    expect(LIMITS.timeoutMs).toBeGreaterThan(0);
+    expect(LIMITS.timeoutMs).toBeLessThanOrEqual(30_000);
+    expect(LIMITS.maxBytes).toBeLessThanOrEqual(8 * 1024 * 1024);
+    expect(LIMITS.maxRedirects).toBeLessThanOrEqual(10);
+    expect(LIMITS.concurrency).toBeLessThanOrEqual(8);
+    expect(LIMITS.maxRetries).toBeLessThanOrEqual(2);
+    expect(LIMITS.maxSourcesPerRun).toBeLessThanOrEqual(500);
+  });
+
+  it('the policy carries the limits, so the transport cannot invent its own', () => {
+    const policy = policyFor(source());
+    expect(policy.timeoutMs).toBe(LIMITS.timeoutMs);
+    expect(policy.maxBytes).toBe(LIMITS.maxBytes);
+    expect(policy.maxRedirects).toBe(LIMITS.maxRedirects);
+  });
+});
+
+describe('the monitored set is the set somebody has committed to re-reading', () => {
+  it('is exactly the classified sources', () => {
+    const monitored = monitoredSources(SOURCES);
+    expect(monitored.length).toBe(SOURCES.filter((s) => s.volatility).length);
+    expect(monitored.every((s) => s.volatility)).toBe(true);
+  });
+
+  it('produces a plan in a stable order, so two runs are diffable', () => {
+    const first = monitoringPlan().map((e) => e.source.id);
+    const second = monitoringPlan().map((e) => e.source.id);
+    expect(first).toEqual(second);
+    expect([...first].sort()).toEqual(first);
+  });
+
+  it('every real monitored source resolves to a decided policy', () => {
+    for (const { source: s, policy } of monitoringPlan()) {
+      expect(policy.sourceId, 'policy is attached to the wrong source').toBe(s.id);
+      if (!policy.eligible) {
+        expect(policy.limitation, `${s.id} is skipped with no stated reason`).toBeTruthy();
+      }
+    }
+  });
+
+  it('most of the monitored corpus is genuinely observable, or the system is decorative', () => {
+    const plan = monitoringPlan();
+    const eligible = plan.filter((e) => e.policy.eligible);
+    expect(eligible.length / plan.length).toBeGreaterThan(0.8);
+  });
+});

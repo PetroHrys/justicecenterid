@@ -123,3 +123,55 @@ worth nothing precisely to the people it was built for.
 
 Both are the kind of fact a directory field has to be designed around. `trainingFunctions` cannot be
 a single value, and `degreeAwarding` cannot be inferred from a name.
+
+---
+
+# Wave 43 addendum — the same decision, taken a second time
+
+**2026-09-13.** Wave 43 was briefed to scale this family to 50–100 verified active training
+institutions. It did not build it, for the same reason Wave 35 did not.
+
+## The count
+
+| Institution                                           | System | Meets the Wave 35 standard?                                             |
+| ----------------------------------------------------- | ------ | ----------------------------------------------------------------------- |
+| Politieacademie                                       | NL     | **Yes** — name, operator, status, official material, functions          |
+| Politihøgskolen                                       | NO     | **Yes**                                                                 |
+| Poliisiammattikorkeakoulu (Police University College) | FI     | **Yes** — new this wave, and the best-sourced of the three              |
+| Garda College                                         | IE     | No — named inside a campaign-scoped booklet; no institutional page read |
+| Royal New Zealand Police College                      | NZ     | No — named on the police museum's page; no page of its own read         |
+| Polizeiakademie Berlin                                | DE     | No — named as the building housing the history collection               |
+| Rendőrségi Oktatási és Kiképző Központ                | HU     | No — named in a list, with no description                               |
+| Policijska akademija                                  | HR     | No — a link in a sidebar                                                |
+
+**Three of twelve.** Five more institutions are known to exist and named in sources this
+platform already cites, and not one of them has been read on a page of its own.
+
+## What was tried
+
+`polamk.fi` yielded a complete, high-quality institutional account — operator, status as a
+university of applied sciences, three named degrees, location, and the exclusivity of the route.
+It is the model of what an entry should rest on.
+
+Nothing else did. `politihogskolen.no/en/about-phs/`, `garda.ie/.../garda-college/`,
+`police.govt.nz/.../royal-new-zealand-police-college`, `berlin.de/polizei/polizeiakademie/` and
+the Croatian academy path all returned 404 or 403. Two Dutch hostnames guessed from the
+institution's name do not exist — which is itself the reason the platform's rule is never to
+guess a URL.
+
+## The finding this wave published instead
+
+The degree question turned out to be answerable from what these institutions already say about
+themselves, and the answer is worth more than a thin directory would have been:
+`/law-enforcement/does-police-training-lead-to-a-degree` compares six systems and finds three
+different arrangements — plus England and Wales, where the degree is what training produces
+rather than what it requires, and Berlin, where two entry routes into the same force produce a
+Bachelor of Arts and a professional appointment respectively.
+
+## The threshold is unchanged
+
+Twelve institutions, six systems, each with canonical name, operator, official URL, active
+status and at least one training function. It was right in Wave 35 and it is right now. What
+Wave 43 adds is evidence about the cost of meeting it: the binding constraint is not research
+effort but that police training institutions largely do not publish institutional pages about
+themselves in a form that can be read.

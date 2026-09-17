@@ -19,6 +19,11 @@
     "format:check": "prettier --check .",
     "verify:output": "node scripts/verify-output.mjs",
     "metrics:country": "node scripts/country-metrics.mjs",
+    "audit:freshness": "node scripts/freshness-audit.mjs",
+    "audit:monitoring": "node scripts/monitoring/run.mjs --fixtures=tests/fixtures/monitoring --all",
+    "audit:history": "node scripts/monitoring/audit-history.mjs",
+    "monitor:plan": "node scripts/monitoring/run.mjs --plan",
+    "monitor": "node scripts/monitoring/run.mjs",
     "scaffold:country": "node scripts/scaffold-country.mjs",
     "validate": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build && npm run verify:output",
     "verify:production": "node scripts/route-matrix.mjs"

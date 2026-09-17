@@ -3381,6 +3381,203 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     ],
   },
   {
+    slug: 'does-police-training-lead-to-a-degree',
+    title: 'Does police training lead to a degree?',
+    shortTitle: 'Training and degrees',
+    question: 'Do you come out of police training with a degree?',
+    summary:
+      'In six researched systems there are three different answers, and one of them is the answer to a different question: in England and Wales the degree is what training PRODUCES, not what it requires. In Finland it is the only route in. In Bavaria there is no degree in sight.',
+    entityType: 'concept',
+    section: 'law-enforcement',
+    jurisdiction: ['INT'],
+    temporalScope: 'current',
+    related: [
+      'what-a-police-training-institution-is-in-law',
+      'most-police-training-is-not-recruit-training',
+      'do-police-officers-need-a-degree',
+      'police-entry-requirements-across-systems',
+    ],
+    sources: [
+      'fi-polamk-in-brief',
+      'fi-polamk-bachelor',
+      'no-politihogskolen-om-oss',
+      'nl-politieacademie-organisatiestructuur',
+      'de-berlin-polizei-studium',
+      'de-berlin-polizei-ausbildung',
+      'de-bayern-polizei-ausbildung',
+      'ew-joining-police-entry-routes',
+      'ie-garda-educational-requirements',
+      'us-bjs-training-academies-2022',
+    ],
+    status: 'published',
+    review: 'fact-checked',
+    safetyReview: 'cleared',
+    updatedOn: '2026-09-13',
+    publishedOn: '2026-09-13',
+    reviewedOn: '2026-09-13',
+    factsVerifiedOn: '2026-09-13',
+    readingTimeMinutes: 9,
+    uncertainty: [
+      'Six systems were researched and two of them are single German Länder. Nothing here establishes what any unresearched system does, and Berlin and Bavaria establish nothing about the other fourteen Länder or the Bundespolizei.',
+      'Whether a qualification is a DEGREE in the sense a university would recognise was taken from what each institution says about itself. No national qualifications framework was consulted, and no two of these are asserted to be equivalent.',
+      'The credit value of the Finnish bachelor is NOT established: the College’s own degree page does not state it.',
+      'Nothing here establishes what a qualification is worth outside policing, or whether any of it transfers between countries.',
+    ],
+    definition: [
+      {
+        kind: 'paragraph',
+        text: 'Three things get called "police training" and they end very differently. One produces a degree awarded by a recognised higher-education institution. One produces an appointment and a professional qualification that is not a degree. One produces neither, and is measured in hours.',
+      },
+      {
+        kind: 'callout',
+        variant: 'scope',
+        title: 'What this page is and is not',
+        text: 'This compares what six researched systems say their own police training awards. It is not advice about studying anywhere, it makes no claim that any two qualifications are equivalent, and it says nothing about systems not researched here.',
+      },
+    ],
+    whyItExists: [
+      {
+        kind: 'paragraph',
+        text: 'The question "do I need a degree to be a police officer" has a well-known answer — usually no — and that answer conceals a more interesting one. Several systems will give you a degree; they simply will not ask you for one first.',
+        claim: 'analysis',
+      },
+      {
+        kind: 'callout',
+        variant: 'analysis',
+        title: 'Entry requirement and training output are different questions',
+        text: 'Reading them as one produces the confident and wrong belief that policing is either a graduate profession or not. In England and Wales it is neither: you do not need a degree to apply, and you finish with one.',
+      },
+    ],
+    howItWorks: [
+      {
+        kind: 'paragraph',
+        text: 'Finland is the clearest case of training AS higher education. The Police University College is a university of applied sciences operating under the Ministry of the Interior and part of the Finnish Police, awarding a Bachelor of Police Services, a Master of Police Services and a Bachelor of Rescue Services.',
+        claim: 'fact',
+        sources: ['fi-polamk-in-brief'],
+      },
+      {
+        kind: 'paragraph',
+        text: 'It is also the only route. The College states it in terms: "In Finland, you can only graduate as a police officer from the Police University College in Tampere." The bachelor takes three years and "qualifies to the position of a Senior Constable".',
+        claim: 'fact',
+        sources: ['fi-polamk-bachelor'],
+      },
+      {
+        kind: 'callout',
+        variant: 'note',
+        title: 'A degree that is also a licence',
+        text: 'In Finland the qualification does two jobs at once — it is an academic award and the thing that makes a person eligible for a rank. Where those two are separate, a reader cannot infer one from the other.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'Norway is structurally similar. Politihøgskolen is the police’s educational institution, with a societal mission to "sikre rettssikkerhet, trygghet, lov og orden gjennom utdanning, forskning og formidling", and its bachelor in police education is what a Norwegian police officer holds.',
+        claim: 'fact',
+        sources: ['no-politihogskolen-om-oss'],
+      },
+      {
+        kind: 'paragraph',
+        text: 'The Netherlands puts the same function in a differently constituted body. The Politieacademie has been part of the police since 2017 and is at the same time an independent administrative body making its own policy, reporting to the Ministry of Justice and Security, with the quality of its higher education assessed by the national accreditor.',
+        claim: 'fact',
+        sources: ['nl-politieacademie-organisatiestructuur'],
+      },
+      {
+        kind: 'paragraph',
+        text: 'Germany answers differently depending on which door you come through, and a single Land shows both answers. In Berlin the gehobener Dienst is entered through a three-year Studium and "Mit erfolgreichem Abschluss wird dir der Grad ‘Bachelor of Arts (B. A.)’ verliehen". The mittlerer Dienst in the same force is a two-and-a-half-year Vorbereitungsdienst ending in appointment as Polizeimeisterin or Polizeimeister — a professional qualification, not a degree.',
+        claim: 'fact',
+        sources: ['de-berlin-polizei-studium', 'de-berlin-polizei-ausbildung'],
+      },
+      {
+        kind: 'callout',
+        variant: 'analysis',
+        title: 'Two officers, one force, one of them a graduate',
+        text: 'Berlin is the sharpest illustration on this page. The same service, recruiting in the same year, produces a Bachelor of Arts through one entry route and a professional appointment through another. "Does police training lead to a degree" cannot be answered for Berlin without asking which track.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'Bavaria trains for the same two and a half years — "Wir bilden Dich 2,5 Jahre in den unterschiedlichsten Disziplinen aus", in five sections of six months — and its page states no academic award at all. Nothing here says Bavaria awards no degree on any route; it says this page does not, and none is claimed from it.',
+        claim: 'fact',
+        sources: ['de-bayern-polizei-ausbildung'],
+      },
+      {
+        kind: 'paragraph',
+        text: 'England and Wales invert the question. The Police Constable Degree Apprenticeship runs three years, takes a Level 3 entry qualification, employs the recruit from the first day, and produces a Level 6 Degree in Professional Policing Practice as the OUTPUT of training. The same national material states plainly: "You don’t need a degree to join the police."',
+        claim: 'fact',
+        sources: ['ew-joining-police-entry-routes'],
+      },
+      {
+        kind: 'paragraph',
+        text: 'Ireland asks for neither. The educational requirement is a Leaving Certificate at the stated grades, a Level 5 major award, or a recognised qualification at Level 5 or above — and no degree appears in it.',
+        claim: 'fact',
+        sources: ['ie-garda-educational-requirements'],
+      },
+      {
+        kind: 'paragraph',
+        text: 'The United States is measured in hours rather than in awards. The 2022 census of state and local training academies records an average of 806 hours of core basic training, ranging from 681 hours at state POST-equivalent academies to 969 at state police and highway patrol academies.',
+        claim: 'fact',
+        sources: ['us-bjs-training-academies-2022'],
+      },
+      {
+        kind: 'callout',
+        variant: 'uncertainty',
+        title: 'Hours and degrees are not on the same scale',
+        text: 'An 806-hour average and a three-year bachelor cannot be compared, and this page does not compare them. What the contrast shows is that systems do not merely set the bar at different heights — they measure it in different units.',
+      },
+    ],
+    variation: [
+      {
+        kind: 'paragraph',
+        text: 'Three patterns, then. Training that IS higher education and is the only route in (Finland, Norway). Training delivered by a body inside the police whose teaching is externally accredited (the Netherlands). And training that is professional rather than academic, whether measured in years (Bavaria, Berlin’s mittlerer Dienst) or in hours (the United States).',
+        claim: 'analysis',
+      },
+      {
+        kind: 'callout',
+        variant: 'note',
+        title: 'And one that belongs to none of them',
+        text: 'England and Wales fit nowhere on that list, because the degree is the product rather than the price of admission. A taxonomy of entry requirements cannot describe a system where the qualification arrives at the end.',
+      },
+    ],
+    rightsAndAccountability: [
+      {
+        kind: 'paragraph',
+        text: 'Who judges the teaching differs as much as what it awards. In the Netherlands the national higher-education accreditor assesses the Politieacademie’s degree-level programmes, alongside a justice inspectorate; in Finland the institution is itself a university of applied sciences under the interior ministry. An academy answerable only to the force that runs it is a different proposition from one answerable to an education regulator.',
+        claim: 'fact',
+        sources: ['nl-politieacademie-organisatiestructuur', 'fi-polamk-in-brief'],
+      },
+      {
+        kind: 'paragraph',
+        text: 'None of this is a ranking. No system here is described as training its officers better than another, and this platform publishes no such comparison, because comparing educational quality across jurisdictions requires a methodology it does not have.',
+        claim: 'analysis',
+      },
+    ],
+    misconceptions: [
+      {
+        claim: 'Policing is becoming a graduate profession everywhere.',
+        reality:
+          'Six researched systems give three different answers, and two of them are single German Länder that disagree with each other. Nothing here supports a direction of travel.',
+      },
+      {
+        claim: 'If training awards a degree, a degree is needed to start.',
+        reality:
+          'In England and Wales the Level 6 degree is the OUTPUT of the apprenticeship, and the same official material says you do not need a degree to join.',
+      },
+      {
+        claim: 'A police academy is a university.',
+        reality:
+          'NOT ESTABLISHED in general, and false in several of these systems. Finland’s institution is a university of applied sciences and says so; Berlin’s mittlerer Dienst produces an appointment rather than an academic award; Bavaria’s page states no award at all.',
+      },
+      {
+        claim: 'Longer training means a higher qualification.',
+        reality:
+          'Berlin’s two entry routes are two and a half years and three years, and only the longer one awards a degree — but Bavaria trains for the same two and a half years and states no award, so duration predicts nothing on its own.',
+      },
+    ],
+    furtherReading: [
+      {
+        kind: 'paragraph',
+        text: 'For what a training institution is as a matter of law, see [what a police training institution is in law](/law-enforcement/what-a-police-training-institution-is-in-law). For why most police teaching is not recruit training at all, see [most police training is not recruit training](/law-enforcement/most-police-training-is-not-recruit-training).',
+      },
+    ],
+  },
+  {
     slug: 'do-police-officers-need-a-degree',
     title: 'Do police officers need a degree?',
     shortTitle: 'Degrees and policing',
@@ -5591,7 +5788,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     furtherReading: [
       {
         kind: 'paragraph',
-        text: 'Related: [police entry requirements across systems](/law-enforcement/police-entry-requirements-across-systems), [how police selection is structured](/law-enforcement/how-police-selection-is-structured), and [what a police academy is](/law-enforcement/what-a-police-academy-is). The system that runs a national layer and a local layer at once is set out in [police recruitment in England and Wales](/law-enforcement/police-recruitment-in-england-and-wales).',
+        text: 'Related: [police entry requirements across systems](/law-enforcement/police-entry-requirements-across-systems), [how police selection is structured](/law-enforcement/how-police-selection-is-structured), and [what a police academy is](/law-enforcement/what-a-police-academy-is). The system that runs a national layer and a local layer at once is set out in [police recruitment in England and Wales](/law-enforcement/police-recruitment-in-england-and-wales). Where each researched system publishes its own joining information — and which body in it actually employs — is listed at [official police recruitment destinations](/police-recruitment).',
       },
     ],
   },
@@ -6192,7 +6389,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     definition: [
       {
         kind: 'paragraph',
-        text: 'A comparison is only useful where the things compared are genuinely comparable. This one is confined to questions where the researched sources answer the same question — and it leaves cells empty rather than filling them, because an empty cell is information and a guessed one is not.',
+        text: 'A comparison is only useful where the things compared are genuinely comparable — which starts with knowing what each row covers, and ["the UK" covers three systems rather than one](/law-enforcement/what-uk-police-requirements-usually-means). This one is confined to questions where the researched sources answer the same question — and it leaves cells empty rather than filling them, because an empty cell is information and a guessed one is not.',
       },
       {
         kind: 'callout',
@@ -6366,6 +6563,159 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
    * boundary: it addresses 43 forces and mentions neither.
    */
   {
+    slug: 'what-uk-police-requirements-usually-means',
+    title: 'What "UK police requirements" usually means',
+    shortTitle: 'UK: three systems',
+    question: 'Is there such a thing as a UK-wide police recruitment requirement?',
+    summary:
+      'Almost never. The United Kingdom has three policing systems with three separate recruitment processes, and the national criteria site that most searches land on covers only England and Wales — it does not mention Scotland or Northern Ireland at all.',
+    entityType: 'concept',
+    section: 'law-enforcement',
+    jurisdiction: ['GB'],
+    temporalScope: 'current',
+    related: [
+      'police-recruitment-in-england-and-wales',
+      'police-entry-requirements-across-systems',
+      'who-recruits-police-officers',
+      'how-policing-is-divided-between-levels',
+    ],
+    sources: [
+      'ew-police-eligibility-criteria',
+      'uk-police-scotland-about',
+      'uk-scotland-police-recruitment-portal',
+      'uk-ni-policing-board-psni-recruitment',
+    ],
+    status: 'published',
+    review: 'fact-checked',
+    safetyReview: 'cleared',
+    updatedOn: '2026-09-13',
+    publishedOn: '2026-09-13',
+    reviewedOn: '2026-09-13',
+    factsVerifiedOn: '2026-09-13',
+    readingTimeMinutes: 6,
+    uncertainty: [
+      'The eligibility requirements for Scotland and for Northern Ireland were NOT established. Police Scotland publishes them across pages that could not be content-confirmed, and psni.police.uk returns HTTP 403 to automated requests. This page therefore states that the three systems recruit separately; it does not state what any of them requires except for England and Wales.',
+      'Nothing here establishes how the three systems compare on any requirement. Showing that they differ would need all three, and only one could be read.',
+      'The number of forces in Scotland and Northern Ireland is not taken from the sources cited; each is described only as a single service.',
+    ],
+    definition: [
+      {
+        kind: 'paragraph',
+        text: 'The United Kingdom is one sovereign state and three policing systems. England and Wales are policed by 43 separate territorial forces; Scotland by one service; Northern Ireland by another. They recruit separately, under separate arrangements, through separate processes.',
+      },
+      {
+        kind: 'callout',
+        variant: 'scope',
+        title: 'What this page is and is not',
+        text: 'This page is about SCOPE — which rules apply where. It sets out the requirements for England and Wales only, because those are the only ones that could be read on an official page. It is not a comparison of the three systems, and it is not advice about anyone’s eligibility.',
+      },
+    ],
+    whyItExists: [
+      {
+        kind: 'paragraph',
+        text: 'Search for police entry requirements in the UK and you will usually land on one site. It is authoritative, it is official, and it covers England and Wales. A reader in Glasgow or Belfast has no way of telling that from the page they are on.',
+        claim: 'analysis',
+      },
+      {
+        kind: 'callout',
+        variant: 'analysis',
+        title: 'The omission is the problem, not an error',
+        text: 'The England-and-Wales site is not wrong. It describes its own 43 forces accurately and never claims to cover the other two systems. The failure happens one step later, when a reader — or a writer — generalises "the police" from the only page they found.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'This matters most for the facts people act on. Someone deciding whether they are old enough, qualified enough or resident long enough to apply is reading a requirement that may not be the requirement where they live.',
+        claim: 'analysis',
+      },
+    ],
+    howItWorks: [
+      {
+        kind: 'paragraph',
+        text: 'The national England-and-Wales criteria site states its own scope by what it addresses: the 43 police forces across England and Wales. Read on 13 September 2026, it does not mention Scotland or Northern Ireland anywhere.',
+        claim: 'fact',
+        sources: ['ew-police-eligibility-criteria'],
+      },
+      {
+        kind: 'paragraph',
+        text: 'For England and Wales it states that you can apply at 17 but must wait until 18 to become a police officer; that you need no restrictions on your right to live and work in the UK; that candidates who have lived abroad may need three years’ UK residency for vetting; that the minimum education requirement is a Level 3 qualification, defined as two A levels; and, in terms, that "you don’t need to have a degree before you apply".',
+        claim: 'fact',
+        sources: ['ew-police-eligibility-criteria'],
+      },
+      {
+        kind: 'paragraph',
+        text: 'Scotland runs its own recruitment. Police Scotland polices the whole of Scotland as a single service and publishes its own police-officer recruitment, which states that applicants must have lived in the UK for at least three years. The remaining requirements sit on pages that could not be confirmed, and none is stated here.',
+        claim: 'fact',
+        sources: ['uk-police-scotland-about', 'uk-scotland-police-recruitment-portal'],
+      },
+      {
+        kind: 'paragraph',
+        text: 'Northern Ireland runs its own again. The Northern Ireland Policing Board directs anyone interested in a career with the Police Service of Northern Ireland to a dedicated recruitment site rather than to any England-and-Wales process, and holds a statutory duty to assess how far the membership of the police is representative of the community — a governance arrangement with no counterpart in the other two systems.',
+        claim: 'fact',
+        sources: ['uk-ni-policing-board-psni-recruitment'],
+      },
+      {
+        kind: 'callout',
+        variant: 'uncertainty',
+        title: 'Two of the three could not be read',
+        text: 'This page can show that the three systems recruit separately. It cannot show how their requirements differ, because only England and Wales could be content-confirmed. That gap is stated rather than filled: a comparison assembled from what is generally believed about Scottish or Northern Irish requirements would be exactly the failure this page exists to name.',
+      },
+    ],
+    variation: [
+      {
+        kind: 'paragraph',
+        text: 'The three systems are not three variants of one arrangement. England and Wales have 43 forces with national criteria that each force may add to; Scotland and Northern Ireland each have a single service. A rule that is national in one of those senses is not national in the others.',
+        claim: 'analysis',
+      },
+      {
+        kind: 'callout',
+        variant: 'note',
+        title: 'And "national" is doing different work in each case',
+        text: 'For England and Wales, national criteria are a floor across 43 employers. For Scotland or Northern Ireland, a single service’s rules are simply that service’s rules. The same word describes a shared minimum in one system and an employer’s terms in another.',
+      },
+    ],
+    rightsAndAccountability: [
+      {
+        kind: 'paragraph',
+        text: 'Governance differs too. The Northern Ireland Policing Board carries a statutory duty about the composition of the police that has no equivalent in the other two systems, which is a reminder that these are separately constituted arrangements rather than regional branches of one.',
+        claim: 'fact',
+        sources: ['uk-ni-policing-board-psni-recruitment'],
+      },
+      {
+        kind: 'paragraph',
+        text: 'Nothing on this site tells anyone whether they are eligible to join a police service. Eligibility is decided by the recruiting service against its own current rules, and the only reliable place to read those is that service’s own official recruitment pages.',
+        claim: 'analysis',
+      },
+    ],
+    misconceptions: [
+      {
+        claim: 'There are UK-wide police entry requirements.',
+        reality:
+          'The national criteria most readers find address the 43 forces of England and Wales and do not mention Scotland or Northern Ireland. Each of those systems recruits separately.',
+      },
+      {
+        claim: 'Scotland and Northern Ireland follow the England and Wales rules.',
+        reality:
+          'NOT ESTABLISHED, and not assumed either way. Each runs its own recruitment; what each requires was not confirmable from an official page and is not stated here.',
+      },
+      {
+        claim: 'The United Kingdom has one police service.',
+        reality:
+          'England and Wales are policed by 43 separate territorial forces. Scotland and Northern Ireland each have one service. That is at least 45 employers under three systems.',
+      },
+      {
+        claim: 'You need a degree to join the police in the UK.',
+        reality:
+          'For England and Wales the official criteria state directly that you do not need a degree before applying. Nothing is established here about the other two systems.',
+      },
+    ],
+    furtherReading: [
+      {
+        kind: 'paragraph',
+        text: 'The England-and-Wales process in detail is covered by [police recruitment in England and Wales](/law-enforcement/police-recruitment-in-england-and-wales). For how entry requirements differ between countries generally, see [police entry requirements across systems](/law-enforcement/police-entry-requirements-across-systems). The three UK systems each publish their own recruitment information, and the pages that do are listed at [official police recruitment destinations](/police-recruitment).',
+      },
+    ],
+  },
+  {
     slug: 'police-recruitment-in-england-and-wales',
     title: 'Police recruitment in England and Wales',
     shortTitle: 'Recruitment (England & Wales)',
@@ -6400,7 +6750,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     definition: [
       {
         kind: 'paragraph',
-        text: 'England and Wales is a single legal system policed by 43 separate territorial forces. Recruitment is neither fully national nor fully local: a set of national eligibility criteria applies across the system, and each force recruits under them while being permitted to add its own.',
+        text: 'England and Wales is a single legal system policed by 43 separate territorial forces — one of the [three policing systems of the United Kingdom](/law-enforcement/what-uk-police-requirements-usually-means), and not the whole of it. Recruitment is neither fully national nor fully local: a set of national eligibility criteria applies across the system, and each force recruits under them while being permitted to add its own.',
       },
       {
         kind: 'callout',
@@ -6638,7 +6988,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
         kind: 'callout',
         variant: 'analysis',
         title: 'And the imbalance is the same one the training data showed',
-        text: 'Measured academy instruction gives more hours to law than to firearms or defensive tactics — see [what police recruits are taught](/law-enforcement/what-police-recruits-are-taught). The equipment lists point the same way: what a service issues is a better guide to what the job consists of than what fiction selects from it.',
+        text: 'Measured academy instruction gives more hours to law than to firearms or defensive tactics — and in several systems that instruction [ends in a degree](/law-enforcement/does-police-training-lead-to-a-degree) — see [what police recruits are taught](/law-enforcement/what-police-recruits-are-taught). The equipment lists point the same way: what a service issues is a better guide to what the job consists of than what fiction selects from it.',
       },
     ],
     howItWorks: [

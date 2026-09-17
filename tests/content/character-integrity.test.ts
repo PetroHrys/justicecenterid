@@ -8,6 +8,11 @@ import { INSTITUTION_TYPES } from '@/content/institutions';
 import { HISTORY_ENTRIES } from '@/content/history';
 import { TIMELINE } from '@/content/timeline';
 import { JURISDICTIONS } from '@/content/jurisdictions';
+import { POLICE_INSTITUTIONS } from '@/content/police-institutions';
+import { RANK_SYSTEMS } from '@/content/rank-systems';
+import { HERITAGE_INSTITUTIONS } from '@/content/heritage-institutions';
+import { POLICING_STRUCTURES } from '@/content/policing-structures';
+import { RECRUITMENT_DESTINATIONS } from '@/content/recruitment-destinations';
 
 /**
  * A PROGRAM-WIDE INVARIANT, promoted out of Wave 30.
@@ -43,7 +48,24 @@ import { JURISDICTIONS } from '@/content/jurisdictions';
 
 const C1 = /[\u0080-\u009F]/;
 const C0 = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
-const MOJIBAKE = /[\u00E2\u00C3\u00C2][\u0080-\u009F]/;
+/*
+ * WIDENED IN WAVE 45, after a programme-wide mutation walked straight through it.
+ *
+ * The original range was \u0080-\u009F, which catches only mojibake whose SECOND byte lands in
+ * C1 — punctuation, mostly, which is what Wave 29's em-dash fault happened to be. It misses
+ * every accented Latin letter, because their UTF-8 continuation bytes are 0xA0-0xBF:
+ *
+ *   é (C3 A9) -> Ã©     á (C3 A1) -> Ã¡     í (C3 AD) -> Ã­
+ *   ó (C3 B3) -> Ã³     ñ (C3 B1) -> Ã±     ü (C3 BC) -> Ã¼
+ *
+ * In a corpus of Czech, Irish, Spanish, Portuguese, Norwegian and Estonian institution names,
+ * that is the half of the fault most likely to occur and the half that was unguarded. The
+ * range now covers the whole continuation space.
+ *
+ * The uppercase letters Ã, Â and â do occur legitimately — JOÃO, âge — but always before an
+ * ASCII letter, which is outside the range.
+ */
+const MOJIBAKE = /[\u00E2\u00C3\u00C2][\u0080-\u00BF]/;
 const REPLACEMENT = /\uFFFD/;
 /** Unpaired surrogates — malformed Unicode that survives as a valid JS string. */
 const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
@@ -71,6 +93,17 @@ const CORPUS: readonly { name: string; records: readonly unknown[] }[] = [
   { name: 'history', records: HISTORY_ENTRIES },
   { name: 'timeline', records: TIMELINE },
   { name: 'jurisdictions', records: JURISDICTIONS },
+  /*
+   * WAVE 44 ADDITION. The entity families of Waves 36–44 were each guarded for character
+   * integrity inside their own wave test, which is exactly the scoping this file exists to
+   * undo: a wave test is deleted or narrowed with its wave, and the invariant is
+   * programme-wide. They are registered here so the coverage assertion below carries them.
+   */
+  { name: 'police-institutions', records: POLICE_INSTITUTIONS },
+  { name: 'rank-systems', records: RANK_SYSTEMS },
+  { name: 'heritage-institutions', records: HERITAGE_INSTITUTIONS },
+  { name: 'policing-structures', records: POLICING_STRUCTURES },
+  { name: 'recruitment-destinations', records: RECRUITMENT_DESTINATIONS },
 ];
 
 const STRINGS: Found[] = (() => {

@@ -593,6 +593,63 @@ export interface RestrictedClaim {
 /* Sources                                                                    */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * How fast the facts a source establishes change.
+ *
+ * Named for what the facts ARE rather than for a speed, because "high volatility" invites a
+ * reader to think a fact is unreliable when what is actually true is that it belongs to a
+ * dated competition. Three states earned their place from the recruitment corpus:
+ *
+ *   - `structural`: who recruits, which body trains, how the service is constituted. Changes
+ *     when a statute changes.
+ *   - `procedural`: entry routes, qualification types, training duration, probation shape.
+ *     Changes when a policy changes — years, not decades.
+ *   - `campaign`: anything anchored to a named competition or intake. An age window closing
+ *     "at midnight on Thursday, 8th of February 2024" is not a rule about Irish policing.
+ */
+export const SOURCE_VOLATILITIES = ['structural', 'procedural', 'campaign'] as const;
+export type SourceVolatility = (typeof SOURCE_VOLATILITIES)[number];
+
+/**
+ * Whether a source URL still serves the document that was cited.
+ *
+ * ---------------------------------------------------------------------------
+ * `content-changed` WAS ABSENT UNTIL WAVE 47, AND THE REASON IT IS HERE NOW MATTERS
+ * ---------------------------------------------------------------------------
+ * Wave 41 left it out on purpose, and the reasoning was right at the time: "detecting it
+ * reliably would mean distinguishing a changed cookie banner from a changed requirement, and a
+ * full-page hash monitor that calls itself intelligence is worse than no monitor: it cries wolf
+ * until it is ignored."
+ *
+ * Wave 47 built the thing that makes the distinction honest, and the value is admitted only
+ * because all four of these are now true rather than planned:
+ *
+ *   1. Normalization removes what is not the document — scripts, styles, comments, whitespace,
+ *      markup — and removes NOTHING on the grounds that it changes often. Dates and numbers
+ *      survive, because on a recruitment page they are the content.
+ *   2. Two observations are compared only when they are COMPARABLE: same source, same
+ *      normalizer version, same content type, both actually content. Anything else is
+ *      `not-comparable`, which is a real answer and is never reported as a change.
+ *   3. A difference is compared against a baseline an EDITOR accepted, so the first sight of a
+ *      source can never be a change, and nothing a robot observes writes this field.
+ *   4. This value is set by a person, after looking. The monitor produces a queue entry; the
+ *      queue entry produces a human decision; the human decision produces this.
+ *
+ * It means: the URL still resolves, and the document there is no longer the one that was
+ * verified. It does NOT mean the platform knows what changed — that is an editorial question,
+ * and `reviewPriority` marks the source overdue until a person answers it.
+ */
+export const SOURCE_HEALTH_STATES = [
+  'healthy',
+  'redirected',
+  'unreachable',
+  'archived',
+  'content-changed',
+  'no-longer-the-cited-document',
+  'unknown',
+] as const;
+export type SourceHealth = (typeof SOURCE_HEALTH_STATES)[number];
+
 export interface SourceRecord {
   id: string;
   type: SourceType;
@@ -644,6 +701,33 @@ export interface SourceRecord {
    * that, e.g., a Japanese statute cited in English English is authoritative only in Japanese.
    */
   authoritativeLanguage?: string;
+  /**
+   * How fast what this source establishes changes (Wave 41).
+   *
+   * Set on every source a recruitment module cites, and required there by test. Optional
+   * elsewhere, because most of the corpus rests on constitutions and statutes whose
+   * volatility is not an interesting question.
+   */
+  volatility?: SourceVolatility;
+  /**
+   * Whether the URL still serves the document, as last checked (Wave 41).
+   *
+   * DISTINCT FROM `verifiedOn`. `verifiedOn` is when the CONTENT was confirmed to say what the
+   * citation claims; `health` plus `accessedOn` is when the URL was last checked to still
+   * resolve to it. A page can be reachable and no longer say what it said.
+   *
+   * `accessedOn` is required whenever this is set — a health state with no date is a claim
+   * about the present made from an unknown past.
+   */
+  health?: SourceHealth;
+  /**
+   * Required when `volatility` is `campaign`: what the campaign is anchored to.
+   *
+   * Wave 25.5 recorded campaign scope in prose inside `note`, which made it unenforceable —
+   * an author who did not read the note could restate a campaign age window as a standing
+   * rule. This makes the anchor a field, so a guard can require it.
+   */
+  campaignAnchor?: string;
   /**
    * What this source actually supports, and what it does not. The most important field
    * for accuracy: it stops a source being reused for a claim it does not cover.
@@ -1782,3 +1866,118 @@ export interface HeritageInstitution {
   updatedOn: string;
   factsVerifiedOn: string;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Official recruitment destinations (Wave 44)                                */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * What KIND of thing an official recruitment destination is.
+ *
+ * The distinctions here are the ones the platform keeps getting wrong elsewhere, made typed:
+ *
+ *   - A TRAINING INSTITUTION IS NOT A RECRUITING AUTHORITY. Politihøgskolen admits students to
+ *     a degree; the Norwegian police employs officers. Someone reading an admissions page has
+ *     not read a recruitment page, and a registry that files both under "recruitment" tells
+ *     them they have.
+ *   - A NATIONAL SERVICE IS NOT AN EMPLOYER. joiningthepolice.co.uk publishes criteria for 43
+ *     separate forces and employs nobody.
+ *   - A REFERRAL IS NOT A DESTINATION. The Northern Ireland Policing Board points at a
+ *     recruitment site; it is not one.
+ *   - A CAMPAIGN DOCUMENT IS NOT A STANDING PAGE. The 2024 Garda booklet describes one closed
+ *     competition.
+ */
+export const RECRUITMENT_DESTINATION_KINDS = [
+  'force-recruitment-portal',
+  'national-recruitment-service',
+  'training-institution-admissions',
+  'governance-referral',
+  'campaign-document',
+] as const;
+export type RecruitmentDestinationKind = (typeof RECRUITMENT_DESTINATION_KINDS)[number];
+
+/**
+ * One official place a person can go to find out about joining a police service.
+ *
+ * IT IS NOT A VACANCY, AND THE MODEL CANNOT EXPRESS ONE. There is no `openingDate`, no
+ * `closingDate`, no `status`, no `vacancyCount` and no `salary`, because Wave 44 declined the
+ * live-vacancy pilot — see docs/research/wave-44-vacancy-decision.md. Adding any of those
+ * fields would be the visible architectural change that decision requires.
+ */
+export interface RecruitmentDestination {
+  id: string;
+  kind: RecruitmentDestinationKind;
+  /** What a reader would call it. */
+  title: string;
+  /** The body that publishes it, named. */
+  publisher: string;
+  /** ISO 3166-1 alpha-2, or a subdivision code where the system is that. */
+  countryCode: string;
+  countryName: string;
+  countrySlug?: string;
+  /** The police organisation this destination recruits for, where this platform publishes it. */
+  institutionSlug?: string;
+  /** The source record establishing the URL and what the page says. Required. */
+  sourceId: string;
+  /** What a reader will find there, and what they will not. */
+  whatItCovers: string;
+  /** Who the employer would be, where that is established. Never inferred from the publisher. */
+  employerNote?: string;
+  /** Required. What this destination does not establish. */
+  limits: string[];
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * THE COMMERCE BOUNDARY (Wave 45)
+ * ---------------------------------------------------------------------------
+ * Two vocabularies, and the split between them is the whole design.
+ *
+ * `ProhibitedCommerceCategory` is PUBLISHED. It is the list of things this platform will never
+ * sell, recommend, rank, review or link to for purchase, and it is rendered on the editorial
+ * policy page so a reader can hold the platform to it. A boundary nobody can see is a boundary
+ * nobody can enforce.
+ *
+ * The assessment of what might one day be SAFE is not here and must not come here. It lives in
+ * docs/research/safe-commerce-opportunity-map-wave-45.md, because an opportunity rating is
+ * internal strategy, and strategy in `src/content/` is one careless import away from a page.
+ *
+ * There is deliberately no `SafeCommerceCategory` type. Nothing is being sold, so a registry of
+ * sellable categories would be a product catalogue with the products left out — which is the
+ * shape a fake catalogue takes when it is added later.
+ */
+export const COMMERCE_PROHIBITION_GROUNDS = [
+  'weapon',
+  'restraint',
+  'protective-equipment',
+  'surveillance',
+  'entry-and-bypass',
+  'impersonation',
+  'assessment-integrity',
+] as const;
+export type CommerceProhibitionGround = (typeof COMMERCE_PROHIBITION_GROUNDS)[number];
+
+export interface ProhibitedCommerceCategory {
+  id: string;
+  /** The category as a reader would name it, not as a supplier would. */
+  label: string;
+  ground: CommerceProhibitionGround;
+  /** Why, in one sentence a reader can check the platform against. */
+  reason: string;
+}
+
+/**
+ * The labels a paid relationship would have to carry if one ever existed.
+ *
+ * Declared now, while nothing is paid, and guarded so that none of them can appear on a
+ * published page. A "Sponsored" label with no sponsor behind it is a lie in the direction
+ * nobody guards against: it makes an unpaid recommendation look bought, and it trains a reader
+ * to ignore the label when it eventually means something.
+ */
+export const DISCLOSURE_LABELS = [
+  'Affiliate link',
+  'Sponsored',
+  'Advertisement',
+  'Provided by partner',
+] as const;
+export type DisclosureLabel = (typeof DISCLOSURE_LABELS)[number];
