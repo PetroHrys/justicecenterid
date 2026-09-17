@@ -11,7 +11,7 @@ declined — the family is not coherent.**
 
 ### How the set was chosen
 
-The Wave 57 register holds 148 declined candidates. Sixty-four were retried, chosen by:
+The Wave 57 register holds 148 declined candidates. 64 were retried, chosen by:
 
 1. **Likelihood the failure was transient** — connection errors, timeouts and 5xx first.
 2. **Jurisdictional coverage** — 59 of the 64 are in systems this platform does not yet carry.
