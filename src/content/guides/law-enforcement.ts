@@ -3573,7 +3573,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     furtherReading: [
       {
         kind: 'paragraph',
-        text: 'For what a training institution is as a matter of law, see [what a police training institution is in law](/law-enforcement/what-a-police-training-institution-is-in-law). For why most police teaching is not recruit training at all, see [most police training is not recruit training](/law-enforcement/most-police-training-is-not-recruit-training).',
+        text: 'For what a training institution is as a matter of law, see [what a police training institution is in law](/law-enforcement/what-a-police-training-institution-is-in-law). For why most police teaching is not recruit training at all, see [most police training is not recruit training](/law-enforcement/most-police-training-is-not-recruit-training). The named bodies themselves are listed under [police training institutions](/police-training-institutions), where each page states whether the institution claims a degree-awarding status of its own — on most of them the honest answer is that it does not say. Two are worth reading beside this question in particular: the [Deutsche Hochschule der Polizei](/police-training-institutions/deutsche-hochschule-der-polizei), which states its own university status by pointing at the statute that gives it, and [CEPOL](/police-training-institutions/cepol), the European Union agency that trains across borders and describes its teaching as vocational without naming any qualification at all.',
       },
     ],
   },

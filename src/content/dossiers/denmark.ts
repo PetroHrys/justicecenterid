@@ -164,7 +164,7 @@ export const DENMARK: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'The named organisations in this system have pages of their own: [Rigspolitiet](/police-organisations/dansk-politi), [National enhed for Særlig Kriminalitet](/police-organisations/national-enhed-for-saerlig-kriminalitet). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          text: 'The named organisations in this system have pages of their own: [Rigspolitiet](/police-organisations/dansk-politi), [National enhed for Særlig Kriminalitet](/police-organisations/national-enhed-for-saerlig-kriminalitet). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what). The body that trains them has a page of its own: [Politiskolen](/police-training-institutions/politiskolen).',
           claim: 'fact',
         },
       ],

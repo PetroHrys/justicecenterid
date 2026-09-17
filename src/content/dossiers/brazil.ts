@@ -238,7 +238,7 @@ export const BRAZIL: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'The named organisations in this system have pages of their own: [Polícia Federal](/police-organisations/policia-federal-brasil), [Polícia Rodoviária Federal](/police-organisations/policia-rodoviaria-federal). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          text: 'The named organisations in this system have pages of their own: [Polícia Federal](/police-organisations/policia-federal-brasil), [Polícia Rodoviária Federal](/police-organisations/policia-rodoviaria-federal). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what). The body that trains them has a page of its own: [Academia Nacional de Polícia](/police-training-institutions/academia-nacional-de-policia).',
           claim: 'fact',
         },
       ],

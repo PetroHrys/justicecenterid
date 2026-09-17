@@ -50,9 +50,37 @@ const NEW_FAMILY_PREFIXES = [
 /* -------------------------------------------------------------------------- */
 
 describe('Wave 40 — the new families are discoverable', () => {
+  it('every entity route family is reachable from its section page', () => {
+    /*
+     * The direction this suite was missing. It checked that everything OFFERED in the registry
+     * is a real route — which catches a stale entry — and said nothing about a real route family
+     * that readers are never told about. Wave 58 added /police-training-institutions and every
+     * test here stayed green while the section page said nothing about it, which is the Wave 40
+     * discovery failure recurring in the place built to prevent it.
+     *
+     * Checked on the EXPORTED SECTION PAGE rather than on the registry, because the registry is
+     * one way of being discoverable and not the only one: /comparisons is linked from the
+     * section prose instead, and a registry-shaped assertion would have called that a failure
+     * and pushed a correct page into a shape it does not need.
+     */
+    const sectionFile = join('out', 'law-enforcement.html');
+    if (!existsSync(sectionFile)) return;
+    const section = readFileSync(sectionFile, 'utf8');
+    const hubsWithChildren = NEW_FAMILY_PREFIXES.filter((prefix) =>
+      PUBLIC_ROUTES.some((r) => r.path.startsWith(prefix)),
+    ).map((prefix) => prefix.replace(/\/$/, ''));
+    expect(hubsWithChildren.length, 'no entity families exist at all').toBeGreaterThan(3);
+    for (const hub of hubsWithChildren) {
+      expect(
+        section.includes(`href="${hub}"`),
+        `${hub} has pages beneath it but /law-enforcement never links to it`,
+      ).toBe(true);
+    }
+  });
+
   it('the law-enforcement section offers every entity family, with live counts', () => {
     const families = entityFamiliesForSection('law-enforcement');
-    expect(families.length).toBeGreaterThanOrEqual(4);
+    expect(families.length).toBeGreaterThanOrEqual(5);
 
     /*
      * Validity before quantity. A first draft checked the counts first, so a mutation that
@@ -359,20 +387,32 @@ describe('Wave 40 — cross-family connectivity in the exported site', () => {
     return inbound;
   }
 
-  it.runIf(hasBuild)(
-    'every entity page has at least two inbound links from outside its own family',
-    () => {
-      const inbound = crawl();
-      const thin: string[] = [];
-      for (const [path, froms] of inbound) {
-        const prefix = NEW_FAMILY_PREFIXES.find((p) => path.startsWith(p));
-        if (!prefix) continue;
-        const cross = [...froms].filter((f) => !f.startsWith(prefix));
-        if (cross.length < 2) thin.push(`${path} (${cross.length}: ${cross.join(', ')})`);
-      }
-      expect(thin, 'entity pages reachable only through their own hub').toEqual([]);
-    },
-  );
+  it.runIf(hasBuild)('no entity page is reachable only through its own hub', () => {
+    const inbound = crawl();
+    const thin: string[] = [];
+    for (const [path, froms] of inbound) {
+      const prefix = NEW_FAMILY_PREFIXES.find((p) => path.startsWith(p));
+      if (!prefix) continue;
+      /*
+       * The hub is INSIDE the family and does not count, which this guard used to get wrong.
+       * `prefix` ends in a slash, so a link from the hub itself — `/police-organisations`,
+       * no trailing slash — did not match it and was counted as cross-family. The test was
+       * named "at least two inbound links from outside its own family" while accepting "the
+       * hub, plus one".
+       *
+       * THE BAR IS UNCHANGED. Requiring two-including-the-hub and requiring one-excluding-it
+       * are the same requirement; only the description was wrong. It is fixed in the
+       * direction of accuracy rather than strictness, because a guard whose name overstates
+       * what it checks is worse than a weaker guard that says so: the next person to read it
+       * believes the corpus is better connected than it is, and Wave 40 exists because
+       * exactly that belief turned out to be false.
+       */
+      const hub = prefix.replace(/\/$/, '');
+      const cross = [...froms].filter((f) => f !== hub && !f.startsWith(prefix));
+      if (cross.length < 1) thin.push(`${path} (${cross.length}: ${cross.join(', ')})`);
+    }
+    expect(thin, 'entity pages reachable only through their own hub').toEqual([]);
+  });
 
   it.runIf(hasBuild)('no entity page is an orphan', () => {
     const inbound = crawl();

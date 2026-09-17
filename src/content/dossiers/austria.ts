@@ -150,7 +150,7 @@ export const AUSTRIA: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'The named organisations in this system have pages of their own: [Bundespolizei](/police-organisations/bundespolizei-osterreich), [Bundeskriminalamt](/police-organisations/bundeskriminalamt-osterreich). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          text: 'The named organisations in this system have pages of their own: [Bundespolizei](/police-organisations/bundespolizei-osterreich), [Bundeskriminalamt](/police-organisations/bundeskriminalamt-osterreich). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what). The body that trains them has a page of its own: [Sicherheitsakademie](/police-training-institutions/sicherheitsakademie).',
           claim: 'fact',
         },
       ],

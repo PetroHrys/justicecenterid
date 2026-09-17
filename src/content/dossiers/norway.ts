@@ -165,7 +165,7 @@ export const NORWAY: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'The named organisations in this system have pages of their own: [Politiet](/police-organisations/politiet-norge). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          text: 'The named organisations in this system have pages of their own: [Politiet](/police-organisations/politiet-norge). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what). The body that trains them has a page of its own: [Politihøgskolen](/police-training-institutions/politihogskolen).',
           claim: 'fact',
         },
       ],

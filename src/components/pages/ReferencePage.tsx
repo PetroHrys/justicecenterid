@@ -7,6 +7,10 @@ import { ReviewMeta } from '@/components/content/ReviewMeta';
 import { SourceList } from '@/components/content/SourceList';
 import { Connections } from '@/components/content/Connections';
 import { ContentPage } from './ContentPage';
+import {
+  ROUTED_POLICE_INSTITUTIONS,
+  policeInstitutionPath,
+} from '@/content/police-institutions';
 import { getDossier } from '@/content/dossiers';
 import { institutionPath } from '@/content/institutions';
 import { professionPath } from '@/content/professions';
@@ -140,6 +144,47 @@ function Uncertainty({ items }: { items?: string[] }) {
 /* Institution type                                                           */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Named organisations that are instances of this TYPE.
+ *
+ * Derived from the organisation registry's own `relatedInstitutionTypes`, never from a list
+ * kept here — a new organisation appears without anyone editing this file, and one that changes
+ * type stops appearing.
+ *
+ * This section is why the scope callout above is now true. It promised that "where this
+ * platform has researched a specific system, the worked examples below link to it", and until
+ * Wave 59 nothing on the page linked to a single named organisation. A page that describes what
+ * a gendarmerie is, beside a corpus containing four of them, and connects the two not at all,
+ * is the Wave 40 discovery failure in its quietest form.
+ */
+function NamedInstances({ typeSlug }: { typeSlug: string }) {
+  const instances = ROUTED_POLICE_INSTITUTIONS.filter((i) =>
+    (i.relatedInstitutionTypes ?? []).includes(typeSlug),
+  );
+  if (instances.length === 0) return null;
+
+  return (
+    <section aria-labelledby="named-instances" className="mt-10">
+      <SectionHeading
+        id="named-instances"
+        description="Organisations this platform has researched that are instances of this kind of body. Each page states what that organisation is in its own system, which is frequently not what the type description would lead you to expect."
+      >
+        Named organisations of this kind
+      </SectionHeading>
+      <ul className="max-w-measure list-disc space-y-2 pl-6 text-ink-muted">
+        {instances.map((instance) => (
+          <li key={instance.slug}>
+            <Link href={policeInstitutionPath(instance)} className="link-inline">
+              {instance.officialName}
+            </Link>{' '}
+            — {instance.countryName}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function InstitutionTypePage({ institution }: { institution: InstitutionType }) {
   const path = institutionPath(institution);
 
@@ -209,6 +254,7 @@ export function InstitutionTypePage({ institution }: { institution: InstitutionT
         </Prose>
       ) : null}
 
+      <NamedInstances typeSlug={institution.slug} />
       <CountryExamples examples={[...(institution.countryExamples ?? [])]} />
       <CounterExamples examples={[...(institution.counterExamples ?? [])]} />
       <Connections
