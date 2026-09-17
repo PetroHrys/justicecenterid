@@ -40,7 +40,14 @@ import type { PoliceInstitution } from '@/content/types';
 const ALL = POLICE_INSTITUTIONS;
 
 function textOf(i: PoliceInstitution): string {
+  /*
+   * The official name is part of the reader-facing text, and it was not here. A mutation that
+   * appended "apply now, vacancies open, salary from BWP 60,000" to a name passed every guard
+   * in this file, because every guard read the prose and none read the heading it sits under.
+   */
   return [
+    i.officialName,
+    i.acronym ?? '',
     i.summary,
     i.whatItIs,
     i.jurisdictionNote,
@@ -464,6 +471,14 @@ describe('Wave 36 — no ranking, no commercial leak', () => {
     /\b(buy now|shop now|purchase|affiliate|sponsored|discount|promo code|our partner|book a tour|tickets from)\b/i;
   const FAKE_METRIC =
     /\b(\d+(\.\d+)?\s*(stars?|\/5|out of 5)|aggregate rating|user reviews?)\b/i;
+  /*
+   * Vacancies are out of scope for this platform, and the boundary is easier to cross by
+   * accident than the commercial one: an institution's own page about itself is often half a
+   * recruitment advert, and copying its framing brings the advert along. Describing that a
+   * body recruits is reference material; telling a reader to apply is not.
+   */
+  const VACANCY =
+    /\b(vacanc(?:y|ies)|apply now|applications? (?:are )?(?:open|now open)|now recruiting|job opening|hiring now|salary from|closing date|interviews? (?:are )?scheduled|submit your application)\b/i;
 
   it.each(ALL.map((i) => [i.slug, i] as const))('%s carries no ranking language', (_s, i) => {
     expect(RANKING.test(textOf(i)), `${i.slug} ranks an institution`).toBe(false);
@@ -478,6 +493,10 @@ describe('Wave 36 — no ranking, no commercial leak', () => {
 
   it.each(ALL.map((i) => [i.slug, i] as const))('%s carries no rating or review', (_s, i) => {
     expect(FAKE_METRIC.test(textOf(i)), `${i.slug} carries a rating`).toBe(false);
+  });
+
+  it.each(ALL.map((i) => [i.slug, i] as const))('%s advertises no vacancy', (_s, i) => {
+    expect(VACANCY.test(textOf(i)), `${i.slug} advertises a vacancy`).toBe(false);
   });
 
   it('no institution publishes staffing, budget or salary figures', () => {
