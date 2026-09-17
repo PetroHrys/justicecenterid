@@ -1,8 +1,19 @@
 #  JusticeCenterID — Netlify configuration
 #
-#  NOT DEPLOYED. This file is committed configuration only; no Netlify site has been
-#  created, linked, or deployed. See docs/deployment/netlify-strategy.md for the full
-#  strategy and the pre-connection checklist.
+#  DEPLOYED AND LIVE. This file describes the build that actually serves
+#  https://justicecenterid.com. A Netlify site exists, is connected to this repository, and
+#  publishes the production branch automatically on every push to it.
+#
+#  Until Wave 56 this header asserted the opposite, in the one file an engineer opens before
+#  changing deployment behaviour. The audit that overturned it — DNS, a `server: Netlify` header,
+#  an `x-nf-request-id`, a CSP byte-identical to the one below, and a sitemap matching a local
+#  build of `main` — is recorded in docs/publication/hosting-architecture.md. A guard in
+#  tests/unit/deployment-reality.test.ts fails if this file reverts.
+#
+#  The practical consequence, and the reason the wording matters:
+#  A COMMIT TO THE PRODUCTION BRANCH IS A DEPLOYMENT.
+#  There is no separate release step to forget, and no staging gate. Unsafe output that reaches
+#  the production branch reaches readers. See docs/deployment/production-activation.md.
 #
 #  Deployment model: Next.js static export. `next build` writes `out/`, which Netlify
 #  publishes directly. @netlify/plugin-nextjs is intentionally NOT installed — it adapts
