@@ -323,6 +323,74 @@ describe('Wave 36 — a name is not a function', () => {
 /* 12-13. No invented acronym, no invented parent                          */
 /* ---------------------------------------------------------------------- */
 
+describe('Wave 57 — a territorial family names its own level', () => {
+  /*
+   * Six of the twelve families are named after a tier of government, and for those the family
+   * and the level are the same fact stated twice. The other six — gendarmerie, border or coast
+   * enforcement, criminal investigation, specialist national service, transport police,
+   * governance body — legitimately span levels, and forcing them into this rule would be
+   * asserting something false about Germany's Bundespolizei and Ireland's Garda alike.
+   *
+   * Found by a mutation that moved the Ontario Provincial Police to `level: 'national'` while
+   * leaving `family: 'provincial-police'`. Every other guard passed, and the page would have
+   * told a reader that a provincial service polices Canada.
+   */
+  const TERRITORIAL: Record<string, string> = {
+    'national-police': 'national',
+    'federal-police': 'federal',
+    'state-police': 'state',
+    'provincial-police': 'provincial',
+    'regional-police': 'regional',
+    'municipal-police': 'municipal',
+  };
+
+  it('covers a real share of the corpus, so the rule is not vacuous', () => {
+    const covered = ALL.filter((i) => TERRITORIAL[i.family]);
+    expect(covered.length, 'no institution is in a territorial family').toBeGreaterThan(30);
+  });
+
+  it.each(ALL.map((i) => [i.slug, i] as const))(
+    '%s does not claim a level its family contradicts',
+    (_slug, i) => {
+      const expected = TERRITORIAL[i.family];
+      if (!expected) return;
+      expect(
+        i.level,
+        `${i.slug} is a ${i.family} at level ${i.level}, which says two different things about the same body`,
+      ).toBe(expected);
+    },
+  );
+});
+
+describe('Wave 57 — a body that supervises the police is not filed as one', () => {
+  /*
+   * The distinction Japan's National Public Safety Commission and Finland's National Police
+   * Board forced into the model, asserted from the records' own prose rather than from a list.
+   * A mutation refiled Belgium's Comité P — which describes itself as the external oversight
+   * body for the police services — as `national-police`, and nothing objected.
+   */
+  const OVERSIGHT =
+    /\b(?:external (?:oversight|control) body|oversight body|monitoring committee|supervises the police|complaints? body)\b/i;
+
+  it('at least one record describes itself in oversight terms, so the rule bites', () => {
+    const described = ALL.filter((i) => OVERSIGHT.test(`${i.summary} ${i.whatItIs}`));
+    expect(described.length, 'no record describes itself as an oversight body').toBeGreaterThan(
+      0,
+    );
+  });
+
+  it.each(ALL.map((i) => [i.slug, i] as const))(
+    '%s is filed as a governance body if it describes itself as one',
+    (_slug, i) => {
+      if (!OVERSIGHT.test(`${i.summary} ${i.whatItIs}`)) return;
+      expect(
+        i.family,
+        `${i.slug} describes itself as an oversight body but is filed as ${i.family}`,
+      ).toBe('police-governance-body');
+    },
+  );
+});
+
 describe('Wave 36 — nothing invented', () => {
   it('an acronym is short and alphabetic, never a coined label', () => {
     for (const i of ALL) {
