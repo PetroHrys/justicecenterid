@@ -32,9 +32,10 @@ const { PUBLISHED_DOSSIERS } = await import(
   pathToFileURL('./src/content/dossiers/index.ts').href
 );
 const { ALL_GUIDES } = await import(pathToFileURL('./src/content/guides/index.ts').href);
-const { PUBLICATION_DEPENDENCIES, DEPENDANTS_BY_SOURCE, requiresDeclaration } = await import(
+const { PUBLICATION_DEPENDENCIES, DEPENDANTS_BY_SOURCE } = await import(
   pathToFileURL('./src/publication/dependencies.ts').href
 );
+const { dependencyFindings } = await import(pathToFileURL('./src/publication/audit.ts').href);
 const { impactOf } = await import(pathToFileURL('./src/publication/impact.ts').href);
 const { policyFor } = await import(pathToFileURL('./src/monitoring/policy.ts').href);
 
@@ -42,89 +43,47 @@ const args = process.argv.slice(2);
 const asJson = args.includes('--json');
 const impactFor = args.find((a) => a.startsWith('--impact='))?.slice(9);
 
-const sourceIds = new Set(SOURCES.map((s) => s.id));
-const routes = new Set(PUBLIC_ROUTE_PATHS);
-const findings = [];
+/*
+ * The invariants themselves live in src/publication/audit.ts as a pure function over an explicit
+ * corpus. This script's job is to assemble the REAL corpus; a unit test assembles broken ones.
+ * While the checks lived here they could only ever be run against a corpus that passes, which is
+ * a demonstration rather than a test — a mutation battery showed every one of them could be
+ * deleted without changing a single result.
+ */
+const candidates = [
+  ...RECRUITMENT_DESTINATIONS.map((destination) => ({
+    contentId: `destination:${destination.id}`,
+    sourceIds: [],
+    isRecruitmentSurface: true,
+    /* A destination is a live application route by definition. Its sources do not get a vote. */
+    always: true,
+  })),
+  ...PUBLISHED_DOSSIERS.flatMap((dossier) =>
+    dossier.modules
+      .filter((content) => content.status === 'published')
+      .map((content) => ({
+        contentId: `module:${dossier.slug}/${content.moduleId}`,
+        sourceIds: content.sources,
+        isRecruitmentSurface: content.moduleId === 'police-recruitment',
+      })),
+  ),
+  ...ALL_GUIDES.filter((guide) => guide.status === 'published').map((guide) => ({
+    contentId: `guide:${guide.slug}`,
+    sourceIds: guide.sources,
+    isRecruitmentSurface: false,
+  })),
+];
 
-/* 1. Every declared source exists, and no dependency is empty. */
-for (const dependency of PUBLICATION_DEPENDENCIES) {
-  for (const id of dependency.sourceIds) {
-    if (!sourceIds.has(id)) {
-      findings.push(`${dependency.contentId} depends on unknown source ${id}`);
-    }
-  }
-  if (dependency.sourceIds.length === 0) {
-    findings.push(`${dependency.contentId} declares no sources at all`);
-  }
-}
+const findings = dependencyFindings({
+  candidates,
+  dependencies: PUBLICATION_DEPENDENCIES,
+  index: DEPENDANTS_BY_SOURCE,
+  observableSourceIds: new Set(SOURCES.filter((s) => policyFor(s).eligible).map((s) => s.id)),
+  publishedRoutes: new Set(PUBLIC_ROUTE_PATHS),
+  sourceIds: new Set(SOURCES.map((s) => s.id)),
+});
 
-/* 2. No duplicate content ids — a content unit has one policy, not two. */
-const seen = new Set();
-for (const dependency of PUBLICATION_DEPENDENCIES) {
-  if (seen.has(dependency.contentId))
-    findings.push(`${dependency.contentId} is declared twice`);
-  seen.add(dependency.contentId);
-}
-
-/* 3. Every route is published. A dependency on a page that does not exist protects nothing,
-      and hides the fact that it protects nothing. */
-for (const dependency of PUBLICATION_DEPENDENCIES) {
-  if (!routes.has(dependency.route)) {
-    findings.push(
-      `${dependency.contentId} names route ${dependency.route}, which is not published`,
-    );
-  }
-}
-
-/* 4. Completeness. The rule selects; the declarations must satisfy it. */
-const declared = new Set(PUBLICATION_DEPENDENCIES.map((d) => d.contentId));
-for (const destination of RECRUITMENT_DESTINATIONS) {
-  if (!declared.has(`destination:${destination.id}`)) {
-    findings.push(`recruitment destination ${destination.id} has no dependency declaration`);
-  }
-}
-for (const dossier of PUBLISHED_DOSSIERS) {
-  for (const content of dossier.modules) {
-    if (content.status !== 'published') continue;
-    const needed = requiresDeclaration({
-      sourceIds: content.sources,
-      isRecruitmentSurface: content.moduleId === 'police-recruitment',
-    });
-    const id = `module:${dossier.slug}/${content.moduleId}`;
-    if (needed && !declared.has(id)) findings.push(`${id} requires a declaration and has none`);
-  }
-}
-for (const guide of ALL_GUIDES) {
-  if (guide.status !== 'published') continue;
-  const needed = requiresDeclaration({ sourceIds: guide.sources, isRecruitmentSurface: false });
-  const id = `guide:${guide.slug}`;
-  if (needed && !declared.has(id)) findings.push(`${id} requires a declaration and has none`);
-}
-
-/* 5. A dependency resting ONLY on evidence nothing observes cannot be protected automatically.
-      No revocation would ever fire for it, so the declaration would be a promise the system
-      cannot keep — worse than no declaration, because it reads as coverage. */
-for (const dependency of PUBLICATION_DEPENDENCIES) {
-  const observable = dependency.sourceIds.filter((id) => {
-    const source = SOURCES.find((s) => s.id === id);
-    return source ? policyFor(source).eligible : false;
-  }).length;
-  if (observable === 0) {
-    findings.push(
-      `${dependency.contentId} rests only on evidence nothing observes — it cannot be protected automatically`,
-    );
-  }
-}
-
-/* 6. The index agrees with the declarations. */
-let indexedEdges = 0;
-for (const [, dependants] of DEPENDANTS_BY_SOURCE) indexedEdges += dependants.length;
 const declaredEdges = PUBLICATION_DEPENDENCIES.reduce((n, d) => n + d.sourceIds.length, 0);
-if (indexedEdges !== declaredEdges) {
-  findings.push(
-    `the index holds ${indexedEdges} edges but the declarations hold ${declaredEdges}`,
-  );
-}
 
 const count = (key) =>
   PUBLICATION_DEPENDENCIES.reduce((acc, d) => {

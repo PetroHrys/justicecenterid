@@ -12,12 +12,15 @@
  * reading an artefact from a different instant. That coupling is real and it already broke a
  * suite once, so the proof lives here, runs both builds, and restores an ordinary artefact.
  *
- * Four rehearsals:
+ * What is rehearsed:
  *
  *   1. LEASE EXPIRY      — a build four years on renders notices; a build today does not.
  *   2. REVOCATION        — a manifest revoking one source marks exactly its declared dependants.
- *   3. DEGRADE           — a corrupt manifest makes every declared dependant unpresentable.
+ *   3. DEGRADE           — a corrupt manifest makes every declared dependant unpresentable,
+ *                          AND fails the gate with exit 3 rather than passing quietly.
  *   4. NO JAVASCRIPT     — every notice is in the served markup, not in a script payload.
+ *   5. WORDING           — a month rather than a machine date; no internal state name;
+ *                          each fallback class renders its own sentence.
  *
  * Exit codes: 0 all rehearsals passed, 1 a rehearsal failed, 3 setup failed.
  */
@@ -181,6 +184,37 @@ try {
     'a corrupt manifest degrades every declared dependant, of every class',
     degraded && stillNarrow,
     `declared=${degraded ? 'degraded' : 'FAIL-OPEN'} undeclared=${stillNarrow ? 'untouched' : 'OVER-BROAD'}`,
+  );
+
+  /*
+   * The gate, with the corrupt manifest still on disk.
+   *
+   * Degrading the pages is only half of fail-closed. The other half is that the run which
+   * produced the corrupt manifest must not go green — otherwise a manifest nobody can read
+   * commits, deploys, and degrades thirty pages with no operator ever seeing a red tick. Exit 3
+   * is reserved for exactly this, distinct from 1 (findings) so an operator can tell "the
+   * artefact is unreadable" from "a page is unsafe".
+   */
+  const gate = (() => {
+    try {
+      execFileSync('node', ['scripts/publication/audit-publication.mjs'], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+      return { status: 0, output: '' };
+    } catch (error) {
+      return {
+        status: error?.status ?? -1,
+        output: `${error?.stdout ?? ''}${error?.stderr ?? ''}`,
+      };
+    }
+  })();
+  const refused = gate.status === 3;
+  const explained = /UNUSABLE/.test(gate.output) && /manifest \w/.test(gate.output);
+  record(
+    'an unreadable manifest fails the gate, with the reason named',
+    refused && explained,
+    `exit=${gate.status}${refused ? '' : ' (expected 3)'} reason=${explained ? 'named' : 'MISSING'}`,
   );
 
   /*
