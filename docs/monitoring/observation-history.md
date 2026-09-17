@@ -241,3 +241,48 @@ the single property the version-in-the-digest rule exists to guarantee.
    the opposite of the usual failure.
 4. **Normalization is regex-based**, not a DOM parse. Pathological markup may normalize
    imperfectly, and it fails towards a false positive, which is the safe direction.
+
+---
+
+## 11. Wave 65 — a bounded live run, and what its one difference was
+
+A live run over 25 sources was taken after the Wave 61–65 gate, deliberately outside it: no
+deterministic gate may require the internet, so this is reported separately and nothing here was
+accepted.
+
+| Class             | Count |
+| ----------------- | ----- |
+| `unchanged`       | 7     |
+| `content-differs` | 1     |
+| `inconclusive`    | 5     |
+| (not eligible)    | 18    |
+
+**No availability-only source reported a difference.** That is the Wave 61 fix observed working
+on live evidence rather than on a fixture: before it, every one of those nine would have arrived
+here as `not-comparable` and revoked its dependants.
+
+### The one difference: `at-bmi`
+
+The Austrian Federal Ministry of the Interior's portal. Same URL, HTTP 200, same normalizer
+version, and a genuinely different normalized text — the comparison was correct.
+
+It was inspected before anything was decided, which is the rule this file states. Every fact the
+source is cited for is still on the page: the Bundeskriminalamt, the nine Landespolizeidirektionen,
+the Bundespolizei, the state-protection directorate and Cobra all still sit under the Ministry.
+What differs is the `Aktuelles` feed and the events list — five news teasers dated 16 and 17
+September 2026, and three forthcoming dates. The evidence did not change; the page did.
+
+**Nothing was accepted.** A difference is a queue entry, not a conclusion, and re-verifying a
+fact means reading it.
+
+### The finding this leaves behind
+
+`at-bmi` is monitored in `content` mode against a homepage carrying a rotating news feed. It will
+differ on very nearly every run, for ever, and each difference will cost an editor the inspection
+above to reach the same answer. That is the shape of the defect Wave 61 found in the availability
+sources — a scheduled task that is reliably meaningless — arriving by a different route.
+
+It is **not** fixed here. The remedies are corpus decisions with evidence requirements of their
+own: cite a stable sub-page of the portal instead of its front door, or reclassify the source,
+or teach the normalizer to drop a news region. Each needs research this programme did not do,
+and a wave that has room for it. Recorded rather than patched.
