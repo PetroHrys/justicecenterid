@@ -62,6 +62,35 @@ describe('a lease is always bounded', () => {
     }
   });
 
+  it('clamps every declared duration to the ceiling', () => {
+    /*
+     * MAX_LEASE_DAYS is redundant defence-in-depth TODAY: every declared duration is already
+     * below it, so raising or removing the ceiling changes nothing observable and no single
+     * edit can prove it. Worth writing down rather than pretending otherwise — it becomes
+     * load-bearing the moment somebody adds a longer class, and this asserts the clamp is
+     * applied so that the day it matters it is already there.
+     */
+    for (const volatility of Object.keys(LEASE_DAYS)) {
+      expect(leaseDaysFor(volatility), volatility).toBeLessThanOrEqual(MAX_LEASE_DAYS);
+    }
+    expect(leaseDaysFor('anything-unknown')).toBeLessThanOrEqual(MAX_LEASE_DAYS);
+  });
+
+  it('leaves a warning window between the boundary and expiry', () => {
+    /*
+     * A warning fraction of 1 would mean a claim goes from confirmed to gone with no period in
+     * which a reader is told the confirmation is ageing, and none in which the queue can act.
+     */
+    expect(LEASE_WARNING_FRACTION).toBeGreaterThan(0.5);
+    expect(LEASE_WARNING_FRACTION).toBeLessThan(1);
+    for (const volatility of Object.keys(LEASE_DAYS)) {
+      const lease = leaseFor(evidence({ volatility }), 'content-a');
+      expect(lease.warnsFrom < lease.expiresOn, `${volatility} has no warning window`).toBe(
+        true,
+      );
+    }
+  });
+
   it('gives an unknown volatility the SHORTEST lease, not the longest', () => {
     /*
      * The safe default. A typo in a volatility value must not silently buy two years of trust.
