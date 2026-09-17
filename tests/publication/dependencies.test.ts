@@ -318,6 +318,10 @@ describe('impact reports are deterministic and bounded', () => {
       { sourceId: 'no-politihogskolen-opptakskrav', reason: 'evidence-changed' },
     ]);
     const affected = new Set(report.entries.map((e) => e.contentId));
+    expect(affected.size, 'nothing was affected, so the check is vacuous').toBeGreaterThan(0);
+    expect(affected.size, 'the blast radius is the whole graph').toBeLessThan(
+      PUBLICATION_DEPENDENCIES.length,
+    );
     for (const contentId of affected) {
       const dependency = dependencyFor(contentId)!;
       expect(
