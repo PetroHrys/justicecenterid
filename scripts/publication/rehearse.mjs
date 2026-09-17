@@ -183,6 +183,36 @@ try {
     `declared=${degraded ? 'degraded' : 'FAIL-OPEN'} undeclared=${stillNarrow ? 'untouched' : 'OVER-BROAD'}`,
   );
 
+  /*
+   * A leak check on a build where notices ACTUALLY RENDER.
+   *
+   * The structural leak guard runs against an ordinary build, which has no notices at all — so
+   * it could never catch a notice that prints its own internal state. A mutation that appended
+   * the state name to the notice title passed everything until this existed.
+   */
+  const INTERNAL = [
+    'awaiting-review',
+    'confirmation-expiring',
+    'manifest-unusable',
+    'evidence-changed',
+    'evidence-unavailable-beyond-policy',
+    'lease-expired',
+    'suppress-record',
+    'bounded-caution',
+    'render-historical',
+    'neutral-notice',
+    'fingerprintPrefix',
+    'revocations.json',
+  ];
+  const leaked = INTERNAL.filter((term) =>
+    [SAMPLE, NORWAY, PROCEDURAL].some((route) => mainOf(route).includes(term)),
+  );
+  record(
+    'a notice never prints the internal state or reason it came from',
+    leaked.length === 0,
+    leaked.length === 0 ? 'nothing leaked' : `LEAKED: ${leaked.join(', ')}`,
+  );
+
   /* The procedural fallback reads differently from the campaign one, and both must appear. */
   const neutral = /Not being presented as current/.test(mainOf(PROCEDURAL));
   const historical = /describes a past competition/.test(mainOf(SAMPLE));
