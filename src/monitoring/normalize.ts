@@ -1,5 +1,13 @@
 import { createHash } from 'node:crypto';
 import type { ObservationSignals } from './types';
+import {
+  DEFAULT_SCOPE_MODE,
+  SCOPE_MODES,
+  scopeIdentity,
+  type EvidenceScope,
+  type ScopeMode,
+  type ScopeOutcome,
+} from './surface';
 
 /**
  * Turning a fetched document into comparable evidence.
@@ -258,10 +266,17 @@ function decodeEntities(text: string): string {
  * `<main>` when the publisher marks one, `<body>` otherwise. Preferring `<main>` is the only
  * boilerplate rule in this file, and it is a rule about SEMANTICS rather than about volatility:
  * a publisher who marks their main content has told us which part is the document.
+ *
+ * `body` skips the `<main>` preference. It exists for publishers who mark a `<main>` and then
+ * stream its contents in with JavaScript, leaving the server response with an empty region and
+ * the evidence in the surrounding document. See src/monitoring/surface.ts for the five sources
+ * that forced the distinction and for why the mode list stops at two.
  */
-function editorialRegion(html: string): string {
-  const main = /<main\b[^>]*>([\s\S]*?)<\/main\s*>/i.exec(html);
-  if (main) return main[1]!;
+function editorialRegion(html: string, mode: ScopeMode = DEFAULT_SCOPE_MODE): string {
+  if (mode === 'document') {
+    const main = /<main\b[^>]*>([\s\S]*?)<\/main\s*>/i.exec(html);
+    if (main) return main[1]!;
+  }
   const body = /<body\b[^>]*>([\s\S]*?)<\/body\s*>/i.exec(html);
   if (body) return body[1]!;
   return html;
@@ -283,13 +298,16 @@ function documentTitle(html: string): string | undefined {
 }
 
 /** HTML (or plain text) to comparable text, plus the bounded signals that explain a change. */
-export function normalizeHtml(raw: string): NormalizedDocument {
+export function normalizeHtml(
+  raw: string,
+  mode: ScopeMode = DEFAULT_SCOPE_MODE,
+): NormalizedDocument {
   const title = documentTitle(raw);
 
   let working = raw.replace(/<!--[\s\S]*?-->/g, ' ');
   for (const tag of REMOVED_ELEMENTS) working = stripElement(working, tag);
 
-  working = editorialRegion(working);
+  working = editorialRegion(working, mode);
 
   const headingCount = (working.match(/<h[1-6]\b/gi) ?? []).length;
   const linkCount = (working.match(/<a\b[^>]*\shref=/gi) ?? []).length;
@@ -338,4 +356,136 @@ export function isNormalizable(contentType: string | undefined): boolean {
   if (!contentType) return false;
   const media = contentType.split(';')[0]!.trim().toLowerCase();
   return (NORMALIZABLE_TYPES as readonly string[]).includes(media);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Scoped evidence                                                             */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The smallest normalized region this system will accept as evidence.
+ *
+ * Zero, and only zero. It is tempting to set a floor of a few dozen characters on the grounds
+ * that no official document is one word long, but a floor is a guess about other people's
+ * pages, and a guess that is too high turns a real short document into a permanent alert. Zero
+ * is not a guess: an empty region is not a short document, it is a failed extraction. Anything
+ * beyond that is what `anchors` are for, and an anchor is an author's statement about a
+ * specific page rather than a rule invented for all of them.
+ */
+const EMPTY = 0;
+
+export interface ScopedEvidence {
+  outcome: ScopeOutcome;
+  /** The normalized evidence. Empty unless the outcome is `scope-found`. */
+  text: string;
+  signals: ObservationSignals;
+  /** Bounded diagnostics. Counts and names, never extracted text. */
+  diagnostics: {
+    mode: string;
+    scopeIdentity: string;
+    evidenceLength: number;
+    anchorsDeclared: number;
+    anchorsFound: number;
+    /** Anchors that occur more than once. Reported, never fatal: present twice is present. */
+    anchorsDuplicated: number;
+    /** The first missing anchor, for an editor. An author's own string, never publisher text. */
+    missingAnchor?: string;
+  };
+}
+
+/** Unicode NFC, so an anchor and a page that disagree only on composition still match. */
+function nfc(value: string): string {
+  return value.normalize('NFC');
+}
+
+/**
+ * Extract and check the declared evidence region.
+ *
+ * Anchors are compared against the NORMALIZED TEXT, never the markup, which is what stops one
+ * matching inside a script, a stylesheet, a meta tag or an attribute: normalization removed all
+ * of those before this function sees the string. Matching is case-sensitive on NFC — see
+ * `EvidenceScope.anchors` for why a multilingual corpus prefers an exact comparison to a
+ * locale-dependent convenience.
+ */
+export function normalizeScoped(raw: string, scope?: EvidenceScope): ScopedEvidence {
+  const mode = scope?.mode ?? DEFAULT_SCOPE_MODE;
+  const identity = scopeIdentity(scope);
+  const empty: ObservationSignals = { textLength: 0, headingCount: 0, linkCount: 0 };
+
+  if (!(SCOPE_MODES as readonly string[]).includes(mode)) {
+    return {
+      outcome: 'unsupported-scope',
+      text: '',
+      signals: empty,
+      diagnostics: {
+        mode: String(mode),
+        scopeIdentity: identity,
+        evidenceLength: 0,
+        anchorsDeclared: scope?.anchors?.length ?? 0,
+        anchorsFound: 0,
+        anchorsDuplicated: 0,
+      },
+    };
+  }
+
+  const document = normalizeHtml(raw, mode);
+  const text = document.text;
+  const declared = scope?.anchors ?? [];
+
+  const base = {
+    mode,
+    scopeIdentity: identity,
+    evidenceLength: text.length,
+    anchorsDeclared: declared.length,
+  };
+
+  if (text.length === EMPTY) {
+    /*
+     * The politiet.no case. A publisher marked a region and streamed its contents in later, so
+     * the response carries an empty one. Before this branch existed the empty string was
+     * fingerprinted like any other document, and five sources shared the hash of nothing.
+     */
+    return {
+      outcome: 'scope-missing',
+      text: '',
+      signals: { ...document.signals, textLength: 0 },
+      diagnostics: { ...base, anchorsFound: 0, anchorsDuplicated: 0 },
+    };
+  }
+
+  const haystack = nfc(text);
+  let found = 0;
+  let duplicated = 0;
+  let missing: string | undefined;
+  for (const anchor of declared) {
+    const needle = nfc(anchor);
+    const first = haystack.indexOf(needle);
+    if (first === -1) {
+      if (missing === undefined) missing = anchor;
+      continue;
+    }
+    found += 1;
+    if (haystack.indexOf(needle, first + needle.length) !== -1) duplicated += 1;
+  }
+
+  if (found !== declared.length) {
+    return {
+      outcome: 'anchor-missing',
+      text: '',
+      signals: document.signals,
+      diagnostics: {
+        ...base,
+        anchorsFound: found,
+        anchorsDuplicated: duplicated,
+        missingAnchor: missing,
+      },
+    };
+  }
+
+  return {
+    outcome: 'scope-found',
+    text,
+    signals: document.signals,
+    diagnostics: { ...base, anchorsFound: found, anchorsDuplicated: duplicated },
+  };
 }

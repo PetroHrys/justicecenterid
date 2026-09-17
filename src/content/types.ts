@@ -650,6 +650,14 @@ export const SOURCE_HEALTH_STATES = [
 ] as const;
 export type SourceHealth = (typeof SOURCE_HEALTH_STATES)[number];
 
+/*
+ * Type-only, and erased at build time. The scope model lives beside the code that resolves it
+ * rather than here, because a scope's meaning is monitoring's business; this file needs only
+ * its shape. Re-exported so content modules can name it without reaching into src/monitoring.
+ */
+import type { EvidenceScope } from '../monitoring/surface';
+export type { EvidenceScope };
+
 export interface SourceRecord {
   id: string;
   type: SourceType;
@@ -733,6 +741,28 @@ export interface SourceRecord {
    * for accuracy: it stops a source being reused for a claim it does not cover.
    */
   note?: string;
+  /**
+   * Where MONITORING fetches, when that is not where the reader is sent (Wave 66).
+   *
+   * `url` stays the citation destination in every case. This field exists because a publisher's
+   * front door and the page that states the cited fact are often not the same document: the
+   * Austrian interior ministry's portal carries a news feed where its structure used to be
+   * assumed to be, and the structure is on a stable sub-page.
+   *
+   * Constrained rather than trusted. `resolveTarget` requires HTTPS, the full SSRF policy, no
+   * credentials, the same site as the citation or a subdomain of it, and a stated reason. A
+   * target that fails any of those is refused and the source is observed at its citation URL.
+   */
+  observationUrl?: string;
+  /** Why the alternate target supports the same evidence. Required whenever one is set. */
+  observationUrlReason?: string;
+  /**
+   * The bounded region of the observed document whose text supports the cited use (Wave 66).
+   *
+   * Declarative data: a mode, a version, and plain anchor strings. Undeclared means the default
+   * region rule, which is what every source used before this field existed.
+   */
+  evidenceScope?: EvidenceScope;
 }
 
 /* -------------------------------------------------------------------------- */

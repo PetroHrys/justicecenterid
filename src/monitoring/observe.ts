@@ -1,4 +1,5 @@
-import { fingerprint, isNormalizable, normalizeHtml, NORMALIZER_VERSION } from './normalize';
+import { fingerprint, isNormalizable, normalizeScoped, NORMALIZER_VERSION } from './normalize';
+import { scopeIdentity } from './surface';
 import type { MonitoringPolicy, Observation, ObservationOutcome } from './types';
 
 /**
@@ -179,10 +180,28 @@ export function buildObservation(
   if (diagnostic) observation.diagnostic = diagnostic;
 
   if (outcome === 'content-observed' && result.body !== undefined) {
-    const normalized = normalizeHtml(result.body);
-    observation.fingerprint = fingerprint(normalized.text);
-    observation.normalizerVersion = NORMALIZER_VERSION;
-    observation.signals = normalized.signals;
+    const scoped = normalizeScoped(result.body, policy.evidenceScope);
+    observation.scopeIdentity = scoped.diagnostics.scopeIdentity;
+    observation.scopeOutcome = scoped.outcome;
+    observation.signals = scoped.signals;
+
+    if (scoped.outcome === 'scope-found') {
+      observation.fingerprint = fingerprint(scoped.text);
+      observation.normalizerVersion = NORMALIZER_VERSION;
+    } else {
+      /*
+       * No fingerprint, and a different outcome. Fingerprinting a region that was not found is
+       * how the empty string became five sources' accepted evidence; the outcome changes so
+       * that every downstream rule — comparability, classification, lease renewal — sees a
+       * failure rather than a document.
+       */
+      observation.outcome = 'evidence-scope-missing';
+      observation.diagnostic = scoped.diagnostics.missingAnchor
+        ? `${scoped.outcome}:anchor`
+        : scoped.outcome;
+    }
+  } else if (outcome === 'content-observed' || outcome === 'availability-observed') {
+    observation.scopeIdentity = scopeIdentity(policy.evidenceScope);
   }
 
   return observation;

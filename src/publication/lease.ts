@@ -127,9 +127,23 @@ export function mayAutoRenew(
     normalizerVersion?: string;
     requestedUrl?: string;
     finalUrl?: string;
+    scopeOutcome?: string;
+    scopeIdentity?: string;
   },
 ): boolean {
   if (observation.outcome !== 'content-observed') return false;
+  /*
+   * A resolved evidence scope, not merely a successful request (Wave 66).
+   *
+   * `content-observed` says a document arrived. It does not say the region supporting the
+   * citation was in it, and renewing a lease on a document whose evidence has gone is exactly
+   * the silent trust extension this rule exists to prevent. Observations from before scopes
+   * existed carry no outcome here and are unaffected; an observation that recorded a FAILED
+   * resolution can never pass.
+   */
+  if (observation.scopeOutcome !== undefined && observation.scopeOutcome !== 'scope-found') {
+    return false;
+  }
   if (!accepted.fingerprint || !observation.fingerprint) return false;
   if (accepted.fingerprint !== observation.fingerprint) return false;
   if (accepted.normalizerVersion !== observation.normalizerVersion) return false;

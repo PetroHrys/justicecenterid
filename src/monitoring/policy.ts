@@ -1,6 +1,7 @@
 import type { SourceRecord } from '../content/types';
 import { SOURCES } from '../content/sources';
 import { assessUrl } from './url-safety';
+import { resolveTarget } from './surface';
 import { NORMALIZABLE_TYPES } from './normalize';
 import type { AccessLimitation, MonitoringMode, MonitoringPolicy } from './types';
 
@@ -211,6 +212,24 @@ export function policyFor(source: SourceRecord): MonitoringPolicy {
   const url = new URL(source.url);
   const { mode, limitation } = modeFor(source, url);
 
+  /*
+   * An alternate observation target is resolved here, where eligibility already lives, so a
+   * refused target cannot silently fall back to fetching the citation URL under a scope written
+   * for a different page. A source that declares a target this policy will not accept is
+   * manual-only: the author asked for something specific, and quietly doing something else
+   * would be worse than stopping.
+   */
+  const targetVerdict = resolveTarget(source);
+  if (!targetVerdict.target) {
+    return {
+      ...base,
+      eligible: false,
+      mode: 'manual-only',
+      limitation: `Declared observation target refused: ${targetVerdict.rejected}.`,
+      expectedContentTypes: [],
+    };
+  }
+
   return {
     ...base,
     eligible: mode !== 'manual-only',
@@ -218,6 +237,8 @@ export function policyFor(source: SourceRecord): MonitoringPolicy {
     limitation,
     expectedContentTypes:
       mode === 'content' ? NORMALIZABLE_TYPES : mode === 'availability' ? PDF_TYPES : [],
+    evidenceScope: source.evidenceScope,
+    target: targetVerdict.target,
   };
 }
 

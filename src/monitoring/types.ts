@@ -1,3 +1,5 @@
+import type { EvidenceScope, ObservationTarget } from './surface';
+
 /**
  * The monitoring vocabulary.
  *
@@ -50,6 +52,15 @@ export const OBSERVATION_OUTCOMES = [
   'rejected-unsafe-url',
   /** Policy excludes this source from automated observation. Not an error. */
   'not-eligible',
+  /**
+   * The document arrived, and the region that supports the citation was not in it (Wave 66).
+   *
+   * A statement about the DOCUMENT, not about our access: the response was fine. It is not
+   * `content-observed`, because there is no evidence to fingerprint, and it must never be
+   * allowed to become `unchanged` — five sources on politiet.no spent their whole lives
+   * reporting exactly that, over a fingerprint of the empty string.
+   */
+  'evidence-scope-missing',
 ] as const;
 export type ObservationOutcome = (typeof OBSERVATION_OUTCOMES)[number];
 
@@ -76,6 +87,12 @@ export const OUTCOME_SEVERITY: Record<ObservationOutcome, 'ok' | 'attention' | '
     'malformed-response': 'inconclusive',
     'rejected-unsafe-url': 'attention',
     'not-eligible': 'inconclusive',
+    /*
+     * `attention`, not `inconclusive`. The request succeeded; what is missing is the evidence.
+     * Filing that as a fact about our own access would let a vanished region sit in the
+     * inconclusive pile, which is the pile nobody acts on.
+     */
+    'evidence-scope-missing': 'attention',
   };
 
 /**
@@ -117,6 +134,10 @@ export interface MonitoringPolicy {
   /** Carried through from the source record so the report can be read without a join. */
   volatility?: string;
   campaignAnchor?: string;
+  /** The declared evidence region, carried so the pure layer never reaches for the registry. */
+  evidenceScope?: EvidenceScope;
+  /** Where to fetch, and how that relates to the citation destination. */
+  target?: ObservationTarget;
 }
 
 /**
@@ -150,6 +171,17 @@ export interface Observation {
   diagnostic?: string;
   /** How many redirect hops were followed. */
   redirects?: number;
+  /**
+   * The scope this observation was made under (Wave 66).
+   *
+   * Part of comparability, not decoration: a fingerprint is a digest OF a region, and two
+   * digests of different regions are not entitled to be compared.
+   */
+  scopeIdentity?: string;
+  /** What happened when the region was resolved. Absent when the document was never fetched. */
+  scopeOutcome?: string;
+  /** Where monitoring actually looked, when that is not the citation destination. */
+  observationUrl?: string;
 }
 
 /**
