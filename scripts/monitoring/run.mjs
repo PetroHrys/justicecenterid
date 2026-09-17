@@ -326,6 +326,45 @@ const report = {
   observations,
 };
 
+/* -------------------------------------------------------------------------- */
+/* Accepting                                                                   */
+/* -------------------------------------------------------------------------- */
+/*
+ * Runs BEFORE the report is serialised, so its result is part of the report rather than prose
+ * appended after it. The first version pushed a human sentence onto the output after the JSON
+ * had already been stringified, which made `--json --accept` emit a valid document followed by
+ * text — invalid JSON, produced only on the one code path a person would pipe into something.
+ *
+ * Accepting is a PERSON's action. The scheduled workflow never passes --accept: a robot that
+ * can accept its own findings can decide a recruitment requirement changed and then decide it
+ * did not matter.
+ */
+if (accept) {
+  let next = baselineState.baseline;
+  let acceptedCount = 0;
+  for (const observation of observations) {
+    const before = next;
+    /* Inconclusive observations are refused inside acceptObservation, so a 403 can never
+       overwrite a good fingerprint with nothing. */
+    next = acceptObservation(next, observation, asOf);
+    if (next !== before) acceptedCount += 1;
+  }
+  let pruned = 0;
+  if (prune && orphans.length > 0) {
+    const entries = { ...next.entries };
+    for (const id of orphans) delete entries[id];
+    next = { ...next, entries, updatedOn: asOf };
+    pruned = orphans.length;
+  }
+  try {
+    writeBaseline(next, BASELINE_PATH);
+  } catch (error) {
+    console.error(`✖ ${error.message}`);
+    process.exit(MONITORING_EXIT.corruptState);
+  }
+  report.accepted = { observations: acceptedCount, pruned, path: BASELINE_PATH };
+}
+
 const out = [];
 if (asJson) {
   out.push(JSON.stringify(report, null, 2));
@@ -379,43 +418,16 @@ if (asJson) {
     );
     out.push('Run with --accept --prune to remove them.');
   }
+  if (report.accepted) {
+    out.push(
+      '',
+      `Accepted ${report.accepted.observations} observation(s)${
+        report.accepted.pruned > 0 ? ` and pruned ${report.accepted.pruned} orphan(s)` : ''
+      } into ${report.accepted.path}.`,
+    );
+    out.push('Review the diff before committing it. The baseline is a reviewed artefact.');
+  }
   out.push('', 'An observation is not a verification. Re-verifying a fact means reading it.');
-}
-
-if (accept) {
-  /*
-   * Accepting writes the CURRENT observation as the new reference state, and it is a person's
-   * action: the scheduled workflow never passes --accept. A robot that can accept its own
-   * findings is a robot that can decide a recruitment requirement changed and then decide it
-   * did not matter.
-   *
-   * Inconclusive observations are skipped inside acceptObservation, so a 403 can never
-   * overwrite a good fingerprint with nothing — which would erase the evidence needed to
-   * detect the next real change, and would do it silently.
-   */
-  let next = baselineState.baseline;
-  let accepted = 0;
-  for (const observation of observations) {
-    const before = next;
-    next = acceptObservation(next, observation, asOf);
-    if (next !== before) accepted += 1;
-  }
-  if (prune && orphans.length > 0) {
-    const entries = { ...next.entries };
-    for (const id of orphans) delete entries[id];
-    next = { ...next, entries, updatedOn: asOf };
-  }
-  try {
-    writeBaseline(next, BASELINE_PATH);
-  } catch (error) {
-    console.error(`✖ ${error.message}`);
-    process.exit(MONITORING_EXIT.corruptState);
-  }
-  out.push(
-    '',
-    `Accepted ${accepted} observation(s)${prune && orphans.length > 0 ? ` and pruned ${orphans.length} orphan(s)` : ''} into ${BASELINE_PATH}.`,
-  );
-  out.push('Review the diff before committing it. The baseline is a reviewed artefact.');
 }
 
 const shouldFail =

@@ -61,11 +61,32 @@ describe('the runner never reaches the network unless asked to', () => {
 });
 
 describe('the offline fixture path', () => {
-  const { status, stdout } = run(['--fixtures', `--fixtures=${FIXTURES}`, '--all', '--json']);
-  const report = JSON.parse(stdout);
+  /*
+   * Computed lazily and memoised. Parsing at describe time meant a single malformed report
+   * killed the whole file with "0 tests", so the failure was attributed to the suite rather
+   * than to the assertion written to catch it — which in a mutation battery reads as a pass.
+   */
+  let cached: { status: number; stdout: string } | undefined;
+  const result = () => (cached ??= run([`--fixtures=${FIXTURES}`, '--all', '--json']));
+  const parsed = () => JSON.parse(result().stdout);
 
   it('completes with exit 0 even though fixtures include broken sources', () => {
-    expect(status).toBe(MONITORING_EXIT.ok);
+    expect(result().status).toBe(MONITORING_EXIT.ok);
+  });
+
+  it('emits a single valid JSON document, whatever else it has to say', () => {
+    /*
+     * `--json --accept` used to print the report and then append a human sentence about what
+     * had been accepted — a valid document followed by prose, on the one code path a person
+     * would pipe into something.
+     */
+    expect(() => parsed(), 'the report is not valid JSON').not.toThrow();
+    const accepted = run([
+      `--fixtures=${FIXTURES}`,
+      '--source=ie-garda-educational-requirements',
+      '--json',
+    ]);
+    expect(() => JSON.parse(accepted.stdout)).not.toThrow();
   });
 
   it('observes exactly the sources it has evidence for, and no others', () => {
@@ -77,9 +98,11 @@ describe('the offline fixture path', () => {
     const fixtureIds = readdirSync(FIXTURES)
       .filter((f) => f.endsWith('.json'))
       .map((f) => f.replace(/\.json$/, ''));
-    const observedIds = report.observations.map((o: { sourceId: string }) => o.sourceId).sort();
+    const observedIds = parsed()
+      .observations.map((o: { sourceId: string }) => o.sourceId)
+      .sort();
     expect(observedIds).toEqual([...fixtureIds].sort());
-    expect(report.withoutFixture).toBeGreaterThan(0);
+    expect(parsed().withoutFixture).toBeGreaterThan(0);
   });
 
   it('reaches every observation outcome the vocabulary declares', () => {
@@ -88,7 +111,7 @@ describe('the offline fixture path', () => {
      * has tested. `not-eligible` is reported through the skip list rather than as an
      * observation, so it is checked separately below.
      */
-    const reached = new Set<string>(Object.keys(report.byOutcome));
+    const reached = new Set<string>(Object.keys(parsed().byOutcome));
     for (const outcome of OBSERVATION_OUTCOMES) {
       if (outcome === 'not-eligible') continue;
       expect(reached, `no fixture produces ${outcome}`).toContain(outcome);
@@ -96,7 +119,7 @@ describe('the offline fixture path', () => {
   });
 
   it('reports ineligible sources rather than observing them', () => {
-    expect(report.notEligible).toBeGreaterThan(0);
+    expect(parsed().notEligible).toBeGreaterThan(0);
   });
 
   it('is byte-for-byte reproducible across runs', () => {
@@ -108,7 +131,7 @@ describe('the offline fixture path', () => {
   });
 
   it('never claims a content change, because a run has nothing to compare against', () => {
-    const serialized = JSON.stringify(report);
+    const serialized = JSON.stringify(parsed());
     expect(serialized).not.toMatch(/content-changed/);
     expect(serialized).not.toMatch(/"verified"/);
   });
@@ -128,7 +151,7 @@ describe('the offline fixture path', () => {
   });
 
   it('stores no response body, anywhere in the report', () => {
-    for (const observation of report.observations) {
+    for (const observation of parsed().observations) {
       expect(Object.keys(observation)).not.toContain('body');
       expect(
         JSON.stringify(observation).length,
