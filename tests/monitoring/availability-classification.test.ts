@@ -54,6 +54,41 @@ function availabilityBaseline(over: Partial<BaselineEntry> = {}): BaselineEntry 
   } as BaselineEntry;
 }
 
+describe('Wave 65 - the class needs an availability check on BOTH sides', () => {
+  /*
+   * The branch is guarded by two equalities, and each was found under mutation to be doing
+   * work no test held. Widening either turns "the document still answers" into "something
+   * happened and nobody could compare it", which is the false reassurance this class exists to
+   * avoid - and it fails SILENT rather than loud, because the class does not revoke.
+   */
+
+  it('an observation that did not observe availability never reaches the class', () => {
+    for (const outcome of ['access-blocked', 'request-failed', 'not-found'] as const) {
+      const change = classifyChange(
+        availabilityBaseline(),
+        availabilityObservation({ outcome, status: 403 } as Partial<Observation>),
+      );
+      expect(
+        change.class,
+        `an observation with outcome ${outcome} was classified as availability-confirmed`,
+      ).not.toBe('availability-confirmed');
+    }
+  });
+
+  it('a baseline that never observed availability never reaches the class', () => {
+    for (const outcome of ['access-blocked', 'request-failed'] as const) {
+      const change = classifyChange(
+        availabilityBaseline({ outcome } as Partial<BaselineEntry>),
+        availabilityObservation(),
+      );
+      expect(
+        change.class,
+        `a baseline with outcome ${outcome} was treated as an availability baseline`,
+      ).not.toBe('availability-confirmed');
+    }
+  });
+});
+
 describe('Wave 61 - an availability-only source that still answers', () => {
   it('is its own class, not a failed comparison', () => {
     const change = classifyChange(availabilityBaseline(), availabilityObservation());
