@@ -37,6 +37,18 @@ const walk = (dir: string, out: string[] = []): string[] => {
 
 const html = () => (existsSync(OUT) ? walk(OUT).filter((f) => f.endsWith('.html')) : []);
 
+/**
+ * Source with comments and string literals removed.
+ *
+ * Needed because these guards search for terms that the files legitimately DISCUSS. The
+ * baseline-reader guard matched `src/publication/manifest.ts`, whose doc comment explains why
+ * the manifest is kept separate from `data/monitoring/baseline.json` — a guard firing on a
+ * file's explanation of the rule it obeys.
+ */
+function code(text: string): string {
+  return text.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/\/\/[^\n]*/g, ' ');
+}
+
 /** The methodology page source with whitespace collapsed, since Prettier wraps prose. */
 const methodology = () =>
   readFileSync('src/app/methodology/page.tsx', 'utf8').replace(/\s+/g, ' ');
@@ -217,17 +229,38 @@ describe('the build stays independent of the network and of the monitor', () => 
     }
   });
 
-  it('nothing under src/ reads the committed baseline', () => {
+  it('only the publication build shell reads the committed baseline', () => {
     /*
-     * If a page read the baseline, the exported site would encode operational state, and a
-     * rebuild after a monitoring run would change published pages without an editor deciding
-     * anything.
+     * WAVE 53 AMENDMENT, and a deliberate reversal of half of this rule.
+     *
+     * Wave 49 forbade any read of the baseline from `src/`, reasoning that a page reading it
+     * would encode operational state and that a rebuild after a monitoring run would change
+     * published pages without an editor deciding anything.
+     *
+     * The first half still holds and is enforced below and by the leak guards. The second half
+     * was the thing Wave 53 was commissioned to change: `src/lib/publication.ts` reads the
+     * baseline to derive EVIDENCE LEASES, and a rebuild after an editor's acceptance changing
+     * published pages is the entire point — an acceptance IS an editor deciding.
+     *
+     * What it reads is the editorial half of the record: `acceptedOn`, and the fingerprint only
+     * to compare against, never to render. It reads no outcome, no diagnostic, no status and no
+     * observation instant, and the guard below holds it to exactly one file.
      */
-    for (const file of walk('src')) {
-      if (!/\.(ts|tsx)$/.test(file)) continue;
-      expect(readFileSync(file, 'utf8'), `${file} reads the baseline`).not.toMatch(
-        /baseline\.json/,
-      );
+    const readers = walk('src')
+      .filter((f) => /\.(ts|tsx)$/.test(f))
+      .filter((f) => /baseline\.json/.test(code(readFileSync(f, 'utf8'))));
+    expect(readers, 'a file other than the publication build shell reads the baseline').toEqual(
+      ['src/lib/publication.ts'],
+    );
+  });
+
+  it('the build shell reads only the editorial fields, never an observation', () => {
+    const shell = code(readFileSync('src/lib/publication.ts', 'utf8'));
+    /* The editorial half: when an editor accepted, and what they accepted. */
+    expect(shell).toMatch(/acceptedOn/);
+    /* The operational half must not be read at all — it is not the build's business. */
+    for (const operational of ['observedAt', 'diagnostic', 'unobservedRuns', 'history']) {
+      expect(shell.includes(operational), `the build shell reads ${operational}`).toBe(false);
     }
   });
 

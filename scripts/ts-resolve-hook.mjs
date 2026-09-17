@@ -15,11 +15,35 @@
  * defers to the default resolver in every other case.
  */
 import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HAS_EXTENSION = /\.[cm]?[jt]sx?$|\.json$/;
 
+/**
+ * The `@/` alias, resolved to `src/`.
+ *
+ * Added when a publication-safety audit script needed `src/lib/publication.ts`, which imports
+ * `@/content/sources` the way every module under `src/` does. Without this the script could
+ * only have worked by duplicating what that module does — two copies of the rule that decides
+ * whether a claim is publishable, which is exactly the thing not to have two of.
+ *
+ * Mirrors the alias in `vitest.config.ts` and `tsconfig.json`, so a script, a test and the
+ * application all resolve the same file.
+ */
+function resolveAlias(specifier) {
+  if (!specifier.startsWith('@/')) return undefined;
+  const base = new URL(`src/${specifier.slice(2)}`, pathToFileURL(`${process.cwd()}/`));
+  for (const candidate of ['.ts', '.tsx', '/index.ts', '']) {
+    const url = new URL(base.href + candidate);
+    if (existsSync(fileURLToPath(url))) return url.href;
+  }
+  return undefined;
+}
+
 export async function resolve(specifier, context, nextResolve) {
+  const aliased = resolveAlias(specifier);
+  if (aliased) return nextResolve(aliased, context);
+
   if (specifier.startsWith('.') && !HAS_EXTENSION.test(specifier) && context.parentURL) {
     const base = new URL(specifier, context.parentURL);
     for (const candidate of ['.ts', '/index.ts', '.tsx']) {
