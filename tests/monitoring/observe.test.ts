@@ -215,6 +215,25 @@ describe('observation outcomes — the document is gone, or the response is not 
     expect(o.fingerprint).toBeUndefined();
   });
 
+  it('a truncated body is refused even when the transport forgot to flag the failure', () => {
+    /*
+     * The second line of defence, and it needed its own case. Every existing test that hits the
+     * ceiling sets BOTH `failure: 'too-large'` and `truncated: true`, so the `truncated` check
+     * was never exercised alone — a mutation deleted it and the whole suite stayed green. A
+     * transport that reports truncation without the failure code would otherwise have produced
+     * a confident fingerprint over a document nobody finished reading.
+     */
+    const o = buildObservation(
+      contentPolicy,
+      'https://example.gov/doc',
+      { status: 200, contentType: 'text/html', body: html('<p>partial'), truncated: true },
+      OBSERVED_AT,
+    );
+    expect(o.outcome).toBe('malformed-response');
+    expect(o.diagnostic).toBe('byte-ceiling');
+    expect(o.fingerprint).toBeUndefined();
+  });
+
   it('an undecodable body is malformed, not empty content', () => {
     expect(
       classifyOutcome(
