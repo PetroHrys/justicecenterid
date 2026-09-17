@@ -27,6 +27,16 @@ const files = readdirSync(DIR)
   .filter((f) => f.endsWith('.ts'))
   .map((f) => ({ name: f, text: readFileSync(join(DIR, f), 'utf8') }));
 
+/**
+ * Comments removed, string literals kept.
+ *
+ * Use this for anything that asks a question ABOUT a string — an import specifier is always a
+ * string literal, so `code()` below, which blanks them, cannot see one at all.
+ */
+function withoutComments(text: string): string {
+  return text.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/\/\/[^\n]*/g, ' ');
+}
+
 /** Code with comments and string literals removed, so a guard cannot match prose. */
 function code(text: string): string {
   return text
@@ -99,12 +109,24 @@ describe('publication safety and source health stay separate concepts', () => {
   });
 
   it('the monitoring layer never imports publication state', () => {
+    /*
+     * Read with comments stripped and STRING LITERALS KEPT. The first version used `code()`,
+     * which blanks every string — and an import specifier is nothing but a string, so the guard
+     * could not fire whatever the monitoring layer imported. A mutation adding
+     * `import type { PublicationState } from '@/publication/types'` to monitoring/types.ts
+     * passed it.
+     */
+    const checked: string[] = [];
     for (const file of readdirSync('src/monitoring').filter((f) => f.endsWith('.ts'))) {
-      const text = readFileSync(join('src/monitoring', file), 'utf8');
-      expect(code(text), `monitoring/${file} imports the publication layer`).not.toMatch(
-        /@\/publication|\.\.\/publication/,
-      );
+      const text = withoutComments(readFileSync(join('src/monitoring', file), 'utf8'));
+      checked.push(file);
+      for (const match of text.matchAll(/from\s+'([^']+)'/g)) {
+        expect(match[1]!, `monitoring/${file} imports the publication layer`).not.toMatch(
+          /publication/,
+        );
+      }
     }
+    expect(checked.length, 'no monitoring files were checked at all').toBeGreaterThan(3);
   });
 
   it('the two state vocabularies share no value, so neither can be passed for the other', () => {
