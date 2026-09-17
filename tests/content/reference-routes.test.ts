@@ -113,7 +113,20 @@ describe('routing is earned, not assumed', () => {
     const hubOnly = PUBLISHED_INSTITUTION_TYPES.filter((i) => i.review !== 'fact-checked').map(
       (i) => i.slug,
     );
-    expect(hubOnly.sort()).toEqual(['border-and-customs-authority', 'coast-guard']);
+    /*
+     * `border-and-customs-authority` left this list in Wave 63, and the reason it could is the
+     * reason it was on it: the record said the source registry held no border, customs,
+     * coast-guard or maritime-enforcement source at all, so the page rested on a general UNODC
+     * landing page and nothing else. Waves 56-60 added four such sources and three institutions
+     * that are border AND customs authorities, across three systems, so the page now rests on
+     * bodies' own accounts of themselves.
+     *
+     * `coast-guard` stays, and was reassessed rather than carried along: the corpus holds ONE
+     * coast guard, Argentina's Prefectura Naval. One member is not a researched page, and
+     * routing it because a neighbouring type was routed is exactly the drift this test exists
+     * to prevent.
+     */
+    expect(hubOnly.sort()).toEqual(['coast-guard']);
   });
 
   it('resolves a routed slug and refuses an unrouted one', () => {

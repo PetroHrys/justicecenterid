@@ -149,12 +149,38 @@ describe('institutions are presented as chosen, not inevitable', () => {
     expect(/\bthe natural (?:evolution|progression) of\b/i.test(planted)).toBe(true);
   });
 
-  it('records nine consecutive waves of no new institution record', () => {
+  it('a routed institution type is added deliberately, and only with evidence', () => {
+    /*
+     * This began as "nine consecutive waves of no new institution record", which was the right
+     * thing to assert while nine waves in a row added none: the taxonomy's value is that it does
+     * not grow whenever a country turns out to be interesting.
+     *
+     * Wave 63 added one, and it is the first since Wave 7. The count is amended rather than the
+     * check removed, because the check is what made the addition a decision — it had to be
+     * argued for in a diff, which is exactly the friction the QA documents were protecting.
+     *
+     * `border-and-customs-authority` was NOT a new record. It existed, hub-only, because the
+     * source registry held no border, customs, coast-guard or maritime-enforcement source at
+     * all. Waves 56-60 added four and three institutions that are border AND customs
+     * authorities across three systems, so the page was researched and routed. The evidence
+     * came first and the route followed it.
+     *
+     * `coast-guard` was reassessed in the same wave and stays hub-only: the corpus holds one
+     * coast guard, and one member is not a page.
+     */
     const institutionRoutes = PUBLIC_ROUTE_PATHS.filter((p) => p.startsWith('/institutions/'));
     expect(
       institutionRoutes.length,
-      'an institution record was added; the QA documents say none was',
-    ).toBe(15);
+      'a routed institution type was added or removed; that is a decision and this number records it',
+    ).toBe(16);
+    expect(
+      institutionRoutes,
+      'border-and-customs-authority is the type Wave 63 routed',
+    ).toContain('/institutions/border-and-customs-authority');
+    expect(
+      institutionRoutes,
+      'coast-guard was reassessed in the same wave and stays hub-only',
+    ).not.toContain('/institutions/coast-guard');
   });
 });
 

@@ -117,6 +117,25 @@ describe('the other security headers', () => {
     expect(NETLIFY_TOML).not.toMatch(/^\s*Strict-Transport-Security\s*=/m);
   });
 
+  it('configures one build, for one context', () => {
+    /*
+     * A second build context - a deploy preview, a branch deploy - is a second address serving
+     * this content, and Netlify does not carry a context's headers across to it by default.
+     * The whole of this file is about the headers the production context sends, so a context
+     * this file does not know about is a copy of the site outside everything asserted here.
+     */
+    const sections = [...NETLIFY_TOML.matchAll(/^\[+([^\]]+)\]+/gm)].map((m) => m[1]!);
+    const contexts = sections.filter((name) => name.startsWith('context.'));
+    expect(
+      contexts,
+      'a build context was added that these header assertions do not cover',
+    ).toEqual([]);
+    expect(
+      sections.filter((name) => name === 'build'),
+      'netlify.toml no longer declares exactly one build',
+    ).toEqual(['build']);
+  });
+
   it('publishes the static export without an SPA fallback', () => {
     expect(NETLIFY_TOML).toContain('publish = "out"');
     expect(NETLIFY_TOML).not.toMatch(/from = "\/\*"[\s\S]{0,80}to = "\/index\.html"/);

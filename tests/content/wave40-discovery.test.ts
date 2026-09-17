@@ -205,6 +205,10 @@ describe('Wave 40 — the new families are discoverable', () => {
      * than nothing, provided it does not pretend the system has been covered. What makes that
      * safe rather than a drift is the policing-structure row each of them now has, in which
      * almost every cell reads `unknown` — the comparison says plainly how little is known.
+     *
+     * Wave 64 added one more, Botswana, on the same terms and for the same reason: a candidate
+     * recovered from a failed access attempt, evidenced by the government's own page quoting the
+     * establishing Act, in a system this platform has not researched at country level.
      */
     const withoutDossier = [
       ...ROUTED_POLICE_INSTITUTIONS.filter((i) => !i.countrySlug).map((i) => i.slug),
@@ -212,6 +216,7 @@ describe('Wave 40 — the new families are discoverable', () => {
       ...ROUTED_HERITAGE_INSTITUTIONS.filter((h) => !h.countrySlug).map((h) => h.slug),
     ].sort();
     expect(withoutDossier).toEqual([
+      'botswana-police-service',
       'british-transport-police',
       'civil-nuclear-constabulary',
       'jamaica-constabulary-force',

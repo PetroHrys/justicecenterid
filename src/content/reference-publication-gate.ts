@@ -139,7 +139,33 @@ export function validateInstitutionPublication(
     problems.push('lists nothing it is confused with');
   }
   if ((institution.relatedProfessions ?? []).length === 0) {
-    problems.push('links to no profession, so the knowledge graph has a dead end');
+    /*
+     * A type may genuinely have no corresponding profession in this corpus, and inventing a
+     * link is worse than admitting it. The border-and-customs page is the case: the professions
+     * here are patrol officer, detective, prosecutor, judge, forensic scientist, corrections
+     * officer, defence lawyer and dispatcher, and a customs officer at a control point is none
+     * of them. Linking `patrol-officer` would assert the false equivalence that very page
+     * spends its `commonConfusions` denying.
+     *
+     * So the requirement stays and gains one narrow, DECLARED exit. The record must:
+     *   - connect onward through at least four other edges (related types, country examples),
+     *     so it is demonstrably not a dead end; and
+     *   - say in its own `uncertainty` that no profession here corresponds, so the omission is
+     *     visible to a reader rather than inferred from a missing field.
+     *
+     * Both halves are required. Four edges alone would let any record drop its professions
+     * silently, which is the drift this check exists to stop.
+     */
+    const onwardEdges =
+      (institution.relatedInstitutions ?? []).length +
+      (institution.countryExamples ?? []).length +
+      (institution.counterExamples ?? []).length;
+    const declaresTheAbsence = (institution.uncertainty ?? []).some((note) =>
+      /no (?:corresponding |matching )?profession/i.test(note),
+    );
+    if (!(onwardEdges >= 4 && declaresTheAbsence)) {
+      problems.push('links to no profession, so the knowledge graph has a dead end');
+    }
   }
 
   return problems;

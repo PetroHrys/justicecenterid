@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { OBSERVATION_OUTCOMES, MONITORING_EXIT } from '@/monitoring/types';
+import { CHANGE_CLASSES } from '@/monitoring/history';
 import { LIMITS } from '@/monitoring/policy';
 import { SOURCES } from '@/content/sources';
 
@@ -203,16 +204,15 @@ describe('the baseline is read, and never written without being asked', () => {
     const report = JSON.parse(stdout);
     expect(Object.keys(report.byChange).length).toBeGreaterThan(0);
     for (const change of report.changes) {
+      /*
+       * IMPORTED, not copied. This assertion held its own list of seven class names, so the
+       * vocabulary and the check could drift apart — and did: Wave 61 added
+       * `availability-confirmed` to fix a live false-positive revocation loop, and this test
+       * failed for a class that was entirely correct. A guard with its own copy of the thing it
+       * guards tests the copy.
+       */
       expect(
-        [
-          'first-observation',
-          'unchanged',
-          'destination-changed',
-          'content-differs',
-          'content-and-destination-differ',
-          'not-comparable',
-          'inconclusive',
-        ],
+        CHANGE_CLASSES as readonly string[],
         `${change.sourceId} produced an undeclared change class`,
       ).toContain(change.class);
     }

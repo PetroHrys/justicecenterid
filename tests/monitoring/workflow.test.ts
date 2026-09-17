@@ -459,6 +459,61 @@ describe('the workflow verifies itself before trusting the internet', () => {
     ).toBeGreaterThan(sweep.indexOf('if [ -z "${HOOK}"'));
   });
 
+  it('no step that handles the build hook switches on shell tracing', () => {
+    /*
+     * `set -x` prints every command before running it, arguments included. In the step that
+     * POSTs to the build hook, that means printing the hook URL into a public Actions log —
+     * which is the whole secret, in plaintext, retrievable by anyone who can read the run.
+     *
+     * The step is careful in every other way: the URL is never echoed, only the status code is
+     * reported, and the variable is quoted. None of that survives tracing, because tracing
+     * happens below the level the step controls.
+     *
+     * Checked on EVERY shell block rather than only the hook one. A trace switched on three
+     * steps earlier is still in effect when the hook step runs if they share a shell, and the
+     * cost of the wider rule is nil: nothing in either workflow needs tracing.
+     */
+    for (const { name, text } of workflows) {
+      const blocks = [...text.matchAll(/run: \|\n((?:\s{10}.*\n?)+)/g)].map((m) => m[1]!);
+      for (const block of blocks) {
+        expect(
+          /^\s*set\s+-[a-z]*x/m.test(block),
+          `${name} switches on shell tracing in a step that may handle the build hook`,
+        ).toBe(false);
+      }
+      /* And nowhere else in the file either. */
+      expect(text, `${name} uses set -x`).not.toMatch(/\bset\s+-[a-z]*x\b/);
+    }
+  });
+
+  it('no step prints the environment', () => {
+    /*
+     * The same exposure as `set -x`, by a shorter route. `env`, `printenv` and `export -p` each
+     * write every variable in scope to the log, and in the publisher that scope contains the
+     * build hook. A debugging step added during an incident is exactly when this gets written
+     * and exactly when nobody re-reads the diff.
+     *
+     * `env VAR=value command` is a different thing - it SETS a variable rather than listing
+     * them - so the pattern requires the word to stand alone as a command.
+     */
+    const DUMPS = /(?:^|[;&|]|\n)\s*(?:env|printenv|set)\s*(?:$|[;&|\n])|export\s+-p\b/;
+    for (const { name, text } of workflows) {
+      const blocks = [
+        ...[...text.matchAll(/run: \|\n((?:\s{8,}.*\n?)+)/g)].map((m) => m[1]!),
+        ...[...text.matchAll(/run: (?!\|)(.+)/g)].map((m) => m[1]!),
+      ];
+      expect(blocks.length, `${name} has no run steps, so this proves nothing`).toBeGreaterThan(
+        0,
+      );
+      for (const block of blocks) {
+        expect(
+          DUMPS.test(block),
+          `${name} prints the environment in a step whose scope may hold the build hook`,
+        ).toBe(false);
+      }
+    }
+  });
+
   it('installs with npm ci, so the run is reproducible', () => {
     for (const { name, text } of workflows) {
       expect(text, `${name} does not use npm ci`).toMatch(/npm ci/);

@@ -237,6 +237,17 @@
       "sourceId": "bt-royal-bhutan-police-home",
       "url": "https://rbp.gov.bt/"
     },
+    "bw-police-gov": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "cfbe44dcbfa20de8168457e166e4cb27b744d777e2c7cd1cd3da924bc6b4c17c",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T23:05:00.337Z",
+      "outcome": "content-observed",
+      "sourceId": "bw-police-gov",
+      "url": "https://www.gov.bw/ministries/botswana-police-service"
+    },
     "ca-cbsa-about": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",

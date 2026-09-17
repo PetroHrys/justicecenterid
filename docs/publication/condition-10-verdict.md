@@ -14,6 +14,76 @@ left them.
 Condition 10 has four independent legs, and this programme closed two of them completely, one
 substantially, and one not at all.
 
+---
+
+## Reassessed in Wave 61, after the machinery ran for real
+
+**The verdict is unchanged: PARTIAL.** What changed is the quality of the evidence behind three
+of the four legs, and one live defect was found and fixed.
+
+### What the first real run proved
+
+The publication-safety workflow had never executed. Wave 61 dispatched it against `main` in dry
+mode — the sweep cannot fire on a dispatch, and `dry_run` skips the commit, so no production
+change was possible — and it completed successfully:
+
+| Step                    | Result                                                                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Offline audits          | passed                                                                                                             |
+| Observation             | 141 sources, live                                                                                                  |
+| Manifest generation     | 19 revocations written                                                                                             |
+| Build with the manifest | 693 pages                                                                                                          |
+| Publication audit       | manifest present and usable; **16 dependants not presentable; every one carrying its notice in the exported HTML** |
+| Commit                  | **skipped** — nothing committed, nothing deployed                                                                  |
+
+Legs 1, 2 and 3 were previously proved by rehearsal against synthetic manifests. They are now
+proved by the machinery running end to end on live evidence: real observations produced real
+revocations, which produced real degraded pages, which the audit confirmed rendered. That is a
+stronger claim than before, and it is the claim those three legs were always making.
+
+### The defect it exposed
+
+Nine of the nineteen revocations were wrong, and would have been wrong every week for ever.
+
+All nine came from availability-only sources — official PDFs and statute pages that carry no
+fingerprint **by design**, because they embed generation timestamps that change the bytes without
+changing the document. Comparing one to its baseline returned `baseline-not-content`, which
+classified as `not-comparable`, which the generator maps to `evidence-not-comparable` and revokes
+on. Every availability-only source in the corpus would have revoked its dependants on every
+scheduled run while behaving exactly as designed.
+
+The failure direction was safe — it over-revoked rather than under-revoked — but a monitor that
+cries wolf on a schedule is the failure the runner's own header warns about, and it would have
+taught an operator to ignore the one signal this system exists to send.
+
+Fixed by the class the vocabulary was missing: `availability-confirmed`, which says the document
+still answers and says nothing whatever about its content. Replaying the run's own report through
+the fix takes 15 revoking sources to 6, and those 6 are genuine content differences.
+
+### Leg 4 is still NOT MET, and the hook would not change that
+
+`NETLIFY_BUILD_HOOK_URL` remains absent. No hook exists. Zero invocations were performed.
+
+That is an operational blocker, and it is reported separately from this verdict. But the verdict
+would not move even if it were lifted, and it is worth being exact about why:
+
+- A scheduled hook **narrows the stale-output window**. It does not close it.
+- It does not survive **its own failure**. A sweep that does not fire leaves the previous deploy
+  serving, and nothing on the static host notices.
+- It does not survive **build failure**. A build that fails leaves the previous deploy serving —
+  which is the trap this programme's own definition document names: _"A failed safety workflow
+  that leaves unsafe old output online is fail-open."_
+- It does not survive **deployment failure**, for the same reason.
+
+Leg 4 asks that an old deployment cannot indefinitely preserve a positive state through _ordinary_
+failure. A scheduler is an ordinary thing that fails. Closing the leg needs request-time
+enforcement or a genuinely independent watchdog — neither of which exists here, and the
+request-time edge gate was assessed and rejected on its own merits in
+`docs/publication/orchestration-decision.md`.
+
+**Activating the hook would move this leg from NOT MET to NOT MET.** Saying otherwise would be
+the exact failure `fail-closed-definition.md` was written to prevent.
+
 | Leg                                                                                                                                                                 | State       | Why                                                                                                                                                                                                         |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **A time-sensitive positive state has a bounded trust lease**                                                                                                       | **MET**     | `expiresOn` is required, there is no `Infinity`, every duration is clamped, an unknown volatility gets the _shortest_ lease, and a lease cannot renew from a failed, blocked or changed observation         |

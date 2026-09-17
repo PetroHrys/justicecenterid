@@ -28,6 +28,44 @@ could be stored the moment a hook URL exists. The missing half is the hook itsel
 
 ---
 
+## 1a. Wave 61 — rechecked, and the workflow run for the first time
+
+Nothing had changed on the owner-access side, and that was verified rather than assumed:
+
+| Check                       | Method                                                                 | Result                                                                           |
+| --------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Netlify credentials         | CLI, `NETLIFY_AUTH_TOKEN`, `~/.netlify`, `./.netlify`, site id in repo | **None of them exist**                                                           |
+| `NETLIFY_BUILD_HOOK_URL`    | `gh secret list` (names only)                                          | **Absent** — the list is empty                                                   |
+| Repository variables        | `gh variable list`                                                     | Empty                                                                            |
+| Environments                | GitHub API                                                             | Zero                                                                             |
+| A previous owner activation | GitHub Actions run history                                             | **Zero runs, ever** — both workflows registered and active, neither had executed |
+
+So: still **BLOCKED BY OWNER ACCESS**, still zero hooks, still zero invocations, and no one had
+activated the sweep since the last report.
+
+**The workflow was then run for the first time**, in dry mode, against `main`. This is safe by
+construction and was checked before dispatch rather than assumed:
+
+- the `sweep` job carries `if: ${{ github.event_name == 'schedule' }}`, so a `workflow_dispatch`
+  **cannot** invoke the build hook;
+- `dry_run` defaults to `true`, which skips the commit step entirely;
+- `main` was green, no revocation manifest existed, the publication audit was clean, and no other
+  run was pending.
+
+It completed successfully: 141 sources observed live, 19 revocations generated, 693 pages built,
+the manifest reported present and usable, 16 dependants not presentable, and every one of them
+carrying its notice in the exported HTML. The commit step was skipped. **Nothing was committed
+and nothing was deployed.**
+
+Reading the nineteen rather than admiring them found a real defect — nine were false positives
+that would have recurred on every scheduled run. It is described in
+`docs/publication/condition-10-verdict.md` and fixed.
+
+**Production separately confirmed the deploy path works without any hook.** The merge of PR #53
+auto-deployed: the live sitemap and a local build of `main` have identical URL sets, `<main>` is
+byte-identical on ten representative routes, and the Waves 56–60 routes are live. What is missing
+is not the deploy path. It is the scheduled trigger.
+
 ## 2. What was verified, and how
 
 All checks below were run against the deployed site, not against configuration.

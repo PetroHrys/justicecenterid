@@ -7103,6 +7103,29 @@ export const SOURCES: readonly SourceRecord[] = [
     health: 'healthy',
     note: "SCOPE: the Politieacademie's own self-description. Read directly. Supports the official name and the institution's own account of its purpose — that it does its work so that police colleagues can do theirs well, competently and safely. The institution's constitutional position (part of the police, a zbo, directly under the Ministry of Justice and Security) is NOT established by this page and rests on nl-politieacademie-organisatiestructuur, which was read in Wave 35.",
   },
+
+  /* ==================================================================== */
+  /* Wave 64 — candidate recovery                                         */
+  /* ==================================================================== */
+  /*
+   * One source, from sixty-four retries. The retry set deliberately excluded every candidate
+   * that returned HTTP 403 in Wave 57: retrying a known refusal is hammering it, and a bot wall
+   * is not a transient failure.
+   */
+  {
+    id: 'bw-police-gov',
+    type: 'government',
+    title: 'Botswana Police Service — Government of Botswana',
+    publisher: 'Government of Botswana',
+    url: 'https://www.gov.bw/ministries/botswana-police-service',
+    accessedOn: '2026-09-17',
+    verifiedOn: '2026-09-17',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'BW',
+    volatility: 'structural',
+    health: 'healthy',
+    note: "SCOPE: the Botswana Police Service only. The Government of Botswana's own page for the service, on the official gov.bw portal, read directly. Supports the official name, the abbreviation BPS, and the service's own statement that it is established by an Act of Parliament under Section 6 of the Police Act, Cap. 21:01. Supports the mandate as the page quotes it from that Act: that the Service shall be employed throughout Botswana to protect life and property, prevent and detect crime, repress internal disturbances, maintain security and public tranquility, apprehend offenders, bring offenders to justice, enforce the written laws with which it is directly charged, and generally maintain peace. Supports the divisional and departmental structure the page lists. The Police Act itself was NOT fetched; the section number and the quoted wording rest on the government's own citation of it. The page offers no website for the service other than a social profile, which is not published as an official presence.",
+  },
 ];
 
 const SOURCE_INDEX = new Map(SOURCES.map((source) => [source.id, source]));

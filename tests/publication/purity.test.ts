@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { stripComments } from '../support/strip-comments';
 import { SOURCE_HEALTH_STATES } from '@/content/types';
 import { PUBLICATION_STATES } from '@/publication/types';
 
@@ -33,23 +34,44 @@ const files = readdirSync(DIR)
  * Use this for anything that asks a question ABOUT a string — an import specifier is always a
  * string literal, so `code()` below, which blanks them, cannot see one at all.
  */
-function withoutComments(text: string): string {
-  return text.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/\/\/[^\n]*/g, ' ');
-}
+const withoutComments = stripComments;
 
-/** Code with comments and string literals removed, so a guard cannot match prose. */
-function code(text: string): string {
-  return text
-    .replace(/\/\*[\s\S]*?\*\//g, ' ')
-    .replace(/\/\/[^\n]*/g, ' ')
-    .replace(/'(?:[^'\\]|\\.)*'/g, "''")
-    .replace(/"(?:[^"\\]|\\.)*"/g, '""')
-    .replace(/`(?:[^`\\]|\\.)*`/g, '``');
-}
+/**
+ * Code with comments removed, so a guard cannot match the prose describing it.
+ *
+ * String literals are KEPT. An import specifier is a string, so removing them removed the only
+ * place `node:fs` or `node:https` could ever appear - see tests/support/strip-comments.ts for
+ * what that cost.
+ */
+const code = stripComments;
 
 describe('src/publication is deterministic and self-contained', () => {
   it('has files to check, so the guard is not vacuously green', () => {
     expect(files.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('the sanitiser removes comments and nothing else', () => {
+    /*
+     * The check that would have caught the defect this file was rewritten for. A guard whose
+     * input has been silently truncated passes forever, and passes loudest on the file it has
+     * stopped reading. So: every name the file exports must still be there afterwards.
+     */
+    for (const { name, text } of files) {
+      const stripped = code(text);
+      const exported = [...text.matchAll(/export (?:async )?(?:function|const) (\w+)/g)].map(
+        (m) => m[1]!,
+      );
+      expect(
+        exported.length,
+        `${name} exports nothing, so this proves nothing`,
+      ).toBeGreaterThan(0);
+      for (const symbol of exported) {
+        expect(
+          stripped.includes(symbol),
+          `the sanitiser swallowed ${symbol} out of ${name}, so every guard below it is blind`,
+        ).toBe(true);
+      }
+    }
   });
 
   it('reads no clock', () => {

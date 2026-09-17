@@ -5,7 +5,10 @@ import {
   policingStructuresByCountry,
 } from '@/content/policing-structures';
 import { COMPARISONS, PUBLISHED_COMPARISONS, comparisonPath } from '@/content/comparisons';
-import { getPoliceInstitution } from '@/content/police-institutions';
+import {
+  getPoliceInstitution,
+  ROUTED_POLICE_INSTITUTIONS,
+} from '@/content/police-institutions';
 import { getSource } from '@/content/sources';
 import { getDossier, PUBLISHED_DOSSIERS } from '@/content/dossiers';
 import { PUBLIC_ROUTE_PATHS, PUBLIC_ROUTES } from '@/content/public-routes';
@@ -305,6 +308,57 @@ describe('Wave 38 — asymmetry is not smoothed away', () => {
 /* ---------------------------------------------------------------------- */
 /* Cross-family connectivity and routing                                   */
 /* ---------------------------------------------------------------------- */
+
+describe('Wave 38 — the comparison covers only jurisdictions the corpus knows', () => {
+  it('every row is a jurisdiction reached by a dossier or by a published institution', () => {
+    /*
+     * The comparison is where a supranational body would arrive if it could not arrive as an
+     * institution: a row is cheap, it carries a country name, and nothing else in the model
+     * would object. So a row has to be a place this corpus has actually reached - through a
+     * researched dossier, or through an organisation published in that system.
+     */
+    const institutionCodes = new Set(ROUTED_POLICE_INSTITUTIONS.map((i) => i.countryCode));
+    for (const s of ALL) {
+      /* ISO 3166-1 alpha-2, or a 3166-2 subdivision where the system is a subdivision's. */
+      expect(s.countryCode, `${s.countryCode} is not a jurisdiction code`).toMatch(
+        /^[A-Z]{2}(?:-[A-Z0-9]{1,3})?$/,
+      );
+      const reached =
+        Boolean(s.countrySlug && getDossier(s.countrySlug)) ||
+        institutionCodes.has(s.countryCode);
+      expect(
+        reached,
+        `${s.countryCode} (${s.countryName}) is a comparison row for a jurisdiction the corpus has not reached`,
+      ).toBe(true);
+    }
+  });
+
+  it('every institution published without a dossier has a row saying how little is known', () => {
+    /*
+     * The condition that makes a dossier-less organisation page safe rather than a drift, as
+     * Wave 42 set it and Waves 57 and 64 relied on. Without the row, the page is an assertion
+     * about a system nobody researched, with nothing beside it to say so.
+     *
+     * Three United Kingdom bodies predate the rule and do not satisfy it: the UK has no
+     * dossier and no `GB` row, only `GB-SCT` for Scotland, so these three sit in a system the
+     * comparison does not describe. They are named rather than excused - a fourth would fail
+     * here, and this list is the outstanding debt.
+     */
+    const PUBLISHED_BEFORE_THE_RULE = [
+      'british-transport-police',
+      'civil-nuclear-constabulary',
+      'national-crime-agency',
+    ];
+    const codes = new Set(ALL.map((s) => s.countryCode));
+    const missing = ROUTED_POLICE_INSTITUTIONS.filter(
+      (i) => !i.countrySlug && !codes.has(i.countryCode),
+    ).map((i) => i.slug);
+    expect(
+      missing.sort(),
+      'an institution is published without a dossier and without a policing-structure row',
+    ).toEqual(PUBLISHED_BEFORE_THE_RULE);
+  });
+});
 
 describe('Wave 38 — the families are connected', () => {
   it('every named institution reference resolves', () => {
