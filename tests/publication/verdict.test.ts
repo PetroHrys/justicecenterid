@@ -46,6 +46,48 @@ describe('the verdict says what it says', () => {
   });
 });
 
+describe('Wave 61 — the reassessment after the machinery ran for real', () => {
+  it('records that the first real run happened, and what it proved', () => {
+    const text = prose(VERDICT);
+    expect(text, 'the reassessment is gone').toMatch(
+      /Reassessed in Wave 61, after the machinery ran for real/,
+    );
+    expect(text, 'the verdict changed without the legs changing').toMatch(
+      /The verdict is unchanged: PARTIAL/,
+    );
+  });
+
+  it('records the defect the run exposed rather than only the success', () => {
+    /*
+     * The run generated nineteen revocations and nine of them were wrong. A reassessment that
+     * reported the green tick and not the false positives would be worse than no reassessment.
+     */
+    const text = prose(VERDICT);
+    expect(text, 'the availability-only false positives are no longer recorded').toMatch(
+      /availability-only sources/i,
+    );
+    expect(text).toMatch(/availability-confirmed/);
+  });
+
+  it('states that activating the hook would not move the fourth leg', () => {
+    /*
+     * The single most likely wording drift in this document: someone activates the sweep and
+     * upgrades the verdict because something changed. A scheduled rebuild narrows the stale
+     * window; it does not survive its own failure, a failed build, or a failed deploy.
+     */
+    const text = prose(VERDICT);
+    expect(text, 'the hook is now implied to close leg 4').toMatch(
+      /Activating the hook would move this leg from NOT MET to NOT MET/,
+    );
+    expect(text).toMatch(/narrows the stale-output window/i);
+  });
+
+  it('still records exactly one unmet leg', () => {
+    const notMet = (readFileSync(VERDICT, 'utf8').match(/\*\*NOT MET\*\*/g) ?? []).length;
+    expect(notMet, 'the number of unmet legs changed without the verdict changing').toBe(1);
+  });
+});
+
 describe('the four legs are each assessed', () => {
   it('names all four, with three met and one not', () => {
     const text = prose(VERDICT);

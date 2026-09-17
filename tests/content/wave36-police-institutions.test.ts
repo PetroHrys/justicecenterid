@@ -569,6 +569,17 @@ describe('Wave 36 — rendering and routing integrity', () => {
     expect(names).toContain('Bayerische Polizei');
     expect(names).toContain('Fiscale Inlichtingen- en Opsporingsdienst');
     expect(names).toContain('Comit\u00e9 permanent de contr\u00f4le des services de police');
+    /*
+     * Wave 65's additions. A canary list that stops growing stops working: Wave 57's diacritics
+     * slipped past a six-name list chosen in Wave 36, and the corpus has grown twice since.
+     * These add the marks the existing entries did not cover — a Hungarian double acute, a
+     * Norwegian slashed O, a Danish ligature, and a right single quotation mark inside a name,
+     * which is the one most likely to be mangled by a careless quote-normalising edit.
+     */
+    expect(names).toContain('Rend\u0151rs\u00e9g');
+    expect(names).toContain('\u00d8kokrim');
+    expect(names).toContain('National enhed for S\u00e6rlig Kriminalitet');
+    expect(names).toContain('Policia de la Generalitat - Mossos d\u2019Esquadra');
   });
 
   it('every routed institution has a registry route, and nothing else does', () => {

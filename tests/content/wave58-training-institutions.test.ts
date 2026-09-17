@@ -483,6 +483,18 @@ describe('Wave 58 - nothing operational, nothing personal', () => {
     }
   });
 
+  it('the training names survive intact', () => {
+    /*
+     * The same canary discipline the institution registry keeps, for the family that carries a
+     * Norwegian slashed O, a Latvian caron and a Portuguese acute. A mojibake check catches a
+     * replacement character; it does not catch a name quietly stripped of its marks.
+     */
+    const names = ROUTED_TRAINING_INSTITUTIONS.map((i) => i.officialName);
+    expect(names).toContain('Politih\u00f8gskolen');
+    expect(names).toContain('Valsts policijas koled\u017ea');
+    expect(names).toContain('Academia Nacional de Pol\u00edcia');
+  });
+
   it('no record carries a control or replacement character', () => {
     const CONTROL = new RegExp('\\uFFFD|[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]');
     for (const i of ROUTED_TRAINING_INSTITUTIONS) {
