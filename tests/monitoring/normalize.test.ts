@@ -96,6 +96,27 @@ describe('normalization treats transport differences as identical', () => {
 });
 
 describe('normalization refuses to hide a real change', () => {
+  it('ignores invisible formatting, which cannot express anything', () => {
+    /*
+     * A live run found five soft hyphens inside German compounds on a Berlin recruitment page,
+     * inserted by the CMS for hyphenation. They are a hint about where a word may break; no
+     * requirement, age, date or qualification can be expressed by one — which is the test every
+     * rule in this file has to pass before it may strip anything.
+     */
+    expect(fp(page('<p>Berufsbildungsreife</p>'))).toBe(
+      fp(page('<p>Berufs\u00ADbildungs\u00ADreife</p>')),
+    );
+    expect(fp(page('<p>You must be 18.</p>'))).toBe(
+      fp(page('\uFEFF<p>You\u200B must be\u2060 18.</p>')),
+    );
+  });
+
+  it('does NOT ignore a visible hyphen, which can change a word', () => {
+    expect(fp(page('<p>2-jährige Ausbildung</p>'))).not.toBe(
+      fp(page('<p>2 jährige Ausbildung</p>')),
+    );
+  });
+
   it('a changed age limit changes the fingerprint', () => {
     expect(fp(page('<p>You must be 18.</p>'))).not.toBe(fp(page('<p>You must be 19.</p>')));
   });
@@ -189,8 +210,15 @@ describe('the fingerprint is versioned', () => {
     expect(fingerprint('same text')).toMatch(/^[0-9a-f]{64}$/);
   });
 
-  it('names a version that is not empty', () => {
+  it('names a version that is not empty, and one that has actually been bumped', () => {
     expect(NORMALIZER_VERSION).toMatch(/\S/);
+    /*
+     * The version is part of the digest, so any change to normalization MUST change it —
+     * otherwise old and new fingerprints are silently compared and every affected source reports
+     * a change it did not make. This asserts the bump that accompanied the invisible-formatting
+     * rule actually happened.
+     */
+    expect(NORMALIZER_VERSION).toBe('html-text-2');
   });
 });
 

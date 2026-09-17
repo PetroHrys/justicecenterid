@@ -199,6 +199,38 @@ state, which is exactly what makes the review cheap.
 
 ---
 
+### An open observation, recorded rather than resolved
+
+On 2026-09-17 the first production run found three sources reporting `content-differs` within
+forty-five minutes of the baseline being accepted: the two Berlin recruitment pages and
+`dk-politi`. The cited facts were checked by hand on all three and **all of them still hold** —
+the Berlin durations, the entry qualifications, the Bachelor of Arts award — so the difference is
+furniture rather than document.
+
+What it is has **not** been established. The evidence:
+
+- the pages are byte-stable across fetches seconds apart, and across two minutes;
+- they differed across forty-five minutes;
+- the Berlin pages carry five soft hyphens inside German compounds, inserted by the CMS.
+
+That last observation produced `html-text-2`, which strips soft hyphens, zero-width spaces, word
+joiners and byte order marks. **That rule is justified on its own terms** — none of those
+characters can express a requirement, an age, a date or a qualification, which is the test every
+rule in `normalize.ts` must pass — and it was deliberately _not_ adopted as a fix for this
+particular difference, because the cause is unknown. A rotating teaser region or a CDN cache
+variant would explain the evidence equally well.
+
+**The first scheduled run answers it.** If the three report `unchanged`, the invisible formatting
+was the cause. If they report `content-differs` again, the cause is elsewhere, and the next step
+is to capture the two normalized texts and diff them directly — done locally, never committed.
+
+The upgrade itself behaved exactly as designed: all 102 sources reported `not-comparable` with
+the reason _"the normalizer changed … re-accept the baseline"_, and **zero** reached the review
+queue. A hundred-source rebaseline produced silence rather than a hundred false alarms, which is
+the single property the version-in-the-digest rule exists to guarantee.
+
+---
+
 ## 10. Limitations
 
 1. **A fingerprint change is not a semantic change.** It says the text differs. Nothing here

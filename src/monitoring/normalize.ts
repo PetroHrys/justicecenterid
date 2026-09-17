@@ -37,7 +37,7 @@ import type { ObservationSignals } from './types';
  * Bump on any change to normalization. The date-ordinal form makes an accidental reuse of an
  * old version obvious in a diff.
  */
-export const NORMALIZER_VERSION = 'html-text-1';
+export const NORMALIZER_VERSION = 'html-text-2';
 
 /** Media types this normalizer understands. */
 export const NORMALIZABLE_TYPES = ['text/html', 'application/xhtml+xml', 'text/plain'] as const;
@@ -296,9 +296,26 @@ export function normalizeHtml(raw: string): NormalizedDocument {
 
   const text = decodeEntities(working.replace(/<[^>]*>/g, ' '))
     /*
+     * Invisible formatting is not content, and this is the ONE addition to the strip list that
+     * is safe on its own terms rather than because it is convenient.
+     *
+     *   U+00AD soft hyphen   — a hint telling the browser where a word may break
+     *   U+200B zero-width space, U+2060 word joiner — line-breaking hints
+     *   U+FEFF byte order mark — encoding furniture
+     *
+     * None of them can express a requirement, an age, a date or a qualification, so removing
+     * them cannot hide a real change — which is the test every rule in this file has to pass.
+     * They are here because a live run found five soft hyphens in the middle of German
+     * compounds on a Berlin recruitment page, inserted by the CMS for hyphenation.
+     *
+     * NOTE what this does NOT do: it does not strip the visible hyphen. "2-jährige" and
+     * "2 jährige" remain different documents.
+     */
+    .replace(/[\u00AD\u200B\u2060\uFEFF]/g, '')
+    /*
      * Whitespace is transport, not content. A publisher reindenting their template is not a
-     * changed requirement, and this is the only kind of difference this file is willing to
-     * declare meaningless.
+     * changed requirement, and this is the only other kind of difference this file is willing
+     * to declare meaningless.
      */
     .replace(/\s+/g, ' ')
     .trim();
