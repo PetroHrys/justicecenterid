@@ -1,0 +1,139 @@
+# Scheduled source monitoring.
+#
+# ---------------------------------------------------------------------------
+# WHAT THIS WORKFLOW IS NOT ALLOWED TO DO
+# ---------------------------------------------------------------------------
+# It does not deploy. It does not publish. It does not touch DNS. It does not write to the
+# repository. It cannot, because it is granted no permission that would let it: `contents: read`
+# and nothing else, which is the least privilege a job can hold and still check out code.
+#
+# That is not caution for its own sake. The baseline this monitor compares against is a REVIEWED
+# artefact — a person accepts a state and commits it. A workflow able to write the baseline
+# could accept its own findings, and a robot that can accept its own findings can decide a
+# recruitment requirement changed and then decide it did not matter. So the monitor observes,
+# compares, and publishes an artifact. A human reads it.
+#
+# ---------------------------------------------------------------------------
+# WHY THIS IS THE ONLY WORKFLOW IN THE REPOSITORY
+# ---------------------------------------------------------------------------
+# There was no CI here before. The deterministic gate — format, lint, typecheck, tests, build,
+# output verification, Playwright — runs locally and is reproducible offline. This workflow is
+# the one thing that genuinely cannot be: it reaches the public internet, and its result depends
+# on what a hundred government publishers did overnight.
+#
+# Keeping them apart is the point. A publisher outage must never be able to turn a branch red,
+# because a monitor whose failures are routine is a monitor nobody reads.
+
+name: Source monitor
+
+on:
+  schedule:
+    # 04:17 UTC on Mondays. Weekly, because the shortest freshness window in the corpus is 60
+    # days and a daily run would produce fifty-two times the noise for no extra signal. The odd
+    # minute avoids the top-of-hour crowd on GitHub's shared schedulers.
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Which sources to observe'
+        type: choice
+        options: [classified, due, all]
+        default: classified
+      sources:
+        description: 'Comma-separated source ids (overrides scope)'
+        type: string
+        required: false
+      dry_run:
+        description: 'Plan only — make no request'
+        type: boolean
+        default: false
+
+# No write permission of any kind. See the header.
+permissions:
+  contents: read
+
+# One run at a time. Overlapping runs cannot corrupt the baseline — nothing here writes it —
+# but they would double the request rate seen by every publisher in the corpus, which is the
+# part that would make this platform the bad citizen.
+concurrency:
+  group: source-monitor
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    # Generous against 100 sources at 15s and concurrency 4, and still a hard stop: a hung
+    # request cannot hold a runner for six hours.
+    timeout-minutes: 20
+
+    steps:
+      # Pinned to a commit SHA, not a tag. A tag is mutable: `@v4` is whatever the action's
+      # owner last pointed it at, and this job has read access to the repository.
+      - name: Check out the repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Node
+        uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The offline gate first. If the state machine itself is broken, the live run would
+      # produce findings that are artefacts of our own code, and reporting those as facts about
+      # publishers is worse than reporting nothing.
+      - name: Verify the monitor offline
+        run: |
+          npm run audit:monitoring
+          npm run audit:history
+
+      - name: Plan the run
+        run: node scripts/monitoring/run.mjs --plan
+
+      - name: Observe
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        id: observe
+        # No --accept. Ever. The baseline is advanced by a person.
+        # Exit 0 on findings is deliberate: a publisher outage is data, not a build failure.
+        run: |
+          set -o pipefail
+          if [ -n "${{ github.event.inputs.sources }}" ]; then
+            SELECT="--source=${{ github.event.inputs.sources }}"
+          elif [ "${{ github.event.inputs.scope }}" = "due" ]; then
+            SELECT="--due"
+          elif [ "${{ github.event.inputs.scope }}" = "all" ]; then
+            SELECT="--all"
+          else
+            SELECT=""
+          fi
+          node scripts/monitoring/run.mjs $SELECT --json > monitoring-report.json
+          node scripts/monitoring/run.mjs $SELECT > monitoring-report.txt
+          cat monitoring-report.txt
+
+      - name: Summarise for a human
+        if: ${{ always() && github.event.inputs.dry_run != 'true' }}
+        run: |
+          {
+            echo '## Source monitor'
+            echo
+            echo 'Observation is not verification. A difference is a queue entry, not a conclusion.'
+            echo
+            echo '```'
+            sed -n '1,120p' monitoring-report.txt 2>/dev/null || echo 'no report produced'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the report
+        if: ${{ always() && github.event.inputs.dry_run != 'true' }}
+        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
+        with:
+          name: monitoring-report
+          path: |
+            monitoring-report.json
+            monitoring-report.txt
+          # Bounded retention. The report is a transient view; the durable evidence is the
+          # committed baseline, which is in git.
+          retention-days: 30
+          if-no-files-found: warn
