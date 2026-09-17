@@ -269,7 +269,32 @@ describe('the build stays independent of the network and of the monitor', () => 
       string,
       string
     >;
-    expect(scripts.build).toBe('next build');
+    /*
+     * The build was pinned to the exact string `next build`, which kept it offline by leaving
+     * it no room to do anything at all. Wave 60 added a post-build step that stamps the export
+     * with a hash of its own inputs, so the rule is now stated rather than implied: the build
+     * begins with `next build`, and every further step is a named local script that this test
+     * has read and found to make no network call.
+     *
+     * Amended, not relaxed. The equality check could not tell an offline step from an online
+     * one — it only forbade both. This distinguishes them, and fails on an unknown step.
+     */
+    const steps = scripts.build!.split('&&').map((s) => s.trim());
+    expect(steps[0], 'the build no longer starts with next build').toBe('next build');
+    const ALLOWED_POST_BUILD: Record<string, string> = {
+      'node scripts/build-stamp.mjs': 'scripts/build-stamp.mjs',
+    };
+    for (const step of steps.slice(1)) {
+      const file = ALLOWED_POST_BUILD[step];
+      expect(file, `the build runs an unvetted step: ${step}`).toBeDefined();
+      const source = readFileSync(file!, 'utf8');
+      for (const networked of ['fetch(', 'http://', 'https://', 'node:http', 'undici']) {
+        expect(
+          source.includes(networked),
+          `${file} reaches the network through ${networked}`,
+        ).toBe(false);
+      }
+    }
     expect(scripts.validate, 'the gate would reach the network').not.toMatch(
       /monitor(?!:plan)/,
     );
