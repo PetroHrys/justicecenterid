@@ -123,11 +123,19 @@ describe('Wave 63 - the border and customs decisions', () => {
       /\b(?:arrest|detain|powers of arrest)\b/i.test(claims),
       'the type asserts arrest or detention powers that no source establishes',
     ).toBe(false);
-    /* And it says so explicitly rather than merely omitting it. */
+    /*
+     * And it says so explicitly rather than merely omitting it. The note must be about the
+     * power of arrest itself, not a passing mention of "arrest authority" inside a broader
+     * caveat: a guard satisfied by any occurrence of the word would survive the deletion of
+     * the only sentence that does the work.
+     */
+    const declaresArrestUnestablished = (type.uncertainty ?? []).some(
+      (note) => /powers? of arrest/i.test(note) && /\bnot\b[^.]*\bestablish/i.test(note),
+    );
     expect(
-      (type.uncertainty ?? []).join(' '),
+      declaresArrestUnestablished,
       'the page no longer states that no arrest power is established',
-    ).toMatch(/arrest/i);
+    ).toBe(true);
   });
 
   it('the type explains its exclusions rather than only its members', () => {
