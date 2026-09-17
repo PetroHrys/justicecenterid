@@ -12,6 +12,10 @@ import {
   registryVerifiedOn,
 } from '@/content/recruitment-destinations';
 import { getPoliceInstitution, policeInstitutionPath } from '@/content/police-institutions';
+import {
+  ROUTED_TRAINING_INSTITUTIONS,
+  trainingInstitutionPath,
+} from '@/content/training-institutions';
 import { getSource } from '@/content/sources';
 import { verifiedMonth } from '@/content/freshness';
 import { PUBLISHED_DOSSIERS } from '@/content/dossiers';
@@ -228,6 +232,39 @@ export default function PoliceRecruitmentPage() {
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="mt-14 max-w-measure">
+        {/*
+          The distinction this hub is in the best position to draw, and the one most likely to
+          cost a reader something if it is left implicit: the body that TRAINS police officers is
+          usually not the body that RECRUITS them. Someone who applies to an academy instead of
+          to a service can wait a long time for an answer that is never coming.
+        */}
+        <SectionHeading
+          id="training-is-not-recruitment"
+          description="A training institution teaches. A recruiting authority decides who joins. They are almost never the same body, and an application goes to the second one."
+        >
+          Training is not recruitment
+        </SectionHeading>
+        <p className="text-ink-muted">
+          This platform publishes{' '}
+          <Link href="/police-training-institutions" className="link-inline">
+            {ROUTED_TRAINING_INSTITUTIONS.length} police training institutions
+          </Link>
+          . Each page states who runs the institution, what kind of training it provides, and —
+          explicitly — whether it recruits. On all but one, the answer is that it does not.
+        </p>
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-ink-muted">
+          {ROUTED_TRAINING_INSTITUTIONS.map((school) => (
+            <li key={school.slug}>
+              <Link href={trainingInstitutionPath(school)} className="link-inline">
+                {school.officialName}
+              </Link>{' '}
+              — {school.countryName}
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="mt-14 max-w-measure">

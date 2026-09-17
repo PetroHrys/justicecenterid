@@ -2127,10 +2127,12 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
    * in docs/research/wave-57-institution-candidates.md.
    *
    * Two supranational bodies — INTERPOL and Frontex — were content-confirmed and are NOT
-   * here. Publishing them would need a new policing level, a new family and a convention for
-   * a country code that does not exist, for two records. That is the shape of change this
-   * file exists to refuse. The evidence is preserved so a later wave can reverse the decision
-   * cheaply.
+   * here. Publishing them would need a new policing LEVEL and a new FAMILY for two records,
+   * and the rule in this file is that a family needs three evidenced members before it earns
+   * its place. That is the shape of change this file exists to refuse. (A country code was NOT
+   * the obstacle for Frontex: ISO 3166-1 reserves `EU`, which Wave 58 uses for CEPOL. It is an
+   * obstacle for INTERPOL, which has no code at all.) The evidence is preserved so a later
+   * wave can reverse the decision cheaply.
    */
   {
     slug: 'us-customs-and-border-protection',

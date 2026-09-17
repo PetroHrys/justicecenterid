@@ -18,6 +18,7 @@
  */
 
 import { COUNTRY_MODULES } from './country-modules';
+import { ROUTED_TRAINING_INSTITUTIONS, trainingInstitutionPath } from './training-institutions';
 import { PUBLISHED_DOSSIERS, publishedModules } from './dossiers';
 import { PUBLISHED_GUIDES, guidePath } from './guides';
 import { PUBLISHED_HISTORY, historyPath } from './history';
@@ -42,6 +43,7 @@ export type PublicRouteKind =
   | 'country-module'
   | 'institution'
   | 'police-institution'
+  | 'training-institution'
   | 'rank-system'
   | 'comparison'
   | 'heritage-institution'
@@ -99,6 +101,25 @@ const HUB_SLUGS = [
    * docs/research/wave-44-vacancy-decision.md.
    */
   ['police-recruitment', 'Police Recruitment'],
+  /*
+   * Wave 58. Bodies that TRAIN police officers, which is a different question from every hub
+   * above it and was checked against each before the route was created:
+   *
+   *   /institutions            what KIND of body something is. A taxonomy, not a directory.
+   *   /police-organisations    what a named police FORCE is. A trainer is not a force.
+   *   /police-recruitment      who decides whether you can JOIN. A trainer usually does not.
+   *   the degree guide         whether police training LEADS TO A DEGREE, across systems.
+   *
+   * The last of those is the one this hub could have cannibalised, and the split is kept
+   * deliberately: the guide owns the comparative question and this hub owns the institutions,
+   * so a reader asking "does it lead to a degree" is sent to the guide from here rather than
+   * given a second, thinner answer.
+   *
+   * Named "police training institutions" rather than "police academies" because the second is
+   * inaccurate for most of the family: Germany's DHPol is a university that teaches nobody at
+   * entry, and calling it an academy would misdescribe it in the URL.
+   */
+  ['police-training-institutions', 'Police Training Institutions'],
   ['glossary', 'Glossary'],
   ['comparisons', 'Comparisons'],
   ['sources', 'Research and Sources'],
@@ -193,6 +214,23 @@ function buildRoutes(): PublicRoute[] {
       title: institution.officialName,
       lastModified: institution.updatedOn,
       parent: '/police-organisations',
+    });
+  }
+
+  /*
+   * Police training institutions (Wave 58). Only published records are routed, and the family
+   * exists at all only because the threshold set in Wave 35 and restated in Wave 43 was met on
+   * the evidence: twelve institutions across twelve systems. If a later wave takes the count
+   * below twelve, the guard in tests/content/wave58-training-institutions.test.ts fails rather
+   * than the hub quietly thinning.
+   */
+  for (const institution of ROUTED_TRAINING_INSTITUTIONS) {
+    routes.push({
+      path: trainingInstitutionPath(institution),
+      kind: 'training-institution',
+      title: institution.officialName,
+      lastModified: institution.updatedOn,
+      parent: '/police-training-institutions',
     });
   }
 

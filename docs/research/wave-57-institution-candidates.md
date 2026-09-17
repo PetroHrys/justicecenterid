@@ -41,13 +41,17 @@ would know why it exists.
 
 INTERPOL and Frontex were both read and both would have made good records. They are not here.
 
-Publishing them needs three model changes at once: a new `PolicingLevel` value, a new
-`PoliceInstitutionFamily`, and a convention for a `countryCode` that ISO 3166-1 does not supply
-for an international organisation. The file's own rule is that a new family needs **at least
-three evidenced institutions** before it earns its place. Two records do not carry three model
-changes, and the alternative — forcing them into `national-police` with a borrowed country code
-— would corrupt exactly the separation between institution, system and country that the model
-exists to keep.
+Publishing them needs a new `PolicingLevel` value and a new `PoliceInstitutionFamily`. The
+file's own rule is that a new family needs **at least three evidenced institutions** before it
+earns its place, and the alternative — forcing them into `national-police` — would misdescribe
+both bodies. Two records do not carry two taxonomy changes.
+
+**A correction to this reasoning, made in the same wave.** An earlier draft of this paragraph
+also gave "no country code exists" as a reason. That is true of INTERPOL and false of Frontex:
+ISO 3166-1 exceptionally reserves `EU` for the European Union, and Wave 58 goes on to use it for
+CEPOL. The country code was never the blocker for Frontex; the taxonomy was. Leaving a wrong
+reason in a decision record is how a later wave inherits a decision it cannot re-examine, so the
+reason is corrected here rather than quietly dropped.
 
 The evidence is preserved so a later wave can reverse this cheaply. CEPOL, a third supranational
 body, is a **training** agency and is assessed in Wave 58 rather than here.

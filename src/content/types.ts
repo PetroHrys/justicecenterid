@@ -1548,6 +1548,148 @@ export type PoliceInstitutionFamily = (typeof POLICE_INSTITUTION_FAMILIES)[numbe
  * gate requires sources and the tests check that a claim's scope does not exceed its
  * source's.
  */
+/**
+ * What kinds of training a police training institution provides.
+ *
+ * ---------------------------------------------------------------------------
+ * THE DISTINCTION THIS VOCABULARY EXISTS TO HOLD
+ * ---------------------------------------------------------------------------
+ * "Police academy" is one phrase covering at least three different institutions. Norway's
+ * Politihøgskolen teaches more continuing students than bachelor students; Germany's DHPol
+ * teaches nobody at entry and exists for a master's degree taken mid-career; Denmark's
+ * Politiskolen is an entry school. Publishing them under a single label would flatten the one
+ * thing a reader most needs to know: whether this is where a career starts, or somewhere an
+ * officer goes later.
+ *
+ * `academic-education` is deliberately separate from the training values. An institution can
+ * teach police officers for years and award no academic qualification at all.
+ */
+export const TRAINING_FUNCTIONS = [
+  /** Training that takes a person into the service. */
+  'initial-training',
+  /** Training for people who are already serving. */
+  'in-service-training',
+  /** Training aimed at command and senior appointment. */
+  'leadership-training',
+  /** Training in a defined discipline — forensics, explosives, investigation. */
+  'specialist-training',
+  /** Teaching leading to an academic qualification, stated as such by the institution. */
+  'academic-education',
+  /** Research published by the institution as one of its own functions. */
+  'research',
+] as const;
+export type TrainingFunction = (typeof TRAINING_FUNCTIONS)[number];
+
+/**
+ * Whether an institution says it awards academic degrees IN ITS OWN RIGHT.
+ *
+ * Three values and not two, because "the page does not say" is the commonest true answer and is
+ * not the same as "no". Wave 35 refused a degree claim for Politihøgskolen on exactly this
+ * ground: the institution named bachelor and master programmes without describing its own
+ * status, and inferring the status from the programme names would have been a guess.
+ *
+ * A degree awarded in one jurisdiction establishes NOTHING about recognition in another, and no
+ * field here is capable of expressing equivalence.
+ */
+export const DEGREE_AWARD_STATES = [
+  'awards-degrees',
+  'does-not-award-degrees',
+  'not-established',
+] as const;
+export type DegreeAwardState = (typeof DEGREE_AWARD_STATES)[number];
+
+/**
+ * Whether the institution recruits officers.
+ *
+ * Explicit, and required, because it is the single confusion most likely to hurt a reader. A
+ * training provider is not a recruiting authority. Someone who reads an academy page as a way
+ * into the service, applies to the academy, and hears nothing has been misled by our modelling
+ * rather than by the institution.
+ *
+ * The expected value is `no`. `not-established` is honest where the page is silent.
+ */
+export const RECRUITING_AUTHORITY_STATES = ['no', 'yes-stated', 'not-established'] as const;
+export type RecruitingAuthorityState = (typeof RECRUITING_AUTHORITY_STATES)[number];
+
+/**
+ * A named POLICE TRAINING INSTITUTION.
+ *
+ * ---------------------------------------------------------------------------
+ * WHY THIS EXISTS NOW AND DID NOT BEFORE
+ * ---------------------------------------------------------------------------
+ * Wave 35 specified this model and refused to build it, because only three candidates of twelve
+ * met the standard. Wave 43 re-ran the question and refused again, recording that the binding
+ * constraint was access rather than effort. The threshold both waves set — twelve institutions
+ * content-confirmed on official sources, across six or more systems, each with canonical name,
+ * operator, official URL, active status and at least one training function — is unchanged, and
+ * Wave 58 cleared it with twelve across twelve.
+ *
+ * It is a SEPARATE model from `PoliceInstitution` for the same reason `PoliceInstitution` is
+ * separate from `InstitutionType`: the questions differ. A police force has a jurisdiction and a
+ * level of government; a training institution has an operator and a set of functions, and
+ * forcing either into the other's shape would lose the field that matters.
+ *
+ * ---------------------------------------------------------------------------
+ * WHAT THIS MODEL CANNOT EXPRESS, ON PURPOSE
+ * ---------------------------------------------------------------------------
+ * There is no tuition field, no acceptance rate, no employment outcome, no ranking, no rating,
+ * no intake figure and no course list. Every one of those was considered and rejected: they are
+ * the fields that turn a reference work into a directory that sells places, and several of them
+ * decay faster than this platform can re-check them.
+ */
+export interface TrainingInstitution {
+  slug: string;
+  /** The name in the language in which it is official. Never an English gloss. */
+  officialName: string;
+  /** An English rendering only where the institution itself supplies one. */
+  englishName?: string;
+  /** Only where the abbreviation appears in a source the record cites. */
+  acronym?: string;
+  /** ISO 3166-1 alpha-2, including the exceptionally reserved `EU`. */
+  countryCode: string;
+  countryName: string;
+  /** The dossier slug, where this platform publishes one. */
+  countrySlug?: string;
+  /**
+   * Who runs it, in the institution's own words.
+   *
+   * REQUIRED. An institution with no stated operator is not publishable, because "whose academy
+   * is this" is the question that decides what the institution is — a police service's own
+   * school, a ministry's, a university's, or a company's.
+   */
+  operator: string;
+  /** The source establishing `operator`. Required: this is the field most likely to be guessed. */
+  operatorSourceId: string;
+  /** Where the operator is a body this platform already publishes, its slug. */
+  operatorInstitutionSlug?: string;
+  status: PoliceInstitutionStatus;
+  summary: string;
+  whatItIs: string;
+  /** At least one, and asserted from the institution's own account of itself. */
+  trainingFunctions: readonly TrainingFunction[];
+  degreeAward: DegreeAwardState;
+  /**
+   * Who decides admission — present ONLY where the source mentions admission at all.
+   *
+   * Absent is the common case and means the question was not answered, not that anyone may
+   * apply.
+   */
+  admissionsNote?: string;
+  /** Whether this body recruits officers. See RECRUITING_AUTHORITY_STATES. */
+  recruitingAuthority: RecruitingAuthorityState;
+  officialUrl?: string;
+  /** Required whenever `officialUrl` is set. */
+  officialUrlSourceId?: string;
+  /** What could not be established. Rendered to the reader. */
+  uncertainty?: string[];
+  sources: string[];
+  contentStatus: ContentStatus;
+  review: ReviewStatus;
+  updatedOn: string;
+  /** ISO date the institutional facts were checked against sources. Required to publish. */
+  factsVerifiedOn: string;
+}
+
 export interface PoliceInstitution {
   slug: string;
   /**

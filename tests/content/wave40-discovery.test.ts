@@ -6,6 +6,7 @@ import { ROUTED_POLICE_INSTITUTIONS } from '@/content/police-institutions';
 import { ROUTED_RANK_SYSTEMS } from '@/content/rank-systems';
 import { ROUTED_HERITAGE_INSTITUTIONS } from '@/content/heritage-institutions';
 import { POLICING_STRUCTURES } from '@/content/policing-structures';
+import { ROUTED_TRAINING_INSTITUTIONS } from '@/content/training-institutions';
 import { PUBLISHED_COMPARISONS } from '@/content/comparisons';
 import { PUBLIC_ROUTES, PUBLIC_ROUTE_PATHS } from '@/content/public-routes';
 import { SECTION_IDS } from '@/content/types';
@@ -36,6 +37,12 @@ const NEW_FAMILY_PREFIXES = [
   '/police-ranks/',
   '/police-heritage/',
   '/comparisons/',
+  /*
+   * Wave 58. A family added to this list on the same commit that created it, deliberately: a
+   * discovery guard that does not know about a new route family does not fail, it goes quiet,
+   * and the family it cannot see is exactly the one most likely to be orphaned.
+   */
+  '/police-training-institutions/',
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -195,6 +202,7 @@ describe('Wave 40 — SEO and indexability', () => {
       ROUTED_POLICE_INSTITUTIONS.length +
         ROUTED_RANK_SYSTEMS.length +
         ROUTED_HERITAGE_INSTITUTIONS.length +
+        ROUTED_TRAINING_INSTITUTIONS.length +
         PUBLISHED_COMPARISONS.length,
     );
   });

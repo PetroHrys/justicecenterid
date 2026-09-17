@@ -3,6 +3,7 @@ import { GLOSSARY, PUBLISHED_GLOSSARY, getGlossaryTerm } from '@/content/glossar
 import { ALL_GUIDES, getGuide } from '@/content/guides';
 import { PUBLISHED_INSTITUTION_TYPES } from '@/content/institutions';
 import { PUBLISHED_POLICE_INSTITUTIONS } from '@/content/police-institutions';
+import { PUBLISHED_TRAINING_INSTITUTIONS } from '@/content/training-institutions';
 import { PUBLISHED_RANK_SYSTEMS } from '@/content/rank-systems';
 import { POLICING_STRUCTURES } from '@/content/policing-structures';
 import { PUBLISHED_HERITAGE_INSTITUTIONS } from '@/content/heritage-institutions';
@@ -34,6 +35,14 @@ const ALL_SOURCE_REFERENCES = [
     ...d.modules.flatMap((m) => m.sources),
     ...d.modules.flatMap((m) => (m.restrictedClaims ?? []).flatMap((c) => c.sources)),
   ]),
+  /*
+   * Police training institutions, added by Wave 58 — and the third time this list has had to
+   * learn about a new content family. `operatorSourceId` is included as well as `sources`
+   * because it is a REQUIRED citation that does not live in the sources array: a training
+   * institution with no stated operator is not publishable, and the source proving the
+   * operator must not be able to look orphaned.
+   */
+  ...PUBLISHED_TRAINING_INSTITUTIONS.flatMap((i) => [...i.sources, i.operatorSourceId]),
   ...JURISDICTIONS.flatMap((j) => j.sources),
   ...SCHEDULED_CHANGES.flatMap((c) => c.sources),
   /*
