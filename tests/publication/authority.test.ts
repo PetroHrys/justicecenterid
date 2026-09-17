@@ -101,6 +101,14 @@ describe('lock 3 — the generator writes one file, and never the baseline', () 
     expect(generator, 'the temporary file is not in the target directory').toMatch(
       /join\(directory, `\.revocations\./,
     );
+    /*
+     * And the target itself is never opened for writing. Without this the ordering check above
+     * passes on a generator that truncates the live manifest in place and writes into it — the
+     * calls are all still there, in the right order, doing the unsafe thing.
+     */
+    expect(generator, 'the target is opened directly instead of a temporary').not.toMatch(
+      /openSync\(\s*outPath/,
+    );
   });
 });
 

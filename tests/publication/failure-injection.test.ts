@@ -373,7 +373,17 @@ describe('scenarios 19, 20, 34-37 — automation failures', () => {
      * fail. The run goes red, no manifest is committed, and — correctly — nothing is published.
      */
     const publisher = workflows.find((w) => w.name === 'publication-safety.yml')!;
-    expect(publisher.text).toMatch(/set -euo pipefail/);
+    /*
+     * EVERY multi-line shell step, not just one of them. Checking that the string appears
+     * somewhere in the file passes even when the step that pushes has had it removed, because a
+     * different step still carries it — which is the step whose failure nobody cares about.
+     */
+    const blocks = [...publisher.text.matchAll(/run: \|\n((?:\s{10}.*\n?)+)/g)].map((m) => m[1]!);
+    expect(blocks.length, 'the publisher has no multi-line shell steps').toBeGreaterThan(1);
+    for (const block of blocks) {
+      const first = block.split('\n').find((line) => line.trim() && !line.trim().startsWith('#'));
+      expect(first?.trim(), 'a shell step does not set -euo pipefail').toBe('set -euo pipefail');
+    }
   });
 
   it('35 · a rogue deploy step is refused by the workflow guard', () => {

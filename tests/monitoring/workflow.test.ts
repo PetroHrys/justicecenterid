@@ -407,6 +407,27 @@ describe('the workflow verifies itself before trusting the internet', () => {
     expect(offline, 'the live run happens before the offline audit').toBeLessThan(live);
   });
 
+  it('proves the manifest against a real build before it commits it', () => {
+    /*
+     * Order is the whole guarantee here. A manifest that would degrade every page is a code
+     * failure, not a publishing decision — and once committed it deploys on its own, because
+     * Netlify builds from the repository. So the build and `audit:publication` must both come
+     * BEFORE `git add`, not after it and not instead of each other.
+     *
+     * A mutation that deleted the build-and-audit step still passed the earlier guards: they
+     * checked that the strings existed somewhere in the file, which is not the same claim.
+     */
+    const publisher = workflows.find((w) => w.name === 'publication-safety.yml')!;
+    const build = publisher.text.indexOf('npm run build');
+    const audit = publisher.text.indexOf('npm run audit:publication');
+    const commit = publisher.text.indexOf('git add');
+    expect(build, 'the manifest is committed without a build behind it').toBeGreaterThan(-1);
+    expect(audit, 'the build result is never audited').toBeGreaterThan(-1);
+    expect(commit, 'nothing is committed at all').toBeGreaterThan(-1);
+    expect(audit, 'the build is not audited').toBeGreaterThan(build);
+    expect(commit, 'the manifest is committed before it is proved').toBeGreaterThan(audit);
+  });
+
   it('installs with npm ci, so the run is reproducible', () => {
     for (const { name, text } of workflows) {
       expect(text, `${name} does not use npm ci`).toMatch(/npm ci/);
