@@ -38,7 +38,8 @@ const decisionProse = () => readFileSync(DECISION, 'utf8').replace(/\s+/g, ' ');
 const walk = (dir: string, out: string[] = []): string[] => {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
-    statSync(path).isDirectory() ? walk(path, out) : out.push(path);
+    if (statSync(path).isDirectory()) walk(path, out);
+    else out.push(path);
   }
   return out;
 };

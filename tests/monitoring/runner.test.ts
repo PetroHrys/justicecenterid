@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { OBSERVATION_OUTCOMES, MONITORING_EXIT } from '@/monitoring/types';
+import { LIMITS } from '@/monitoring/policy';
 import { SOURCES } from '@/content/sources';
 
 /**
@@ -215,6 +216,49 @@ describe('the baseline is read, and never written without being asked', () => {
         `${change.sourceId} produced an undeclared change class`,
       ).toContain(change.class);
     }
+  });
+});
+
+describe('a run that cannot finish says so, rather than being killed', () => {
+  it('reports coverage explicitly, so a partial run cannot read as a complete one', () => {
+    /*
+     * Found by a scale analysis rather than a failure. At a hundred sources a run takes ninety
+     * seconds; at a thousand the worst case is sixty-three minutes, past the workflow timeout —
+     * and being killed produces NO report, which looks like an infrastructure fault rather than
+     * the coverage shortfall it is.
+     *
+     * "102 observed" out of 102 requested and "102 observed" out of 400 are different claims,
+     * and only one of them means everything is fine.
+     */
+    const { stdout } = run([`--fixtures=${FIXTURES}`, '--all', '--json']);
+    const report = JSON.parse(stdout);
+    expect(report.coverage, 'the report does not state its coverage').toBeDefined();
+    expect(report.coverage.requested).toBeGreaterThan(0);
+    expect(report.coverage.observed).toBe(report.coverage.requested);
+    expect(report.coverage.complete).toBe(true);
+    expect(report.coverage.abandonedForTime).toBe(0);
+    expect(report.coverage.deadlineSeconds).toBeGreaterThan(0);
+  });
+
+  it('rejects a deadline outside its bounds rather than accepting an unbounded run', () => {
+    expect(run(['--deadline-seconds=1']).status).toBe(MONITORING_EXIT.usage);
+    expect(run(['--deadline-seconds=99999']).status).toBe(MONITORING_EXIT.usage);
+    expect(run(['--deadline-seconds=notanumber']).status).toBe(MONITORING_EXIT.usage);
+  });
+
+  it('the declared deadline fits inside the scheduled workflow timeout', () => {
+    /*
+     * The two numbers have to be read together or the deadline is decorative: a run that stops
+     * itself at 600s is only useful if the workflow allows more than 600s plus install and
+     * audit time.
+     */
+    const workflow = readFileSync('.github/workflows/source-monitor.yml', 'utf8');
+    const timeout = Number(/timeout-minutes:\s*(\d+)/.exec(workflow)![1]);
+    expect(LIMITS.runDeadlineSeconds).toBeLessThan(timeout * 60);
+    expect(
+      timeout * 60 - LIMITS.runDeadlineSeconds,
+      'no room left for npm ci and the offline audits',
+    ).toBeGreaterThanOrEqual(300);
   });
 });
 

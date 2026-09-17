@@ -198,3 +198,38 @@ The user agent identifies the system and links to `/methodology`. If a publisher
 stop, the answer is yes, immediately — add the host to `KNOWN_ACCESS_LIMITATIONS` with what they
 said, and the source stays cited from a person's reading instead. This platform cites their
 work with attribution; it is not entitled to poll it.
+
+---
+
+## 11. Scaling — measured, not assumed
+
+Run cost was measured against the real corpus (102 sources, concurrency 4, 15 s timeout) and
+extrapolated. The baseline is ~450 bytes per entry.
+
+| Scope              | Sources | Baseline | Expected run | Worst case | Peak memory |
+| ------------------ | ------- | -------- | ------------ | ---------- | ----------- |
+| Classified (today) | 102     | 46 KB    | ~1.5 min     | 6 min      | ≤ 32 MB     |
+| All eligible       | 439     | ~200 KB  | ~6.6 min     | 27 min     | ≤ 32 MB     |
+| 1,000 sources      | 1,000   | ~455 KB  | ~15 min      | **63 min** | ≤ 32 MB     |
+
+**The worst case is the number that matters**, and at scale it exceeds the 20-minute workflow
+timeout. That failure mode is the bad one: the runner is killed mid-flight, **no artifact is
+uploaded at all**, and the run looks like an infrastructure fault rather than the coverage
+shortfall it is.
+
+So the runner stops itself first. `LIMITS.runDeadlineSeconds` (600 s) bounds the whole run, and
+the report carries `coverage: { requested, observed, abandonedForTime, complete }`. A partial
+report that knows it is partial is worth far more than a complete one that never arrives.
+
+### What to change, and when
+
+| Corpus size  | Action                                                                                                                                                                                                                |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Up to ~200   | Nothing. The weekly `classified` scope finishes in under two minutes                                                                                                                                                  |
+| ~200–500     | Keep the weekly full sweep; watch `coverage.complete` in the artifact                                                                                                                                                 |
+| Above ~500   | **Switch the schedule to `--due`** and run a full `--all` sweep monthly. Monitoring effort should follow the review schedule, not the corpus size — `--due` observes only what `reviewPriority` says needs looking at |
+| Above ~1,000 | As above, and raise the workflow timeout in step with `runDeadlineSeconds`. Do **not** raise concurrency past 8: the constraint there is politeness to publishers, not our own throughput                             |
+
+Memory does not scale with the corpus — it is bounded by `maxBytes × concurrency` — so the only
+two quantities that grow are wall-clock and the committed baseline, and both are linear and
+both are visible.

@@ -134,6 +134,17 @@ export const LIMITS = {
    * live run was cut off at 200 and reported a partial picture as a complete one.
    */
   maxSourcesPerRun: 500,
+  /**
+   * A whole-run deadline, distinct from the per-request timeout.
+   *
+   * Sized to finish comfortably inside the twenty-minute workflow timeout with room for `npm
+   * ci` and the offline audits. A scale analysis showed the shape of the problem: at a hundred
+   * sources a run takes ninety seconds and the worst case is six minutes, but at a thousand it
+   * is fifteen minutes expected and sixty-three worst case — and being killed by the workflow
+   * produces no report at all, which looks like an infrastructure fault rather than the
+   * coverage shortfall it is.
+   */
+  runDeadlineSeconds: 600,
 } as const;
 
 /**

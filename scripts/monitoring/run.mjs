@@ -8,6 +8,7 @@
  *   node scripts/monitoring/run.mjs --fixtures=tests/fixtures/monitoring   # offline
  *   node scripts/monitoring/run.mjs --due --json
  *   node scripts/monitoring/run.mjs --source=ch-fedpol --accept   # advance the baseline
+ *   node scripts/monitoring/run.mjs --all --deadline-seconds=600  # stop cleanly at ten minutes
  *
  * ---------------------------------------------------------------------------
  * EXIT CODES
@@ -109,6 +110,26 @@ if (!Number.isInteger(limit) || limit < 1 || limit > LIMITS.maxSourcesPerRun) {
 const concurrency = option('concurrency') ? Number(option('concurrency')) : LIMITS.concurrency;
 if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 8) {
   usage('--concurrency must be an integer between 1 and 8');
+}
+
+/*
+ * A DEADLINE, not just a per-request timeout.
+ *
+ * Found by a scale analysis rather than by a failure: at a hundred sources the run takes ninety
+ * seconds and the worst case is six minutes, comfortably inside the twenty-minute workflow
+ * timeout. At a thousand it is fifteen minutes expected and SIXTY-THREE worst case — and the
+ * failure mode there is the bad one. The runner would be killed mid-flight by the workflow, no
+ * report would be uploaded, and the run would look like an infrastructure fault rather than a
+ * coverage shortfall.
+ *
+ * So the run stops itself first and says what it did not reach. A partial report that knows it
+ * is partial is worth far more than a complete one that never arrives.
+ */
+const deadlineSeconds = option('deadline-seconds')
+  ? Number(option('deadline-seconds'))
+  : LIMITS.runDeadlineSeconds;
+if (!Number.isInteger(deadlineSeconds) || deadlineSeconds < 10 || deadlineSeconds > 3600) {
+  usage('--deadline-seconds must be an integer between 10 and 3600');
 }
 
 /* -------------------------------------------------------------------------- */
@@ -262,23 +283,38 @@ async function observeOne(entry) {
   return buildObservation(policy, source.url, result, new Date().toISOString());
 }
 
-async function runPool(entries, size, worker) {
+async function runPool(entries, size, worker, deadlineAt) {
   const results = new Array(entries.length);
   let next = 0;
+  let abandoned = 0;
   const runners = Array.from({ length: Math.min(size, entries.length) }, async () => {
     for (;;) {
       const index = next++;
       if (index >= entries.length) return;
+      if (Date.now() >= deadlineAt) {
+        abandoned += 1;
+        continue;
+      }
       results[index] = await worker(entries[index]);
     }
   });
   await Promise.all(runners);
-  return results;
+  return { results: results.filter(Boolean), abandoned };
 }
 
 let observations;
+let abandonedForTime = 0;
 try {
-  observations = await runPool(observable, fixtureDir ? 1 : concurrency, observeOne);
+  /* The clock is read here, in the shell, and turned into an absolute instant the pool checks. */
+  const deadlineAt = Date.now() + deadlineSeconds * 1000;
+  const pooled = await runPool(
+    observable,
+    fixtureDir ? 1 : concurrency,
+    observeOne,
+    deadlineAt,
+  );
+  observations = pooled.results;
+  abandonedForTime = pooled.abandoned;
 } catch (error) {
   console.error(`✖ runner failure: ${error?.name ?? 'Error'}`);
   process.exit(MONITORING_EXIT.internal);
@@ -335,6 +371,19 @@ const report = {
     orphaned: orphans,
   },
   observed: observations.length,
+  /*
+   * Coverage is reported explicitly, so a partial run cannot be read as a complete one. A
+   * report that says "102 observed" when 102 were requested and one that says "102 observed"
+   * when 400 were requested are different claims, and only one of them means "everything is
+   * fine".
+   */
+  coverage: {
+    requested: observable.length,
+    observed: observations.length,
+    abandonedForTime,
+    deadlineSeconds,
+    complete: abandonedForTime === 0,
+  },
   notEligible: skipped.length,
   withoutFixture: withoutFixture.length,
   byOutcome,
@@ -459,6 +508,13 @@ if (asJson) {
       } into ${report.accepted.path}.`,
     );
     out.push('Review the diff before committing it. The baseline is a reviewed artefact.');
+  }
+  if (abandonedForTime > 0) {
+    out.push(
+      '',
+      `INCOMPLETE: ${abandonedForTime} source(s) were not reached inside the ${deadlineSeconds}s deadline.`,
+      'This is a coverage shortfall, not a failure. Narrow the scope, or raise --deadline-seconds.',
+    );
   }
   out.push('', 'An observation is not a verification. Re-verifying a fact means reading it.');
 }
