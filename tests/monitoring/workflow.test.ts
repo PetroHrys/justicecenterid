@@ -486,6 +486,34 @@ describe('the workflow verifies itself before trusting the internet', () => {
     }
   });
 
+  it('no step prints the environment', () => {
+    /*
+     * The same exposure as `set -x`, by a shorter route. `env`, `printenv` and `export -p` each
+     * write every variable in scope to the log, and in the publisher that scope contains the
+     * build hook. A debugging step added during an incident is exactly when this gets written
+     * and exactly when nobody re-reads the diff.
+     *
+     * `env VAR=value command` is a different thing - it SETS a variable rather than listing
+     * them - so the pattern requires the word to stand alone as a command.
+     */
+    const DUMPS = /(?:^|[;&|]|\n)\s*(?:env|printenv|set)\s*(?:$|[;&|\n])|export\s+-p\b/;
+    for (const { name, text } of workflows) {
+      const blocks = [
+        ...[...text.matchAll(/run: \|\n((?:\s{8,}.*\n?)+)/g)].map((m) => m[1]!),
+        ...[...text.matchAll(/run: (?!\|)(.+)/g)].map((m) => m[1]!),
+      ];
+      expect(blocks.length, `${name} has no run steps, so this proves nothing`).toBeGreaterThan(
+        0,
+      );
+      for (const block of blocks) {
+        expect(
+          DUMPS.test(block),
+          `${name} prints the environment in a step whose scope may hold the build hook`,
+        ).toBe(false);
+      }
+    }
+  });
+
   it('installs with npm ci, so the run is reproducible', () => {
     for (const { name, text } of workflows) {
       expect(text, `${name} does not use npm ci`).toMatch(/npm ci/);

@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { COUNTRY_DOSSIERS } from '@/content/dossiers';
+import { ROUTED_POLICE_INSTITUTIONS } from '@/content/police-institutions';
+import { ROUTED_INSTITUTION_TYPES } from '@/content/institutions';
+import { ROUTED_TRAINING_INSTITUTIONS } from '@/content/training-institutions';
 import {
   findDossierResidue,
   findPlaceholderResidue,
@@ -46,6 +49,54 @@ describe('placeholder / template-leak detection', () => {
     for (const p of PLACEHOLDER_PATTERNS) {
       expect(p.marker.length).toBeGreaterThan(0);
       expect(p.reason.length).toBeGreaterThan(10);
+    }
+  });
+
+  it('every published registry record contains no residue either', () => {
+    /*
+     * The scan covered dossiers and stopped there, while the registries grew to ninety-two
+     * organisations, sixteen institution types and a training corpus - most of the site's
+     * reader-facing prose, none of it scanned. A mutation that put "TODO check this" into a
+     * published record's responsibilities shipped past every guard in the suite.
+     */
+    const records: { id: string; text: string }[] = [
+      ...ROUTED_POLICE_INSTITUTIONS.map((i) => ({
+        id: i.slug,
+        text: [
+          i.officialName,
+          i.summary,
+          i.whatItIs,
+          i.jurisdictionNote,
+          i.oversightNote ?? '',
+          ...i.responsibilities,
+          ...(i.uncertainty ?? []),
+        ].join('\n'),
+      })),
+      ...ROUTED_INSTITUTION_TYPES.map((t) => ({
+        id: t.slug,
+        text: [
+          t.title,
+          t.summary,
+          t.purpose ?? '',
+          t.presenceNote ?? '',
+          ...t.typicalMandate,
+          ...t.distinguishingFeatures,
+          ...t.commonConfusions,
+          ...(t.uncertainty ?? []),
+        ].join('\n'),
+      })),
+      ...ROUTED_TRAINING_INSTITUTIONS.map((t) => ({
+        id: t.slug,
+        text: [t.officialName, t.summary, t.whatItIs].join('\n'),
+      })),
+    ];
+    expect(records.length, 'nothing was scanned, so this proves nothing').toBeGreaterThan(100);
+    for (const record of records) {
+      const residue = findPlaceholderResidue(record.text);
+      expect(
+        residue,
+        `${record.id} has residue: ${residue.map((r) => `${r.marker}("${r.match}")`).join(', ')}`,
+      ).toEqual([]);
     }
   });
 
