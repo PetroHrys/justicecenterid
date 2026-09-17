@@ -1,0 +1,10 @@
+{
+  "sourceId": "nz-police-eligibility",
+  "transport": {
+    "status": 200,
+    "contentType": "text/html",
+    "body": "<!doctype html><html><head><title>Fixture</title></head><body><main><p>You must be 18.</p></main></body></html>",
+    "finalUrl": "https://www.newcops.govt.nz/can-i-be-a-cop/what-do-i-need",
+    "redirects": 1
+  }
+}

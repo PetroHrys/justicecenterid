@@ -1,0 +1,10 @@
+{
+  "sourceId": "hu-rendorseg-feladata",
+  "transport": {
+    "status": 200,
+    "contentType": "text/html",
+    "failure": "decode",
+    "finalUrl": "https://www.police.hu/",
+    "redirects": 0
+  }
+}

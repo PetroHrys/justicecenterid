@@ -1,0 +1,164 @@
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { OBSERVATION_OUTCOMES, MONITORING_EXIT } from '@/monitoring/types';
+import { SOURCES } from '@/content/sources';
+
+/**
+ * The runner, exercised as a command.
+ *
+ * ---------------------------------------------------------------------------
+ * WHY THE DEFAULT EXIT CODE IS ZERO EVEN WHEN SOURCES ARE BROKEN
+ * ---------------------------------------------------------------------------
+ * Because a scheduled job that goes red when a publisher has a bad night teaches everyone to
+ * ignore it, and an ignored monitor is worse than none — it provides the feeling of coverage
+ * without the fact of it. A publisher outage is a FINDING, reported as data. A corrupt store or
+ * a broken argument is a FAILURE, and only those colour the run.
+ *
+ * `--fail-on` exists for the caller who genuinely wants the other behaviour, and it is opt-in.
+ */
+
+const run = (args: string[]): { status: number; stdout: string } => {
+  try {
+    const stdout = execFileSync('node', ['scripts/monitoring/run.mjs', ...args], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    return { status: 0, stdout };
+  } catch (error) {
+    const e = error as { status?: number; stdout?: string };
+    return { status: e.status ?? -1, stdout: e.stdout ?? '' };
+  }
+};
+
+const FIXTURES = 'tests/fixtures/monitoring';
+
+describe('the runner never reaches the network unless asked to', () => {
+  it('--plan makes no request and says so', () => {
+    const { status, stdout } = run(['--plan']);
+    expect(status).toBe(MONITORING_EXIT.ok);
+    expect(stdout).toMatch(/No request was made\./);
+  });
+
+  it('--plan --json reports the eligible split and every stated limitation', () => {
+    const { status, stdout } = run(['--plan', '--json']);
+    expect(status).toBe(MONITORING_EXIT.ok);
+    const plan = JSON.parse(stdout);
+    expect(plan.candidates).toBeGreaterThan(50);
+    expect(plan.wouldObserve).toBeGreaterThan(50);
+    expect(plan.byMode.content).toBeGreaterThan(50);
+    for (const limitation of plan.limitations) {
+      expect(limitation.limitation, `${limitation.sourceId} is skipped silently`).toBeTruthy();
+    }
+  });
+});
+
+describe('the offline fixture path', () => {
+  const { status, stdout } = run(['--fixtures', `--fixtures=${FIXTURES}`, '--all', '--json']);
+  const report = JSON.parse(stdout);
+
+  it('completes with exit 0 even though fixtures include broken sources', () => {
+    expect(status).toBe(MONITORING_EXIT.ok);
+  });
+
+  it('observes exactly the sources it has evidence for, and no others', () => {
+    /*
+     * The first version of the fixture transport returned a canned connection failure for any
+     * source without a fixture, which made `--all` report 195 healthy sources as unreachable.
+     * That is an invented outcome. Absence of a fixture is absence of evidence.
+     */
+    const fixtureIds = readdirSync(FIXTURES)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => f.replace(/\.json$/, ''));
+    const observedIds = report.observations.map((o: { sourceId: string }) => o.sourceId).sort();
+    expect(observedIds).toEqual([...fixtureIds].sort());
+    expect(report.withoutFixture).toBeGreaterThan(0);
+  });
+
+  it('reaches every observation outcome the vocabulary declares', () => {
+    /*
+     * The acceptance condition for the wave: a state no fixture can produce is a state nobody
+     * has tested. `not-eligible` is reported through the skip list rather than as an
+     * observation, so it is checked separately below.
+     */
+    const reached = new Set<string>(Object.keys(report.byOutcome));
+    for (const outcome of OBSERVATION_OUTCOMES) {
+      if (outcome === 'not-eligible') continue;
+      expect(reached, `no fixture produces ${outcome}`).toContain(outcome);
+    }
+  });
+
+  it('reports ineligible sources rather than observing them', () => {
+    expect(report.notEligible).toBeGreaterThan(0);
+  });
+
+  it('is byte-for-byte reproducible across runs', () => {
+    const a = run([`--fixtures=${FIXTURES}`, '--all', '--json', '--as-of=2026-09-17']).stdout;
+    const b = run([`--fixtures=${FIXTURES}`, '--all', '--json', '--as-of=2026-09-17']).stdout;
+    /* Only the observation instants may differ, and they are the one clock read in the system. */
+    const strip = (s: string) => s.replace(/"observedAt": "[^"]+"/g, '"observedAt": "FROZEN"');
+    expect(strip(a)).toBe(strip(b));
+  });
+
+  it('never claims a content change, because a run has nothing to compare against', () => {
+    const serialized = JSON.stringify(report);
+    expect(serialized).not.toMatch(/content-changed/);
+    expect(serialized).not.toMatch(/"verified"/);
+  });
+
+  it('stores no response body, anywhere in the report', () => {
+    for (const observation of report.observations) {
+      expect(Object.keys(observation)).not.toContain('body');
+      expect(
+        JSON.stringify(observation).length,
+        `${observation.sourceId} record is large`,
+      ).toBeLessThan(1_200);
+    }
+  });
+});
+
+describe('exit codes are documented and enforced', () => {
+  it('exits 1 only when the caller opts into failing on findings', () => {
+    expect(run([`--fixtures=${FIXTURES}`, '--all']).status).toBe(MONITORING_EXIT.ok);
+    expect(run([`--fixtures=${FIXTURES}`, '--all', '--fail-on=attention']).status).toBe(
+      MONITORING_EXIT.findings,
+    );
+  });
+
+  it('exits 2 on a bad argument rather than guessing', () => {
+    expect(run(['--as-of=yesterday']).status).toBe(MONITORING_EXIT.usage);
+    expect(run(['--source=no-such-source-id']).status).toBe(MONITORING_EXIT.usage);
+    expect(run(['--fixtures=/definitely/not/here']).status).toBe(MONITORING_EXIT.usage);
+    expect(run(['--limit=0']).status).toBe(MONITORING_EXIT.usage);
+    expect(run(['--limit=99999']).status).toBe(MONITORING_EXIT.usage);
+    expect(run(['--concurrency=100']).status).toBe(MONITORING_EXIT.usage);
+    expect(run(['--fail-on=sometimes']).status).toBe(MONITORING_EXIT.usage);
+  });
+
+  it('declares the code vocabulary it uses', () => {
+    expect(MONITORING_EXIT).toEqual({
+      ok: 0,
+      findings: 1,
+      usage: 2,
+      corruptState: 3,
+      internal: 4,
+    });
+  });
+});
+
+describe('fixtures are honest about the corpus', () => {
+  it('every fixture names a source that really exists', () => {
+    for (const file of readdirSync(FIXTURES).filter((f) => f.endsWith('.json'))) {
+      const fixture = JSON.parse(readFileSync(`${FIXTURES}/${file}`, 'utf8'));
+      expect(
+        SOURCES.some((s) => s.id === fixture.sourceId),
+        `${file} names a source that is not in the registry`,
+      ).toBe(true);
+    }
+  });
+
+  it('the fixture directory documents why it exists', () => {
+    expect(existsSync(`${FIXTURES}/README.md`)).toBe(true);
+    expect(readFileSync(`${FIXTURES}/README.md`, 'utf8')).toMatch(/no network at all/i);
+  });
+});

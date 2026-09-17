@@ -1,0 +1,11 @@
+{
+  "sourceId": "uk-scotland-police-recruitment-portal",
+  "transport": {
+    "status": 200,
+    "contentType": "text/html",
+    "failure": "too-large",
+    "truncated": true,
+    "finalUrl": "https://www.scotland.police.uk/recruitment/police-officer-recruitment/",
+    "redirects": 0
+  }
+}

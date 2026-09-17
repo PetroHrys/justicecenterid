@@ -1,0 +1,9 @@
+{
+  "sourceId": "de-berlin-polizei-studium",
+  "transport": {
+    "failure": "unsafe-url",
+    "unsafeReason": "link-local-or-metadata",
+    "finalUrl": "https://110prozent.berlin.de/einstiegsmoeglichkeiten/studium-polizist-in/",
+    "redirects": 1
+  }
+}

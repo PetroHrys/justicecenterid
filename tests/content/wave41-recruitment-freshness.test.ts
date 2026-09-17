@@ -93,8 +93,13 @@ describe('Wave 41 — a verification date means a person read something', () => 
      * date in CEST; the UTC date was still 2026-09-13, and the freshness audit reported all
      * eleven as "verification date is in the future" within an hour of the field existing.
      * Every date in this corpus is a UTC date, because the freshness model is.
+     *
+     * MOVED to 2026-09-17 by Wave 46, which is the deliberate edit this comment describes. Two
+     * sources were re-read and re-verified that day after the source monitor found their URLs
+     * returning 404 — ch-fedpol and cz-police. The RULE is unchanged: no source may claim a
+     * verification date later than the last day a person worked on this corpus.
      */
-    const LAST_WORKING_DATE = '2026-09-13';
+    const LAST_WORKING_DATE = '2026-09-17';
     const future = SOURCES.filter((s) => (s.verifiedOn ?? '') > LAST_WORKING_DATE).map(
       (s) => s.id,
     );

@@ -36,7 +36,16 @@ const ALL_ENTITY_SOURCES = [
   ...ROUTED_HERITAGE_INSTITUTIONS.flatMap((h) => h.sources.map((id) => [h.slug, id] as const)),
 ];
 
-const AS_OF = { programme: '2026-09-13', twoYears: '2028-09-13' } as const;
+/*
+ * Frozen as-of dates, so every tier assertion below is the same in 2026 and in 2036.
+ *
+ * MOVED by Wave 46, from 2026-09-13, and the move is the deliberate edit this kind of snapshot
+ * is supposed to require. The source monitor found ch-fedpol and cz-police returning 404; both
+ * were re-read and re-verified on 2026-09-17, which is AFTER the frozen date this file used —
+ * so the "no future verification date" assertion below started reporting a real repair as a
+ * data defect. The rule is unchanged; the snapshot moves with the corpus.
+ */
+const AS_OF = { programme: '2026-09-17', twoYears: '2028-09-17' } as const;
 
 describe('Wave 42 — the entity graph is maintainable', () => {
   it('every source behind every entity is classified for volatility', () => {
