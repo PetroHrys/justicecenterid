@@ -148,6 +148,28 @@ describe('the monitored set is the set somebody has committed to re-reading', ()
     expect(monitored.every((s) => s.volatility)).toBe(true);
   });
 
+  it('plans exactly the monitored corpus, and nothing else', () => {
+    /*
+     * The membership rule, asserted on the default argument rather than on a value a test
+     * passes in. Wave 60 accepted 234 baselines for sources nobody had put into a monitoring
+     * programme, by reaching for `policyFor(s).eligible` instead of `monitoredSources()` -
+     * eligibility says a source COULD be observed, membership says someone decided it should
+     * be. Widening the default here would do the same thing one layer further in, and every
+     * other assertion in this file would still pass.
+     */
+    const planned = monitoringPlan().map((e) => e.source.id);
+    const monitored = monitoredSources()
+      .map((s) => s.id)
+      .sort();
+    expect(planned, 'the plan is no longer exactly the monitored corpus').toEqual(monitored);
+    for (const { source } of monitoringPlan()) {
+      expect(
+        source.volatility,
+        `${source.id} is planned for observation without a monitoring programme`,
+      ).toBeTruthy();
+    }
+  });
+
   it('produces a plan in a stable order, so two runs are diffable', () => {
     const first = monitoringPlan().map((e) => e.source.id);
     const second = monitoringPlan().map((e) => e.source.id);
