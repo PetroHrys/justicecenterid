@@ -2,7 +2,7 @@
   "name": "justicecenterid",
   "version": "0.1.0",
   "private": true,
-  "description": "JusticeCenterID \u2014 an independent global knowledge center explaining justice systems, law enforcement, public safety, and their history.",
+  "description": "JusticeCenterID — an independent global knowledge center explaining justice systems, law enforcement, public safety, and their history.",
   "engines": {
     "node": ">=20.9.0"
   },
