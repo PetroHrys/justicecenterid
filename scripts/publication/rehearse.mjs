@@ -87,6 +87,33 @@ try {
     `current=${currentClean ? 'clean' : 'NOTICED'} expired=${expiredNoticed ? 'noticed' : 'FAIL-OPEN'}`,
   );
 
+  /*
+   * The notice must read like the rest of the platform: a month, never a machine date. Checked
+   * on the EXPIRY build, because that is the only case with a lease boundary to report — a
+   * revoked claim has no boundary, and asserting a month there would be asserting a fact the
+   * notice correctly does not have.
+   *
+   * Scoped to the notice, not the page: an earlier form scanned all of <main> and matched
+   * "link verified 2026-09-06" in the source list, a citation detail shown deliberately for
+   * several programmes. A rehearsal that fails on correct pre-existing behaviour gets switched
+   * off.
+   */
+  const expiredNotice =
+    /<aside[^>]*>(?:(?!<\/aside>)[\s\S])*?(?:Not being presented as current|describes a past competition|could not be re-checked)[\s\S]*?<\/aside>/.exec(
+      mainOf(SAMPLE),
+    );
+  const expiredText = expiredNotice ? expiredNotice[0].replace(/<[^>]+>/g, ' ') : '';
+  const hasMonth =
+    /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b/.test(
+      expiredText,
+    );
+  const hasMachineDate = /\d{4}-\d{2}-\d{2}|T\d{2}:\d{2}:\d{2}/.test(expiredText);
+  record(
+    'the expiry notice states a month, never a machine date',
+    hasMonth && !hasMachineDate,
+    `month=${hasMonth ? 'yes' : 'MISSING'} machineDate=${hasMachineDate ? 'LEAKED' : 'none'}`,
+  );
+
   /* ---------------------------------------------------------------- 4. no javascript */
   const html = readFileSync(join('out', 'countries/ireland/police-recruitment.html'), 'utf8');
   const inMarkup = NOTICES.some((n) => mainOf(SAMPLE).includes(n));
