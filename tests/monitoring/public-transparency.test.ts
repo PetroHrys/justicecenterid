@@ -61,6 +61,25 @@ describe('the public claim is about method, never about state', () => {
     expect(page).toMatch(/never changes how a source is described here/);
   });
 
+  it('makes no self-claim of automatic verification, in the page source', () => {
+    /*
+     * Asserted on the SOURCE as well as on the exported HTML. The exported-output guards only
+     * see the last build, so a mutation to the page that was never rebuilt slipped past them
+     * entirely — the guard was reading a stale artefact and reporting it as current.
+     */
+    const page = methodology();
+    const SELF_CLAIM =
+      /\b(automatically verified|automatically checked|AI[- ]verified|always up to date|updated in real[- ]time|continuously monitored)\b/i;
+    const DENIAL =
+      /\b(no|not|never|cannot|does not|doesn|without|nothing|rather than|instead of)\b/i;
+    for (const sentence of page.split(/(?<=[.!?])\s+/)) {
+      if (DENIAL.test(sentence)) continue;
+      expect(sentence, 'the methodology page claims automatic verification').not.toMatch(
+        SELF_CLAIM,
+      );
+    }
+  });
+
   it('it refuses the comprehensiveness claim', () => {
     const page = methodology();
     expect(page).toMatch(/not comprehensive/);

@@ -162,12 +162,45 @@ describe('ordering', () => {
     expect(buildQueue(inputs, AS_OF).map((e) => e.sourceId)).toEqual(['a', 'b', 'c']);
   });
 
+  it('sorts by severity FIRST, even when urgency disagrees', () => {
+    /*
+     * The case that distinguishes the two orderings. An unreachable source is `broken` but only
+     * wanted `soon`; an overdue source is severity `none` and wanted `now`. Severity leads, so
+     * the broken one comes first — and a mutation that dropped the severity comparison passed
+     * every earlier test, because in those the two orderings happened to agree.
+     */
+    const inputs: QueueInput[] = [
+      { source: source({ id: 'stale', verifiedOn: '2015-01-01' }) },
+      {
+        source: source({ id: 'broken' }),
+        observation: observation({ sourceId: 'broken', outcome: 'unreachable' }),
+      },
+    ];
+    const queue = buildQueue(inputs, AS_OF);
+    expect(queue.map((e) => e.sourceId)).toEqual(['broken', 'stale']);
+    expect(queue[0]!.urgency, 'the first entry is the less urgent one').toBe('soon');
+    expect(queue[1]!.urgency).toBe('now');
+  });
+
   it('breaks ties by source id, so two runs order identically', () => {
     const inputs: QueueInput[] = ['z', 'm', 'a'].map((id) => ({
       source: source({ id }),
       observation: observation({ sourceId: id, outcome: 'not-found' }),
     }));
     expect(buildQueue(inputs, AS_OF).map((e) => e.sourceId)).toEqual(['a', 'm', 'z']);
+  });
+
+  it('places a source past half its window as due, not overdue', () => {
+    /*
+     * The `due` band had no test at all: a mutation removed the whole branch and the suite
+     * stayed green, because every other case used a date far enough out to be overdue. A band
+     * nothing exercises is a band that will quietly stop working.
+     */
+    const halfway = assess({ source: source({ verifiedOn: '2024-09-17' }) }, AS_OF)!;
+    expect(halfway.reviewTier).toBe('due');
+    expect(halfway.severity).toBe('none');
+    expect(halfway.urgency).toBe('soon');
+    expect(halfway.action).toMatch(/before the window closes/);
   });
 
   it('is deterministic for a supplied as-of date', () => {
@@ -245,6 +278,50 @@ describe('every entry is actionable', () => {
     }
   });
 
+  it('declares every severity and urgency it can actually produce', () => {
+    /*
+     * A value nothing can produce is a value someone will eventually assign by hand. A
+     * mutation added `stale` to the vocabulary and nothing failed, because the guards only
+     * checked that produced values were declared — not that declared values were produced.
+     */
+    const produced = new Set<string>();
+    const inputs: QueueInput[] = [
+      {
+        source: source({ id: 'a' }),
+        observation: observation({ sourceId: 'a', outcome: 'not-found' }),
+      },
+      {
+        source: source({ id: 'b' }),
+        observation: observation({ sourceId: 'b' }),
+        change: change({ sourceId: 'b', class: 'content-differs' }),
+      },
+      {
+        source: source({ id: 'c' }),
+        observation: observation({ sourceId: 'c', outcome: 'access-blocked' }),
+      },
+      { source: source({ id: 'd', verifiedOn: '2015-01-01' }) },
+    ];
+    for (const entry of buildQueue(inputs, AS_OF)) {
+      produced.add(entry.severity);
+      produced.add(entry.urgency);
+    }
+    produced.add(assess({ source: source({ verifiedOn: '2024-09-17' }) }, AS_OF)!.urgency);
+    for (const severity of SEVERITIES) {
+      if (severity === 'none') continue; /* produced by the stale branch, asserted above */
+      expect(
+        produced,
+        `the severity "${severity}" is declared but nothing produces it`,
+      ).toContain(severity);
+    }
+    for (const urgency of URGENCIES) {
+      if (urgency === 'none') continue; /* reserved; no branch emits it today */
+      expect(
+        produced,
+        `the urgency "${urgency}" is declared but nothing produces it`,
+      ).toContain(urgency);
+    }
+  });
+
   it('exposes no numeric score anywhere', () => {
     /*
      * A score invites tuning until the queue looks comfortable, and afterwards nobody can say
@@ -258,6 +335,18 @@ describe('every entry is actionable', () => {
     for (const key of Object.keys(entry)) {
       expect(['score', 'priority', 'weight', 'rank'], `${key} is a score`).not.toContain(key);
     }
+    /*
+     * Also asserted on the TYPE. A key-based check is blind to an optional field: a mutation
+     * added `score?: number` to the interface and nothing failed, because an optional field
+     * that is never set produces no runtime key. The declaration is the thing that invites the
+     * next author to set it.
+     */
+    const declaration = readFileSync('src/monitoring/queue.ts', 'utf8');
+    const shape = /export interface QueueEntry \{[\s\S]*?\n\}/.exec(declaration);
+    expect(shape, 'the QueueEntry declaration has moved').not.toBeNull();
+    expect(shape![0], 'QueueEntry declares a numeric score').not.toMatch(
+      /\b(score|priority|weight|rank)\??:\s*number/,
+    );
   });
 });
 
