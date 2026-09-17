@@ -226,6 +226,27 @@ describe('Wave 58 - "academy" and "university" are not applied to everything', (
     ).toBeGreaterThan(0);
   });
 
+  it('a record that claims to award degrees says so in its own prose', () => {
+    /*
+     * `degreeAward` is a three-value field and the honest value is the common one. What was not
+     * checked is the other direction: a record could be flipped to `awards-degrees` without a
+     * word of its prose supporting it, and the page would then render a badge saying the
+     * institution states its own degree-awarding status when it states nothing of the kind.
+     *
+     * Only one record claims it, and it earns the claim precisely: the DHPol describes itself
+     * as a university whose status was made explicit in North Rhine-Westphalian higher
+     * education law, and names the master's degree it exists to run.
+     */
+    for (const i of ROUTED_TRAINING_INSTITUTIONS) {
+      if (i.degreeAward !== 'awards-degrees') continue;
+      const prose = `${i.summary} ${i.whatItIs}`;
+      expect(
+        /\b(?:degree|university|master|bachelor|doctoral|Hochschule|universit)\w*/i.test(prose),
+        `${i.slug} claims to award degrees and its own description never mentions one`,
+      ).toBe(true);
+    }
+  });
+
   it('no record asserts degree equivalence across jurisdictions', () => {
     const EQUIVALENCE =
       /equivalent to|equivalen(?:ce|t) (?:in|with|across)|recognised across|recognized across|same as a degree/i;
