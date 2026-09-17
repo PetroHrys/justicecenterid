@@ -113,6 +113,20 @@ describe('the offline fixture path', () => {
     expect(serialized).not.toMatch(/"verified"/);
   });
 
+  it('survives being piped, rather than truncating the report at the pipe buffer', () => {
+    /*
+     * A mutation made the runner observe the whole registry and the report came back cut off
+     * at exactly 65,536 bytes — invalid JSON, no error, no warning. console.log to a pipe is
+     * asynchronous and process.exit() does not drain it; every run during development wrote to
+     * a file, where writes are synchronous, so the fault never showed. A CI job piping this
+     * into anything would have been reading truncated evidence.
+     */
+    const { stdout } = run([`--fixtures=${FIXTURES}`, '--all', '--json']);
+    expect(stdout.length).toBeGreaterThan(2_000);
+    expect(() => JSON.parse(stdout), 'the report was truncated in flight').not.toThrow();
+    expect(stdout.trimEnd().endsWith('}')).toBe(true);
+  });
+
   it('stores no response body, anywhere in the report', () => {
     for (const observation of report.observations) {
       expect(Object.keys(observation)).not.toContain('body');

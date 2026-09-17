@@ -47,6 +47,19 @@ const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
 const option = (name) => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 
+/**
+ * Write a report and exit only once it has actually left the process.
+ *
+ * `console.log` to a PIPE is asynchronous in Node, and `process.exit()` tears the process down
+ * without draining it — so a large `--json` report piped to another process is cut off at the
+ * 64 KiB pipe buffer, silently, producing invalid JSON. It survives a shell redirect to a file
+ * only because writes to files are synchronous, which is why every run during development
+ * looked correct. A mutation test produced the truncation and is the reason this exists.
+ */
+function emit(text, code) {
+  process.stdout.write(text.endsWith('\n') ? text : `${text}\n`, () => process.exit(code));
+}
+
 function usage(message) {
   console.error(`✖ ${message}`);
   console.error('   see the header of scripts/monitoring/run.mjs for the accepted flags');
@@ -170,16 +183,17 @@ if (planOnly || dryRun) {
       limitation: e.policy.limitation,
     })),
   };
-  if (asJson) console.log(JSON.stringify(report, null, 2));
+  const lines = [];
+  if (asJson) lines.push(JSON.stringify(report, null, 2));
   else {
-    console.log(`Plan (${scope}) as of ${asOf}`);
-    console.log(`  candidates:   ${report.candidates}`);
-    console.log(`  observable:   ${report.wouldObserve}`);
-    console.log(`  not eligible: ${report.notEligible}`);
-    for (const [mode, n] of Object.entries(report.byMode)) console.log(`    ${mode}: ${n}`);
-    console.log('\nNo request was made.');
+    lines.push(`Plan (${scope}) as of ${asOf}`);
+    lines.push(`  candidates:   ${report.candidates}`);
+    lines.push(`  observable:   ${report.wouldObserve}`);
+    lines.push(`  not eligible: ${report.notEligible}`);
+    for (const [mode, n] of Object.entries(report.byMode)) lines.push(`    ${mode}: ${n}`);
+    lines.push('', 'No request was made.');
   }
-  process.exit(MONITORING_EXIT.ok);
+  emit(lines.join('\n'), MONITORING_EXIT.ok);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -276,4 +290,5 @@ if (asJson) {
 const shouldFail =
   (failOn === 'attention' && attention.length > 0) ||
   (failOn === 'any-finding' && attention.length + inconclusive.length > 0);
-process.exit(shouldFail ? MONITORING_EXIT.findings : MONITORING_EXIT.ok);
+/* See the note above `finish()`: exiting here would truncate the report on a pipe. */
+process.exitCode = shouldFail ? MONITORING_EXIT.findings : MONITORING_EXIT.ok;
