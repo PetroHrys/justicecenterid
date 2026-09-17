@@ -70,6 +70,19 @@ describe('Wave 59 - the training family and the degree guide stay split', () => 
       ).toContain(`href="${GUIDE}"`);
     }
   });
+
+  it.skipIf(!hasBuild)('every training page says where an application actually goes', () => {
+    /*
+     * The other half of "this is not a recruiter". Saying so and then offering no route to the
+     * place that is one leaves the reader exactly where the warning found them.
+     */
+    for (const i of ROUTED_TRAINING_INSTITUTIONS) {
+      expect(
+        mainOf(`/police-training-institutions/${i.slug}`),
+        `${i.slug} tells a reader it does not recruit without saying where to go instead`,
+      ).toContain('href="/police-recruitment"');
+    }
+  });
 });
 
 describe('Wave 59 - training is not recruitment, said where it matters', () => {
