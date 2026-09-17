@@ -7,6 +7,7 @@
  *   node scripts/monitoring/run.mjs --all --limit=20
  *   node scripts/monitoring/run.mjs --fixtures=tests/fixtures/monitoring   # offline
  *   node scripts/monitoring/run.mjs --due --json
+ *   node scripts/monitoring/run.mjs --source=ch-fedpol --accept   # advance the baseline
  *
  * ---------------------------------------------------------------------------
  * EXIT CODES
@@ -42,6 +43,17 @@ const { assessUrl, assessRedirect, assessAddress } = await import(
   pathToFileURL('./src/monitoring/url-safety.ts').href
 );
 const { observeUrl } = await import('./fetch.mjs');
+const {
+  acceptObservation,
+  classifyChange,
+  emptyBaseline,
+  needsReview,
+  orphanedEntries,
+  validateBaseline,
+  BASELINE_SCHEMA_VERSION,
+  HISTORY_LIMIT,
+} = await import(pathToFileURL('./src/monitoring/history.ts').href);
+const { readBaseline, writeBaseline, BASELINE_PATH } = await import('./store.mjs');
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
@@ -74,9 +86,18 @@ const planOnly = flag('plan');
 const dryRun = flag('dry-run');
 const fixtureDir = option('fixtures');
 const failOn = option('fail-on') ?? 'never';
-if (!['never', 'attention', 'any-finding'].includes(failOn)) {
-  usage(`--fail-on must be never, attention or any-finding, got "${failOn}"`);
+if (!['never', 'attention', 'review', 'any-finding'].includes(failOn)) {
+  usage(`--fail-on must be never, attention, review or any-finding, got "${failOn}"`);
 }
+
+/*
+ * `--accept` is the ONLY way the baseline advances, and it is a person's action. The scheduled
+ * job never passes it: a robot that can accept its own findings is a robot that can decide a
+ * recruitment requirement changed and then decide it did not matter.
+ */
+const accept = flag('accept');
+/** Remove baseline entries whose source no longer exists. Only meaningful with --accept. */
+const prune = flag('prune');
 
 const limit = option('limit') ? Number(option('limit')) : LIMITS.maxSourcesPerRun;
 if (!Number.isInteger(limit) || limit < 1 || limit > LIMITS.maxSourcesPerRun) {
@@ -197,6 +218,28 @@ if (planOnly || dryRun) {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Baseline                                                                    */
+/* -------------------------------------------------------------------------- */
+/*
+ * Read BEFORE the network work, so a corrupt store fails in a second rather than after two
+ * minutes of requests — and so it fails before anything has been observed that would be lost.
+ */
+let baselineState;
+try {
+  baselineState = readBaseline(validateBaseline, emptyBaseline, BASELINE_PATH);
+} catch (error) {
+  console.error(`✖ ${error.message}`);
+  for (const problem of error.problems ?? []) {
+    console.error(`   ${problem.path}: ${problem.problem}`);
+  }
+  console.error(
+    '   The baseline is corrupt, not empty. Restore it from git rather than deleting it:',
+  );
+  console.error(`   git checkout -- ${BASELINE_PATH}`);
+  process.exit(MONITORING_EXIT.corruptState);
+}
+
+/* -------------------------------------------------------------------------- */
 /* Run                                                                         */
 /* -------------------------------------------------------------------------- */
 
@@ -238,6 +281,15 @@ try {
   process.exit(MONITORING_EXIT.internal);
 }
 
+const changes = observations.map((o) =>
+  classifyChange(baselineState.baseline.entries[o.sourceId], o),
+);
+const byChange = changes.reduce((acc, c) => {
+  acc[c.class] = (acc[c.class] ?? 0) + 1;
+  return acc;
+}, {});
+const review = changes.filter((c) => needsReview(c.class));
+
 const byOutcome = observations.reduce((acc, o) => {
   acc[o.outcome] = (acc[o.outcome] ?? 0) + 1;
   return acc;
@@ -245,50 +297,129 @@ const byOutcome = observations.reduce((acc, o) => {
 const attention = observations.filter((o) => OUTCOME_SEVERITY[o.outcome] === 'attention');
 const inconclusive = observations.filter((o) => OUTCOME_SEVERITY[o.outcome] === 'inconclusive');
 
+const knownSourceIds = new Set(SOURCES.map((s) => s.id));
+const orphans = orphanedEntries(baselineState.baseline, knownSourceIds);
+
 const report = {
-  schema: 'monitoring-run/1',
+  schema: 'monitoring-run/2',
   asOf,
   scope,
   offline: Boolean(fixtureDir),
+  baseline: {
+    path: BASELINE_PATH,
+    exists: baselineState.exists,
+    schema: BASELINE_SCHEMA_VERSION,
+    entries: Object.keys(baselineState.baseline.entries).length,
+    updatedOn: baselineState.baseline.updatedOn,
+    historyLimit: HISTORY_LIMIT,
+    orphaned: orphans,
+  },
   observed: observations.length,
   notEligible: skipped.length,
   withoutFixture: withoutFixture.length,
   byOutcome,
+  byChange,
   attention: attention.length,
   inconclusive: inconclusive.length,
+  needsReview: review.length,
+  changes,
   observations,
 };
 
+const out = [];
 if (asJson) {
-  console.log(JSON.stringify(report, null, 2));
+  out.push(JSON.stringify(report, null, 2));
 } else {
-  console.log(
-    `Monitoring run (${scope}) as of ${asOf}${fixtureDir ? ' — OFFLINE FIXTURES' : ''}`,
-  );
-  console.log(
+  out.push(`Monitoring run (${scope}) as of ${asOf}${fixtureDir ? ' — OFFLINE FIXTURES' : ''}`);
+  out.push(
     `  observed: ${observations.length}   not eligible: ${skipped.length}${
       fixtureDir ? `   no fixture: ${withoutFixture.length}` : ''
     }`,
   );
+  out.push(
+    `  baseline: ${report.baseline.entries} accepted entr${
+      report.baseline.entries === 1 ? 'y' : 'ies'
+    }${baselineState.exists ? '' : ' (no baseline file yet — everything is a first observation)'}`,
+  );
+
+  out.push('', '  observed as:');
   for (const [outcome, n] of Object.entries(byOutcome).sort()) {
-    console.log(`    ${outcome.padEnd(22)} ${n}`);
+    out.push(`    ${outcome.padEnd(24)} ${n}`);
+  }
+  out.push('', '  compared to the accepted baseline:');
+  for (const [cls, n] of Object.entries(byChange).sort()) {
+    out.push(`    ${cls.padEnd(32)} ${n}`);
+  }
+
+  if (review.length > 0) {
+    out.push('', 'Needs editorial review — a difference, not a conclusion:');
+    for (const c of review) {
+      out.push(`  ${c.class.padEnd(32)} ${c.sourceId}`);
+      out.push(`      ${c.reason}`);
+      if (c.previousUrl) out.push(`      was: ${c.previousUrl}`);
+      if (c.currentUrl) out.push(`      now: ${c.currentUrl}`);
+    }
   }
   if (attention.length > 0) {
-    console.log('\nNeeds attention:');
+    out.push('', 'Needs attention — the document, not our access:');
     for (const o of attention) {
-      console.log(`  ${o.outcome.padEnd(20)} ${o.sourceId}  (${o.diagnostic ?? ''})`);
+      out.push(`  ${o.outcome.padEnd(20)} ${o.sourceId}  (${o.diagnostic ?? ''})`);
     }
   }
   if (inconclusive.length > 0) {
-    console.log(
-      `\n${inconclusive.length} inconclusive — these say something about our access, not about the document.`,
+    out.push(
+      '',
+      `${inconclusive.length} inconclusive — these say something about our access, not about the document.`,
     );
   }
-  console.log('\nAn observation is not a verification. Re-verifying a fact means reading it.');
+  if (orphans.length > 0) {
+    out.push(
+      '',
+      `${orphans.length} baseline entr${orphans.length === 1 ? 'y has' : 'ies have'} no source any more: ${orphans.join(', ')}`,
+    );
+    out.push('Run with --accept --prune to remove them.');
+  }
+  out.push('', 'An observation is not a verification. Re-verifying a fact means reading it.');
+}
+
+if (accept) {
+  /*
+   * Accepting writes the CURRENT observation as the new reference state, and it is a person's
+   * action: the scheduled workflow never passes --accept. A robot that can accept its own
+   * findings is a robot that can decide a recruitment requirement changed and then decide it
+   * did not matter.
+   *
+   * Inconclusive observations are skipped inside acceptObservation, so a 403 can never
+   * overwrite a good fingerprint with nothing — which would erase the evidence needed to
+   * detect the next real change, and would do it silently.
+   */
+  let next = baselineState.baseline;
+  let accepted = 0;
+  for (const observation of observations) {
+    const before = next;
+    next = acceptObservation(next, observation, asOf);
+    if (next !== before) accepted += 1;
+  }
+  if (prune && orphans.length > 0) {
+    const entries = { ...next.entries };
+    for (const id of orphans) delete entries[id];
+    next = { ...next, entries, updatedOn: asOf };
+  }
+  try {
+    writeBaseline(next, BASELINE_PATH);
+  } catch (error) {
+    console.error(`✖ ${error.message}`);
+    process.exit(MONITORING_EXIT.corruptState);
+  }
+  out.push(
+    '',
+    `Accepted ${accepted} observation(s)${prune && orphans.length > 0 ? ` and pruned ${orphans.length} orphan(s)` : ''} into ${BASELINE_PATH}.`,
+  );
+  out.push('Review the diff before committing it. The baseline is a reviewed artefact.');
 }
 
 const shouldFail =
   (failOn === 'attention' && attention.length > 0) ||
-  (failOn === 'any-finding' && attention.length + inconclusive.length > 0);
-/* See the note above `finish()`: exiting here would truncate the report on a pipe. */
-process.exitCode = shouldFail ? MONITORING_EXIT.findings : MONITORING_EXIT.ok;
+  (failOn === 'review' && review.length > 0) ||
+  (failOn === 'any-finding' && attention.length + inconclusive.length + review.length > 0);
+emit(out.join('\n'), shouldFail ? MONITORING_EXIT.findings : MONITORING_EXIT.ok);

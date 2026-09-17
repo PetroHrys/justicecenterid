@@ -105,11 +105,15 @@ France pilot while serving the statute normally to a browser. A system that read
 "unreachable" would delete the most authoritative French source in the corpus on the strength
 of a header.
 
-### 4c. `content-changed` is not here
+### 4c. `content-changed` is not an observation outcome
 
 A single request has nothing to compare against. Change is a statement about two observations,
-it lives in the comparison layer, and it refuses to answer when the two are not comparable. See
-`docs/monitoring/observation-history.md`.
+it lives in the comparison layer (`src/monitoring/history.ts`), and it refuses to answer when
+the two are not comparable.
+
+Wave 47 admitted `content-changed` to `SOURCE_HEALTH_STATES`, where it is written by a person
+after reviewing a difference — never by the monitor. The conditions that made that honest are in
+`docs/monitoring/observation-history.md` §7.
 
 ---
 

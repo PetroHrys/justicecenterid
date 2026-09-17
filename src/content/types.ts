@@ -613,17 +613,38 @@ export type SourceVolatility = (typeof SOURCE_VOLATILITIES)[number];
 /**
  * Whether a source URL still serves the document that was cited.
  *
- * `content-changed` is deliberately ABSENT. Detecting it reliably would mean distinguishing a
- * changed cookie banner from a changed requirement, and a full-page hash monitor that calls
- * itself intelligence is worse than no monitor: it cries wolf until it is ignored. What this
- * platform can honestly record is whether the URL resolves, where it resolves TO, and whether
- * a person re-read it — which is `accessedOn` plus `verificationMethod`.
+ * ---------------------------------------------------------------------------
+ * `content-changed` WAS ABSENT UNTIL WAVE 47, AND THE REASON IT IS HERE NOW MATTERS
+ * ---------------------------------------------------------------------------
+ * Wave 41 left it out on purpose, and the reasoning was right at the time: "detecting it
+ * reliably would mean distinguishing a changed cookie banner from a changed requirement, and a
+ * full-page hash monitor that calls itself intelligence is worse than no monitor: it cries wolf
+ * until it is ignored."
+ *
+ * Wave 47 built the thing that makes the distinction honest, and the value is admitted only
+ * because all four of these are now true rather than planned:
+ *
+ *   1. Normalization removes what is not the document — scripts, styles, comments, whitespace,
+ *      markup — and removes NOTHING on the grounds that it changes often. Dates and numbers
+ *      survive, because on a recruitment page they are the content.
+ *   2. Two observations are compared only when they are COMPARABLE: same source, same
+ *      normalizer version, same content type, both actually content. Anything else is
+ *      `not-comparable`, which is a real answer and is never reported as a change.
+ *   3. A difference is compared against a baseline an EDITOR accepted, so the first sight of a
+ *      source can never be a change, and nothing a robot observes writes this field.
+ *   4. This value is set by a person, after looking. The monitor produces a queue entry; the
+ *      queue entry produces a human decision; the human decision produces this.
+ *
+ * It means: the URL still resolves, and the document there is no longer the one that was
+ * verified. It does NOT mean the platform knows what changed — that is an editorial question,
+ * and `reviewPriority` marks the source overdue until a person answers it.
  */
 export const SOURCE_HEALTH_STATES = [
   'healthy',
   'redirected',
   'unreachable',
   'archived',
+  'content-changed',
   'no-longer-the-cited-document',
   'unknown',
 ] as const;

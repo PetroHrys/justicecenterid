@@ -21,6 +21,7 @@
     "metrics:country": "node scripts/country-metrics.mjs",
     "audit:freshness": "node scripts/freshness-audit.mjs",
     "audit:monitoring": "node scripts/monitoring/run.mjs --fixtures=tests/fixtures/monitoring --all",
+    "audit:history": "node scripts/monitoring/audit-history.mjs",
     "monitor:plan": "node scripts/monitoring/run.mjs --plan",
     "monitor": "node scripts/monitoring/run.mjs",
     "scaffold:country": "node scripts/scaffold-country.mjs",
