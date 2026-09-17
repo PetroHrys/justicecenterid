@@ -36,6 +36,18 @@
       "sourceId": "at-bmi",
       "url": "https://www.bmi.gv.at/"
     },
+    "at-sicherheitsakademie": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "finalUrl": "https://www.bmi.gv.at/104/start.html",
+      "fingerprint": "33657621a43f3b704d54868082479b1dc48e8e4fdc3fd84b82c4af0e3266771a",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:37.688Z",
+      "outcome": "content-observed",
+      "sourceId": "at-sicherheitsakademie",
+      "url": "https://www.bmi.gv.at/104/start.aspx"
+    },
     "au-afp-act": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -91,6 +103,17 @@
       "sourceId": "au-nt-police",
       "url": "https://pfes.nt.gov.au/police"
     },
+    "au-tasmania-police-about": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "ce8640f0f1a59df99ba3bf0175e3130ff744aed8a901226616e75c619ab233da",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:20.170Z",
+      "outcome": "content-observed",
+      "sourceId": "au-tasmania-police-about",
+      "url": "https://www.police.tas.gov.au/about-us/"
+    },
     "au-victoria-police-about": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -127,6 +150,17 @@
       "sourceId": "au-victoria-police-museum",
       "url": "https://www.police.vic.gov.au/victoria-police-museum"
     },
+    "be-comite-p-home": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "e1588e585c622d136131525b81b5a3dbd4505bc5504de0a785c0b97564338a15",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:32.181Z",
+      "outcome": "content-observed",
+      "sourceId": "be-comite-p-home",
+      "url": "https://comitep.be/index.html"
+    },
     "be-police-law-1998": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -144,6 +178,17 @@
       "outcome": "content-observed",
       "sourceId": "be-police-law-1998",
       "url": "https://www.ejustice.just.fgov.be/eli/loi/1998/12/07/1998021488/justel"
+    },
+    "br-anp-institucional": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "00837decb51fc589a394b4d3443f0d3da22e2dccd0431bfe4d100118f144f139",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:43.525Z",
+      "outcome": "content-observed",
+      "sourceId": "br-anp-institucional",
+      "url": "https://www.gov.br/pf/pt-br/assuntos/academia-nacional-de-policia-anp/institucional"
     },
     "br-pf-competencias": {
       "acceptedOn": "2026-09-17",
@@ -180,6 +225,39 @@
       "outcome": "content-observed",
       "sourceId": "br-prf-competencias",
       "url": "https://www.gov.br/prf/pt-br/acesso-a-informacao/institucional/competencias"
+    },
+    "bt-royal-bhutan-police-home": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "f4c18068b51742495cfa3ab878670dbd63e03a2c9acdcd4289b56770e862e46c",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:28.072Z",
+      "outcome": "content-observed",
+      "sourceId": "bt-royal-bhutan-police-home",
+      "url": "https://rbp.gov.bt/"
+    },
+    "ca-cbsa-about": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "f356469729eb17d3fcd66667f9548bbdd418d7dd8e0a27da60df30c0ce45cac8",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:18.027Z",
+      "outcome": "content-observed",
+      "sourceId": "ca-cbsa-about",
+      "url": "https://www.canada.ca/en/border-services-agency.html"
+    },
+    "ca-opp-who-we-are": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "bb2e7c63c1f620d79384a679d11196afefa01d5aa822e8511926306130253b40",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:16.578Z",
+      "outcome": "content-observed",
+      "sourceId": "ca-opp-who-we-are",
+      "url": "https://www.opp.ca/index.php?id=123"
     },
     "ca-rcmp-act": {
       "acceptedOn": "2026-09-17",
@@ -253,6 +331,17 @@
       "sourceId": "ch-fedpol",
       "url": "https://www.fedpol.admin.ch/en/polizeikooperation-en"
     },
+    "ch-institut-suisse-police-organisation": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "437102f79f99f5c9f9fd485b90f6a512ffdae1f3af7317c1778d819a633d9710",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:36.360Z",
+      "outcome": "content-observed",
+      "sourceId": "ch-institut-suisse-police-organisation",
+      "url": "https://www.institut-police.ch/fr/institut/organisation"
+    },
     "cz-muzeum-policie-historie": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -306,6 +395,17 @@
       "outcome": "content-observed",
       "sourceId": "cz-police-recruitment-requirements",
       "url": "https://nabor.policie.gov.cz/pozadujeme-2"
+    },
+    "de-bayerische-polizei-about": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "06ae5ee31913bfe2862c65beda9510c613c504b76c6be01b37f851c3e12de62e",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:23.734Z",
+      "outcome": "content-observed",
+      "sourceId": "de-bayerische-polizei-about",
+      "url": "https://www.polizei.bayern.de/wir-ueber-uns/index.html"
     },
     "de-bayern-polizei-ausbildung": {
       "acceptedOn": "2026-09-17",
@@ -398,6 +498,17 @@
       "sourceId": "de-bundespolizei-home",
       "url": "https://www.bundespolizei.de/Web/DE/_Home/home_node.html"
     },
+    "de-dhpol-die-hochschule": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "77b41595e896b786c240207150a09936a838e15ab5efdf5ef7e2bff847bb2b70",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:34.737Z",
+      "outcome": "content-observed",
+      "sourceId": "de-dhpol-die-hochschule",
+      "url": "https://www.dhpol.de/die_hochschule/index.php"
+    },
     "de-polizei-berlin-dienststellen": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -469,6 +580,17 @@
       "outcome": "content-observed",
       "sourceId": "dk-politimuseet-historie",
       "url": "https://politi.dk/politimuseet/om-politimuseet/politimuseets-historie"
+    },
+    "dk-politiskolen": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "7109b7e8872b320a1fdc672f5235dcba2fca3ded20280ccbe0d0354d92b2092b",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:43.923Z",
+      "outcome": "content-observed",
+      "sourceId": "dk-politiskolen",
+      "url": "https://politi.dk/om-politiet/politiskolen"
     },
     "ee-politsei-piirivalveamet": {
       "acceptedOn": "2026-09-17",
@@ -634,6 +756,17 @@
       "sourceId": "es-policia-nacional-home",
       "url": "https://www.policia.es/_es/index.php"
     },
+    "eu-cepol-mission": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "76fe963aad927ad8305608886e10a28599977f6fac6227b27878a4ce506e5ad7",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:37.448Z",
+      "outcome": "content-observed",
+      "sourceId": "eu-cepol-mission",
+      "url": "https://www.cepol.europa.eu/about/mission-vision-and-values"
+    },
     "ew-joining-police-entry-routes": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -724,6 +857,28 @@
       "sourceId": "fi-polamk-in-brief",
       "url": "https://polamk.fi/en/the-police-university-college-in-brief"
     },
+    "fi-polamk-site": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "75183a02a2828b8c3dd49cf304a8afc3874c76466cff6590fc5217095b87c71d",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:39.251Z",
+      "outcome": "content-observed",
+      "sourceId": "fi-polamk-site",
+      "url": "https://polamk.fi/en/information-about-the-website"
+    },
+    "fi-poliisi-tasks-and-activities": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "a4b93bf5d55d1f0afe602daab69f3d3901223f1a6487875dceeb700c19e33819",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:38.525Z",
+      "outcome": "content-observed",
+      "sourceId": "fi-poliisi-tasks-and-activities",
+      "url": "https://poliisi.fi/en/tasks-and-activities"
+    },
     "fi-poliisimuseo-in-brief": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -741,6 +896,17 @@
       "outcome": "content-observed",
       "sourceId": "fi-poliisimuseo-in-brief",
       "url": "https://poliisimuseo.fi/en/the-museum-in-brief"
+    },
+    "gi-royal-gibraltar-police-organisation": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "19e9b815e67b13fcae05696460ae0943bb30e5453d40ab146a44e273ff5d2e6d",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:23.148Z",
+      "outcome": "content-observed",
+      "sourceId": "gi-royal-gibraltar-police-organisation",
+      "url": "https://www.police.gi/about-us/our-organisation"
     },
     "hr-ravnateljstvo-policije": {
       "acceptedOn": "2026-09-17",
@@ -796,6 +962,17 @@
       "outcome": "content-observed",
       "sourceId": "hu-rendorseg-szervezete",
       "url": "https://www.police.hu/hu/a-rendorsegrol/testulet/altalanosan/a-rendorseg-szervezete"
+    },
+    "id-bnn-profil": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "8484bee3af1574f8a50cc3c1de195caa57c3e8c3e2ccedf6a4331a9dcab209d3",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:24.707Z",
+      "outcome": "content-observed",
+      "sourceId": "id-bnn-profil",
+      "url": "https://bnn.go.id/profil/"
     },
     "ie-garda-about-us": {
       "acceptedOn": "2026-09-17",
@@ -968,6 +1145,17 @@
       "sourceId": "it-poliziadistato-organizzazione",
       "url": "https://www.poliziadistato.it/articolo/organizzazione-1"
     },
+    "jm-jcf-home": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "c2acde3480c57d6ad9511865928a4549303b1e41ff670de9324fa8b91641d9ad",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:29.106Z",
+      "outcome": "content-observed",
+      "sourceId": "jm-jcf-home",
+      "url": "https://jcf.gov.jm/"
+    },
     "jp-npa-police-of-japan-2020": {
       "acceptedOn": "2026-09-17",
       "contentType": "application/pdf",
@@ -995,6 +1183,50 @@
       "sourceId": "ke-nps-act-cap84-iau",
       "url": "https://new.kenyalaw.org/akn/ke/act/2011/11a/eng@2023-09-15"
     },
+    "li-landespolizei-organisation": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "0c3d0d4e823e21b7d2f6e661b4c52e29933ccec2db7c998ab96615d6e82cb80a",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:22.925Z",
+      "outcome": "content-observed",
+      "sourceId": "li-landespolizei-organisation",
+      "url": "https://www.landespolizei.li/ueber-uns/organisation"
+    },
+    "lu-police-about": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "6a66e5ab696d4ae59d41cf99309dc74aa4b855d86d2e255a47add953a9f0a477",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:21.878Z",
+      "outcome": "content-observed",
+      "sourceId": "lu-police-about",
+      "url": "https://police.public.lu/fr/votre-police.html"
+    },
+    "lv-policijas-koledza-par-mums": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "23c0503e40d5ad46cf50cc2047ad96ea8266264e7b9e4221c0288449b612e9d6",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:35.991Z",
+      "outcome": "content-observed",
+      "sourceId": "lv-policijas-koledza-par-mums",
+      "url": "https://www.policijas.koledza.gov.lv/lv/par-mums"
+    },
+    "lv-valsts-policija-mission": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "e69296ffdd26330cd00d414068a8d401bb372457c47aba5c6b9b99a9aa2c792c",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:22.261Z",
+      "outcome": "content-observed",
+      "sourceId": "lv-valsts-policija-mission",
+      "url": "https://www.vp.gov.lv/lv/misija-vizija-vertibas"
+    },
     "ng-constitution": {
       "acceptedOn": "2026-09-17",
       "contentType": "application/pdf",
@@ -1003,6 +1235,17 @@
       "outcome": "availability-observed",
       "sourceId": "ng-constitution",
       "url": "https://nigeriarights.gov.ng/files/constitution.pdf"
+    },
+    "nl-fiod-what": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "7fd3423ce193875b970188f1d4070126c0ccfb62f7ec3798c8048f786957a8d1",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:23.513Z",
+      "outcome": "content-observed",
+      "sourceId": "nl-fiod-what",
+      "url": "https://www.fiod.nl/wat-doet-de-fiod/"
     },
     "nl-gov-police": {
       "acceptedOn": "2026-09-17",
@@ -1113,6 +1356,17 @@
       "sourceId": "nl-politieacademie-organisatiestructuur",
       "url": "https://www.politieacademie.nl/over-ons/organisatiestructuur"
     },
+    "nl-politieacademie-over-ons": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "e924f8fcc4cc34cf1b4b958b747f9cc028c66079f63b3c58cddfc8871fe14f0b",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:44.165Z",
+      "outcome": "content-observed",
+      "sourceId": "nl-politieacademie-over-ons",
+      "url": "https://www.politieacademie.nl/over-ons"
+    },
     "no-kripos": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -1215,6 +1469,17 @@
       "sourceId": "no-politihogskolen-om-oss",
       "url": "https://www.politihogskolen.no/om-oss/"
     },
+    "no-politihogskolen-om-oss-2026": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "fcdc1751de4cab3ce9380966dd6da5fd5d88702e5fc447d6c7500d4f7e0208d9",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:34.479Z",
+      "outcome": "content-observed",
+      "sourceId": "no-politihogskolen-om-oss-2026",
+      "url": "https://www.politihogskolen.no/om-oss/"
+    },
     "no-politihogskolen-opptakskrav": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -1251,6 +1516,17 @@
       "outcome": "content-observed",
       "sourceId": "no-utrykningspolitiet",
       "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/utrykningspolitiet/"
+    },
+    "nz-customs-about": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "2acab9b898f7027dc3e83afcc5cfad76007752d87b0b3d20d63013ba9d857de5",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:31.897Z",
+      "outcome": "content-observed",
+      "sourceId": "nz-customs-about",
+      "url": "https://www.customs.govt.nz/about-us"
     },
     "nz-police-about-us": {
       "acceptedOn": "2026-09-17",
@@ -1369,6 +1645,17 @@
       "sourceId": "nz-policing-act",
       "url": "https://policehumanrightsresources.org/content/uploads/2016/07/Policing-Act-New-Zealand-2008.pdf"
     },
+    "pg-rpngc-about": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "92fcb776f90eab5b77ca08f1bb9620aaca9b3eec9fc532af20d8ff454606c5cd",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:21.590Z",
+      "outcome": "content-observed",
+      "sourceId": "pg-rpngc-about",
+      "url": "https://rpngc.gov.pg/about-rpngc/"
+    },
     "pl-police": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -1432,6 +1719,17 @@
       "sourceId": "pt-policia-judiciaria-missao",
       "url": "https://www.policiajudiciaria.pt/missao/"
     },
+    "ro-politia-de-frontiera-atributii": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "121efa7618dfcf11d142e29a8b7d662a18c0bf9b97da63c63d5017ecd548812a",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:33.493Z",
+      "outcome": "content-observed",
+      "sourceId": "ro-politia-de-frontiera-atributii",
+      "url": "https://www.politiadefrontiera.ro/ro/main/i-atributii-13.html"
+    },
     "se-polisen": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -1485,6 +1783,17 @@
       "outcome": "content-observed",
       "sourceId": "se-polismuseet-samlingar",
       "url": "https://polismuseet.se/veta-mer/polismuseets-samlingar/"
+    },
+    "sg-home-team-academy-about": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "c326fabd04ea115dbacb2a3ebd1b4cc2eb3466aeede1726c91d81cad87f0c0bf",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:40.007Z",
+      "outcome": "content-observed",
+      "sourceId": "sg-home-team-academy-about",
+      "url": "https://www.hta.gov.sg/about-hta/"
     },
     "sg-police-career-roadmap": {
       "acceptedOn": "2026-09-17",
@@ -1541,6 +1850,28 @@
       "sourceId": "tna-police-records",
       "url": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/police/"
     },
+    "tt-ttps-about": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "6d231ae2dada15ac8b01be802cb47e35dcfcd5b3019e9ae11a2f112c2841d4c0",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:34.051Z",
+      "outcome": "content-observed",
+      "sourceId": "tt-ttps-about",
+      "url": "https://ttps.gov.tt/about/"
+    },
+    "ug-police-history": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "68987bdebcd94022d0816a336f6434497fd7b0d3703c2e577f9d01d340ff31ef",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:25.553Z",
+      "outcome": "content-observed",
+      "sourceId": "ug-police-history",
+      "url": "https://upf.go.ug/history-of-upf/"
+    },
     "uk-btp-what-makes-us-different": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -1558,6 +1889,17 @@
       "outcome": "content-observed",
       "sourceId": "uk-btp-what-makes-us-different",
       "url": "https://careers.btp.police.uk/about-us/what-makes-us-different/"
+    },
+    "uk-cnc-about": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "636a305606f8b93629be7ef4011bc02aeee459452a4df8f48d6c340cb0e96d0b",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:15.804Z",
+      "outcome": "content-observed",
+      "sourceId": "uk-cnc-about",
+      "url": "https://www.gov.uk/government/organisations/civil-nuclear-constabulary/about"
     },
     "uk-nca-who-we-are": {
       "acceptedOn": "2026-09-17",
@@ -1676,6 +2018,28 @@
       "sourceId": "us-bjs-training-academies-2022",
       "url": "https://bjs.ojp.gov/document/slletatti22st.pdf"
     },
+    "us-capitol-police-mission": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "ce5e3290c614a98e0536797fb16b3a74adae0f87c7df42b407748cf9f14c5ca3",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:14.555Z",
+      "outcome": "content-observed",
+      "sourceId": "us-capitol-police-mission",
+      "url": "https://www.uscp.gov/the-department/our-mission"
+    },
+    "us-cbp-about": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "8417d3cc3f2ddb45dc78d1fa75d07ccd6a1ee0afd4301802f008ff413d069170",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:13.998Z",
+      "outcome": "content-observed",
+      "sourceId": "us-cbp-about",
+      "url": "https://www.cbp.gov/about"
+    },
     "us-chp-about": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -1693,6 +2057,28 @@
       "outcome": "content-observed",
       "sourceId": "us-chp-about",
       "url": "https://www.chp.ca.gov/about-us"
+    },
+    "us-fletc-about": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "31901ae4dfde41d9555c2935af1e24f5743bfc8ee02098806ede33affd46ef76",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:40.242Z",
+      "outcome": "content-observed",
+      "sourceId": "us-fletc-about",
+      "url": "https://www.fletc.gov/about"
+    },
+    "us-fletc-history": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "936b2742ba3b6a3192284cefa26f7a899ca0550b7de340004d02d42e2b3c63fc",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:42.444Z",
+      "outcome": "content-observed",
+      "sourceId": "us-fletc-history",
+      "url": "https://www.fletc.gov/fletc-history"
     },
     "us-nleomf-museum-collections": {
       "acceptedOn": "2026-09-17",
@@ -1748,6 +2134,39 @@
       "sourceId": "us-nypd-about",
       "url": "https://www.nyc.gov/site/nypd/about/about-nypd/about-nypd-landing.page"
     },
+    "us-park-police-about": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "c0cdac08d53263fec0b741901dc7bdfb68107af230cb7e5b3ec77f501c114fce",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:15.496Z",
+      "outcome": "content-observed",
+      "sourceId": "us-park-police-about",
+      "url": "https://www.nps.gov/subjects/uspp/index.htm"
+    },
+    "us-postal-inspection-about": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "03a757af2ae42fdc1a3394dfdf9b505d9c4f6b0e85de69999323e5a70de2e43c",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:15.290Z",
+      "outcome": "content-observed",
+      "sourceId": "us-postal-inspection-about",
+      "url": "https://www.uspis.gov/about"
+    },
+    "us-secret-service-about": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "4906fb0f28b410b090b0daeb1d8a4876601a3dcd44a8358b20776b2d9047230b",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:14.239Z",
+      "outcome": "content-observed",
+      "sourceId": "us-secret-service-about",
+      "url": "https://www.secretservice.gov/about/overview"
+    },
     "za-gov-police-portfolio": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -1765,6 +2184,17 @@
       "outcome": "content-observed",
       "sourceId": "za-gov-police-portfolio",
       "url": "https://www.gov.za/about-sa/police-defence-and-intelligence"
+    },
+    "zm-police-about": {
+      "acceptedOn": "2026-09-17",
+      "contentType": "text/html",
+      "fingerprint": "13c16455e77321107961114d5d97bdc319af81c2c2f4e4d20ed9c21a1677842f",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-17T21:54:26.814Z",
+      "outcome": "content-observed",
+      "sourceId": "zm-police-about",
+      "url": "https://zambiapolice.gov.zm/about-the-zambia-police-service/"
     }
   },
   "schema": 1,
