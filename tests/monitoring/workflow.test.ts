@@ -80,9 +80,36 @@ function topLevelPermissions(text: string): Record<string, string> {
   return out;
 }
 
+/**
+ * WAVE 54 AMENDMENT — from one global rule to per-workflow authority.
+ *
+ * Wave 48 asserted a single workflow holding `contents: read`, and that was right when the only
+ * automation was an observer. Wave 54 adds a second holding `contents: write`, because Netlify
+ * builds from the repository and a commit is the ONLY channel from a detected revocation to a
+ * reader.
+ *
+ * Collapsing that into "workflows may write" would have thrown the guarantee away. So the rules
+ * below are stated PER WORKFLOW, and the difference in authority is itself asserted: the
+ * observer may not write, and the publisher may write exactly one path and may not deploy.
+ */
+const AUTHORITY = {
+  'source-monitor.yml': {
+    permissions: { contents: 'read' },
+    maySecret: false,
+    mayBuild: false,
+    mayCommit: false,
+  },
+  'publication-safety.yml': {
+    permissions: { contents: 'write' },
+    maySecret: true,
+    mayBuild: true,
+    mayCommit: true,
+  },
+} as const;
+
 describe('the repository has exactly the automation it claims', () => {
-  it('has a workflow directory containing only the source monitor', () => {
-    expect(workflows.map((w) => w.name)).toEqual(['source-monitor.yml']);
+  it('contains exactly the two workflows whose authority is declared', () => {
+    expect(workflows.map((w) => w.name).sort()).toEqual(Object.keys(AUTHORITY).sort());
   });
 });
 
@@ -95,11 +122,23 @@ describe('least privilege', () => {
     }
   });
 
-  it('grants read access to contents and nothing else at all', () => {
+  it('grants exactly the permissions its declared authority allows', () => {
     for (const { name, text } of workflows) {
-      const permissions = topLevelPermissions(text);
-      expect(permissions, `${name} grants more than contents`).toEqual({ contents: 'read' });
+      const declared = AUTHORITY[name as keyof typeof AUTHORITY];
+      expect(topLevelPermissions(text), `${name} exceeds its declared authority`).toEqual(
+        declared.permissions,
+      );
     }
+  });
+
+  it('the observer is read-only, and that is not negotiable', () => {
+    /*
+     * Stated separately and by name. The publisher's write access is justified by what its
+     * artefact can express; the observer has no such justification and never will.
+     */
+    const monitor = workflows.find((w) => w.name === 'source-monitor.yml')!;
+    expect(topLevelPermissions(monitor.text)).toEqual({ contents: 'read' });
+    expect(monitor.text, 'the observer commits').not.toMatch(/git (commit|push|add)/);
   });
 
   it('grants no write permission anywhere in the file', () => {
@@ -109,20 +148,33 @@ describe('least privilege', () => {
      * of the file.
      */
     for (const { name, text } of workflows) {
-      expect(text, `${name} grants a write permission`).not.toMatch(
-        /^\s*(contents|packages|pull-requests|issues|id-token|actions|deployments|pages|security-events|statuses|checks):\s*write\s*$/m,
+      const declared = AUTHORITY[name as keyof typeof AUTHORITY];
+      /* Nothing but `contents` may ever be granted write, in any workflow. */
+      expect(text, `${name} grants write beyond contents`).not.toMatch(
+        /^\s*(packages|pull-requests|issues|id-token|actions|deployments|pages|security-events|statuses|checks):\s*write\s*$/m,
       );
       expect(text, `${name} grants write-all`).not.toMatch(/permissions:\s*write-all/);
+      if (declared.permissions.contents !== 'write') {
+        expect(text, `${name} grants contents: write without authority`).not.toMatch(
+          /^\s*contents:\s*write\s*$/m,
+        );
+      }
     }
   });
 
-  it('uses no secret', () => {
+  it('references a secret only where declared, and only the one named secret', () => {
     for (const { name, text } of workflows) {
-      /* GITHUB_TOKEN is provided implicitly; referencing any secret is what must not happen. */
-      expect(text, `${name} references a secret`).not.toMatch(/\$\{\{\s*secrets\./);
-      expect(text, `${name} defines an env secret`).not.toMatch(
-        /^\s*env:\s*$[\s\S]{0,400}TOKEN/m,
+      const declared = AUTHORITY[name as keyof typeof AUTHORITY];
+      const referenced = [...text.matchAll(/\$\{\{\s*secrets\.([A-Z0-9_]+)\s*\}\}/g)].map(
+        (m) => m[1]!,
       );
+      if (!declared.maySecret) {
+        expect(referenced, `${name} references a secret without authority`).toEqual([]);
+      } else {
+        expect(referenced, `${name} references an unexpected secret`).toEqual([
+          'NETLIFY_BUILD_HOOK_URL',
+        ]);
+      }
     }
   });
 });
@@ -167,15 +219,23 @@ describe('supply chain', () => {
 
 describe('the workflow cannot publish anything', () => {
   it('runs no deployment, no publish and no release step', () => {
+    /*
+     * WAVE 54 AMENDMENT. The forbidden thing is DEPLOYING — shipping an artefact built here to
+     * production. The publication workflow may POST a build hook, which is not a deploy: it
+     * asks the host to rebuild whatever is already on the production branch, carrying no
+     * artefact and no code of its own. That distinction is the whole point of the design, so
+     * the patterns name the acts rather than the vendor.
+     */
     const FORBIDDEN = [
-      /netlify/i,
-      /vercel/i,
+      /netlify\s+deploy/i,
+      /netlify-cli/i,
+      /--prod\b/,
+      /vercel\s+deploy/i,
       /\bnpm\s+publish\b/,
       /gh-pages/i,
       /peaceiris\/actions-gh-pages/i,
-      /\bdeploy\b/i,
-      /aws\s+s3/i,
-      /cloudflare/i,
+      /aws\s+s3\s+(cp|sync)/i,
+      /wrangler\s+(publish|deploy)/i,
       /\bdns\b/i,
     ];
     for (const { name, text } of workflows) {
@@ -185,20 +245,59 @@ describe('the workflow cannot publish anything', () => {
     }
   });
 
-  it('never builds or exports the site', () => {
+  it('builds only where declared, and only to verify before committing', () => {
+    /*
+     * The observer must never build: it has nothing to verify and a build would be the first
+     * step towards it publishing. The publisher builds precisely so that a manifest which would
+     * degrade the whole site is caught as a code failure BEFORE it is committed.
+     */
     for (const { name, text } of workflows) {
-      expect(text, `${name} builds the site`).not.toMatch(/npm run build|next build/);
+      const declared = AUTHORITY[name as keyof typeof AUTHORITY];
+      const builds = /npm run build|next build/.test(text);
+      expect(builds, `${name} build authority mismatch`).toBe(declared.mayBuild);
+      if (declared.mayBuild) {
+        const build = text.indexOf('npm run build');
+        const audit = text.indexOf('audit:publication');
+        const commit = text.indexOf('git commit');
+        expect(audit, `${name} builds without auditing the result`).toBeGreaterThan(build);
+        expect(commit, `${name} commits before verifying the build`).toBeGreaterThan(audit);
+      }
     }
   });
 
   it('never advances the baseline — accepting is a person’s action', () => {
     /*
-     * The rule the whole persistence design rests on. A workflow that could pass --accept
-     * could accept its own findings.
+     * Unchanged and absolute. NO workflow may pass --accept, because accepting is the one act
+     * that grants trust. The publisher writes a manifest that can only take trust away.
      */
     for (const { name, text } of workflows) {
       expect(text, `${name} passes --accept`).not.toMatch(/--accept/);
-      expect(text, `${name} commits`).not.toMatch(/git (commit|push|add)/);
+      expect(text, `${name} writes the accepted baseline`).not.toMatch(
+        /data\/monitoring\/baseline\.json/,
+      );
+    }
+  });
+
+  it('commits only where declared, and only the revocation manifest', () => {
+    for (const { name, text } of workflows) {
+      const declared = AUTHORITY[name as keyof typeof AUTHORITY];
+      const commits = /git (commit|push|add)/.test(text);
+      expect(commits, `${name} commit authority mismatch`).toBe(declared.mayCommit);
+      if (!declared.mayCommit) continue;
+
+      /*
+       * `git add` is given a literal path, never a directory and never `.`, so a dirty working
+       * tree cannot carry an unrelated change into production. The staged-file check in the
+       * workflow is the second line of defence and is asserted here so it cannot be dropped.
+       */
+      const adds = [...text.matchAll(/git add\s+(\S+)/g)].map((m) => m[1]!);
+      expect(adds, `${name} stages something other than the manifest`).toEqual([
+        'data/publication/revocations.json',
+      ]);
+      expect(text, `${name} stages everything`).not.toMatch(/git add\s+(\.|-A|--all)/);
+      expect(text, `${name} dropped the staged-file check`).toMatch(
+        /git diff --cached --name-only/,
+      );
     }
   });
 });

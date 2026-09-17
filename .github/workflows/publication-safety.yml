@@ -1,0 +1,159 @@
+# Publication safety: observe, revoke, publish a more restrictive state.
+#
+# ---------------------------------------------------------------------------
+# THE ONE WORKFLOW IN THIS REPOSITORY THAT CAN WRITE, AND WHY THAT IS SAFE
+# ---------------------------------------------------------------------------
+# `source-monitor.yml` holds `contents: read` and always will. This one holds `contents: write`,
+# and the justification is not convenience — it is that Netlify builds from the repository, so a
+# commit is the ONLY channel from a detected revocation to a reader.
+#
+# What makes it safe is that the artefact it writes cannot express a grant of trust:
+#
+#   * `verifyManifest` accepts exactly two states, `awaiting-review` and `unavailable`, and both
+#     reduce trust. `confirmed` is refused outright.
+#   * an editorial reason code in the manifest is a validation failure.
+#   * this workflow writes ONE path, and a guard asserts it.
+#   * it never touches data/monitoring/baseline.json, the only file a lease can begin from.
+#
+# So the worst a compromised or buggy monitor can do here is revoke too much: loud, visible,
+# reversible by an editor, and safe. It cannot make anything trusted.
+#
+# ---------------------------------------------------------------------------
+# WHAT IT STILL CANNOT DO
+# ---------------------------------------------------------------------------
+# It cannot cover scheduler failure. If this workflow never fires, nothing commits, nothing
+# builds, and the previous deployment keeps serving. That residual boundary is documented in
+# docs/publication/fail-closed-definition.md §6 and is not papered over here.
+#
+# The `sweep` job narrows it, but only once an owner adds NETLIFY_BUILD_HOOK_URL. Until then it
+# is skipped, and the workflow is correct without it.
+
+name: Publication safety
+
+on:
+  schedule:
+    # 05:23 UTC on Mondays — an hour after the observer, so it reads a fresh report.
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Generate the manifest and print it, but commit nothing'
+        type: boolean
+        default: true
+
+# Write is required and is scoped by what the artefact can express. See the header.
+permissions:
+  contents: write
+
+concurrency:
+  group: publication-safety
+  cancel-in-progress: false
+
+jobs:
+  revoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Node
+        uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The deterministic gate first. A revocation produced by broken code is not a fact about a
+      # publisher, and committing one would take pages down for a reason that does not exist.
+      - name: Verify the safety machinery offline
+        run: |
+          npm run audit:monitoring
+          npm run audit:history
+          npm run audit:dependencies
+
+      - name: Observe
+        run: node scripts/monitoring/run.mjs --json > monitoring-report.json
+
+      - name: Generate the revocation manifest
+        run: node scripts/publication/generate-manifest.mjs --report=monitoring-report.json
+
+      # Prove the manifest is consumable BEFORE committing it. A manifest that would degrade the
+      # whole site is a code failure, not a publishing decision.
+      - name: Verify the manifest against a build
+        run: |
+          npm run build
+          npm run audit:publication
+
+      - name: Commit the manifest, and nothing else
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          set -euo pipefail
+          # Exactly one path. `git add` is given a literal file, never a directory and never `.`,
+          # so the workflow cannot carry an unrelated change into production even if the working
+          # tree is dirty for some other reason.
+          if git diff --quiet -- data/publication/revocations.json; then
+            echo "No change to the revocation manifest. Nothing to commit."
+            exit 0
+          fi
+          git config user.name  'justicecenterid-publication-safety'
+          git config user.email 'publication-safety@users.noreply.github.com'
+          git add data/publication/revocations.json
+          # Refuse to proceed if anything else is staged. Belt and braces: the add above is
+          # already narrow, and this catches a future edit that widens it.
+          STAGED="$(git diff --cached --name-only)"
+          if [ "$STAGED" != "data/publication/revocations.json" ]; then
+            echo "Refusing to commit: staged files are not exactly the manifest:"
+            echo "$STAGED"
+            exit 1
+          fi
+          git commit -m 'Publication safety: update the revocation manifest'
+          git push
+
+      - name: Upload the report and the manifest
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
+        with:
+          name: publication-safety
+          path: |
+            monitoring-report.json
+            data/publication/revocations.json
+          retention-days: 30
+          if-no-files-found: warn
+
+  # The partial dead-man switch. Forces a rebuild so that lease expiry is enforced even when no
+  # content changed — which is the only thing that makes a time boundary meaningful on a host
+  # that rebuilds on repository change.
+  #
+  # Skipped entirely until an owner creates the build hook. See
+  # docs/publication/orchestration-decision.md §6 for the two-step activation.
+  sweep:
+    runs-on: ubuntu-latest
+    needs: revoke
+    timeout-minutes: 5
+    if: ${{ github.event_name == 'schedule' }}
+    permissions:
+      contents: read
+    steps:
+      - name: Force a rebuild so leases are re-evaluated
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${HOOK}" ]; then
+            echo "NETLIFY_BUILD_HOOK_URL is not set — the periodic sweep is not activated."
+            echo "Lease expiry is therefore enforced only on builds that happen for other reasons."
+            echo "See docs/publication/orchestration-decision.md section 6."
+            exit 0
+          fi
+          # The URL is a secret and is never echoed. Only the status code is reported.
+          STATUS="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --max-time 30 --request POST "${HOOK}")"
+          echo "Build hook responded with HTTP ${STATUS}"
+          case "${STATUS}" in
+            2*) ;;
+            *) echo "The build hook did not accept the request."; exit 1 ;;
+          esac
