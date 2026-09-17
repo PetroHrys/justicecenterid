@@ -190,6 +190,23 @@ describe('classification and fallback are proportionate', () => {
 });
 
 describe('the declared data matches its own rules', () => {
+  it('declares units of all three kinds, so no whole family can vanish', () => {
+    /*
+     * Mutations that removed every guide declaration, and every module declaration, each left
+     * the suite green: the completeness checks asked "does this source have SOME dependant",
+     * and a source cited by a destination, a module and eight guides still has one when the
+     * guides are gone. A whole family disappearing needs its own assertion.
+     */
+    const kinds: Record<string, number> = { destination: 0, module: 0, guide: 0 };
+    for (const dependency of PUBLICATION_DEPENDENCIES) {
+      const kind = dependency.contentId.split(':')[0]!;
+      kinds[kind] = (kinds[kind] ?? 0) + 1;
+    }
+    expect(kinds.destination, 'no destination is declared').toBeGreaterThan(10);
+    expect(kinds.module, 'no country module is declared').toBeGreaterThan(5);
+    expect(kinds.guide, 'no guide is declared').toBeGreaterThan(5);
+  });
+
   it('declares dependencies in a stable sorted order', () => {
     /*
      * The list itself, not just the impact report. A mutation dropped the sort and every
@@ -345,7 +362,10 @@ describe('the graph scales', () => {
     );
     let edges = 0;
     for (const [, dependants] of DEPENDANTS_BY_SOURCE) edges += dependants.length;
-    expect(edges).toBe(PUBLICATION_DEPENDENCIES.reduce((n, d) => n + d.sourceIds.length, 0));
+    expect(edges, 'the index does not hold every declared edge').toBe(
+      PUBLICATION_DEPENDENCIES.reduce((n, d) => n + d.sourceIds.length, 0),
+    );
+    expect(edges, 'the index is empty').toBeGreaterThan(20);
   });
 
   it('holds a bounded record per dependency, so the graph grows linearly', () => {
