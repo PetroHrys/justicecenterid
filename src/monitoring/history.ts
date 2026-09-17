@@ -153,6 +153,26 @@ export const CHANGE_CLASSES = [
   'content-and-destination-differ',
   /** The two observations were not entitled to be compared. */
   'not-comparable',
+  /**
+   * An availability-only source was checked and still resolves.
+   *
+   * This class exists because its absence was a live defect, found on the first real run of the
+   * publication-safety workflow. An availability-only source carries no fingerprint by design —
+   * official PDFs embed generation timestamps that change the bytes without changing the
+   * document, which is the whole reason the mode exists. Comparing one to its baseline
+   * therefore returned `baseline-not-content`, which classified as `not-comparable`, which the
+   * revocation generator treats as `evidence-not-comparable` and revokes on.
+   *
+   * The result was a weekly false positive on every availability-only source in the corpus:
+   * nine sources behaving exactly as designed, revoking the dependants of nine sources, every
+   * run, for ever. The direction of the failure was safe — it over-revoked rather than
+   * under-revoked — but a monitor that cries wolf on schedule is the failure this system's own
+   * runner header warns about, and it would have taught an operator to ignore it.
+   *
+   * `availability-confirmed` says exactly what was established and nothing more: the document
+   * still answers. It says nothing about whether its content changed, because nobody looked.
+   */
+  'availability-confirmed',
   /** The observation established nothing about the document. */
   'inconclusive',
 ] as const;
@@ -213,6 +233,28 @@ export function classifyChange(
       class: 'first-observation',
       reason: 'no accepted baseline exists, so there is nothing to compare against',
     };
+  }
+
+  if (
+    reason !== 'comparable' &&
+    observation.outcome === 'availability-observed' &&
+    baseline?.outcome === 'availability-observed'
+  ) {
+    /*
+     * An availability-only source that still answers. NOT a failed comparison: there was never
+     * a content comparison to fail, and saying otherwise revokes on evidence of nothing. A
+     * destination change is still reported, because a source that started answering from
+     * somewhere else is a fact about the source that this mode CAN establish.
+     */
+    const moved = baseline && destinationOfBaseline(baseline) !== destinationOf(observation);
+    if (!moved) {
+      return {
+        ...base,
+        class: 'availability-confirmed',
+        reason:
+          'the document still answers at its cited destination; this source is checked for availability only, so nothing is claimed about its content',
+      };
+    }
   }
 
   if (reason !== 'comparable') {

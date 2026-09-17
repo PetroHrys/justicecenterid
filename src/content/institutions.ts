@@ -1249,29 +1249,80 @@ export const INSTITUTION_TYPES: readonly InstitutionType[] = [
   {
     slug: 'border-and-customs-authority',
     title: 'Border and customs authority',
+    shortTitle: 'Border and customs',
+    question: 'What is a border and customs authority — and is it the police?',
     summary:
-      'Bodies controlling the movement of people and of goods across a border — two distinct legal regimes, frequently exercised at the same location.',
+      'A body controlling the movement of both people and goods across a border. Two distinct legal regimes, frequently exercised by one organisation at one location — and in many countries by two organisations that are not police.',
     section: 'public-safety',
+    purpose:
+      'Every state that controls a border has to answer two separate questions at the same place: may this person enter, and may these goods. The first is decided under immigration law, the second under customs law, and the powers, appeals and oversight attached to each are different. A border and customs authority is what a state creates when it decides to answer both questions with one organisation rather than two.',
     distinguishingFeatures: [
-      'Powers derived from immigration or customs law rather than from general police powers',
-      'Jurisdiction defined by the border and by designated control points',
+      'Powers derived from customs and immigration law rather than from general police powers',
+      'Jurisdiction defined by the border and by designated control points rather than by a territory',
+      'Two legal regimes — people and goods — exercised by the same organisation',
       'Frequently a separate complaints and oversight route from policing',
     ],
     typicalMandate: [
-      'Immigration control: the entry, stay, and departure of people',
-      'Customs: duties, prohibitions, and restrictions on goods',
+      'Customs enforcement on goods entering or leaving the territory',
+      'Interception of prohibited goods at and between control points',
+      'Inspection of travellers and decisions on admissibility, where the body holds that function',
+      'Collection of revenue at the border, where the body holds that function',
     ],
     commonConfusions: [
-      'That border control and customs are the same body. They are distinct functions and are often distinct organisations.',
+      'That border control and customs are always one body. In Romania the Poliția de Frontieră Română is the specialised state institution for the crossing of the border and customs is separate, so a border force is not automatically a border and customs authority.',
+      'That a police force with border duties is one. Germany’s Bundespolizei polices borders, railways and civil aviation under a federal remit; it is a police force with a border task, not a customs body.',
+      'That a coast guard is one. Argentina’s Prefectura Naval works a maritime jurisdiction defined by waters, which is a different kind of boundary from a control point on land.',
+      'That inspecting a passport is the same as deciding immigration status. The two are separable and are separated in some systems.',
       'That police oversight bodies cover them. They usually do not.',
+      'That members hold the same powers. They do not: what one may seize, detain or decide is set by its own national law and by nothing this page can generalise.',
     ],
+    governanceNote:
+      'There is no common arrangement. The United States places its authority inside a homeland-security department; Canada’s is a federal agency publishing through the Government of Canada; New Zealand’s is a service of its own. Each states its own position and none of them states anything about the others.',
+    accountabilityNote:
+      'Not established here. Whether these bodies answer to a police complaints route, a customs appeals route, an ombudsman, or a combination differs by country, and none of the sources read for this page describes its own oversight. The absence is the finding: a reader should not assume the police oversight body they know of covers the officer who searched their bag.',
     presenceNote:
-      'The functions exist wherever there is a controlled border. Whether they sit in one body, two bodies, the police, or the armed forces differs by country.',
+      'The functions exist wherever there is a controlled border. Whether they sit in one body, two bodies, the police, or the armed forces differs by country, and the three examples below are the systems where this platform has read the body’s own account of itself. It is not a survey.',
+    countryExamples: [
+      {
+        countrySlug: 'united-states',
+        note: 'U.S. Customs and Border Protection states that it protects the country by preventing terrorists and their weapons from entering while facilitating lawful trade and travel, and places itself within the Department of Homeland Security. Customs, immigration inspection and border security sit in one organisation, which is the arrangement this page is named for.',
+      },
+      {
+        countrySlug: 'canada',
+        note: 'The Canada Border Services Agency states that it stops prohibited goods at the border and that it determines who may enter or remain. It sits beside the RCMP rather than inside it: border enforcement here is a separate agency from federal policing, which is the distinction a reader from a one-force system will miss.',
+      },
+      {
+        countrySlug: 'new-zealand',
+        note: 'The New Zealand Customs Service states that it provides border services, promotes international trade, collects Crown revenue, and enforces the law by seizing prohibited imports and exports. Revenue collection sits alongside enforcement in one body, and New Zealand Police is a separate organisation entirely.',
+      },
+    ],
+    counterExamples: [
+      {
+        countrySlug: 'germany',
+        note: 'Germany has a federal police force with a border remit rather than a border and customs authority. The Bundespolizei states its tasks as averting danger connected with border crossing, securing railways and protecting civil aviation — a policing body defined by subject matter, with customs elsewhere.',
+      },
+    ],
+    relatedInstitutions: ['national-police', 'federal-investigative-agency'],
+    uncertainty: [
+      'This page describes a recurring institutional arrangement. It does not establish that these bodies share powers, command arrangements, arrest authority or oversight — the three cited differ from one another, and none is a template for the others.',
+      'Whether any of them holds powers of arrest, and under what law, was NOT established: none of the sources read says so, and it is not inferred from the word “enforcement”.',
+      'The oversight route for each is not established. See the note above.',
+      'No profession in this reference carries the border and customs role. The officer who decides admissibility at a control point, or seizes goods under customs law, is not the patrol officer, the detective or any other role described here, and none of them is linked from this page rather than asserting an equivalence that does not hold.',
+    ],
     temporalScope: 'current',
-    sources: ['unodc-cpcj'],
+    sources: [
+      'unodc-cpcj',
+      'us-cbp-about',
+      'ca-cbsa-about',
+      'nz-customs-about',
+      'ro-politia-de-frontiera-atributii',
+      'de-bundespolizei-home',
+    ],
     status: 'published',
-    review: 'editorial-review',
-    updatedOn: '2026-07-23',
+    review: 'fact-checked',
+    updatedOn: '2026-09-18',
+    reviewedOn: '2026-09-18',
+    factsVerifiedOn: '2026-09-18',
   },
   {
     slug: 'coast-guard',

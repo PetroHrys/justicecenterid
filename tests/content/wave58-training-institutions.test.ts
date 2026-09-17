@@ -399,6 +399,39 @@ describe('Wave 58 - every fact is sourced', () => {
     expect(unsupported, 'acronyms that appear in none of their sources').toEqual([]);
   });
 
+  it('an operator is an operating relation, not an accreditation or a supervision', () => {
+    /*
+     * The seven relations Wave 62 required this corpus to keep apart:
+     *
+     *   established by · operated by · supervised by · funded by · attached to ·
+     *   academically accredited by · recruits supplied by
+     *
+     * They are not synonyms, and the two that most easily pass for ownership are accreditation
+     * and supervision. The Netherlands academy is a case in point: the NVAO judges the quality
+     * of its higher education and the Inspectie judges its courses, and NEITHER of them runs
+     * it — it is part of the police and answers to a ministry. A record that named the NVAO as
+     * its operator would be wrong in a way no other field would catch.
+     *
+     * So an operator statement that reaches for accreditation, supervision, funding or
+     * affiliation language must ALSO say what the operating relation is. Today none of them
+     * does, which is why the family was publishable at all.
+     */
+    const NOT_OPERATION =
+      /\b(?:accredit\w*|supervis\w*|inspect\w*|audit\w*|fund(?:ed|s|ing)?|affiliat\w*|recognis\w*|recogniz\w*|quality[- ]assur\w*)\b/i;
+    const OPERATION =
+      /\b(?:part of|belong\w*|borne(?: jointly)? by|subordinate to|department of|agency of|unit of|division of|operated by|established by|founded|constitut\w*|transferred|composition|runs|whose staff|under the)\b/i;
+
+    for (const i of ROUTED_TRAINING_INSTITUTIONS) {
+      expect(i.operator.trim().length, `${i.slug} has an empty operator`).toBeGreaterThan(10);
+      if (NOT_OPERATION.test(i.operator)) {
+        expect(
+          OPERATION.test(i.operator),
+          `${i.slug} describes an accreditation, supervision or funding relationship as if it were the operator, and says nothing about who actually runs the institution`,
+        ).toBe(true);
+      }
+    }
+  });
+
   it('every operatorInstitutionSlug resolves to a published police organisation', () => {
     for (const i of ROUTED_TRAINING_INSTITUTIONS) {
       if (!i.operatorInstitutionSlug) continue;

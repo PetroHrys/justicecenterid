@@ -2160,6 +2160,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
       'CBP states its own placement within the Department of Homeland Security. The page read does not name the statute that created it, and none is claimed here.',
     officialUrl: 'https://www.cbp.gov/',
     officialUrlSourceId: 'us-cbp-about',
+    relatedInstitutionTypes: ['border-and-customs-authority'],
     uncertainty: [
       'The Homeland Security Act 2002, under which CBP was formed, was not fetched. Nothing here rests on it.',
     ],
@@ -2402,6 +2403,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
       'The agency publishes through the Government of Canada. The page read does not name its minister, and none is claimed here.',
     officialUrl: 'https://www.canada.ca/en/border-services-agency.html',
     officialUrlSourceId: 'ca-cbsa-about',
+    relatedInstitutionTypes: ['border-and-customs-authority'],
     relatedInstitutions: ['royal-canadian-mounted-police'],
     uncertainty: [
       'The agency’s French official name was not read from the page cited and is not published.',
@@ -2884,6 +2886,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
       'The page read does not name the service’s minister, and none is claimed here.',
     officialUrl: 'https://www.customs.govt.nz/',
     officialUrlSourceId: 'nz-customs-about',
+    relatedInstitutionTypes: ['border-and-customs-authority'],
     relatedInstitutions: ['new-zealand-police'],
     uncertainty: [
       'The Customs and Excise Act was not fetched, and no statutory claim rests on this record.',
