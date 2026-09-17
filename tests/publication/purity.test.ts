@@ -1,6 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { SOURCE_HEALTH_STATES } from '@/content/types';
+import { PUBLICATION_STATES } from '@/publication/types';
 
 /**
  * The publication domain stays pure, and stays separate from source health.
@@ -109,25 +111,16 @@ describe('publication safety and source health stay separate concepts', () => {
     /*
      * Not a style point. If the unions overlapped, a source health string would type-check
      * where a publication state belongs, and the two questions would silently merge.
+     *
+     * Both lists are IMPORTED. An earlier version of this guard held its own copy of each
+     * vocabulary and compared those to each other, so adding a colliding value to either union
+     * changed nothing — the guard was comparing two constants in the test file, and would have
+     * gone on passing no matter what the code said.
      */
-    const health = [
-      'healthy',
-      'redirected',
-      'unreachable',
-      'archived',
-      'content-changed',
-      'no-longer-the-cited-document',
-      'unknown',
-    ];
-    const publication = [
-      'confirmed',
-      'confirmation-expiring',
-      'awaiting-review',
-      'unavailable',
-      'withdrawn',
-      'historical',
-      'unknown',
-    ];
+    const health: readonly string[] = SOURCE_HEALTH_STATES;
+    const publication: readonly string[] = PUBLICATION_STATES;
+    expect(health.length, 'the health vocabulary is empty').toBeGreaterThan(5);
+    expect(publication.length, 'the publication vocabulary is empty').toBeGreaterThan(5);
     const shared = health.filter((h) => publication.includes(h));
     /* `unknown` is the single deliberate overlap: both mean "nothing established". */
     expect(shared).toEqual(['unknown']);
