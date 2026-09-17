@@ -80,7 +80,10 @@ describe('the auditor rejects an export that has gone silently stale', () => {
      * A gate that reports one finding and exits tells an operator to fix one page. The blast
      * radius of an expired structural source is the whole declared set.
      */
-    const { output } = audit(exportSite(() => '<p>Applications are open.</p>'), LONG_EXPIRED);
+    const { output } = audit(
+      exportSite(() => '<p>Applications are open.</p>'),
+      LONG_EXPIRED,
+    );
     const reported = (output.match(/FAIL-OPEN/g) ?? []).length;
     expect(reported, 'the auditor reported fewer pages than it checked').toBeGreaterThan(5);
   });
@@ -90,7 +93,10 @@ describe('the auditor rejects an export that has gone silently stale', () => {
      * The other half of the proof. Without it, an auditor that simply always failed would pass
      * the test above, and a gate that always fails is a gate that gets switched off.
      */
-    const { status, output } = audit(exportSite(() => `<p>${NOTICE}.</p>`), LONG_EXPIRED);
+    const { status, output } = audit(
+      exportSite(() => `<p>${NOTICE}.</p>`),
+      LONG_EXPIRED,
+    );
     expect(output, 'the auditor still reports a fail-open page').not.toMatch(/FAIL-OPEN/);
     expect(status, 'the auditor rejects a correctly noticed export').toBe(0);
   });

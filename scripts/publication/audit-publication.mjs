@@ -149,7 +149,9 @@ const text = asJson
       `  revocations:   ${verdict.entries.length}`,
       `  dependencies:  ${PUBLICATION_DEPENDENCIES.length}   checked in output: ${checked}`,
       `  not presentable: ${notPresentable}`,
-      outExists ? '' : `  (${OUT_DIR}/ absent — output checks skipped; run npm run build first)`,
+      outExists
+        ? ''
+        : `  (${OUT_DIR}/ absent — output checks skipped; run npm run build first)`,
       findings.length === 0
         ? '\n✓ Every non-presentable dependant carries its notice in the exported HTML.'
         : '',

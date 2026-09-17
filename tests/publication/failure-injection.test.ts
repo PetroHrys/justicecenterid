@@ -378,11 +378,17 @@ describe('scenarios 19, 20, 34-37 — automation failures', () => {
      * somewhere in the file passes even when the step that pushes has had it removed, because a
      * different step still carries it — which is the step whose failure nobody cares about.
      */
-    const blocks = [...publisher.text.matchAll(/run: \|\n((?:\s{10}.*\n?)+)/g)].map((m) => m[1]!);
+    const blocks = [...publisher.text.matchAll(/run: \|\n((?:\s{10}.*\n?)+)/g)].map(
+      (m) => m[1]!,
+    );
     expect(blocks.length, 'the publisher has no multi-line shell steps').toBeGreaterThan(1);
     for (const block of blocks) {
-      const first = block.split('\n').find((line) => line.trim() && !line.trim().startsWith('#'));
-      expect(first?.trim(), 'a shell step does not set -euo pipefail').toBe('set -euo pipefail');
+      const first = block
+        .split('\n')
+        .find((line) => line.trim() && !line.trim().startsWith('#'));
+      expect(first?.trim(), 'a shell step does not set -euo pipefail').toBe(
+        'set -euo pipefail',
+      );
     }
   });
 

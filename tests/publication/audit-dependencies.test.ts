@@ -85,7 +85,9 @@ describe('2 — a content unit has one policy, not two', () => {
 
 describe('3 — a dependency on a page that does not exist protects nothing', () => {
   it('reports a route that is not published', () => {
-    const findings = dependencyFindings(sound({ publishedRoutes: new Set(['/somewhere-else']) }));
+    const findings = dependencyFindings(
+      sound({ publishedRoutes: new Set(['/somewhere-else']) }),
+    );
     expect(findings).toContain(
       'guide:example names route /guides/example, which is not published',
     );
@@ -113,7 +115,10 @@ describe('4 — the completeness rule selects, and the declarations must satisfy
     const findings = dependencyFindings(
       sound({
         candidates: [
-          candidate({ contentId: 'module:ireland/police-recruitment', isRecruitmentSurface: true }),
+          candidate({
+            contentId: 'module:ireland/police-recruitment',
+            isRecruitmentSurface: true,
+          }),
         ],
       }),
     );

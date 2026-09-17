@@ -85,13 +85,17 @@ describe('the generator revokes for the right reasons', () => {
       runId: 'r3',
       changes: [change('content-differs'), change('destination-changed')],
       observations: [
-        { sourceId: 'nz-police-eligibility', consecutiveUnobserved: UNAVAILABILITY_THRESHOLD_RUNS },
+        {
+          sourceId: 'nz-police-eligibility',
+          consecutiveUnobserved: UNAVAILABILITY_THRESHOLD_RUNS,
+        },
       ],
     });
     for (const entry of entries) {
-      expect(['awaiting-review', 'unavailable'], `the generator emitted ${entry.state}`).toContain(
-        entry.state,
-      );
+      expect(
+        ['awaiting-review', 'unavailable'],
+        `the generator emitted ${entry.state}`,
+      ).toContain(entry.state);
     }
     /*
      * Verified a minute AFTER it was written, not at a module-load instant. The verifier rejects
@@ -105,7 +109,9 @@ describe('the generator revokes for the right reasons', () => {
       contentIds: new Set(entries.map((e) => e.contentId as string)),
       sourceIds: new Set(entries.map((e) => e.sourceId as string)),
     });
-    expect(verdict.problems, 'the generator wrote a manifest its own verifier refuses').toEqual([]);
+    expect(verdict.problems, 'the generator wrote a manifest its own verifier refuses').toEqual(
+      [],
+    );
     expect(verdict.usable).toBe(true);
   });
 });
