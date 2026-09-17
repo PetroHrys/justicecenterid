@@ -189,6 +189,61 @@ describe('classification and fallback are proportionate', () => {
   });
 });
 
+describe('the declared data matches its own rules', () => {
+  it('declares dependencies in a stable sorted order', () => {
+    /*
+     * The list itself, not just the impact report. A mutation dropped the sort and every
+     * determinism test still passed, because they all compared an impact report built from a
+     * single source — where order is trivially stable.
+     */
+    const ids = PUBLICATION_DEPENDENCIES.map((d) => d.contentId);
+    expect(ids, 'the declaration order is not stable').toEqual([...ids].sort());
+  });
+
+  it('each declaration carries the class its own evidence implies', () => {
+    /*
+     * A mutation hard-coded every destination to `informational` and nothing failed, because
+     * the class tests exercised `classOf` directly rather than the data it produced.
+     */
+    for (const dependency of PUBLICATION_DEPENDENCIES) {
+      expect(
+        dependency.contentClass,
+        `${dependency.contentId} declares a class its sources do not imply`,
+      ).toBe(classOf(dependency.sourceIds));
+    }
+  });
+
+  it('each declaration carries the fallback its class and mode imply', () => {
+    /*
+     * Likewise: a mutation flipped the guide mode to all-required, turning a bounded caution
+     * into a historical rendering for eight guides, and the fallback tests passed because they
+     * called `fallbackFor` with their own arguments.
+     */
+    for (const dependency of PUBLICATION_DEPENDENCIES) {
+      expect(
+        dependency.fallback,
+        `${dependency.contentId} declares a fallback its class and mode do not imply`,
+      ).toBe(fallbackFor(dependency.contentClass, dependency.mode));
+    }
+  });
+
+  it('a guide declares only the decaying sources beneath it', () => {
+    /*
+     * A guide resting on ten structural statutes and one campaign booklet must not be revoked
+     * because a statute's host had a bad night. A mutation declared every source and nothing
+     * caught it.
+     */
+    for (const dependency of PUBLICATION_DEPENDENCIES) {
+      if (!dependency.contentId.startsWith('guide:')) continue;
+      expect(
+        citesDecayingEvidence(dependency.sourceIds) &&
+          dependency.sourceIds.every((id) => citesDecayingEvidence([id])),
+        `${dependency.contentId} declares a source that does not decay`,
+      ).toBe(true);
+    }
+  });
+});
+
 describe('impact reports are deterministic and bounded', () => {
   it('is byte-identical across repeated runs', () => {
     const a = impactOf([
@@ -201,15 +256,45 @@ describe('impact reports are deterministic and bounded', () => {
   });
 
   it('is sorted, so a diff between two runs shows a change rather than a reordering', () => {
+    /*
+     * Two sources whose dependants interleave alphabetically, deliberately: with one source the
+     * order is trivially stable and a dropped sort passes unnoticed, which is exactly what a
+     * mutation demonstrated.
+     */
     const report = impactOf([
       { sourceId: 'no-politihogskolen-opptakskrav', reason: 'evidence-changed' },
       { sourceId: 'ie-garda-trainee-booklet-2024', reason: 'evidence-changed' },
+      { sourceId: 'ie-garda-eligibility-regulations', reason: 'evidence-changed' },
     ]);
+    expect(
+      report.entries.length,
+      'too few entries to detect an ordering fault',
+    ).toBeGreaterThan(5);
     expect(report.sourceIds).toEqual([...report.sourceIds].sort());
     expect(report.routes).toEqual([...report.routes].sort());
-    expect(report.entries.map((e) => `${e.sourceId}|${e.contentId}`)).toEqual(
-      [...report.entries.map((e) => `${e.sourceId}|${e.contentId}`)].sort(),
-    );
+    const keys = report.entries.map((e) => `${e.sourceId}|${e.contentId}`);
+    expect(keys, 'impact entries are not sorted').toEqual([...keys].sort());
+  });
+
+  it('derives the restoration requirement per entry, rather than assuming one', () => {
+    /* A mutation hard-coded it to the permissive value and nothing failed. */
+    const report = impactOf([
+      { sourceId: 'ie-garda-trainee-booklet-2024', reason: 'evidence-changed' },
+      {
+        sourceId: 'no-politihogskolen-opptakskrav',
+        reason: 'evidence-unavailable-beyond-policy',
+      },
+    ]);
+    for (const entry of report.entries) {
+      expect(entry.restorationRequirement, `${entry.contentId}`).toBe(
+        restorationFor(entry.reason),
+      );
+    }
+    const changed = report.entries.filter((e) => e.reason === 'evidence-changed');
+    expect(changed.length).toBeGreaterThan(0);
+    for (const entry of changed) {
+      expect(entry.restorationRequirement).toBe('human-acceptance');
+    }
   });
 
   it('reports a changed source with no dependants separately, rather than as an impact', () => {
