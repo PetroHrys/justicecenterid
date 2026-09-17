@@ -74,16 +74,22 @@ test.describe('the hubs are indexes, not duplicates', () => {
     await expect(page.getByRole('heading', { name: 'Worked examples' })).toHaveCount(0);
   });
 
-  test('/institutions explains why two types have no page', async ({ page }) => {
+  test('/institutions explains why a summary-only type has no page', async ({ page }) => {
     await page.goto('/institutions');
     await expect(page.getByText(/Summaries pending research/i)).toBeVisible();
-    await expect(page.getByText(/no border, customs, coast-guard or maritime/i)).toBeVisible();
+    await expect(page.getByText(/one force and one member is not a comparison/i)).toBeVisible();
 
     /* Named as text, never as a link. */
     await expect(page.locator('a[href="/institutions/coast-guard"]')).toHaveCount(0);
+
+    /*
+     * Border and customs IS routed, as of Wave 63. It is asserted here rather than merely
+     * removed from the unrouted list: this spec is where the two states are told apart, and a
+     * deletion would leave nothing saying the page exists.
+     */
     await expect(
       page.locator('a[href="/institutions/border-and-customs-authority"]'),
-    ).toHaveCount(0);
+    ).toHaveCount(1);
   });
 
   test('/professions links to every routed role', async ({ page }) => {
@@ -97,7 +103,6 @@ test.describe('the hubs are indexes, not duplicates', () => {
 test.describe('unrouted records are unreachable', () => {
   for (const path of [
     '/institutions/coast-guard',
-    '/institutions/border-and-customs-authority',
     '/institutions/police',
     '/institutions/highway-patrol',
     '/professions/police-officer',
