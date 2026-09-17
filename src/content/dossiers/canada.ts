@@ -225,7 +225,7 @@ export const CANADA: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'The named organisations in this system have pages of their own: [Royal Canadian Mounted Police](/police-organisations/royal-canadian-mounted-police), [Sûreté du Québec](/police-organisations/surete-du-quebec). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          text: 'The named organisations in this system have pages of their own: [Royal Canadian Mounted Police](/police-organisations/royal-canadian-mounted-police), [Sûreté du Québec](/police-organisations/surete-du-quebec), [Ontario Provincial Police](/police-organisations/ontario-provincial-police), [Canada Border Services Agency](/police-organisations/canada-border-services-agency). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
           claim: 'fact',
         },
       ],

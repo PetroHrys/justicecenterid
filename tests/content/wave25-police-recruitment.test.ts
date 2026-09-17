@@ -1033,7 +1033,17 @@ describe('official sources are pointed to, never impersonated', () => {
 
   it('the commercial opportunity mapping does not leak into published content', () => {
     const LEAK =
-      /\b(?:monetis|monetiz|commercial opportunity|revenue|affiliate|sponsorship|HIGH opportunity|MEDIUM opportunity)\b/i;
+      /\b(?:monetis|monetiz|commercial opportunity|(?<!Crown )revenue|affiliate|sponsorship|HIGH opportunity|MEDIUM opportunity)\b/i;
+    /*
+     * `revenue` is excluded after the words "Crown revenue" and nowhere else.
+     *
+     * Wave 57 published the New Zealand Customs Service, which states that it collects Crown
+     * revenue at the border. That is a statutory function of a customs service, and the phrase is
+     * the one the service itself uses. Dropping `revenue` from this pattern to accommodate it
+     * would have removed the guard's most likely catch; rewording the source note would have made
+     * the corpus less accurate about what the agency does. So the exclusion is exactly as wide as
+     * the fact requires: "Crown revenue" passes, every other use of the word still fails.
+     */
     expect(SAFETY_UNITS.filter((s) => LEAK.test(s))).toEqual([]);
     expect(SOURCES.filter((s) => LEAK.test(s.note ?? '')).map((s) => s.id)).toEqual([]);
   });

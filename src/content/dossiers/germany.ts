@@ -299,7 +299,7 @@ export const GERMANY: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'The named organisations in this system have pages of their own: [Bundespolizei](/police-organisations/bundespolizei-deutschland), [Bundeskriminalamt](/police-organisations/bundeskriminalamt), [Polizei Berlin](/police-organisations/polizei-berlin). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+          text: 'The named organisations in this system have pages of their own: [Bundespolizei](/police-organisations/bundespolizei-deutschland), [Bundeskriminalamt](/police-organisations/bundeskriminalamt), [Polizei Berlin](/police-organisations/polizei-berlin), [Bayerische Polizei](/police-organisations/bayerische-polizei). How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
           claim: 'fact',
         },
       ],

@@ -129,6 +129,14 @@ describe('Wave 40 — the new families are discoverable', () => {
      * That is a defensible trade — an accurate institution page in an uncovered system beats
      * no page — but it has to be a DECISION each time rather than a drift, so the list is
      * enumerated and adding to it requires editing this test.
+     *
+     * Wave 57 grew it again, by eleven. Every one of those systems reached this corpus through
+     * a single institutional page that the body publishes about itself, and none of them has
+     * been researched at country level. The decision taken, deliberately, is the same one Wave
+     * 42 took: a sourced organisation page in an unresearched system is worth more to a reader
+     * than nothing, provided it does not pretend the system has been covered. What makes that
+     * safe rather than a drift is the policing-structure row each of them now has, in which
+     * almost every cell reads `unknown` — the comparison says plainly how little is known.
      */
     const withoutDossier = [
       ...ROUTED_POLICE_INSTITUTIONS.filter((i) => !i.countrySlug).map((i) => i.slug),
@@ -137,13 +145,25 @@ describe('Wave 40 — the new families are discoverable', () => {
     ].sort();
     expect(withoutDossier).toEqual([
       'british-transport-police',
+      'civil-nuclear-constabulary',
+      'jamaica-constabulary-force',
+      'landespolizei-liechtenstein',
       'national-crime-agency',
+      'police-grand-ducale',
       'police-scotland',
+      'politia-de-frontiera-romana',
       'politsei-ja-piirivalveamet',
       'ravnateljstvo-policije',
       'rendorseg',
+      'royal-bhutan-police',
+      'royal-gibraltar-police',
+      'royal-papua-new-guinea-constabulary',
       'scotland',
       'the-national-archives-police-records',
+      'trinidad-and-tobago-police-service',
+      'uganda-police-force',
+      'valsts-policija',
+      'zambia-police-service',
     ]);
   });
 });

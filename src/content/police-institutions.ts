@@ -2111,6 +2111,888 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     updatedOn: '2026-09-13',
     factsVerifiedOn: '2026-09-13',
   },
+
+  /* ==================================================================== */
+  /* Wave 57 — police institution scale II                                */
+  /* ==================================================================== */
+  /*
+   * Twenty-five institutions, eleven of them in systems this platform had never covered.
+   *
+   * The selection rule is unchanged and it is not a quota: every record here rests on a page
+   * the institution publishes about ITSELF, fetched and read. One hundred and ten candidates
+   * were probed to produce these twenty-five. The commonest reason for rejection was not a
+   * missing institution but an HTTP 403 to an automated request — and a 403 is not permission
+   * to infer what a page says. The second commonest was a site that publishes news and
+   * services but no account of what the body is. Both are recorded, candidate by candidate,
+   * in docs/research/wave-57-institution-candidates.md.
+   *
+   * Two supranational bodies — INTERPOL and Frontex — were content-confirmed and are NOT
+   * here. Publishing them would need a new policing level, a new family and a convention for
+   * a country code that does not exist, for two records. That is the shape of change this
+   * file exists to refuse. The evidence is preserved so a later wave can reverse the decision
+   * cheaply.
+   */
+  {
+    slug: 'us-customs-and-border-protection',
+    officialName: 'U.S. Customs and Border Protection',
+    acronym: 'CBP',
+    countryCode: 'US',
+    countryName: 'United States',
+    countrySlug: 'united-states',
+    level: 'federal',
+    family: 'border-or-coast-enforcement',
+    status: 'active',
+    summary:
+      'The United States federal agency responsible for the country’s borders and ports of entry, within the Department of Homeland Security, combining customs, immigration inspection and border security in one body.',
+    whatItIs:
+      'CBP describes itself as the largest federal law enforcement agency within the Department of Homeland Security, and as protecting the United States by preventing terrorists and their weapons from entering while facilitating lawful trade and travel. The combination is the point: in many systems customs, immigration control and border policing sit in separate agencies, and here they sit in one. A reader who maps CBP onto a European border police will miss the customs and revenue half of what it does, and a reader who maps it onto a customs service will miss the immigration half.',
+    jurisdictionNote:
+      'The borders of the United States and its ports of entry, by subject matter rather than by a bounded territory.',
+    responsibilities: [
+      'Inspection and control at ports of entry',
+      'Border security between ports of entry',
+      'Customs enforcement on goods entering the country',
+      'Immigration inspection of travellers seeking admission',
+    ],
+    oversightNote:
+      'CBP states its own placement within the Department of Homeland Security. The page read does not name the statute that created it, and none is claimed here.',
+    officialUrl: 'https://www.cbp.gov/',
+    officialUrlSourceId: 'us-cbp-about',
+    uncertainty: [
+      'The Homeland Security Act 2002, under which CBP was formed, was not fetched. Nothing here rests on it.',
+    ],
+    sources: ['us-cbp-about'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'united-states-secret-service',
+    officialName: 'United States Secret Service',
+    countryCode: 'US',
+    countryName: 'United States',
+    countrySlug: 'united-states',
+    level: 'federal',
+    family: 'specialist-national-service',
+    status: 'active',
+    summary:
+      'A United States federal law-enforcement agency with two joined mandates: protecting designated people and events, and investigating crimes against the financial system.',
+    whatItIs:
+      'The Secret Service describes its mission as integrated rather than dual — protection and investigations pursued together rather than as two agencies sharing a name. It states that it protects its protectees, key locations and events of national significance, and separately that it protects the integrity of the currency and investigates crimes against the United States financial system. The pairing is unusual enough that it is worth stating plainly: the protective role most readers know is, by the agency’s own account, one half of a body whose other half is financial crime.',
+    jurisdictionNote:
+      'The United States, defined by subject matter — designated protectees, events of national significance, the currency, and the financial system — rather than by territory.',
+    responsibilities: [
+      'Protection of designated people, locations and events',
+      'Investigation of financial crime against the United States financial system',
+      'Protection of the integrity of the currency',
+    ],
+    oversightNote:
+      'The agency cites 18 U.S.C. 3056 as the source of its law-enforcement authority. The statutory text was not read.',
+    officialUrl: 'https://www.secretservice.gov/',
+    officialUrlSourceId: 'us-secret-service-about',
+    relatedProfessions: ['detective'],
+    uncertainty: [
+      'The agency’s parent department is not stated on the page read, and is not published here.',
+    ],
+    sources: ['us-secret-service-about'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'united-states-capitol-police',
+    officialName: 'United States Capitol Police',
+    acronym: 'USCP',
+    countryCode: 'US',
+    countryName: 'United States',
+    countrySlug: 'united-states',
+    level: 'special-jurisdiction',
+    family: 'specialist-national-service',
+    status: 'active',
+    summary:
+      'The police force for the United States Capitol and its grounds, answerable to the presiding officers of the House and Senate rather than to the executive branch.',
+    whatItIs:
+      'The USCP is a legislative-branch police force, which is what distinguishes it from every other federal agency in this corpus. It dates its founding to an Act of 2 May 1828, and states that with that Act Congress brought the policing of the Capitol under the direction of the presiding officers of the House and Senate. A police force whose chain of accountability runs to a legislature rather than to a ministry is a genuinely different constitutional arrangement, and it is the reason this force is listed separately rather than folded into federal law enforcement.',
+    jurisdictionNote:
+      'The United States Capitol, Capitol Square and the Capitol complex, as extended by the police regulations the 1828 Act applied to them.',
+    responsibilities: [
+      'Policing of the Capitol complex',
+      'Protection of Members of Congress and the legislative process',
+      'Security screening and event policing on Capitol Hill',
+    ],
+    oversightNote:
+      'The department states that Congress placed its direction with the presiding officers of the House and Senate. It names an Office of the Inspector General.',
+    officialUrl: 'https://www.uscp.gov/',
+    officialUrlSourceId: 'us-capitol-police-mission',
+    uncertainty: [
+      'The 1828 Act text was not fetched; the founding date rests on the department’s own account of it.',
+    ],
+    sources: ['us-capitol-police-mission'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'united-states-postal-inspection-service',
+    officialName: 'United States Postal Inspection Service',
+    countryCode: 'US',
+    countryName: 'United States',
+    countrySlug: 'united-states',
+    level: 'federal',
+    family: 'specialist-national-service',
+    status: 'active',
+    summary:
+      'The law-enforcement arm of the United States Postal Service, investigating crime that involves the mail.',
+    whatItIs:
+      'The Inspection Service states its mission as supporting and protecting the Postal Service, its employees, infrastructure and customers; enforcing the laws that defend the mail system from illegal or dangerous use; and ensuring public trust in the mail. What makes it worth listing is the shape of its jurisdiction: it is defined by a medium rather than by a territory or a category of offence, so the same body investigates fraud, theft, and the movement of prohibited items, joined only by the fact that the mail was used.',
+    jurisdictionNote:
+      'The United States postal system — its employees, facilities and the mail itself — rather than a bounded territory.',
+    responsibilities: [
+      'Investigation of crime involving the mail',
+      'Protection of postal employees and facilities',
+      'Enforcement of the federal laws protecting the mail system',
+    ],
+    oversightNote:
+      'The service states that it is the law-enforcement arm of the United States Postal Service. The page read does not name a statute, and none is claimed.',
+    officialUrl: 'https://www.uspis.gov/',
+    officialUrlSourceId: 'us-postal-inspection-about',
+    relatedProfessions: ['detective'],
+    uncertainty: [
+      'The page states a count of federal laws enforced; it is not published, because a count that changes with legislation is a claim about the present.',
+    ],
+    sources: ['us-postal-inspection-about'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'united-states-park-police',
+    officialName: 'United States Park Police',
+    countryCode: 'US',
+    countryName: 'United States',
+    countrySlug: 'united-states',
+    level: 'special-jurisdiction',
+    family: 'specialist-national-service',
+    status: 'active',
+    summary:
+      'A police force operating as a unit of the National Park Service, with jurisdiction in federal parks and a permanent presence in three metropolitan areas.',
+    whatItIs:
+      'The National Park Service describes the Park Police as functioning as a unit of the Service with jurisdiction in all federal parks, and states that its officers are located in the Washington DC, New York City and San Francisco metropolitan areas and investigate and detain persons suspected of offences against the United States. It is a useful counterexample to the assumption that a police force must be organised around a place: this one is organised around an estate, and the estate is discontinuous.',
+    jurisdictionNote:
+      'Federal parks, with officers stationed in the Washington DC, New York City and San Francisco metropolitan areas.',
+    responsibilities: [
+      'Policing of federal park land',
+      'Investigation of offences against the United States within that jurisdiction',
+      'Policing of events held in the national parks',
+    ],
+    oversightNote: 'The force is stated to function as a unit of the National Park Service.',
+    officialUrl: 'https://www.nps.gov/subjects/uspp/index.htm',
+    officialUrlSourceId: 'us-park-police-about',
+    uncertainty: [
+      'Whether the force’s jurisdiction extends beyond park land is not stated on the page read, and is not published here.',
+    ],
+    sources: ['us-park-police-about'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'civil-nuclear-constabulary',
+    officialName: 'Civil Nuclear Constabulary',
+    acronym: 'CNC',
+    countryCode: 'GB',
+    countryName: 'United Kingdom',
+    level: 'special-jurisdiction',
+    family: 'specialist-national-service',
+    status: 'active',
+    summary:
+      'An armed United Kingdom police force whose jurisdiction is an estate rather than a place: civil nuclear sites, nuclear material in transit, and other critical national infrastructure.',
+    whatItIs:
+      'The CNC states that it protects civil nuclear sites and nuclear materials in England and Scotland, and that it also polices and protects other, non-nuclear critical national infrastructure. Two things distinguish it inside the British system. Its officers are routinely armed, which ordinary Home Office forces are not. And it is governed by the Civil Nuclear Police Authority rather than by a police and crime commissioner or by the Scottish Police Authority, so a force operating across two legal systems answers to neither of their normal governance routes.',
+    jurisdictionNote:
+      'Civil nuclear sites and nuclear materials in England and Scotland, whether on site or in transit, together with other critical national infrastructure the force states it protects.',
+    responsibilities: [
+      'Armed protective security at civil nuclear sites',
+      'Protection of nuclear material in transit',
+      'Protection of other critical national infrastructure',
+      'Counter-terrorism within that remit',
+    ],
+    oversightNote:
+      'Governed by the Civil Nuclear Police Authority, which the constabulary names itself.',
+    officialUrl: 'https://www.gov.uk/government/organisations/civil-nuclear-constabulary',
+    officialUrlSourceId: 'uk-cnc-about',
+    relatedInstitutions: ['british-transport-police'],
+    uncertainty: [
+      'The Energy Act 2004, under which the force is constituted, was not fetched. The constabulary’s relationship to Northern Ireland is not stated on the page read and is not published.',
+    ],
+    sources: ['uk-cnc-about'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'ontario-provincial-police',
+    officialName: 'Ontario Provincial Police',
+    acronym: 'OPP',
+    countryCode: 'CA',
+    countryName: 'Canada',
+    countrySlug: 'canada',
+    level: 'provincial',
+    family: 'provincial-police',
+    status: 'active',
+    summary:
+      'The provincial police service of Ontario, a division of the province’s Ministry of the Solicitor General.',
+    whatItIs:
+      'The OPP states its mission as serving the province by protecting its citizens, upholding the law and preserving public safety, and describes itself as a division of the Ministry of the Solicitor General. Canada’s policing is layered in a way that a single national force does not capture: the RCMP polices federally and under contract in much of the country, while Ontario and Quebec each maintain their own provincial service. The OPP is the Ontario half of that arrangement, and its existence is why "the Canadian police" is not a meaningful phrase.',
+    jurisdictionNote: 'The province of Ontario.',
+    responsibilities: [
+      'Provincial policing across Ontario',
+      'Criminal investigation and organised crime',
+      'Traffic safety and highway policing',
+      'Emergency call handling through provincial communications centres',
+    ],
+    oversightNote:
+      'A division of the Ontario Ministry of the Solicitor General. The Commissioner is stated to be the highest-ranking member of the force.',
+    officialUrl: 'https://www.opp.ca/',
+    officialUrlSourceId: 'ca-opp-who-we-are',
+    relatedInstitutionTypes: ['provincial-police'],
+    relatedProfessions: ['patrol-officer'],
+    relatedInstitutions: ['royal-canadian-mounted-police', 'surete-du-quebec'],
+    uncertainty: [
+      'The Police Services Act under which the force operates was not fetched, and no statutory claim rests on this record.',
+      'How policing is divided between the OPP and Ontario’s municipal services is not stated on the page read, and is not described here.',
+    ],
+    sources: ['ca-opp-who-we-are'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'canada-border-services-agency',
+    officialName: 'Canada Border Services Agency',
+    acronym: 'CBSA',
+    countryCode: 'CA',
+    countryName: 'Canada',
+    countrySlug: 'canada',
+    level: 'federal',
+    family: 'border-or-coast-enforcement',
+    status: 'active',
+    summary:
+      'The Canadian federal agency responsible for border services, combining customs enforcement with decisions on who may enter or remain in the country.',
+    whatItIs:
+      'The agency states that it stops illegal drugs, guns and other prohibited goods at the border, and that it ensures people who are not allowed in Canada cannot enter or stay. It sits beside the RCMP rather than inside it: border enforcement in Canada is a separate agency from federal policing, which is the distinction a reader coming from a system where one force does both will miss.',
+    jurisdictionNote:
+      'The Canadian border and its ports of entry, by subject matter rather than by a bounded territory.',
+    responsibilities: [
+      'Customs enforcement at the border',
+      'Interception of prohibited goods',
+      'Determination of admissibility of travellers',
+      'Enforcement of removal where a person is not admissible',
+    ],
+    oversightNote:
+      'The agency publishes through the Government of Canada. The page read does not name its minister, and none is claimed here.',
+    officialUrl: 'https://www.canada.ca/en/border-services-agency.html',
+    officialUrlSourceId: 'ca-cbsa-about',
+    relatedInstitutions: ['royal-canadian-mounted-police'],
+    uncertainty: [
+      'The agency’s French official name was not read from the page cited and is not published.',
+    ],
+    sources: ['ca-cbsa-about'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'tasmania-police',
+    officialName: 'Tasmania Police',
+    countryCode: 'AU',
+    countryName: 'Australia',
+    countrySlug: 'australia',
+    level: 'state',
+    family: 'state-police',
+    status: 'active',
+    summary:
+      'The police service of the Australian state of Tasmania, and one operational arm of a department that also contains the state’s fire and emergency services.',
+    whatItIs:
+      'Tasmania Police describes itself as an operational arm of the Department of Police, Fire and Emergency Management, alongside the State Emergency Service, Forensic Science Service Tasmania and the Tasmania Fire Service. That grouping is the interesting part. In most systems in this corpus a police service is its own department; here it is one arm of a combined public-safety department, and the forensic service sits beside the police rather than inside them. It states a structure of eight commands: three geographic districts and five specialist support commands.',
+    jurisdictionNote: 'The state of Tasmania.',
+    responsibilities: [
+      'General policing across Tasmania',
+      'Criminal investigation and intelligence',
+      'Professional standards',
+      'Counter-terrorism and special response',
+    ],
+    oversightNote:
+      'Part of the Department of Police, Fire and Emergency Management. The page read does not name a minister, and none is claimed.',
+    officialUrl: 'https://www.police.tas.gov.au/',
+    officialUrlSourceId: 'au-tasmania-police-about',
+    relatedInstitutionTypes: ['state-police'],
+    relatedProfessions: ['patrol-officer', 'forensic-scientist'],
+    relatedInstitutions: [
+      'australian-federal-police',
+      'victoria-police',
+      'northern-territory-police-force',
+    ],
+    sources: ['au-tasmania-police-about'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'royal-papua-new-guinea-constabulary',
+    officialName: 'Royal Papua New Guinea Constabulary',
+    countryCode: 'PG',
+    countryName: 'Papua New Guinea',
+    level: 'national',
+    family: 'national-police',
+    status: 'active',
+    summary:
+      'The national police force of Papua New Guinea, formed by the 1942 amalgamation of the separate forces of Papua and New Guinea and given its functions by the country’s Constitution.',
+    whatItIs:
+      'The constabulary describes itself as the national police force of Papua New Guinea and as the result of the 1942 amalgamation of the former separate police forces of Papua and New Guinea. It states that under the Constitution it is subject to the control of the National Executive Government through a minister, and that the Constitution gives its primary functions as preserving peace and good order in the country and maintaining and enforcing the law in an impartial and objective manner. A constitution that writes impartiality into the definition of the police function, rather than leaving it to a code of ethics, is worth noticing.',
+    jurisdictionNote: 'The whole territory of Papua New Guinea.',
+    responsibilities: [
+      'Preserving peace and good order',
+      'Maintaining and enforcing the law',
+      'General policing across the country',
+    ],
+    oversightNote:
+      'Subject under the Constitution to the control of the National Executive Government through a minister, as the constabulary states.',
+    officialUrl: 'https://rpngc.gov.pg/',
+    officialUrlSourceId: 'pg-rpngc-about',
+    relatedInstitutionTypes: ['national-police'],
+    uncertainty: [
+      'The Constitution of the Independent State of Papua New Guinea was not fetched; the constitutional wording rests on the constabulary’s own quotation of it.',
+    ],
+    sources: ['pg-rpngc-about'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'police-grand-ducale',
+    officialName: 'Police Grand-Ducale',
+    countryCode: 'LU',
+    countryName: 'Luxembourg',
+    level: 'national',
+    family: 'national-police',
+    status: 'active',
+    summary:
+      'Luxembourg’s single national police service, responsible for internal security across the whole country.',
+    whatItIs:
+      'The force states that it is a national service charged with ensuring internal security, that it watches over and contributes to the protection of individual freedoms and rights, and that it acts through preventive, proactive, dissuasive and repressive action. The force presents itself as a single national service rather than as one tier among several, and publishes one emergency number for the police across the territory. Whether any municipal or regional force exists beside it is NOT stated on the page read and is not claimed here.',
+    jurisdictionNote: 'The whole territory of the Grand Duchy of Luxembourg.',
+    responsibilities: [
+      'General policing across the country',
+      'Protection of individual freedoms and rights',
+      'Preventive and proactive policing',
+      'Criminal enforcement',
+    ],
+    oversightNote:
+      'The page read describes the force as a national service but does not name its supervising ministry, and none is claimed here.',
+    officialUrl: 'https://police.public.lu/',
+    officialUrlSourceId: 'lu-police-about',
+    relatedInstitutionTypes: ['national-police'],
+    relatedProfessions: ['patrol-officer'],
+    uncertainty: [
+      'The law on the organisation of the Police Grand-Ducale was not fetched. The number of stations and regions stated on the page is an arrangement that changes and is not published.',
+    ],
+    sources: ['lu-police-about'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'valsts-policija',
+    officialName: 'Valsts policija',
+    englishName: 'State Police',
+    countryCode: 'LV',
+    countryName: 'Latvia',
+    level: 'national',
+    family: 'national-police',
+    status: 'active',
+    summary:
+      'Latvia’s national police force, which states its own responsibility for public order and for the internal security of the state.',
+    whatItIs:
+      'The force states its mission as protecting the interests of the person, society and state in cooperation with people and organisations, observing the principles of legality and neutrality. It states separately that it ensures public order and takes responsibility for the internal security of the state. Neutrality appears as a named guiding principle rather than as an aspiration, alongside security, legality and continuity — a set of four the force publishes as its leading principles.',
+    jurisdictionNote: 'The whole territory of Latvia.',
+    responsibilities: [
+      'General policing and public order',
+      'Criminal investigation',
+      'Responsibility for internal security of the state',
+    ],
+    oversightNote:
+      'The page read does not name the force’s supervising ministry, and none is claimed here.',
+    officialUrl: 'https://www.vp.gov.lv/',
+    officialUrlSourceId: 'lv-valsts-policija-mission',
+    relatedInstitutionTypes: ['national-police'],
+    relatedInstitutions: ['politsei-ja-piirivalveamet'],
+    uncertainty: [
+      'The Law on Police was not fetched, and no statutory claim rests on this record.',
+    ],
+    sources: ['lv-valsts-policija-mission'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'landespolizei-liechtenstein',
+    officialName: 'Landespolizei',
+    englishName: 'National Police',
+    countryCode: 'LI',
+    countryName: 'Liechtenstein',
+    level: 'national',
+    family: 'national-police',
+    status: 'active',
+    summary:
+      'Liechtenstein’s single police force, whose published task list runs from criminal investigation and traffic supervision to searching for missing persons and helping in disasters.',
+    whatItIs:
+      'The Landespolizei states that its tasks include ensuring public safety and order, conducting investigations under the Code of Criminal Procedure, supervising traffic on public roads, supporting accident and crime prevention, searching for missing persons, and providing help in accidents and disasters. It publishes an internal division into a Polizeikommando carrying central functions and a Sicherheits- und Verkehrspolizei carrying patrol and traffic work. In a state of Liechtenstein’s size the whole of policing is one force with named internal units, which makes the published task list unusually complete.',
+    jurisdictionNote: 'The whole territory of the Principality of Liechtenstein.',
+    responsibilities: [
+      'Public safety and order',
+      'Criminal investigation under the Code of Criminal Procedure',
+      'Traffic supervision on public roads',
+      'Accident and crime prevention',
+      'Searching for missing persons',
+      'Assistance in accidents and disasters',
+    ],
+    oversightNote:
+      'The page read does not name the force’s supervising ministry, and none is claimed here.',
+    officialUrl: 'https://www.landespolizei.li/',
+    officialUrlSourceId: 'li-landespolizei-organisation',
+    relatedInstitutionTypes: ['national-police'],
+    relatedProfessions: ['patrol-officer'],
+    uncertainty: [
+      'The Liechtenstein Police Act was not fetched; the task list rests on the force’s own statement of it.',
+    ],
+    sources: ['li-landespolizei-organisation'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'royal-gibraltar-police',
+    officialName: 'Royal Gibraltar Police',
+    countryCode: 'GI',
+    countryName: 'Gibraltar',
+    level: 'national',
+    family: 'national-police',
+    status: 'active',
+    summary:
+      'The police force of Gibraltar, operational since 1830 under the name Gibraltar Police and granted the prefix “Royal” in 1992.',
+    whatItIs:
+      'The force states that it became operational in 1830 as the Gibraltar Police, and that the prefix "Royal" was conferred on 12 June 1992. It names the Gibraltar Police Authority in its own account of its organisation. Gibraltar is a British Overseas Territory with its own force rather than a district of a United Kingdom force, which is the distinction that puts it in this corpus as a separate system rather than as a UK entry.',
+    jurisdictionNote: 'The territory of Gibraltar.',
+    responsibilities: [
+      'General policing across Gibraltar',
+      'Criminal investigation',
+      'Victim support',
+      'Road traffic enforcement',
+    ],
+    oversightNote:
+      'The force names the Gibraltar Police Authority in its own organisational account.',
+    officialUrl: 'https://www.police.gi/',
+    officialUrlSourceId: 'gi-royal-gibraltar-police-organisation',
+    relatedInstitutionTypes: ['national-police'],
+    uncertainty: [
+      'The Gibraltar Police Act was not fetched. The force publishes superlative claims about its age relative to other forces; those are not published here.',
+    ],
+    sources: ['gi-royal-gibraltar-police-organisation'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'fiod',
+    officialName: 'Fiscale Inlichtingen- en Opsporingsdienst',
+    englishName: 'Fiscal Intelligence and Investigation Service',
+    acronym: 'FIOD',
+    countryCode: 'NL',
+    countryName: 'Netherlands',
+    countrySlug: 'netherlands',
+    level: 'national',
+    family: 'specialist-national-service',
+    status: 'active',
+    summary:
+      'The criminal investigation service of the Dutch Ministry of Finance, investigating fraud rather than carrying out general policing.',
+    whatItIs:
+      'The FIOD states plainly that it is the investigation service of the Ministry of Finance, and that it opens investigations from fraud signals in order to gather evidence and bring suspects before a court. It matters for reading the Dutch system correctly: criminal investigation in the Netherlands is not carried out solely by the Politie. A specialist service attached to a finance ministry, with its own investigators, sits alongside the national police and works on a defined class of offence.',
+    jurisdictionNote:
+      'The Netherlands, defined by subject matter — fiscal, financial and economic crime and fraud — rather than by territory.',
+    responsibilities: [
+      'Criminal investigation of fraud',
+      'Investigation of fiscal and financial offences',
+      'Gathering evidence for prosecution',
+    ],
+    oversightNote: 'The service states that it belongs to the Ministry of Finance.',
+    officialUrl: 'https://www.fiod.nl/',
+    officialUrlSourceId: 'nl-fiod-what',
+    relatedProfessions: ['detective'],
+    relatedInstitutions: ['politie-nederland', 'koninklijke-marechaussee'],
+    uncertainty: [
+      'The service’s relationship to the Public Prosecution Service is not stated on the page read and is not published here.',
+    ],
+    sources: ['nl-fiod-what'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'bayerische-polizei',
+    officialName: 'Bayerische Polizei',
+    englishName: 'Bavarian Police',
+    countryCode: 'DE',
+    countryName: 'Germany',
+    countrySlug: 'germany',
+    level: 'state',
+    family: 'state-police',
+    status: 'active',
+    summary:
+      'The police force of the German state of Bavaria — one of the sixteen Land forces that carry out everyday policing in Germany.',
+    whatItIs:
+      'The force states that the Bavarian State Ministry of the Interior is its supreme service authority, that it is structured into Polizeipräsidien, Polizeiinspektionen and in part Polizeistationen, and that it carries out both criminal prosecution and the averting of danger. Its presence in this corpus is the point the Bundespolizei entry already makes from the other side: general policing in Germany belongs to the Länder, and the Bundespolizei neither commands nor directs them. Bavaria is one of sixteen such forces, not a regional branch of a national one.',
+    jurisdictionNote: 'The Free State of Bavaria.',
+    responsibilities: [
+      'General policing across Bavaria',
+      'Criminal prosecution (Strafverfolgung)',
+      'Averting of danger (Gefahrenabwehr)',
+      'Traffic policing',
+    ],
+    oversightNote:
+      'The Bavarian State Ministry of the Interior is named by the force as its supreme service authority (Oberste Dienstbehörde).',
+    officialUrl: 'https://www.polizei.bayern.de/',
+    officialUrlSourceId: 'de-bayerische-polizei-about',
+    relatedInstitutionTypes: ['state-police'],
+    relatedProfessions: ['patrol-officer'],
+    relatedInstitutions: ['bundespolizei-deutschland', 'bundeskriminalamt', 'polizei-berlin'],
+    uncertainty: [
+      'The Bavarian Police Tasks Act (PAG) was not fetched, and no statutory claim rests on this record.',
+    ],
+    sources: ['de-bayerische-polizei-about'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'badan-narkotika-nasional',
+    officialName: 'Badan Narkotika Nasional',
+    englishName: 'National Narcotics Agency',
+    acronym: 'BNN',
+    countryCode: 'ID',
+    countryName: 'Indonesia',
+    countrySlug: 'indonesia',
+    level: 'national',
+    family: 'specialist-national-service',
+    status: 'active',
+    summary:
+      'Indonesia’s national narcotics agency, led by a head who reports directly to the President and operating under the 2009 narcotics law.',
+    whatItIs:
+      'BNN states that it is led by a head responsible directly to the President, and that its legal basis is Law No. 35 of 2009 on Narcotics. The reporting line is what makes it worth listing beside Polri rather than inside it: a specialist agency answering to the head of state rather than through the national police is a different constitutional arrangement from a drugs squad. The agency also publishes an account of predecessor bodies from 1971 onwards, which is history rather than a statement about its present form.',
+    jurisdictionNote:
+      'Indonesia, defined by subject matter — narcotics — rather than by territory.',
+    responsibilities: [
+      'Prevention of narcotics misuse',
+      'Enforcement against narcotics offences',
+      'Community empowerment programmes',
+      'Rehabilitation programmes',
+    ],
+    oversightNote: 'The agency states that its head is responsible directly to the President.',
+    officialUrl: 'https://bnn.go.id/',
+    officialUrlSourceId: 'id-bnn-profil',
+    relatedInstitutions: ['polri'],
+    uncertainty: [
+      'Law No. 35 of 2009 was not fetched; the reference rests on the agency’s own citation of it.',
+    ],
+    sources: ['id-bnn-profil'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'uganda-police-force',
+    officialName: 'Uganda Police Force',
+    countryCode: 'UG',
+    countryName: 'Uganda',
+    level: 'national',
+    family: 'national-police',
+    status: 'active',
+    summary:
+      'Uganda’s national police force, constitutionally mandated under the 1995 Constitution and tracing its formation to the Uganda Armed Constabulary of 1899.',
+    whatItIs:
+      'The force describes itself as constitutionally mandated under the 1995 Constitution, with the tasks of protecting life and property, preserving law and order, preventing and detecting crime, and maintaining internal security. It publishes its own account of its origins: formation as the Uganda Armed Constabulary in 1899, reorganisation as the Uganda Protectorate Police in 1906, and a passage from colonial instrument to national institution. A force that publishes that account of itself is describing a change in what it is for, not only in what it is called.',
+    jurisdictionNote: 'The whole territory of Uganda.',
+    responsibilities: [
+      'Protecting life and property',
+      'Preserving law and order',
+      'Preventing and detecting crime',
+      'Maintaining internal security',
+    ],
+    oversightNote:
+      'The force states its constitutional mandate under the 1995 Constitution. The page read does not name a supervising ministry, and none is claimed.',
+    officialUrl: 'https://upf.go.ug/',
+    officialUrlSourceId: 'ug-police-history',
+    relatedInstitutionTypes: ['national-police'],
+    relatedInstitutions: ['national-police-service-kenya'],
+    uncertainty: [
+      'The 1995 Constitution of Uganda was not fetched; the constitutional description rests on the force’s own account of it.',
+    ],
+    sources: ['ug-police-history'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'zambia-police-service',
+    officialName: 'Zambia Police Service',
+    acronym: 'ZPS',
+    countryCode: 'ZM',
+    countryName: 'Zambia',
+    level: 'national',
+    family: 'national-police',
+    status: 'active',
+    summary:
+      'Zambia’s national police service, established under the Constitution and the Zambia Police Act, with command vested in an Inspector-General subject to the direction of the President.',
+    whatItIs:
+      'The service states that its establishment and functions are governed by the Constitution of Zambia and by the Zambia Police Act, Chapter 107 of the Laws of Zambia, and that the Inspector-General of Police, subject to the direction of the President, has overall command and control. It publishes the statutory sections it relies on rather than describing itself in general terms, which is unusual among the forces in this corpus and makes the chain of command legible without inference.',
+    jurisdictionNote: 'The whole territory of Zambia.',
+    responsibilities: [
+      'General policing across Zambia',
+      'Criminal investigation',
+      'Maintenance of law and order',
+    ],
+    oversightNote:
+      'Command is vested in the Inspector-General of Police, subject to the direction of the President, as the service states from the Zambia Police Act.',
+    officialUrl: 'https://zambiapolice.gov.zm/',
+    officialUrlSourceId: 'zm-police-about',
+    relatedInstitutionTypes: ['national-police'],
+    relatedInstitutions: ['south-african-police-service'],
+    uncertainty: [
+      'Neither the Constitution of Zambia nor Chapter 107 was fetched; both references rest on the service’s own citation of them.',
+    ],
+    sources: ['zm-police-about'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'royal-bhutan-police',
+    officialName: 'Royal Bhutan Police',
+    acronym: 'RBP',
+    countryCode: 'BT',
+    countryName: 'Bhutan',
+    level: 'national',
+    family: 'national-police',
+    status: 'active',
+    summary:
+      'Bhutan’s national police force, which publishes its mission as maintaining law and order, preventing crime and protecting life and property.',
+    whatItIs:
+      'The force publishes a vision of making Bhutan a safe place to live and work, and a mission of maintaining law and order, preventing crime, and protecting life and property. It also publishes a code of conduct that restricts political campaigning, participation in strikes or demonstrations, and proselytising on duty — a set of restrictions stated by the force about itself rather than inferred from general practice.',
+    jurisdictionNote: 'The whole territory of Bhutan.',
+    responsibilities: [
+      'Maintaining law and order',
+      'Prevention of crime',
+      'Protection of life and property',
+    ],
+    officialUrl: 'https://rbp.gov.bt/',
+    officialUrlSourceId: 'bt-royal-bhutan-police-home',
+    relatedInstitutionTypes: ['national-police'],
+    uncertainty: [
+      'The force’s governing statute is not stated on the site read, and none is claimed here. No supervising ministry is named.',
+    ],
+    sources: ['bt-royal-bhutan-police-home'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'jamaica-constabulary-force',
+    officialName: 'Jamaica Constabulary Force',
+    acronym: 'JCF',
+    countryCode: 'JM',
+    countryName: 'Jamaica',
+    level: 'national',
+    family: 'national-police',
+    status: 'active',
+    summary:
+      'Jamaica’s national police force, which states a commitment to protecting lives and property, preventing crime and strengthening public confidence.',
+    whatItIs:
+      'The force publishes a statement of commitment to protecting lives and property, preventing crime, and strengthening public confidence through professional service and partnership with the communities it serves. Public confidence appearing in a force’s own statement of purpose, beside crime prevention rather than after it, is the part worth recording: it is a claim about the relationship rather than about output.',
+    jurisdictionNote: 'The whole territory of Jamaica.',
+    responsibilities: [
+      'General policing across Jamaica',
+      'Prevention of crime',
+      'Criminal investigation',
+    ],
+    officialUrl: 'https://jcf.gov.jm/',
+    officialUrlSourceId: 'jm-jcf-home',
+    relatedInstitutionTypes: ['national-police'],
+    uncertainty: [
+      'The Constabulary Force Act was not fetched, and no statutory claim rests on this record. No supervising ministry is named on the page read.',
+    ],
+    sources: ['jm-jcf-home'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'new-zealand-customs-service',
+    officialName: 'New Zealand Customs Service',
+    englishName: 'Te Mana Ārai o Aotearoa',
+    countryCode: 'NZ',
+    countryName: 'New Zealand',
+    countrySlug: 'new-zealand',
+    level: 'national',
+    family: 'border-or-coast-enforcement',
+    status: 'active',
+    summary:
+      'New Zealand’s border service, responsible for customs enforcement and Crown revenue at the border, and separate from New Zealand Police.',
+    whatItIs:
+      'The service states that it provides border services that protect New Zealand and advance its economy, that it promotes international trade and collects Crown revenue, and that it enforces the law by identifying and seizing prohibited imports and exports. It publishes its Māori name, Te Mana Ārai o Aotearoa, with its own translation as "the authority that screens and protects New Zealand". It is listed separately from New Zealand Police because it is a separate body: border enforcement here is not a police function.',
+    jurisdictionNote:
+      'The New Zealand border and its ports of entry, by subject matter rather than by a bounded territory.',
+    responsibilities: [
+      'Customs enforcement at the border',
+      'Collection of Crown revenue at the border',
+      'Identification and seizure of prohibited imports and exports',
+      'Facilitation of lawful trade and travel',
+    ],
+    oversightNote:
+      'The page read does not name the service’s minister, and none is claimed here.',
+    officialUrl: 'https://www.customs.govt.nz/',
+    officialUrlSourceId: 'nz-customs-about',
+    relatedInstitutions: ['new-zealand-police'],
+    uncertainty: [
+      'The Customs and Excise Act was not fetched, and no statutory claim rests on this record.',
+    ],
+    sources: ['nz-customs-about'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'comite-permanent-de-controle-des-services-de-police',
+    officialName: 'Comité permanent de contrôle des services de police',
+    englishName: 'Standing Police Monitoring Committee',
+    countryCode: 'BE',
+    countryName: 'Belgium',
+    countrySlug: 'belgium',
+    level: 'national',
+    family: 'police-governance-body',
+    status: 'active',
+    summary:
+      'Belgium’s external oversight body for the police services — a body that supervises policing without being a police force.',
+    whatItIs:
+      'The committee describes itself as the external oversight body for the police services, and publishes its name in Dutch, French, German and English. It belongs in this corpus for the same reason Japan’s National Public Safety Commission and Finland’s National Police Board do: some of the most consequential institutions in a policing system do not police. Treating an oversight body as a police force, or leaving it out because it is not one, both misdescribe how the system is actually governed.',
+    jurisdictionNote:
+      'The Belgian police services, federal and local, as the subject of its oversight rather than a territory it polices.',
+    responsibilities: [
+      'External oversight of the police services',
+      'Handling of complaints about police services',
+      'Investigation of the functioning of the police services',
+    ],
+    oversightNote:
+      'The page read does not state the committee’s governing statute or the body it reports to, and neither is claimed here.',
+    officialUrl: 'https://comitep.be/',
+    officialUrlSourceId: 'be-comite-p-home',
+    relatedInstitutionTypes: ['independent-police-complaints-body'],
+    relatedInstitutions: ['police-federale-belgique'],
+    uncertainty: [
+      'The law establishing the committee was not fetched. Its reporting relationship to the federal Parliament is not stated on the page read and is not published here.',
+    ],
+    sources: ['be-comite-p-home'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'politia-de-frontiera-romana',
+    officialName: 'Poliția de Frontieră Română',
+    englishName: 'Romanian Border Police',
+    countryCode: 'RO',
+    countryName: 'Romania',
+    level: 'national',
+    family: 'border-or-coast-enforcement',
+    status: 'active',
+    summary:
+      'Romania’s specialised state institution for the surveillance and control of crossings of the state border.',
+    whatItIs:
+      'The institution states that it is the specialised institution of the state which deals with the surveillance and control of the crossing of the state border. It cites Government Emergency Ordinance 104 of 27 June 2001 on its own organisation and functioning. The page describes a body defined by a function — the border and its crossings — rather than by a territory, which is why it is listed separately from the Romanian Police rather than as a part of it.',
+    jurisdictionNote:
+      'The Romanian state border and its crossing points, including the maritime border through its coastal component.',
+    responsibilities: [
+      'Surveillance of the state border',
+      'Control at border crossing points',
+      'Enforcement against cross-border offences',
+    ],
+    oversightNote:
+      'The page read does not name the institution’s supervising ministry, and none is claimed here.',
+    officialUrl: 'https://www.politiadefrontiera.ro/',
+    officialUrlSourceId: 'ro-politia-de-frontiera-atributii',
+    uncertainty: [
+      'Government Emergency Ordinance 104/2001 was not fetched; the reference rests on the institution’s own citation of it.',
+    ],
+    sources: ['ro-politia-de-frontiera-atributii'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
+  {
+    slug: 'trinidad-and-tobago-police-service',
+    officialName: 'Trinidad and Tobago Police Service',
+    acronym: 'TTPS',
+    countryCode: 'TT',
+    countryName: 'Trinidad and Tobago',
+    level: 'national',
+    family: 'national-police',
+    status: 'active',
+    summary:
+      'The national police service of Trinidad and Tobago, covering both islands of the state.',
+    whatItIs:
+      'The service publishes a vision of making every place in Trinidad and Tobago safe, and a mission of providing, in partnership with citizens, for safe and secure communities through professional policing, focused leadership and consistent, high quality service. Partnership with citizens appearing inside the mission rather than beside it is the part worth recording, because it states what the service says it is for rather than what it says it does.',
+    jurisdictionNote:
+      'The whole territory of the Republic of Trinidad and Tobago, covering both islands.',
+    responsibilities: [
+      'General policing across both islands',
+      'Criminal investigation',
+      'Regulation of public marches and meetings under the permits it issues',
+    ],
+    officialUrl: 'https://ttps.gov.tt/',
+    officialUrlSourceId: 'tt-ttps-about',
+    relatedInstitutionTypes: ['national-police'],
+    uncertainty: [
+      'The Police Service Act was not fetched, and no statutory claim rests on this record. No supervising ministry is named on the page read.',
+    ],
+    sources: ['tt-ttps-about'],
+    contentStatus: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-17',
+    factsVerifiedOn: '2026-09-17',
+  },
 ];
 
 export const PUBLISHED_POLICE_INSTITUTIONS: readonly PoliceInstitution[] =
