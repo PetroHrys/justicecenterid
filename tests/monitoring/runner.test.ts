@@ -138,6 +138,63 @@ describe('the offline fixture path', () => {
   });
 });
 
+describe('the baseline is read, and never written without being asked', () => {
+  it('reports the state of the accepted baseline it compared against', () => {
+    /*
+     * A mutation replaced the baseline read with an empty one and every test still passed,
+     * because nothing asserted the report carried the store's real state. Without it the run
+     * would silently compare against nothing and call every source a first observation.
+     */
+    const { stdout } = run([`--fixtures=${FIXTURES}`, '--all', '--json']);
+    const report = JSON.parse(stdout);
+    expect(report.baseline, 'the report does not say what it compared against').toBeDefined();
+    expect(report.baseline.path).toMatch(/baseline\.json$/);
+    expect(report.baseline.exists, 'the committed baseline was not read').toBe(true);
+    expect(report.baseline.entries, 'the baseline resolved to zero entries').toBeGreaterThan(
+      50,
+    );
+    expect(report.baseline.schema).toBe(1);
+  });
+
+  it('does not accept without --accept, and says so in neither output nor store', () => {
+    /*
+     * The rule the scheduled workflow depends on. A robot that can accept its own findings can
+     * decide a recruitment requirement changed and then decide it did not matter.
+     */
+    const { stdout } = run([`--fixtures=${FIXTURES}`, '--all']);
+    expect(stdout, 'the runner accepted without being asked').not.toMatch(
+      /Accepted \d+ observation/,
+    );
+
+    const before = readFileSync('data/monitoring/baseline.json', 'utf8');
+    run([`--fixtures=${FIXTURES}`, '--all']);
+    expect(
+      readFileSync('data/monitoring/baseline.json', 'utf8'),
+      'a run without --accept modified the committed baseline',
+    ).toBe(before);
+  });
+
+  it('compares fixture observations against the real committed baseline', () => {
+    const { stdout } = run([`--fixtures=${FIXTURES}`, '--all', '--json']);
+    const report = JSON.parse(stdout);
+    expect(Object.keys(report.byChange).length).toBeGreaterThan(0);
+    for (const change of report.changes) {
+      expect(
+        [
+          'first-observation',
+          'unchanged',
+          'destination-changed',
+          'content-differs',
+          'content-and-destination-differ',
+          'not-comparable',
+          'inconclusive',
+        ],
+        `${change.sourceId} produced an undeclared change class`,
+      ).toContain(change.class);
+    }
+  });
+});
+
 describe('exit codes are documented and enforced', () => {
   it('exits 1 only when the caller opts into failing on findings', () => {
     expect(run([`--fixtures=${FIXTURES}`, '--all']).status).toBe(MONITORING_EXIT.ok);

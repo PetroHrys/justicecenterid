@@ -281,6 +281,28 @@ describe('accepting a new reference state', () => {
     expect(current.entries['src-a']!.history.length).toBeLessThanOrEqual(HISTORY_LIMIT);
   });
 
+  it('does not fill the ring with copies of the same state', () => {
+    /*
+     * Re-accepting a source whose fingerprint is unchanged must not push another copy of it
+     * into history. A mutation removed the guard and every test still passed, because each
+     * existing case accepts a genuinely different fingerprint — so the ring would have filled
+     * with identical entries and pushed the real prior states out of the retention window.
+     */
+    let current = base();
+    current = acceptObservation(current, observed({ fingerprint: 'b'.repeat(64) }), NEXT_DAY);
+    /* Same fingerprint, different destination — material, so the entry is rewritten. */
+    current = acceptObservation(
+      current,
+      observed({ fingerprint: 'b'.repeat(64), finalUrl: 'https://example.gov/moved' }),
+      NEXT_DAY,
+    );
+    const fingerprints = current.entries['src-a']!.history.map((h) => h.fingerprint);
+    expect(new Set(fingerprints).size, 'history contains duplicate states').toBe(
+      fingerprints.length,
+    );
+    expect(fingerprints).toEqual(['a'.repeat(64)]);
+  });
+
   it('keeps history newest first', () => {
     let current = base();
     current = acceptObservation(current, observed({ fingerprint: 'b'.repeat(64) }), NEXT_DAY);
@@ -322,6 +344,21 @@ describe('the baseline schema is validated, never assumed', () => {
   it('rejects an unknown schema version rather than guessing a migration', () => {
     const problems = validateBaseline({ ...valid(), schema: 99 });
     expect(problems.some((p) => p.path === '.schema')).toBe(true);
+  });
+
+  it('rejects a baseline with no usable updatedOn', () => {
+    /*
+     * A baseline whose own date is missing or malformed cannot be reasoned about — the audit
+     * reports it, the queue orders by it, and a reviewer reads it. A mutation disabled the
+     * check and nothing failed, because every other case supplied a valid one.
+     */
+    for (const updatedOn of [undefined, '', 'yesterday', 17, null]) {
+      const problems = validateBaseline({ ...valid(), updatedOn });
+      expect(
+        problems.some((p) => p.path === '.updatedOn'),
+        `updatedOn ${JSON.stringify(updatedOn)} was accepted`,
+      ).toBe(true);
+    }
   });
 
   it('rejects an entry whose key and sourceId disagree', () => {
