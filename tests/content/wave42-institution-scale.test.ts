@@ -216,8 +216,18 @@ describe('Wave 42 — subnational facts stay subnational', () => {
 });
 
 describe('Wave 42 — the comparison grew without loosening', () => {
-  it('every new row answers only what its source establishes', () => {
-    for (const code of ['HU', 'EE', 'HR']) {
+  it('every row answers only what its source establishes', () => {
+    /*
+     * EVERY row, not the three Wave 42 happened to add. The rule — an asserted state cites a
+     * source, and an `unknown` cites none — is about what a comparison cell is allowed to mean,
+     * and it did not stop applying to Hungary, Estonia and Croatia's neighbours.
+     *
+     * A mutation gave Liechtenstein's `federalForce: unknown` a source and passed, because the
+     * loop never looked at Liechtenstein. Wave 57 added eleven rows in one commit; a rule
+     * scoped to a hardcoded list of three would have covered none of them.
+     */
+    expect(POLICING_STRUCTURES.length, 'there are no rows to check').toBeGreaterThan(20);
+    for (const code of POLICING_STRUCTURES.map((s) => s.countryCode)) {
       const structure = getPolicingStructure(code);
       expect(structure, `${code} missing`).toBeDefined();
       for (const question of POLICING_STRUCTURE_QUESTIONS) {

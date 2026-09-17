@@ -614,13 +614,13 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
       },
       subNationalForces: {
         state: 'present',
-        note: 'Ontario and Quebec run their own provincial police services; the RCMP contracts to the other eight provinces and three territories.',
+        note: 'Ontario and Quebec run their own provincial police services; the RCMP contracts to the other eight provinces and three territories, and directly to some 150 municipalities.',
         sources: ['ca-rcmp-contract', 'ca-sq'],
       },
       municipalForces: {
         state: 'unknown',
-        note: 'The RCMP contracts directly to some 150 municipalities. Whether and where municipalities also run forces of their own was NOT RESEARCHED.',
-        sources: ['ca-rcmp-contract'],
+        note: 'Whether and where municipalities also run forces of their own was NOT RESEARCHED. What the RCMP contracts to them is recorded in the row above, where it is answered rather than left open.',
+        sources: [],
       },
       gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
     },

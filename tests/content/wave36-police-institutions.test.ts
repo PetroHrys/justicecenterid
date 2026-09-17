@@ -558,6 +558,17 @@ describe('Wave 36 — rendering and routing integrity', () => {
     expect(names).toContain('Pol\u00edcia Judici\u00e1ria');
     expect(names).toContain('Gendarmer\u00eda Nacional Argentina');
     expect(names).toContain('Kepolisian Negara Republik Indonesia');
+    /*
+     * Wave 57's additions. A canary list only works if it grows with the corpus: a mutation
+     * that stripped the diacritics from Poliția de Frontieră Română passed every check here,
+     * because the guard was watching six names chosen in Wave 36 and the registry had since
+     * more than doubled.
+     */
+    expect(names).toContain('Poli\u021bia de Frontier\u0103 Rom\u00e2n\u0103');
+    expect(names).toContain('Landespolizei');
+    expect(names).toContain('Bayerische Polizei');
+    expect(names).toContain('Fiscale Inlichtingen- en Opsporingsdienst');
+    expect(names).toContain('Comit\u00e9 permanent de contr\u00f4le des services de police');
   });
 
   it('every routed institution has a registry route, and nothing else does', () => {
