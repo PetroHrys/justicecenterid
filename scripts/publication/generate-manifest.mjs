@@ -82,16 +82,45 @@ const REVOKING = {
   'not-comparable': 'evidence-not-comparable',
 };
 
+/**
+ * Incomparability we caused ourselves, which must not be charged to the publisher.
+ *
+ * `not-comparable` covers two quite different situations, and revoking on both of them means
+ * revoking every dependant in the corpus the night somebody improves the normalizer or corrects
+ * an evidence scope. That is not a fact about any source; it is us changing the ruler.
+ *
+ * These two reasons are the ones where the publisher's document may be untouched and the
+ * comparison broke for our own reasons. They require an editor to re-accept the baseline — which
+ * they already do, because an unaccepted change stays reported until somebody looks — but they
+ * take nothing down in the meantime.
+ *
+ * Every OTHER reason for incomparability is about the document or the response: a baseline that
+ * is not content, an observation that is not content, a content type that changed under us.
+ * Those keep revoking, because in each of them something at the far end moved.
+ *
+ * `evidence-scope-missing` is absent from REVOKING for the same reason and a stronger one: a
+ * region that could not be found is a technical extraction failure, not a factual change, and
+ * taking pages down for a selector would be the mirror of the defect Wave 66 fixed. It cannot
+ * hide anything either — it never reads as `unchanged`, it enters the review queue, and it can
+ * never renew a lease, so trust decays on the ordinary expiry path.
+ */
+const SELF_INFLICTED = new Set(['normalizer-version-differs', 'scope-differs']);
+
 const generatedAt = new Date().toISOString();
 const runId =
   report.runId ?? `${report.asOf ?? generatedAt.slice(0, 10)}-${report.scope ?? 'run'}`;
 
 const entries = [];
 const seen = new Set();
+const needingReacceptance = [];
 
 for (const change of report.changes ?? []) {
   const reason = REVOKING[change.class];
   if (!reason) continue;
+  if (change.class === 'not-comparable' && SELF_INFLICTED.has(change.comparability)) {
+    needingReacceptance.push(`${change.sourceId} (${change.comparability})`);
+    continue;
+  }
   for (const dependency of dependantsOf(change.sourceId)) {
     const key = `${change.sourceId}|${dependency.contentId}`;
     if (seen.has(key)) continue;
@@ -179,7 +208,11 @@ if (dryRun) {
     console.error(`✖ could not replace the manifest: ${error?.code ?? 'unknown'}`);
     process.exit(3);
   }
-  process.stdout.write(`Wrote ${entries.length} revocation(s) to ${outPath}\n`, () =>
+  const tail =
+    needingReacceptance.length > 0
+      ? `\n${needingReacceptance.length} source(s) need an editor to review and re-accept the recorded evidence, and were NOT revoked: ${needingReacceptance.join(', ')}\n`
+      : '';
+  process.stdout.write(`Wrote ${entries.length} revocation(s) to ${outPath}\n${tail}`, () =>
     process.exit(0),
   );
 }

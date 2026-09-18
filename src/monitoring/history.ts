@@ -376,7 +376,14 @@ export function needsReview(change: ChangeClass): boolean {
   return (
     change === 'content-differs' ||
     change === 'content-and-destination-differ' ||
-    change === 'destination-changed'
+    change === 'destination-changed' ||
+    /*
+     * Wave 66. A region that could not be found does not revoke — a technical extraction
+     * failure is not a factual change — so the review queue is the ONLY place it surfaces. Leave
+     * it out and a vanished evidence region becomes exactly the silent state this wave exists
+     * to abolish, just with a different name on it.
+     */
+    change === 'evidence-scope-missing'
   );
 }
 

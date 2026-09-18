@@ -1,3 +1,4 @@
+import { globSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ALL_GUIDES } from '@/content/guides';
 import { SOURCES } from '@/content/sources';
@@ -116,6 +117,37 @@ const STRINGS: Found[] = (() => {
 
 const offenders = (re: RegExp): string[] =>
   STRINGS.filter((s) => re.test(s.text)).map((s) => `${s.where}: ${s.text.slice(0, 120)}`);
+
+describe('the source files are character-clean too', () => {
+  it('no source file carries a raw control character', () => {
+    /*
+     * Wave 70. A raw U+001F found its way into src/monitoring/surface.ts as the separator in a
+     * join, and it WORKED — which is the problem. An invisible control byte in source is
+     * unreadable in a diff, unsearchable, and survives review by being impossible to see. The
+     * escape `\u001F` says exactly the same thing to the compiler and something to the next
+     * person as well.
+     *
+     * Tab, newline and carriage return are excluded: those are whitespace, not smuggled data.
+     */
+    const files = [
+      ...globSync('src/**/*.{ts,tsx}'),
+      ...globSync('scripts/**/*.mjs'),
+      ...globSync('tests/**/*.ts'),
+    ];
+    expect(files.length, 'nothing was scanned, so this proves nothing').toBeGreaterThan(50);
+    for (const file of files) {
+      const text = readFileSync(file, 'utf8');
+      const index = [...text].findIndex((character) => {
+        const code = character.codePointAt(0)!;
+        return code < 0x09 || (code > 0x0d && code < 0x20) || code === 0x7f;
+      });
+      expect(
+        index,
+        `${file} carries a raw control character at offset ${index}; write it as an escape`,
+      ).toBe(-1);
+    }
+  });
+});
 
 describe('the corpus is character-clean', () => {
   /*

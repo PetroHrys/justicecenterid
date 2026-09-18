@@ -176,7 +176,15 @@ export function scopeResolved(outcome: ScopeOutcome): boolean {
  */
 export function scopeIdentity(scope: EvidenceScope | undefined): string {
   const resolved = scope ?? { mode: DEFAULT_SCOPE_MODE, version: 1 };
-  const anchors = [...(resolved.anchors ?? [])].sort().join('');
+  /*
+   * Joined with an explicit separator, and written as an escape rather than as the character
+   * itself so that it is visible to whoever reads this next. Concatenating anchors directly
+   * would make ['ab', 'c'] and ['a', 'bc'] the same identity, which is a collision between two
+   * genuinely different promises about a page. U+001F is the ASCII unit separator and cannot
+   * occur in an anchor: the audit rejects anchors that are blank or over-long, and normalized
+   * page text never contains control characters.
+   */
+  const anchors = [...(resolved.anchors ?? [])].sort().join('\u001F');
   return `${resolved.mode}/${resolved.version}/${anchors}`;
 }
 
