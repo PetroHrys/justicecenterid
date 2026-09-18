@@ -2992,6 +2992,18 @@
       "sourceId": "us-fletc-history",
       "url": "https://www.fletc.gov/fletc-history"
     },
+    "us-ice-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "dac3c51fe0bd46f23ceba338ed4820181281abd287c6339cd469c2ad94b2e281",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T11:25:42.825Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/investigative and interior enforcement elements",
+      "sourceId": "us-ice-about",
+      "url": "https://www.ice.gov/about-ice"
+    },
     "us-nleomf-museum-collections": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -3078,6 +3090,66 @@
       "outcome": "content-observed",
       "sourceId": "us-secret-service-about",
       "url": "https://www.secretservice.gov/about/overview"
+    },
+    "us-usc-14-102": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "77a09b8466fc412134e7f454b7b3b028637822e80de2e87bba4bd94b759f561a",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T11:25:42.183Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/enforce or assist in the enforcement of all applicable Federal laws",
+      "sourceId": "us-usc-14-102",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title14/html/USCODE-2024-title14-subtitleI-chap1-sec102.htm"
+    },
+    "us-usc-14-522": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "75a1af89a295fadabca25f1695722b65760282e16a12f4990df667d069f948db",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T11:25:42.604Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/deemed to be acting as agents of the particular executive department",
+      "sourceId": "us-usc-14-522",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title14/html/USCODE-2024-title14-subtitleI-chap5-subchapII-sec522.htm"
+    },
+    "us-usc-6-211": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "87b739bb57432aca039a93afb274ee5cd955d210e3f7b2abed950b6712b548d5",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T11:25:40.810Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/an agency to be known as U.S. Customs and Border Protection\u001fat a place other than a designated port of entry",
+      "sourceId": "us-usc-6-211",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title6/html/USCODE-2024-title6-chap1-subchapIV-partB-sec211.htm"
+    },
+    "us-usc-6-252": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "5827608c85cea11062e636500a92d02011bb3534086e5241686fae91d411f655",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T11:25:41.280Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Bureau of Border Security\u001fa bureau to be known as the",
+      "sourceId": "us-usc-6-252",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title6/html/USCODE-2024-title6-chap1-subchapIV-partD-sec252.htm"
+    },
+    "us-usc-6-271": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "3cd195bc3aaa29305dfc5e950418a2d848b0a88643a18ff15adf5d57ed026da1",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T11:25:41.751Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/a bureau to be known as the\u001fshall report directly to the Deputy Secretary",
+      "sourceId": "us-usc-6-271",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title6/html/USCODE-2024-title6-chap1-subchapIV-partE-sec271.htm"
     },
     "za-gov-police-portfolio": {
       "acceptedOn": "2026-09-17",

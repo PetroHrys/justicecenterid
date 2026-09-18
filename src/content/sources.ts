@@ -8989,6 +8989,165 @@ export const SOURCES: readonly SourceRecord[] = [
    * lesson the oversight wave learned twice: the fact and the page somebody hoped to find it on
    * are different things.
    */
+  /* ==================================================================== */
+  /* Wave 94 — the United States border, customs and immigration functions */
+  /* ==================================================================== */
+  /*
+   * The module these support was deferred with a precise reason: "the federal border, customs,
+   * immigration and coast functions are carried by several distinct agencies whose statutory roles
+   * have not been researched", and collapsing them into one description was named as the specific
+   * error the deferral existed to prevent.
+   *
+   * So the statutes are read first and the agencies' own pages second, rather than the other way
+   * round. The route is govinfo.gov, the Government Publishing Office's own service, which serves
+   * the United States Code as static HTML.
+   *
+   * A NOTE ON THE ROUTE, because it cost a detour. The obvious granule URLs on govinfo answer
+   * HTTP 200 with a page reading "Page Not Found". A soft 404 is worse than a hard one: a fetch
+   * that checks the status code believes it has the section, and a reader is never told. The
+   * documented link service (govinfo.gov/link/uscode/6/211) resolves to the correct granule, and
+   * that is the route these records were read through.
+   */
+  {
+    id: 'us-usc-6-211',
+    monitored: true,
+    type: 'legislation',
+    title:
+      '6 U.S.C. § 211 — Establishment of U.S. Customs and Border Protection; Commissioner, Deputy Commissioner, and operational offices',
+    publisher:
+      'U.S. Government Publishing Office (govinfo.gov) — United States Code, 2024 Edition',
+    url: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title6/html/USCODE-2024-title6-chap1-subchapIV-partB-sec211.htm',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'US',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'an agency to be known as U.S. Customs and Border Protection',
+        'at a place other than a designated port of entry',
+      ],
+    },
+    note: 'SCOPE: what CBP is, what it is required to do, and which offices are established inside it — and nothing about the other agencies except where this section names them. The official codified text, read directly from the Government Publishing Office. Supports § 211(a), that "There is established in the Department an agency to be known as U.S. Customs and Border Protection". Supports § 211(e)(1), that "There is established in U.S. Customs and Border Protection the U.S. Border Patrol", and § 211(e)(3)(A), giving the Border Patrol primary responsibility for interdiction "at a place other than a designated port of entry". Supports § 211(f), that Air and Marine Operations is established in CBP with primary responsibility in the air and maritime environment. THE STRUCTURAL FINDING IS § 211(c)(8): CBP is to "in coordination with U.S. Immigration and Customs Enforcement and United States Citizenship and Immigration Services, enforce and administer all immigration laws" — the three-way division of the immigration function is stated by the statute itself rather than inferred from an organisation chart. Establishes nothing about how any power is exercised, nothing about detention, and nothing about the Coast Guard.',
+  },
+  {
+    id: 'us-usc-6-252',
+    monitored: true,
+    type: 'legislation',
+    title: '6 U.S.C. § 252 — U.S. Immigration and Customs Enforcement',
+    publisher:
+      'U.S. Government Publishing Office (govinfo.gov) — United States Code, 2024 Edition',
+    url: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title6/html/USCODE-2024-title6-chap1-subchapIV-partD-sec252.htm',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'US',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['a bureau to be known as the', 'Bureau of Border Security'],
+    },
+    note: 'SCOPE: what the Code says ICE is. The official codified text, read directly. Supports the section heading "U.S. Immigration and Customs Enforcement" and, at § 252(a)(1), that "There shall be in the Department of Homeland Security a bureau to be known as the Bureau of Border Security". THE NAMES DIVERGE INSIDE THE SECTION, and that is the finding: the heading and every later provision say U.S. Immigration and Customs Enforcement, while the sentence that establishes the body says Bureau of Border Security. Supports that the head of ICE reports to the Under Secretary for Border and Transportation Security. This record does NOT establish whether that reporting line is the current one — the section states a chain of command as enacted, and whether it still runs that way was not researched. Establishes nothing about the directorates, which this section does not mention.',
+  },
+  {
+    id: 'us-usc-6-271',
+    monitored: true,
+    type: 'legislation',
+    title: '6 U.S.C. § 271 — Establishment of Bureau of Citizenship and Immigration Services',
+    publisher:
+      'U.S. Government Publishing Office (govinfo.gov) — United States Code, 2024 Edition',
+    url: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title6/html/USCODE-2024-title6-chap1-subchapIV-partE-sec271.htm',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'US',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['a bureau to be known as the', 'shall report directly to the Deputy Secretary'],
+    },
+    note: 'SCOPE: what the Code says the immigration-benefits agency is. The official codified text, read directly. Supports § 271(a)(1), that "There shall be in the Department a bureau to be known as the Bureau of Citizenship and Immigration Services", and § 271(a)(2)(A), that its Director "shall report directly to the Deputy Secretary". Supports that this section refers to the enforcement agency as "the Bureau of Border Security" throughout, including in the provision setting the Director\u2019s pay. Confirms from the other side the naming divergence recorded on us-usc-6-252: the two bodies created by the 2002 Act are codified under names neither of them uses, while § 211 — amended later — uses the operating name. Establishes nothing about which benefits are granted or on what terms.',
+  },
+  {
+    id: 'us-ice-about',
+    monitored: true,
+    type: 'institutional',
+    title: 'Who We Are — U.S. Immigration and Customs Enforcement',
+    publisher: 'U.S. Immigration and Customs Enforcement',
+    url: 'https://www.ice.gov/about-ice',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'US',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['investigative and interior enforcement elements'],
+    },
+    note: 'SCOPE: the agency\u2019s own account of what it is and where it came from. Read directly. Supports that "ICE was created in 2003 through a merger of the investigative and interior enforcement elements of the former U.S. Customs Service and the Immigration and Naturalization Service", and that the agency names Homeland Security Investigations, Enforcement and Removal Operations and the Office of the Principal Legal Advisor among its directorates. THE WORD THAT MATTERS IS "INTERIOR": the agency\u2019s own account of its origin places it away from the border, which is what distinguishes it from CBP and is stated in neither section of the Code. The page carries a headcount and an office count; NEITHER IS USED, for the same reason the CBP page\u2019s workforce figure is not. Establishes nothing about enforcement practice, detention or removal procedure, and this platform does not describe them.',
+  },
+  /*
+   * The Coast Guard, read from its own title of the Code because its own site would not serve it.
+   *
+   * uscg.mil answers an automated request with HTTP 403. The first version of this wave recorded
+   * that and left the maritime dimension unestablished — which would have failed condition 4 of
+   * the border gate, and rightly, because a body with a material border role would have been
+   * unread. The Code was already open on the same publisher for the other three agencies.
+   *
+   * That is the lesson this programme keeps paying for and keeps writing down: the route that
+   * failed is not the only route to the fact.
+   */
+  {
+    id: 'us-usc-14-102',
+    monitored: true,
+    type: 'legislation',
+    title: '14 U.S.C. § 102 — Primary duties of the Coast Guard',
+    publisher:
+      'U.S. Government Publishing Office (govinfo.gov) — United States Code, 2024 Edition',
+    url: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title14/html/USCODE-2024-title14-subtitleI-chap1-sec102.htm',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'US',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['enforce or assist in the enforcement of all applicable Federal laws'],
+    },
+    note: 'SCOPE: what the Coast Guard is required to do, from its own title of the Code. Read directly, because uscg.mil answers an automated request with HTTP 403 and no bot protection was bypassed. Supports § 102(1), that the Coast Guard shall "enforce or assist in the enforcement of all applicable Federal laws on, under, and over the high seas and waters subject to the jurisdiction of the United States", and § 102(2), maritime air surveillance or interdiction to enforce or assist in enforcing the laws of the United States. THE PHRASE THAT MATTERS IS "ALL APPLICABLE FEDERAL LAWS": the duty is not defined by subject matter but by place, which is the opposite of how the three Homeland Security agencies are defined. Establishes nothing about how the Coast Guard is organised, nothing about its relationship to the Navy beyond the cross-reference in § 102(7), and nothing about any operation.',
+  },
+  {
+    id: 'us-usc-14-522',
+    monitored: true,
+    type: 'legislation',
+    title: '14 U.S.C. § 522 — Law enforcement',
+    publisher:
+      'U.S. Government Publishing Office (govinfo.gov) — United States Code, 2024 Edition',
+    url: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title14/html/USCODE-2024-title14-subtitleI-chap5-subchapII-sec522.htm',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'US',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['deemed to be acting as agents of the particular executive department'],
+    },
+    note: 'SCOPE: the Coast Guard\u2019s law-enforcement authority and the capacity in which it exercises it. The official codified text, read directly. Supports § 522(a), that the Coast Guard "may make inquiries, examinations, inspections, searches, seizures, and arrests upon the high seas and waters over which the United States has jurisdiction, for the prevention, detection, and suppression of violations of laws of the United States". THE INSTITUTIONAL FINDING IS § 522(b)(1): officers enforcing a law of the United States under this section "shall be deemed to be acting as agents of the particular executive department or independent establishment charged with the administration of the particular law". That is what resolves the maritime dimension for this platform without describing any operation — at sea the Coast Guard enforces whoever\u2019s law it is, as that department\u2019s agent, rather than holding a border mandate of its own. Establishes nothing about immigration procedure, nothing about interdiction practice, and nothing about what happens to a person after an arrest.',
+  },
   {
     id: 'ca-cbsa-act-s3-s5',
     monitored: true,

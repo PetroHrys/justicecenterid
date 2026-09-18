@@ -56,7 +56,29 @@ const prose = () => readFileSync(RECORD, 'utf8').replace(/\s+/g, ' ');
  * administration of immigration law — comes from section 4 of the Immigration and Refugee
  * Protection Act, which allocates it between two ministers.
  */
-const COUNTRIES_MEETING_THE_GATE: readonly string[] = ['canada'];
+/*
+ * ---------------------------------------------------------------------------
+ * THE UNITED STATES, AND WHY IT PASSED ON THE SECOND ATTEMPT
+ * ---------------------------------------------------------------------------
+ * The first attempt failed on condition 1 with an exact reason: nothing read established the
+ * division between CBP and the other bodies at the same border, so a module written then would
+ * have described the American border as CBP describes it.
+ *
+ *   1. Every body states its own role, from its own primary source. CBP from 6 U.S.C. § 211 and
+ *      its own page; ICE from § 252 and its own page; USCIS from § 271; the Coast Guard from
+ *      14 U.S.C. §§ 102 and 522. The division the first attempt could not find is written into
+ *      § 211(c)(8), which names all three immigration agencies and requires them to coordinate.
+ *   2. The union dimension. The United States is in no customs union, travel area or shared
+ *      external-border regime; the module says so. The bilateral arrangements with Canada and
+ *      Mexico were not researched, and the page says that too.
+ *   3. No body described from another body's page. Held by the guard below, per source.
+ *   4. Any body that cannot be read is named as unread. uscg.mil answers HTTP 403, and the first
+ *      draft of Wave 94 left the maritime dimension unestablished on the strength of it — which
+ *      would have failed this condition, correctly. The Code was already open on the same
+ *      publisher for the other three agencies. What the service says ABOUT ITSELF is still
+ *      unread and the module says so; its role is established from its own statute.
+ */
+const COUNTRIES_MEETING_THE_GATE: readonly string[] = ['canada', 'united-states'];
 
 describe('Wave 73 — the gate is a condition, not a prohibition', () => {
   it('routes a country border module only for a country that meets the gate', () => {
