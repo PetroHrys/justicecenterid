@@ -445,18 +445,26 @@ describe('Wave 66 — an alternate observation target is hard to get', () => {
     ).toBe('host-transition');
   });
 
-  it('refuses plain HTTP, credentials, private hosts and the metadata address', () => {
+  it('refuses plain HTTP, credentials, private hosts, ports and the metadata address', () => {
+    /*
+     * The REASON is asserted, not merely the refusal. Several of these are caught twice —
+     * `assessUrl` rejects them, and so does an explicit check here — which is deliberate
+     * defence in depth but means a test that only asks "was it refused?" cannot tell whether
+     * either layer still works. The non-standard port is the case only `assessUrl` catches, and
+     * it is here so that removing that call fails something.
+     */
     const cases: [string, string][] = [
       ['http://www.example.gov/x', 'non-https-protocol'],
       ['https://user:pass@www.example.gov/x', 'credentials-in-url'],
-      ['https://127.0.0.1/x', 'host-transition'],
-      ['https://169.254.169.254/latest/meta-data/', 'host-transition'],
-      ['https://localhost/x', 'host-transition'],
+      ['https://www.example.gov:8443/x', 'non-standard-port'],
+      ['https://127.0.0.1/x', 'loopback'],
+      ['https://169.254.169.254/latest/meta-data/', 'link-local-or-metadata'],
+      ['https://localhost/x', 'loopback'],
     ];
-    for (const [url, _expected] of cases) {
+    for (const [url, expected] of cases) {
       const verdict = resolveTarget(source({ observationUrl: url, observationUrlReason: 'r' }));
       expect(verdict.target, `${url} was accepted as an observation target`).toBeUndefined();
-      expect(typeof verdict.rejected).toBe('string');
+      expect(verdict.rejected, `${url} was refused for the wrong reason`).toBe(expected);
     }
   });
 
