@@ -594,6 +594,12 @@ export const CANADA: CountryDossier = {
           title: 'What this page does not establish',
           text: 'Nothing here describes the bilateral arrangements between Canada and the United States, which the police force’s own page mentions and which were not researched. Nothing describes provincial or territorial involvement at the border, or the role of Indigenous governments whose territories the border crosses. The Canadian Food Inspection Agency is not described: the border agency’s own Act places agricultural and food-safety statutes among the law it administers at the border, and what remains with the inspection agency away from the border was not researched. And no figure of any kind appears — no seizure counts, no traveller volumes, no staffing.',
         },
+        {
+          kind: 'paragraph',
+          text: 'Two other systems are now described the same way, and the comparison is worth making from here because Canada is the one that puts the most into a single body. The [United States](/countries/united-states/border-and-customs) draws Canada’s ports-versus-between-the-ports line INSIDE one agency instead of between two organisations, and divides the immigration function across three agencies by statute. [Australia](/countries/australia/border-and-customs) goes further in one direction and the opposite way in another: one force holds customs, migration and maritime powers together, but biosecurity is kept entirely outside it, in the agriculture and health portfolios — the exact reverse of the arrangement described above, where the agricultural and food-safety statutes are program legislation this Agency administers.',
+          claim: 'analysis',
+          sources: ['ca-cbsa-act-s3-s5'],
+        },
       ],
       uncertainty: [
         'The Canada–United States bilateral arrangements were not researched. The federal police’s own page refers to joint operations with United States law enforcement, and nothing about those arrangements is described here.',

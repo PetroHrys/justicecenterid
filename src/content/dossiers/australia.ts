@@ -519,7 +519,7 @@ export const AUSTRALIA: CountryDossier = {
           kind: 'callout',
           variant: 'analysis',
           title: 'The same question, answered in opposite directions',
-          text: 'Two Commonwealth systems, one question: does the body that checks your passport also check what you are carrying for pests and disease? [Canada](/countries/canada/border-and-customs) says yes by statute — the Canada Border Services Agency Act defines the agricultural and food-safety statutes as program legislation the Agency administers. Australia says no, just as squarely: biosecurity is administered by Agriculture and Health, and the Force exercises customs, migration and maritime powers instead. Neither is the natural arrangement; both are choices, made in writing, and visible only because both Acts were read.',
+          text: 'Two Commonwealth systems, one question: does the body that checks your passport also check what you are carrying for pests and disease? [Canada](/countries/canada/border-and-customs) says yes by statute — the Canada Border Services Agency Act defines the agricultural and food-safety statutes as program legislation the Agency administers. Australia says no, just as squarely: biosecurity is administered by Agriculture and Health, and the Force exercises customs, migration and maritime powers instead. Neither is the natural arrangement; both are choices, made in writing, and visible only because both Acts were read. The [United States](/countries/united-states/border-and-customs) answers a different question again — it keeps its ports and the ground between them in one agency, as Australia does, and then divides the immigration function across three.',
         },
         {
           kind: 'paragraph',
