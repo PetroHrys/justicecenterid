@@ -415,17 +415,49 @@ export const SPAIN: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Spain',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      title: 'Forensic science in Spain',
+      summary:
+        'A technical body attached to the Ministry of Justice, tasked by judges, prosecutors and forensic physicians — and on this page, not by the police.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'Forensic science in Spain is delivered through the Instituto Nacional de Toxicología y Ciencias Forenses and the Institutos de Medicina Legal, and has not been read to the standard required. Forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
+      sources: ['es-intcf-que-es'],
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'The Instituto Nacional de Toxicología y Ciencias Forenses is described by the ministry that houses it as “un órgano técnico adscrito al Ministerio de Justicia” — a technical body attached to the Ministry of Justice — whose mission is “auxiliar a la Administración de Justicia y contribuir a la unidad de criterio científico y a la calidad de la pericia analítica”.',
+          claim: 'fact',
+          sources: ['es-intcf-que-es'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'Who may task it is the part worth reading slowly. Its functions include emitting “los Informes y dictámenes que soliciten las Autoridades Judiciales y el Ministerio Fiscal”, and carrying out “los Análisis e investigaciones toxicológicas que sean ordenados por las Autoridades Judiciales, las Gubernativas, el Ministerio Fiscal y los Médicos Forenses”. Judges, prosecutors, forensic physicians and governmental authorities appear on that list. The police do not appear on it.',
+          claim: 'fact',
+          sources: ['es-intcf-que-es'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'That silence is not evidence that Spanish police forces have no forensic capability of their own — they do, and this page has not read a word about it. It is evidence about the institute: it is constituted to serve the administration of justice, and the page that constitutes it describes its clients in those terms.',
+          claim: 'analysis',
+          sources: ['es-intcf-que-es'],
+        },
+        {
+          kind: 'callout',
+          variant: 'uncertainty',
+          title: 'What this page does not establish',
+          text: 'The forensic capabilities of the Policía Nacional, the Guardia Civil and the autonomous-community forces were not researched, and neither was the boundary between them and the institute. On quality, the ministry’s page records that quality-assurance sections were introduced in the institute’s three departments in 1990; it states no accreditation to any external standard, and none is claimed here. Nothing on this page says anything about what a forensic technique can establish.',
+        },
+      ],
+      uncertainty: [
+        'The forensic capability of the Spanish police forces was not researched, and the boundary between them and the institute is not described. The institute’s client list on the page read does not name the police, which is a fact about that page rather than about Spanish practice.',
+        'Accreditation was not established. The page records quality-assurance sections introduced in 1990 and names no external accreditation standard, so none is stated here.',
+        'How a defence obtains an independent forensic examination in Spain was not researched.',
+        'The Institutos de Medicina Legal y Ciencias Forenses, which sit alongside the national institute, were not researched and are not described.',
+      ],
     },
     {
       moduleId: 'border-and-customs',

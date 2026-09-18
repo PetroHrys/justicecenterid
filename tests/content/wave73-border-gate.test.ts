@@ -29,11 +29,34 @@ const prose = () => readFileSync(RECORD, 'utf8').replace(/\s+/g, ' ');
 /**
  * The countries whose border bodies have been read to the standard the gate requires.
  *
- * Empty, and that is the current state of the evidence rather than a policy. A country enters
- * this list by having every body at its border state its own role in a source this corpus holds;
- * the record names, per candidate, exactly which reading is missing.
+ * A country enters this list by having every body at its border state its own role in a source
+ * this corpus holds; the record names, per candidate, exactly which reading is missing.
+ *
+ * ---------------------------------------------------------------------------
+ * CANADA, AND WHY IT PASSED ON THE SECOND ATTEMPT
+ * ---------------------------------------------------------------------------
+ * The first attempt failed Canada on condition 1: the border agency's own page had been read, and
+ * nothing established what the federal police did at the border or what remained with the
+ * immigration department. Both facts existed. Neither was on an "about" page.
+ *
+ *   1. Every body states its own role. The Agency, from its own Act and its own page. The federal
+ *      police, from its own border pages — behind a domain change that had sent the first attempt
+ *      to a homepage. The coast guard, from its own page. The immigration department, from its own
+ *      mandate page, which does not mention the border at all.
+ *   2. The union dimension. Canada is in no customs union, travel area or common external-border
+ *      regime of the kind this condition contemplates. The bilateral arrangements with the United
+ *      States are a different thing, were not researched, and the page says so.
+ *   3. No body described from another body's page. Held by the guard below, per source.
+ *   4. Nothing material left unread. Biosecurity is resolved by the Agency's own Act, whose
+ *      definition of program legislation includes the agricultural and food-safety statutes. The
+ *      maritime enforcement role is resolved from two directions: the police claim the maritime
+ *      domain expressly, and the coast guard's own page claims no enforcement role.
+ *
+ * The division that no agency page states — between examinations at ports of entry and the
+ * administration of immigration law — comes from section 4 of the Immigration and Refugee
+ * Protection Act, which allocates it between two ministers.
  */
-const COUNTRIES_MEETING_THE_GATE: readonly string[] = [];
+const COUNTRIES_MEETING_THE_GATE: readonly string[] = ['canada'];
 
 describe('Wave 73 — the gate is a condition, not a prohibition', () => {
   it('routes a country border module only for a country that meets the gate', () => {
@@ -155,6 +178,12 @@ describe('Wave 73 — the record keeps the gate and the attempts', () => {
   });
 
   it('states what would change the verdict for each candidate', () => {
-    expect(prose(), 'the route back is gone').toMatch(/## 5\. What would change it/);
+    /*
+     * Matched by TITLE, not by number. This pinned "## 5." and broke the moment the document
+     * gained a section above it — an edit that added the record of Canada passing the gate and
+     * touched nothing this guard cares about. A guard that fails on a neighbour's change reports
+     * the wrong thing, and the next person to see it will renumber the heading to make it pass.
+     */
+    expect(prose(), 'the route back is gone').toMatch(/## \d+\. What would change it/);
   });
 });

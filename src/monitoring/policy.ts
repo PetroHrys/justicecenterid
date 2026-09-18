@@ -91,6 +91,25 @@ export const KNOWN_ACCESS_LIMITATIONS: readonly AccessLimitation[] = [
     editorialAction:
       'The Australian Constitution text must be re-read in a browser. It is the least volatile document in the corpus.',
   },
+  {
+    /*
+     * THE ONE THAT DOES NOT ANNOUNCE ITSELF.
+     *
+     * Every other entry here answers 403, which is a refusal a monitor can recognise. This host
+     * answers 404 — indistinguishable from a page that has been deleted, and a re-verification
+     * pass very nearly recorded a live source as dead on the strength of it.
+     *
+     * What settled it was fetching the SITE ROOT. `https://www.unodc.org/` returned 404 as well,
+     * and a live site does not 404 its own root. That is now the standing test before any source
+     * is marked unreachable: try the host root, because a host declining automation can look
+     * exactly like a document that has gone.
+     */
+    host: 'unodc.org',
+    behaviour:
+      'Returns HTTP 404 to an automated request — including for its own site root, which a live site does not do. The refusal is disguised as a missing page rather than announced as a 403.',
+    editorialAction:
+      'Never mark a source on this host as unreachable on the strength of a 404. Re-read in a browser and update verifiedOn by hand. Sources here carry no monitoring signal worth acting on.',
+  },
 ];
 
 /** The limitation covering a hostname, if any. */
@@ -343,6 +362,39 @@ export function monitoredSources(
    * already held an accepted baseline.
    */
   return sources.filter((source) => source.monitored === true);
+}
+
+/**
+ * The floor a source must clear before enrolment is even a question.
+ *
+ * Three conditions, all machine-checkable, each of which makes a monitoring signal meaningless if
+ * broken:
+ *
+ *   1. It was READ. A monitor compares against what the source said; if nobody established that,
+ *      a difference means nothing.
+ *   2. It is REQUESTABLE. Not on a host this repository documents as declining automated requests,
+ *      because the programme would otherwise generate refusals and call them signals.
+ *   3. Its facts CAN change. Not `fixed` — watching a judgment or a dated report for content
+ *      change is watching for something that cannot happen.
+ *
+ * The fourth condition is that somebody decided, and it is not here because it cannot be: that is
+ * the `monitored` field, and the whole reason the field exists rather than being derived.
+ *
+ * Passing this floor does not earn enrolment. 203 sources cited by published country pages pass it
+ * and are not enrolled, because enrolling them would roughly triple the programme's recurring
+ * network cost for a population that is overwhelmingly consolidated statute, where a text diff is
+ * a much blunter instrument than reading the amending instrument.
+ */
+export function meetsMonitoringFloor(source: SourceRecord): boolean {
+  if (source.verificationMethod !== 'content-confirmed') return false;
+  if (!source.url) return false;
+  if (source.volatility === 'fixed') return false;
+  try {
+    if (accessLimitation(new URL(source.url).hostname)) return false;
+  } catch {
+    return false;
+  }
+  return true;
 }
 
 /** Sources NOT enrolled in monitoring — printed by the plan audit rather than left to inference. */

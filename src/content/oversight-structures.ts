@@ -588,8 +588,8 @@ export const OVERSIGHT_STRUCTURES: readonly OversightStructure[] = [
     answers: {
       externalPoliceComplaints: {
         state: 'present',
-        note: 'The Inspeção-Geral da Administração Interna is the external-control service of the security forces under the Ministry of Internal Administration — the Guarda Nacional Republicana and the Polícia de Segurança Pública — with an emphasis on rights protection. The dossier records that its detail was reached through a search rather than a fetched official page.',
-        sources: ['pt-constitution'],
+        note: 'The Inspeção-Geral da Administração Interna states its own mission as “auditoria, inspeção e fiscalização de alto nível” over every entity answering to the minister responsible for internal administration, and its work as including “averiguar todas as notícias de violação grave dos direitos fundamentais de cidadãos/ãs, por parte das forças e serviços de segurança”. Its jurisdiction is drawn by ministerial dependency rather than by naming forces.',
+        sources: ['pt-igai-missao'],
       },
       generalOmbudsman: {
         state: 'present',
@@ -1046,6 +1046,102 @@ export const OVERSIGHT_STRUCTURES: readonly OversightStructure[] = [
     scopeNote:
       'A federal state whose judiciary is unified by one council — the opposite arrangement to the federal rows above it.',
     factsVerifiedOn: '2026-08-02',
+  },
+  {
+    countrySlug: 'australia',
+    countryCode: 'AU',
+    countryName: 'Australia',
+    summary:
+      'Two Commonwealth offices whose jurisdictions are drawn along different axes — one bounded by which body is complained of, the other by whose conduct is in question.',
+    answers: {
+      externalPoliceComplaints: {
+        state: 'absent',
+        note: 'Neither Commonwealth office is one. The Ombudsman’s subject under s. 5(1) is “action … that relates to a matter of administration” by a Department or prescribed authority; the Commission’s is corrupt conduct. Most Australian policing is done by State and Territory forces that neither reaches.',
+        sources: ['au-ombudsman-act-1976-s4-5', 'au-nacc-act-2022'],
+      },
+      generalOmbudsman: {
+        state: 'present',
+        note: 'Section 4(1) of the Ombudsman Act 1976 provides for a Commonwealth Ombudsman and up to three deputies. Section 5(1) requires investigation of administrative action complained of, and permits investigation “of his or her own motion” without a complaint.',
+        sources: ['au-ombudsman-act-1976-s4-5'],
+      },
+      judicialCouncil: {
+        state: 'unknown',
+        note: 'Not researched. Nothing read for this dossier addresses the governance or discipline of the federal or State judiciary.',
+        sources: [],
+      },
+      coversWholeState: {
+        state: 'absent',
+        note: 'Both offices are Commonwealth. The Ombudsman’s reach is fixed by the words “a Department, or by a prescribed authority”, and the Commission’s public officials are parliamentarians and staff of Commonwealth agencies. State and Territory bodies were not researched.',
+        sources: ['au-ombudsman-act-1976-s4-5', 'au-nacc-act-2022'],
+      },
+    },
+    scopeNote:
+      'Commonwealth only, in a federation where the States run the police — so the level that matters most to a reader with a complaint is the level this row does not describe.',
+    factsVerifiedOn: '2026-09-18',
+  },
+  {
+    countrySlug: 'japan',
+    countryCode: 'JP',
+    countryName: 'Japan',
+    summary:
+      'Eleven citizens chosen by lot who may override a prosecutor’s decision not to charge, with the resulting prosecution conducted by a lawyer the court appoints.',
+    answers: {
+      externalPoliceComplaints: {
+        state: 'unknown',
+        note: 'Not established. The national police organisation describes the public safety commissions as supervising the police, but nothing read establishes a route for a complaint about the conduct of an individual officer.',
+        sources: [],
+      },
+      generalOmbudsman: {
+        state: 'unknown',
+        note: 'Not researched. Administrative complaint routes were named on the page only to mark the boundary and no source was read for them.',
+        sources: [],
+      },
+      judicialCouncil: {
+        state: 'unknown',
+        note: 'Not researched. The statute read here governs the review of prosecutorial decisions, not the governance of the judiciary.',
+        sources: [],
+      },
+      coversWholeState: {
+        state: 'different-function',
+        note: 'National in reach and narrow in subject. Committees sit at the seats of district courts throughout the country under Art. 1, but their business under Art. 2 is confined to reviewing decisions not to prosecute and recommending improvements to prosecutorial administration.',
+        sources: ['jp-inquest-act-1948'],
+      },
+    },
+    scopeNote:
+      'The one row in this table where the mechanism reviews a decision to do nothing — the decision that in most systems here is reviewable by no one.',
+    factsVerifiedOn: '2026-09-18',
+  },
+  {
+    countrySlug: 'northern-ireland',
+    countryCode: 'GB',
+    countryName: 'Northern Ireland',
+    summary:
+      'A police ombudsman whose statutory objective names the confidence of officers alongside that of the public, and who must be told about a death whether or not anyone complains.',
+    answers: {
+      externalPoliceComplaints: {
+        state: 'present',
+        note: 'Section 51 of the Police (Northern Ireland) Act 1998 provides that “there shall be a Police Ombudsman for Northern Ireland”, a corporation sole, who must secure “the efficiency, effectiveness and independence of the police complaints system” and “the confidence of the public and of members of the police force in that system”.',
+        sources: ['ni-police-act-1998-s51'],
+      },
+      generalOmbudsman: {
+        state: 'unknown',
+        note: 'Not researched. The office read here is a police ombudsman; nothing establishes a general ombudsman over the Northern Ireland administration.',
+        sources: [],
+      },
+      judicialCouncil: {
+        state: 'unknown',
+        note: 'Not researched. Nothing read for this dossier addresses the governance or discipline of the judiciary.',
+        sources: [],
+      },
+      coversWholeState: {
+        state: 'absent',
+        note: 'Northern Ireland is one of the three legal systems of the United Kingdom, and section 51 is shown as extending to Northern Ireland only.',
+        sources: ['ni-police-act-1998-s51'],
+      },
+    },
+    scopeNote:
+      'The duty to refer under s. 55(2) sits on the Chief Constable rather than on the bereaved, which is what makes the office something other than a complaints desk.',
+    factsVerifiedOn: '2026-09-18',
   },
 ];
 

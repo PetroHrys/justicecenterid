@@ -456,16 +456,69 @@ export const AUSTRALIA: CountryDossier = {
     {
       moduleId: 'oversight',
       title: 'Oversight and accountability in Australia',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      summary:
+        'Two Commonwealth offices with jurisdictions defined in opposite ways — an ombudsman bounded by which bodies it may look at, and an anti-corruption commission bounded by whose conduct it concerns. State and territory oversight is not described here.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'not-required',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'Police and integrity oversight in Australia is non-uniform: each state and territory has its own oversight and anti-corruption bodies, and the Commonwealth has its own within federal scope. Presenting a single national picture would imply a uniformity that does not exist, and the state and territory bodies were not researched. The Commonwealth half was attempted, on the reasoning that a page scoped to federal bodies and saying so would be publishable — and could not read it. The National Anti-Corruption Commission’s site timed out twice at sixty seconds, the Commonwealth Ombudsman’s site answered HTTP 403, and the Federal Register of Legislation would not serve the text of the Ombudsman Act 1976 to an automated request. Nothing was read, so nothing is published; a Commonwealth oversight page is a matter of access rather than of principle, and it remains available to a later wave that obtains these sources. No bot protection was bypassed, no proxy rotated, no browser spoofed, no CAPTCHA solved.',
+      sources: ['au-ombudsman-act-1976-s4-5', 'au-nacc-act-2022'],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title:
+            'This page describes the Commonwealth level, and Australian police are not federal',
+          text: 'Each State and Territory has its own police force and its own oversight and anti-corruption bodies, established under its own law, and none of those was researched for this page. What is described here is what Commonwealth statute establishes for Commonwealth bodies. A reader wanting to know how a complaint about a State police officer is handled is reading the wrong page.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'The two Commonwealth offices are worth reading side by side because their jurisdictions are drawn along different axes, and the difference decides which one a given question belongs to. The Ombudsman is bounded by the BODY complained of. The anti-corruption commission is bounded by the CONDUCT complained of, and reaches the conduct of anyone at all so long as a public official is at the other end of it.',
+          claim: 'analysis',
+          sources: ['au-ombudsman-act-1976-s4-5', 'au-nacc-act-2022'],
+        },
+        {
+          kind: 'definitionList',
+          items: [
+            {
+              term: 'Commonwealth Ombudsman — Ombudsman Act 1976, ss. 4 and 5',
+              description:
+                'Section 4(1) provides that for the purposes of the Act there shall be “(a) a Commonwealth Ombudsman; and (b) at least one, and not more than 3, Deputy Commonwealth Ombudsmen”. Section 5(1) provides that the Ombudsman “shall investigate action, being action that relates to a matter of administration, taken … by a Department, or by a prescribed authority, and in respect of which a complaint has been made”, and “may, of his or her own motion, investigate any action” of the same kind. Two things follow. The office must act when a complaint arrives and may act when none has; and its reach is fixed by the words “a Department, or by a prescribed authority”, which are Commonwealth terms of art and are what confine the office to the Commonwealth.',
+            },
+            {
+              term: 'National Anti-Corruption Commission — NACC Act 2022, ss. 8, 10 and 20',
+              description:
+                'Section 20 provides that “The National Anti-Corruption Commission (the NACC) is established by this section”. Section 10 provides that a public official is “(a) a parliamentarian; (b) a staff member of a Commonwealth agency; (c) a staff member of the NACC”, together with those acting as their deputies or delegates. Section 8(1) then defines corrupt conduct to include “any conduct of any person (whether or not a public official) that adversely affects, or that could adversely affect, either directly or indirectly … the honest or impartial exercise of any public official’s powers”, and further covers breach of public trust, abuse of office, and misuse of information acquired in an official capacity.',
+            },
+          ],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'Whose conduct, not whose employer',
+          text: 'The phrase that does the work in the anti-corruption statute is “any conduct of any person (whether or not a public official)”. A body defined by whom it employs cannot look at the private party who offered the inducement; a body defined by the conduct can, because the public official is the anchor at the far end rather than the subject at the near one. That is a different instrument from an ombudsman, and the two are routinely described together as though they did the same work.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Neither office is a police complaints body. The Ombudsman’s subject is administration and the commission’s is corrupt conduct, and the great majority of Australian policing is done by forces that neither reaches. What happens to a complaint about a particular officer in Australia depends on which State or Territory that officer serves in — and that question is answered by a statute this page has not read.',
+          claim: 'analysis',
+          sources: ['au-ombudsman-act-1976-s4-5'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
+      ],
+      uncertainty: [
+        'State and territory oversight was not researched. Each has its own police force, its own complaints arrangements and in most cases its own anti-corruption or integrity commission, and none of them is described here.',
+        'The powers of neither office were established. The sections read constitute the Ombudsman and define the Commission’s jurisdiction; what either may compel during an investigation, and whether the Commission may hold public hearings, are in later provisions that were not read.',
+        'Neither office’s own account of itself could be obtained. The Commission’s site did not respond to an automated request within sixty seconds on two attempts, and the Ombudsman’s site answered HTTP 403. No bot protection was bypassed, no proxy rotated, no browser spoofed. Everything here rests on the statutes.',
+        'No claim is made about how often either office acts, what it has found, or with what effect. Those need dated sources of a different kind.',
+      ],
     },
     {
       moduleId: 'history',

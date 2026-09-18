@@ -166,6 +166,22 @@ Condition 4 is the one worth acting on, because the other three are just time. T
 should expect to wait at least one further normalizer-stable year before any churn figure is worth
 computing, and this document exists so that the wait is a decision rather than an oversight.
 
+### Superseded in part: the list above was incomplete
+
+A later wave ran monitoring again across the whole enrolled set and found **seven publisher-caused
+differences**, under the same normalizer version — the first of their kind. It wrote none of them,
+because the run observes and reports and only a person's acceptance writes to the store.
+
+So the four conditions above are not sufficient, and the missing one comes first: **somebody has to
+read the changed pages.** The churn clock runs on ACCEPTANCE, not on observation. A year of
+diligent observation with nobody reading would leave the history rings exactly as empty as they
+were when this study was written — which is also why this study found only self-inflicted
+transitions. The only acceptances that had ever happened were the normalizer migration, which
+touched every entry at once.
+
+The arithmetic below stands. What changes is that the measurement depends on editorial capacity
+rather than on elapsed time.
+
 ### What the study does establish
 
 Something small and real: **no source in this corpus has been observed to change in a way its

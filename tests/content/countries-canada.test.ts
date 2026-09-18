@@ -38,6 +38,15 @@ describe('Canada dossier', () => {
    * does not describe. The guard that oversight must be absent is replaced by the guard that it
    * must be present, with the scope guards held in the oversight wave's own test file.
    */
+  /*
+   * SUPERSEDED. This asserted that `border-and-customs` was DEFERRED here, because the division
+   * between the Agency, the federal police and the immigration system "could not be distinguished
+   * to the required standard". It can be, and both missing facts were available all along: the
+   * police role on the force's own border pages behind a domain change, and the ministerial
+   * allocation in section 4 of the Immigration and Refugee Protection Act. Canada is the first
+   * country through the border gate, and the gate's own test file records the condition-by-
+   * condition reasoning.
+   */
 
   it('publishes the required minimum set and defers the rest (incl. oversight)', () => {
     const ids = publishedModules(CA!).map((m) => m.moduleId);
@@ -49,11 +58,12 @@ describe('Canada dossier', () => {
       'investigations',
       'corrections',
       'sources',
+      'border-and-customs',
       'oversight',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const deferred of ['forensics', 'border-and-customs', 'history', 'timeline']) {
+    for (const deferred of ['forensics', 'history', 'timeline']) {
       expect(ids).not.toContain(deferred);
     }
   });
@@ -61,7 +71,6 @@ describe('Canada dossier', () => {
   it('gives every deferred module a stated reason, no content, and no route', () => {
     const deferred = deferredModules(CA!);
     expect(deferred.map((m) => m.moduleId).sort()).toEqual([
-      'border-and-customs',
       'forensics',
       'history',
       'timeline',
@@ -293,7 +302,7 @@ describe('rendered Canada HTML', () => {
       expect(sitemap).not.toMatch(new RegExp(`/countries/canada/${slug}<`));
       expect(sitemap).not.toMatch(new RegExp(`/countries/${slug}<`));
     }
-    for (const m of ['forensics', 'border-and-customs', 'history', 'timeline']) {
+    for (const m of ['forensics', 'history', 'timeline']) {
       expect(sitemap).not.toMatch(new RegExp(`/countries/canada/${m}<`));
     }
   });

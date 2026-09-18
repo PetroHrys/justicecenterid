@@ -22,6 +22,13 @@ describe('Sweden dossier', () => {
   it('records a fixed research date', () => {
     expect(SE?.factsVerifiedOn).toBe('2026-07-26');
   });
+  /*
+   * SUPERSEDED. This asserted that `forensics` was DEFERRED here, because the provider's page had
+   * not been found. It had not been LOOKED for at the right address: the earlier discovery record
+   * listed this country among those that failed on a guessed URL rather than on a refusal, and the
+   * next attempt read it. The guard that forensics must be absent is replaced by the guard that it
+   * must be present, with the content guards in the forensics waves' own test files.
+   */
 
   it('publishes the required minimum set plus corrections and oversight', () => {
     const ids = publishedModules(SE!).map((m) => m.moduleId);
@@ -34,10 +41,11 @@ describe('Sweden dossier', () => {
       'corrections',
       'oversight',
       'sources',
+      'forensics',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['forensics', 'border-and-customs', 'history', 'timeline']) {
+    for (const d of ['border-and-customs', 'history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });

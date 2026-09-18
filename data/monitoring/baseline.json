@@ -140,6 +140,18 @@
       "sourceId": "au-afp-actpolicing",
       "url": "https://www.afp.gov.au/about-us/our-organisation/act-policing"
     },
+    "au-nacc-act-2022": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "6d0793443d484dd1f64f893e75050045b85d5c3f673ca18258154fe871563576",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T08:53:28.684Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Meaning of corrupt conduct\u001fMeaning of public official",
+      "sourceId": "au-nacc-act-2022",
+      "url": "https://www.legislation.gov.au/C2022A00088/latest/text"
+    },
     "au-nt-police": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -157,6 +169,18 @@
       "outcome": "content-observed",
       "sourceId": "au-nt-police",
       "url": "https://pfes.nt.gov.au/police"
+    },
+    "au-ombudsman-act-1976-s4-5": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "c815e1fa4e572aba995256c7364b08336e8f27ef48b5fa5eb8a41c305a623f51",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T08:53:26.715Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Establishment of offices of Ombudsman\u001fFunctions of Ombudsman",
+      "sourceId": "au-ombudsman-act-1976-s4-5",
+      "url": "https://www.legislation.gov.au/C2004A01611/latest/text"
     },
     "au-tasmania-police-about": {
       "acceptedOn": "2026-09-17",
@@ -326,6 +350,53 @@
       "sourceId": "ca-cbsa-about",
       "url": "https://www.canada.ca/en/border-services-agency.html"
     },
+    "ca-cbsa-act-s3-s5": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "ef65ae98cbe2c4b88533d41d4a13d6b561e6a9c453f3522e767bfbf906df7b81",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T08:53:35.325Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Canada Border Services Agency is established as a body corporate\u001fprogram legislation",
+      "sourceId": "ca-cbsa-act-s3-s5",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/c-1.4/page-1.html"
+    },
+    "ca-coast-guard-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "2fed13e6ef7a0ec8c1ca57c0b6aae1cc0bff0b0aad22253b2694d31fc4de1b16",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T08:53:39.265Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/protect Canada’s marine environment\u001fsafety of mariners in Canadian waters",
+      "sourceId": "ca-coast-guard-about",
+      "url": "https://www.canada.ca/en/canadian-coast-guard.html"
+    },
+    "ca-ircc-mandate": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "1f8f5ae6df4ebc4d154f1b28a87817e3d293e05c9b035ecbf126521510c77f91",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T08:54:40.917Z",
+      "outcome": "content-observed",
+      "sourceId": "ca-ircc-mandate",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate.html"
+    },
+    "ca-irpa-s4": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "bf135dd77d8a2c5e4cb3266f0b883d3242b661ee2d32f834ac1fa65ea6e6f263",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T08:53:36.228Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/examinations at ports of entry\u001fthe enforcement of this Act, including arrest, detention and removal",
+      "sourceId": "ca-irpa-s4",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/i-2.5/section-4.html"
+    },
     "ca-opp-who-we-are": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -366,6 +437,18 @@
       "scopeIdentity": "document/1/The Civilian Review and Complaints Commission for the Royal Canadian Mounted Police is established\u001fis a member or former member",
       "sourceId": "ca-rcmp-act-part-vi-crcc",
       "url": "https://laws-lois.justice.gc.ca/eng/acts/R-10/page-7.html"
+    },
+    "ca-rcmp-border-integrity": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "aeff3a88e6480752e9180ada76ff8a2f0b50bc71173906f43bde0b03f5fc42ca",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T08:53:36.889Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/air, land, maritime and the Arctic\u001fprimarily responsible for border security between official ports of entry",
+      "sourceId": "ca-rcmp-border-integrity",
+      "url": "https://rcmp.ca/en/federal-policing/border-integrity/border-integrity-defined"
     },
     "ca-rcmp-contract": {
       "acceptedOn": "2026-09-17",
@@ -850,6 +933,18 @@
       "outcome": "content-observed",
       "sourceId": "es-guardia-civil-naturaleza-militar",
       "url": "https://web.guardiacivil.es/es/institucional/conocenos/idcorporativa/naturalezami-00001/"
+    },
+    "es-intcf-que-es": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "b0a414700c75a1a8990e1286cd3094ee1a599a6a6660d36c472cbeb1d4d049e9",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T08:53:33.471Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/auxiliar a la Administración de Justicia\u001fórgano técnico adscrito al Ministerio de Justicia",
+      "sourceId": "es-intcf-que-es",
+      "url": "https://www.mjusticia.gob.es/es/institucional/organismos/instituto-nacional/intcf"
     },
     "es-lo-3-1981-defensor": {
       "acceptedOn": "2026-09-18",
@@ -1579,6 +1674,30 @@
       "sourceId": "ni-courts-tribunals",
       "url": "https://www.justice-ni.gov.uk/topics/courts-and-tribunals"
     },
+    "ni-police-act-1998-s51": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "a1ccc37698684074c87c8000c9494698bd55ae982f6dd6a884601381cba7933a",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T08:53:31.205Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/N.I.\u001fthere shall be a Police Ombudsman for Northern Ireland",
+      "sourceId": "ni-police-act-1998-s51",
+      "url": "https://www.legislation.gov.uk/ukpga/1998/32/section/51"
+    },
+    "ni-police-act-1998-s55": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "f105dae760bd5e099de1c948c34428666f469f54b82d25687c3a38413d76575f",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T08:53:31.918Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/N.I.\u001fmay have resulted in the death of some other person",
+      "sourceId": "ni-police-act-1998-s55",
+      "url": "https://www.legislation.gov.uk/ukpga/1998/32/section/55"
+    },
     "ni-police-act-2000-s32": {
       "acceptedOn": "2026-09-18",
       "contentType": "application/xhtml+xml",
@@ -2060,6 +2179,19 @@
       "sourceId": "pg-rpngc-about",
       "url": "https://rpngc.gov.pg/about-rpngc/"
     },
+    "pl-clkp-historia": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://clkp.policja.pl/clk/clkp/historia/historia/66039,Historia-laboratorium.html",
+      "fingerprint": "d1f254976ef90908cd7e16fa5ebb6741fd58ee17f692151d98e1c4df17198fa1",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T08:53:34.415Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/przekształcony w jednostkę organizacyjną Policji\u001fstała się instytutem badawczym",
+      "sourceId": "pl-clkp-historia",
+      "url": "https://clkp.policja.pl/clk/clkp/historia"
+    },
     "pl-police": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -2095,6 +2227,19 @@
       "outcome": "content-observed",
       "sourceId": "pt-gnr-missao",
       "url": "https://www.gnr.pt/missao.aspx"
+    },
+    "pt-igai-missao": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://www.igai.pt/pt/SobreNos/MissaoVisaoValores/Pages/default.aspx",
+      "fingerprint": "3979d6c0913290211b68a1e91bcf6fcadbbca356bd2bb046eb591b50713aa72e",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T08:53:43.421Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/auditoria, inspeção e fiscalização de alto nível\u001fviolação grave dos direitos fundamentais",
+      "sourceId": "pt-igai-missao",
+      "url": "https://www.igai.pt/pt/SobreNos/MissaoVisaoValores/"
     },
     "pt-inmlcf-sobre": {
       "acceptedOn": "2026-09-18",
@@ -2220,6 +2365,18 @@
       "scopeIdentity": "document/1/Executive Agency of the Scottish Government\u001fScottish Prison Service",
       "sourceId": "sc-sps-about",
       "url": "https://www.sps.gov.uk/about-us"
+    },
+    "se-nfc-jobba": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "adb3951b6d4d85929df3a14cc6dc23420160052f23405acd9bf0db79ad625ba2",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T08:53:33.935Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/forensiska labb\u001fforensiska undersökningar",
+      "sourceId": "se-nfc-jobba",
+      "url": "https://polisen.se/jobb-och-utbildning/jobba-hos-polisen/nationellt-forensiskt-centrum/"
     },
     "se-polisen": {
       "acceptedOn": "2026-09-17",

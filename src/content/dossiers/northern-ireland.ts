@@ -293,16 +293,78 @@ export const NORTHERN_IRELAND: CountryDossier = {
     {
       moduleId: 'oversight',
       title: 'Oversight and accountability in Northern Ireland',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
+      summary:
+        'A police ombudsman whose statutory objective names the confidence of police officers alongside that of the public, and who must be told about a death whether or not anyone complains.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'not-required',
       updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        "The Police Ombudsman for Northern Ireland is the central oversight body for this subject, and policeombudsman.org returns HTTP 403 to an automated request. The Northern Ireland Policing Board was not reached at the addresses tried. Writing an oversight page for Northern Ireland without the ombudsman would describe the accountability of the police service by leaving out the body that investigates it, which is a worse error than the gap. No bot protection was bypassed, and the module is deferred until the ombudsman's own account can be read by a person and recorded with a date.",
+      sources: ['ni-police-act-1998-s51', 'ni-police-act-1998-s55'],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'This page describes the office as the statute constitutes it',
+          text: 'The Police Ombudsman’s own site answers HTTP 403 to an automated request and could not be read, so nothing here comes from the office’s account of itself. What is described is what the Police (Northern Ireland) Act 1998 establishes, on the official consolidated text. That is a narrower thing than a full account of how the office works, and the difference is stated rather than smoothed over.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'An earlier pass deferred this page because the ombudsman could not be read, and an accountability page that omitted the body investigating the police would describe police accountability by leaving out its centre. That reasoning was right about the danger and wrong about where the fact lives. The office is created by statute, the statute is published by The National Archives, and the provisions that matter most are not on the ombudsman’s website at all.',
+          claim: 'analysis',
+          sources: ['ni-police-act-1998-s51'],
+        },
+        {
+          kind: 'definitionList',
+          items: [
+            {
+              term: 'The office — section 51',
+              description:
+                '“For the purposes of this Part there shall be a Police Ombudsman for Northern Ireland”, and the holder is a corporation sole. The Ombudsman must exercise the powers conferred so as to secure “(a) the efficiency, effectiveness and independence of the police complaints system; and (b) the confidence of the public and of members of the police force in that system.” The section is shown as extending to Northern Ireland (N.I.).',
+            },
+            {
+              term: 'Deaths must be referred — section 55(2)',
+              description:
+                '“The Chief Constable shall refer to the Ombudsman any matter which appears to the Chief Constable to indicate that conduct of a member of the police force may have resulted in the death of some other person.” Mandatory, owed by the head of the force, and triggered by a death rather than by a complaint.',
+            },
+            {
+              term: 'Criminal conduct must be referred — section 55(4A)',
+              description:
+                'The Director shall refer any matter appearing to indicate that a police officer may have committed a criminal offence, or may in the course of a criminal investigation have behaved in a manner justifying disciplinary proceedings, where that matter is not the subject of a complaint — unless it appears the Ombudsman already knows of it.',
+            },
+            {
+              term: 'And others may refer — section 55(1)',
+              description:
+                'The Board, the Department of Justice or the Secretary of State may refer a matter where it appears that an officer may have committed an offence or behaved in such a manner, and the public interest requires an investigation.',
+            },
+          ],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'The statutory objective includes the confidence of the police themselves',
+          text: 'Section 51 does not simply require an effective complaints system. It requires the Ombudsman to secure “the confidence of the public and of members of the police force in that system”. An office charged with satisfying complainants alone would be a different institution; naming officers as a constituency of the same system is a deliberate choice, and it is the kind of thing that disappears first when a statutory objective is paraphrased.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Section 55 is what makes the office something other than a complaints desk. A body that acts only on complaints cannot reach the case where nobody complains — which, in the case of a death, is exactly the case that most needs reaching. The duty to refer sits on the Chief Constable rather than on the bereaved.',
+          claim: 'analysis',
+          sources: ['ni-police-act-1998-s55'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
+      ],
+      uncertainty: [
+        'The Ombudsman’s own account of its work could not be obtained. policeombudsman.org answers HTTP 403 to an automated request, and no bot protection was bypassed, no proxy rotated and no browser spoofed. Everything here rests on the statute.',
+        'What the Ombudsman may do during an investigation, and what happens at the end of one, were not established. The sections read constitute the office and set out the duties to refer; the investigative powers are in other provisions not read here.',
+        'Nothing here describes the Police Service of Northern Ireland’s own complaints handling, or the role of the Policing Board beyond its power to refer a matter. The service’s own site also answers 403.',
+        'No claim is made about how many matters are referred, what the Ombudsman finds, or whether the arrangement works. Those are claims of a different kind.',
+      ],
     },
     {
       moduleId: 'sources',

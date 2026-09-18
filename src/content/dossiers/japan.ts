@@ -490,16 +490,88 @@ export const JAPAN: CountryDossier = {
     {
       moduleId: 'oversight',
       title: 'Oversight and accountability in Japan',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-25',
+      summary:
+        'Eleven citizens chosen by lot who may review a prosecutor’s decision not to charge — and, on a second resolution, compel a prosecution the prosecutor declined to bring, conducted by a lawyer the court appoints.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'not-required',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'Oversight in Japan runs through several channels — the National Public Safety Commission and the prefectural commissions as civilian oversight of the police, the courts, the prosecution review machinery and administrative complaint routes — and the point of an oversight page is to distinguish them rather than merge them. That reading was attempted and could not be completed. The National Public Safety Commission is supported by the National Police Agency’s own English report, already cited on the law-enforcement page. The Committee for the Inquest of Prosecution, which is the channel a reader is least likely to know about and most likely to need, could not be read: the Ministry of Justice’s translation database carries no English text of the governing Act, and the official Japanese statute portal serves a shell rather than the law to an automated request. Publishing a Japanese oversight page built on the police commission alone would name one channel and silently omit the one that lets citizens challenge a decision not to prosecute — which is the merging this deferral exists to prevent, achieved by omission instead. No bot protection was bypassed, no proxy rotated, no browser spoofed.',
+      sources: ['jp-inquest-act-1948', 'jp-npa-police-of-japan-2020'],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'This page describes two channels, and Japanese oversight has more',
+          text: 'It covers the Committee for Inquest of Prosecution, read from the statute that creates it, and the public safety commissions as the national police organisation describes them. The courts, administrative complaint routes and the prefectural arrangements are named here only to mark the boundary; they were not researched. The Japanese text of the Act is the authoritative one and there is no official English translation of it, so the provisions are given in Japanese.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Japan has a mechanism most systems on this platform do not: a body of ordinary citizens with the power to overturn a prosecutor’s decision not to charge. It is the channel a reader is least likely to know about and most likely to need, because the decision it reviews — the decision to do nothing — is the one that in most systems is reviewable by nobody.',
+          claim: 'analysis',
+          sources: ['jp-inquest-act-1948'],
+        },
+        {
+          kind: 'definitionList',
+          items: [
+            {
+              term: '検察審査会 — Committee for Inquest of Prosecution, Arts. 1 and 2',
+              description:
+                'Committees sit at the seats of district courts and their branches designated by Cabinet Order, and the Act states their purpose in its first article: “公訴権の実行に関し民意を反映させてその適正を図るため” — to reflect the popular will in the exercise of the power to prosecute, and thereby secure its propriety. Article 2 gives the committee two kinds of business: examining whether a prosecutor’s decision not to prosecute was proper, and making recommendations on the improvement of prosecutorial administration.',
+            },
+            {
+              term: 'Who sits — Art. 4',
+              description:
+                'A committee is composed of eleven members “くじで選定した” — selected by lot, from those holding the right to vote in House of Representatives elections within the committee’s district. Not appointed, not nominated, and not drawn from the legal profession.',
+            },
+            {
+              term: 'What it may resolve — Art. 39-5',
+              description:
+                'Three forms of resolution: that prosecution is appropriate, that the decision not to prosecute was improper, or that it was proper. A resolution that prosecution is appropriate requires a majority of eight of the eleven.',
+            },
+            {
+              term: '起訴議決 — the resolution that prosecution shall be brought, Art. 41-6',
+              description:
+                'Available only on a second examination, and again requiring eight or more. Before making it the committee must give the prosecutor an opportunity to attend the committee meeting and state an opinion — the prosecutor is heard before being overridden, rather than merely informed afterwards.',
+            },
+            {
+              term: 'Who then prosecutes — Arts. 41-9 and 41-10',
+              description:
+                'After such a resolution the district court designates an attorney from among lawyers to perform the duties of a prosecutor, and that designated attorney must bring the prosecution promptly, subject to stated exceptions such as the death of the suspect. The prosecution proceeds without the prosecution service, conducted by a lawyer the court appointed for the purpose.',
+            },
+            {
+              term: 'Public safety commissions (police oversight)',
+              description:
+                'The National Police Agency’s own English overview states that the National Public Safety Commission and the Agency constitute the national police organisation, that the Commission supervises the Agency, and that “the Prime Minister is not empowered to exercise direct command or control over the Commission”. Each prefecture has the authority to carry out police duties, with its own commission.',
+            },
+          ],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'A veto that requires being asked twice',
+          text: 'The design is unusually careful about the weight it gives eleven people chosen by lot. A first examination can only recommend. The binding resolution is available only at a second examination, needs eight of eleven rather than a simple majority, and cannot be made until the prosecutor has been heard in person. The power is real — the prosecution goes ahead without the prosecution service — and the statute puts three separate obstacles in front of it.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'The two channels on this page answer different questions and neither substitutes for the other. The committee reviews a decision not to charge; the public safety commissions supervise the police organisation. Nothing read here establishes a route for a complaint about the conduct of an individual officer, and none is asserted.',
+          claim: 'analysis',
+          sources: ['jp-inquest-act-1948', 'jp-npa-police-of-japan-2020'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
+      ],
+      uncertainty: [
+        'How often any of this happens was not researched and is not stated. The statute establishes what the committees may do; how many resolutions are made, and what becomes of the prosecutions that follow, are claims of a different kind needing dated statistical sources.',
+        'There is no official English translation of the Act on the Ministry of Justice database, so every provision here is quoted in Japanese and no English wording is attributed to the statute. The English glosses are this platform’s own and carry no legal weight.',
+        'The prefectural public safety commissions were not researched beyond the national police organisation’s own description of the structure, and the arrangements for complaining about an individual officer were not established at all.',
+        'Administrative complaint routes, the role of the courts in reviewing official action, and the disciplinary arrangements for prosecutors and judges were not researched and are not described.',
+      ],
     },
     {
       moduleId: 'history',

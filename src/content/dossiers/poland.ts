@@ -422,17 +422,55 @@ export const POLAND: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Poland',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      title: 'Forensic science in Poland',
+      summary:
+        'A forensic laboratory that became a research institute in 2010 and was turned back into a unit of the police in 2022 — the only dated movement between the two models on this platform.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'The organisation of forensic science in Poland (the Central Forensic Laboratory of the Police and the institutes of forensic research) has not been read to the standard required, and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
+      sources: ['pl-clkp-historia'],
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'The Centralne Laboratorium Kryminalistyczne Policji states its own institutional history in two sentences that matter more than anything else on its page. From 1 October 2010 it “stała się instytutem badawczym pod nazwą Centralne Laboratorium Kryminalistyczne Policji” — it became a research institute. And “Od 1 kwietnia 2022 r. Instytut Badawczy CLKP został przekształcony w jednostkę organizacyjną Policji” — from 1 April 2022 the research institute was transformed into an organisational unit of the police.',
+          claim: 'fact',
+          sources: ['pl-clkp-historia'],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'A system that has been on both sides of the question',
+          text: 'Every other country described on this platform sits on one side of the question or the other: the forensic provider is inside the police, or it is not. Poland has been both, and recently, and the change is dated on the laboratory’s own page. That makes the two models something a state can choose between rather than a fixed property of a legal tradition — which is the single most useful thing this page contributes, and it is worth exactly as much as the dates and no more.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'What the change was for is not on the page, and is not stated here. Nothing read establishes why the transformation was made, what it altered in practice, or whether anyone regards it as an improvement. Those would be claims of a different kind — about the effect of an institutional design on the evidence it produces — and this platform does not make them from an organisation’s account of its own history.',
+          claim: 'analysis',
+          sources: ['pl-clkp-historia'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'On its current competence the laboratory says that it “posiada kompetencje w zakresie nauk kryminalistycznych oraz metod i technik badawczych stosowanych w procesie identyfikacji i zapobiegania przestępczości” — competence in the forensic sciences and in the research methods and techniques applied in identifying and preventing crime.',
+          claim: 'fact',
+          sources: ['pl-clkp-historia'],
+        },
+        {
+          kind: 'callout',
+          variant: 'uncertainty',
+          title: 'What this page does not establish',
+          text: 'The instrument that made either change was not read — the page records the dates and this page cites the page. Accreditation and quality standards were not researched. The forensic capability of regional police laboratories, and how a defence obtains an independent examination, were not researched. Nothing here says anything about what a forensic technique can establish.',
+        },
+      ],
+      uncertainty: [
+        'The legal instruments behind the 2010 and 2022 changes were not read. The laboratory’s own page records both dates, and that is the whole of the evidence for them here.',
+        'Why the 2022 transformation was made, and what it changed in practice, were not established and are not stated. No claim is made that either arrangement is better than the other.',
+        'Accreditation and quality standards were not researched and are not described.',
+        'Regional police forensic laboratories, and how a defence obtains an independent examination, were not researched.',
+      ],
     },
     {
       moduleId: 'border-and-customs',

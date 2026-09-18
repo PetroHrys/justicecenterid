@@ -46,7 +46,9 @@ export const SOURCES: readonly SourceRecord[] = [
     title: 'What is the Rule of Law',
     publisher: 'United Nations (Rule of Law Unit)',
     url: 'https://www.un.org/ruleoflaw/what-is-the-rule-of-law/',
-    verifiedOn: '2026-07-23',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
     jurisdiction: 'INT',
     note: "Supports the United Nations' own working definition of the rule of law, including the requirements of accountability to law, equal enforcement, independent adjudication, and consistency with international human-rights norms. It is one institution's definition, and the guide attributes it as such rather than presenting it as the definition.",
   },
@@ -7739,6 +7741,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'nl-nfi-over',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'institutional',
     title: 'Over het NFI — Nederlands Forensisch Instituut',
@@ -7761,6 +7764,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-fsi-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'institutional',
     title: 'Forensic Science Ireland — Welcome',
@@ -7780,6 +7784,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pt-inmlcf-sobre',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'institutional',
     title: 'Instituto Nacional de Medicina Legal e Ciências Forenses',
@@ -7799,6 +7804,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sg-hsa-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'institutional',
     title: 'About us — Health Sciences Authority',
@@ -7821,6 +7827,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-phf-forensic',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'institutional',
     title: 'Forensic science — PHF Science (Institute of Environmental Science and Research)',
@@ -7845,6 +7852,7 @@ export const SOURCES: readonly SourceRecord[] = [
      * only source in the batch that states an accreditation standard.
      */
     id: 'de-bka-kriminaltechnik',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'institutional',
     title: 'Kriminaltechnik — Bundeskriminalamt',
@@ -7873,6 +7881,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'sc-pfra-2012-s6',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -7896,6 +7905,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sc-pfra-2012-s1',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -7916,6 +7926,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sc-copfs-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About COPFS — Crown Office and Procurator Fiscal Service',
@@ -7938,6 +7949,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sc-scts-courts',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'Courts and tribunals — Scottish Courts and Tribunals Service',
@@ -7957,6 +7969,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sc-sps-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About us — Scottish Prison Service',
@@ -7976,6 +7989,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sc-pirc-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About PIRC — Police Investigations and Review Commissioner',
@@ -7995,6 +8009,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ni-police-act-2000-s32',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -8015,6 +8030,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ni-pps-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About the PPS — Public Prosecution Service for Northern Ireland',
@@ -8037,6 +8053,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ni-courts-tribunals',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'Courts and Tribunals — Department of Justice (Northern Ireland)',
@@ -8056,6 +8073,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ni-prisons-doj',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'Prisons — Department of Justice (Northern Ireland)',
@@ -8084,6 +8102,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'ew-police-act-1996-s1',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title: 'Police Act 1996, section 1 (Police areas) — legislation.gov.uk',
@@ -8103,6 +8122,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-pcc-act-2011-s1',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -8123,6 +8143,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-posa-1985-s3',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -8143,6 +8164,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-pace-1984-s24',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -8163,6 +8185,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-cra-2005-s3',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -8183,6 +8206,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-cps-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About CPS — Crown Prosecution Service',
@@ -8202,6 +8226,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-hmpps-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About us — HM Prison and Probation Service',
@@ -8224,6 +8249,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-iopc-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About us — Independent Office for Police Conduct',
@@ -8246,6 +8272,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-judiciary-jurisdictions',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'Jurisdictions — Courts and Tribunals Judiciary',
@@ -8268,6 +8295,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-home-office-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About us — Home Office',
@@ -8462,6 +8490,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'de-gg-art-17-petitionsrecht',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title: 'Grundgesetz für die Bundesrepublik Deutschland, Artikel 17 (Petitionsrecht)',
@@ -8484,6 +8513,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-gg-art-45c-petitionsausschuss',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title: 'Grundgesetz für die Bundesrepublik Deutschland, Artikel 45c (Petitionsausschuss)',
@@ -8503,6 +8533,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-bdsg-9-zustaendigkeit',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title: 'Bundesdatenschutzgesetz (BDSG), § 9 — Zuständigkeit',
@@ -8525,6 +8556,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-bdsg-10-unabhaengigkeit',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title: 'Bundesdatenschutzgesetz (BDSG), § 10 — Unabhängigkeit',
@@ -8544,6 +8576,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-doj-oig-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About the Office — Office of the Inspector General, U.S. Department of Justice',
@@ -8566,6 +8599,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-doj-crt-special-litigation',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'Special Litigation Section — Civil Rights Division, U.S. Department of Justice',
@@ -8585,6 +8619,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'br-cnmp-sobre',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'Sobre o CNMP — Conselho Nacional do Ministério Público',
@@ -8607,6 +8642,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-rcmp-act-part-vi-crcc',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -8630,6 +8666,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-lo-3-1981-defensor',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title: 'Ley Orgánica 3/1981, de 6 de abril, del Defensor del Pueblo (texto consolidado)',
@@ -8653,6 +8690,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-defensor-que-es',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: '¿Qué es el Defensor? — Defensor del Pueblo',
@@ -8675,6 +8713,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ch-stbog-23-aufsichtsbehoerde',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -8698,6 +8737,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ch-stbog-29-weisungen',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -8718,6 +8758,367 @@ export const SOURCES: readonly SourceRecord[] = [
       ],
     },
     note: 'SCOPE: what the supervisory authority may and may not tell the federal prosecution service to do. The same consolidated German text, read directly. Supports Art. 29, that the authority “kann gegenüber der Bundesanwaltschaft generelle Weisungen über die Wahrnehmung ihrer Aufgaben erlassen”, and that “Ausgeschlossen sind Weisungen im Einzelfall betreffend Einleitung, Durchführung und Abschluss eines Verfahrens”. This is the sharpest line drawn by any source in this wave, and it is the reason the record exists: Swiss law grants a supervisory power and then removes from it exactly the cases where supervision would become direction. A body that could instruct on the opening, conduct and closing of an individual prosecution would not be supervising the prosecution service; it would be running it. German is authoritative; no English wording of the article is carried here.',
+  },
+  /* ==================================================================== */
+  /* Wave 82 — the three blocked oversight modules, on primary law        */
+  /* ==================================================================== */
+  /*
+   * All three were recorded as blocked by access. All three were readable, and the way each one
+   * opened is worth recording, because the same mistake produced all three deferrals.
+   *
+   * AUSTRALIA. The Federal Register of Legislation was recorded as refusing to serve the
+   * Ombudsman Act 1976. It does not refuse anything. The register identifiers used were simply
+   * wrong — they resolved to an appropriation Act, an income tax Act and an air navigation Act,
+   * each of which the register served perfectly well. That is a failed guess, and this repository
+   * has a standing distinction between a failed guess and a refusal which the earlier attempt
+   * failed to apply to itself.
+   *
+   * JAPAN. The official statute portal serves a client-rendered shell to an automated request,
+   * which was true and was not the end of the matter: the same portal publishes the law as data
+   * at a second address, and the data route serves the full text. This is the pattern an earlier
+   * wave already found on the Swiss federal portal, where the ELI addresses render client-side
+   * and the filestore serves static HTML. Once is an observation; twice is a method.
+   *
+   * NORTHERN IRELAND. The Police Ombudsman's own site does answer 403, and still does. But the
+   * office is created by statute, the statute is on legislation.gov.uk, and legislation.gov.uk
+   * has never refused anything. The blocked reading was recorded as "the ombudsman's own account
+   * of its remit" when what the page actually needed was the office's statutory basis — which was
+   * never blocked at all.
+   *
+   * The common error: recording the route that failed as though it were the only route to the
+   * fact. A wall in front of one door is not a wall around the building.
+   */
+  {
+    id: 'au-ombudsman-act-1976-s4-5',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Ombudsman Act 1976 (Cth), sections 4 and 5 — establishment of the offices, and functions of the Ombudsman',
+    publisher: 'Office of Parliamentary Counsel — Federal Register of Legislation (Australia)',
+    url: 'https://www.legislation.gov.au/C2004A01611/latest/text',
+    publishedOn: '1976',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Functions of Ombudsman', 'Establishment of offices of Ombudsman'],
+    },
+    note: 'SCOPE: the Commonwealth Ombudsman only — a Commonwealth office with a Commonwealth remit, and nothing about any State or Territory ombudsman. The authorised compilation in force on 4 June 2026, read directly from the Register; the operative text was read from the compilation document the citation page links to, because the citation page itself serves a table of contents. Supports s. 4(1), that for the purposes of the Act there shall be "(a) a Commonwealth Ombudsman; and (b) at least one, and not more than 3, Deputy Commonwealth Ombudsmen". Supports s. 5(1), that the Ombudsman "shall investigate action, being action that relates to a matter of administration, taken either before or after the commencement of this Act by a Department, or by a prescribed authority, and in respect of which a complaint has been made to the Ombudsman", and "may, of his or her own motion, investigate any action" of the same kind. Two things follow and are stated on the page from this record: the office must act on a complaint and may act without one, and its reach is defined by "a Department, or by a prescribed authority" — Commonwealth terms of art, which is what confines the office to the Commonwealth. It establishes nothing about the Ombudsman’s powers during an investigation, which are in later sections not read here.',
+  },
+  {
+    id: 'au-nacc-act-2022',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'National Anti-Corruption Commission Act 2022 (Cth), sections 8, 10 and 20 — corrupt conduct, public official, and establishment of the Commission',
+    publisher: 'Office of Parliamentary Counsel — Federal Register of Legislation (Australia)',
+    url: 'https://www.legislation.gov.au/C2022A00088/latest/text',
+    publishedOn: '2022',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Meaning of corrupt conduct', 'Meaning of public official'],
+    },
+    note: 'SCOPE: the Commonwealth anti-corruption commission and the conduct it may examine. Compilation No. 13, in force 1 July 2026, read directly from the Register. Supports s. 20, that "The National Anti-Corruption Commission (the NACC) is established by this section". Supports s. 10, that "Each of the following is a public official: (a) a parliamentarian; (b) a staff member of a Commonwealth agency; (c) a staff member of the NACC", together with persons acting as their deputies or delegates. Supports s. 8(1), that corrupt conduct includes "any conduct of any person (whether or not a public official) that adversely affects, or that could adversely affect, either directly or indirectly: (i) the honest or impartial exercise of any public official’s powers as a public official; or (ii) the honest or impartial performance of any public official’s functions or duties as a public official", and further covers breach of public trust, abuse of office and misuse of information acquired in an official capacity. The definitional structure is the fact worth carrying: the conduct of ANY person is within reach, and it is the public official at the other end of that conduct who anchors the jurisdiction. This record establishes nothing about the Commission’s powers, its procedures, or whether it may hold public hearings.',
+  },
+  {
+    id: 'jp-inquest-act-1948',
+    type: 'legislation',
+    title:
+      '検察審査会法（昭和二十三年法律第百四十七号）— Act on Committee for Inquest of Prosecution, Arts. 1, 2, 4, 39-5, 41-6 and 41-9',
+    publisher: 'Ministry of Internal Affairs and Communications — e-Gov (Japan)',
+    url: 'https://laws.e-gov.go.jp/api/1/lawdata/323AC0000000147',
+    publishedOn: '1948',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'JP',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'ja',
+    volatility: 'structural',
+    note: 'SCOPE: the Committee for Inquest of Prosecution, and nothing else in Japanese oversight. NOT MONITORED, and the reason is specific rather than an omission: the readable route is the portal’s law-data endpoint, which serves XML. This platform’s normalizer supports HTML and plain text, so an observation here returns `unsupported-content` — a statement about our tooling and not about the document. Declaring anchors that nothing can check would be worse than declaring none. The authoritative Japanese text, read directly from the official law-data route; the portal’s rendered pages are client-side and serve a shell to an automated request, while this address serves the statute itself. There is no English translation of this Act in the Ministry of Justice database, so every quotation here is Japanese and no English wording is attributed to the statute. Supports Art. 1, that committees are placed at the seats of district courts and their branches designated by Cabinet Order “公訴権の実行に関し民意を反映させてその適正を図るため” — to reflect the popular will in the exercise of the power to prosecute and secure its propriety. Supports Art. 2, that the committee’s business is the examination of whether a prosecutor’s decision not to prosecute was proper, and recommendations on the improvement of prosecutorial administration. Supports Art. 4, that a committee is composed of eleven members “くじで選定した” — selected by lot from those holding the right to vote in House of Representatives elections within the committee’s district. Supports Art. 39-5, which provides three forms of resolution: that prosecution is appropriate, that the decision not to prosecute was improper, and that it was proper; a resolution that prosecution is appropriate requires a majority of eight or more. Supports Art. 41-6(1), that a 起訴議決 — a resolution that prosecution SHALL be brought — is available only at the second examination and likewise requires eight or more, and that the committee must first give the prosecutor an opportunity to attend and state an opinion. Supports Arts. 41-9 and 41-10, that after such a resolution the district court designates an attorney from among lawyers to perform the duties of a prosecutor, who must bring the prosecution promptly, subject to stated exceptions such as the death of the suspect. This record establishes nothing about how often any of this happens, and no claim about frequency or outcome is made from it.',
+  },
+  {
+    id: 'ni-police-act-1998-s51',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Police (Northern Ireland) Act 1998, section 51 — the Police Ombudsman for Northern Ireland',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/1998/32/section/51',
+    publishedOn: '1998',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['there shall be a Police Ombudsman for Northern Ireland', 'N.I.'],
+    },
+    note: 'SCOPE: the office of the Police Ombudsman for Northern Ireland, as the statute constitutes it — not the office’s own account of itself, which could not be obtained. The official consolidated text, read directly. Supports that "For the purposes of this Part there shall be a Police Ombudsman for Northern Ireland", that the holder is a corporation sole, and that the Ombudsman shall exercise the powers conferred so as to secure "(a) the efficiency, effectiveness and independence of the police complaints system; and (b) the confidence of the public and of members of the police force in that system". The second limb is the one worth holding: the statutory objective names confidence among police officers alongside confidence among the public, which is a different design from an office charged only with satisfying complainants. The section is shown as extending to Northern Ireland (N.I.). It establishes nothing about what the Ombudsman may do in an investigation, which is in other sections.',
+  },
+  {
+    id: 'ni-police-act-1998-s55',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Police (Northern Ireland) Act 1998, section 55 — matters referred to the Ombudsman without a complaint',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/1998/32/section/55',
+    publishedOn: '1998',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['may have resulted in the death of some other person', 'N.I.'],
+    },
+    note: 'SCOPE: the duties to refer matters to the Ombudsman where nobody has complained. The official consolidated text, read directly. Supports s. 55(2), that "The Chief Constable shall refer to the Ombudsman any matter which appears to the Chief Constable to indicate that conduct of a member of the police force may have resulted in the death of some other person" — a mandatory referral, owed by the head of the force, triggered by a death rather than by a complaint. Supports s. 55(4A), that the Director shall refer any matter appearing to indicate that a police officer may have committed a criminal offence, or may in the course of a criminal investigation have behaved in a manner justifying disciplinary proceedings, where that matter is not the subject of a complaint. Supports s. 55(1), that the Board, the Department of Justice or the Secretary of State may refer a matter where it appears an officer may have committed an offence or behaved in such a manner and the public interest requires investigation. This is the provision that makes the office something other than a complaints desk, and it is why the oversight page could be written from statute when the office’s own site could not be read. The section is shown as extending to Northern Ireland (N.I.).',
+  },
+  /* ==================================================================== */
+  /* Wave 83 — forensic organisation, batch three                        */
+  /* ==================================================================== */
+  /*
+   * The earlier discovery record listed eight countries whose forensic provider had not been
+   * FOUND, as distinct from four whose provider had refused. Three of the eight are read here.
+   *
+   * The batch changes the shape of the finding rather than adding to it. Batch one established
+   * that five systems place forensic science outside the police and batch two published Germany
+   * as the counter-case. These three sit on both sides — Spain outside, Sweden inside, Poland
+   * having been outside and moved back — and it is Poland that is worth the wave, because it is
+   * the only DATED MOVEMENT between the two models anywhere in this corpus.
+   */
+  {
+    id: 'es-intcf-que-es',
+    monitored: true,
+    type: 'government',
+    title: '¿Qué es el INTCF? — Instituto Nacional de Toxicología y Ciencias Forenses',
+    publisher: 'Ministerio de Justicia (España)',
+    url: 'https://www.mjusticia.gob.es/es/institucional/organismos/instituto-nacional/intcf',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'ES',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'órgano técnico adscrito al Ministerio de Justicia',
+        'auxiliar a la Administración de Justicia',
+      ],
+    },
+    note: 'SCOPE: the Instituto Nacional de Toxicología y Ciencias Forenses only, on the ministry’s own page for it. Read directly. Supports that the INTCF “es un órgano técnico adscrito al Ministerio de Justicia”, whose mission is “auxiliar a la Administración de Justicia y contribuir a la unidad de criterio científico y a la calidad de la pericia analítica”. Supports that its functions include emitting “los Informes y dictámenes que soliciten las Autoridades Judiciales y el Ministerio Fiscal”, and carrying out “los Análisis e investigaciones toxicológicas que sean ordenados por las Autoridades Judiciales, las Gubernativas, el Ministerio Fiscal y los Médicos Forenses”. The list of who may task it is the institutional fact worth stating: judicial authorities, the prosecution service and forensic physicians, with governmental authorities alongside them — and the police not named among them on this page. On quality, the page records that sections for quality assurance were introduced in its three departments in 1990; it states no accreditation to any external standard, and none is claimed here. This record establishes nothing about the forensic capabilities of the Policía Nacional, the Guardia Civil or any autonomous-community force.',
+  },
+  {
+    id: 'se-nfc-jobba',
+    monitored: true,
+    type: 'government',
+    title: 'Nationellt forensiskt centrum — Polismyndigheten',
+    publisher: 'Polismyndigheten (Sverige)',
+    url: 'https://polisen.se/jobb-och-utbildning/jobba-hos-polisen/nationellt-forensiskt-centrum/',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'SE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['forensiska undersökningar', 'forensiska labb'],
+    },
+    note: 'SCOPE: Nationellt forensiskt centrum, and only what the Police Authority’s own page says about it. Read directly. Supports that at NFC “utför vi forensiska undersökningar av spår och material från brottsutredningar på uppdrag av förundersökningsledare” — forensic examinations carried out on the instruction of the person leading the preliminary investigation; and that NFC “driver Polismyndighetens samtliga forensiska labb” and exists “i flera städer”. Supports that a large part of forensic evidence now concerns digital traces, and that this work is done at NFC, in the regions and at the national operative department. LIMITATION, and the reason this record is cited narrowly: the page read is part of the authority’s recruitment section rather than an institutional description, so it establishes where the laboratories sit and who tasks them, and nothing about NFC’s legal form, governance or accreditation. The institute’s own subdomain could not be read — it presents a certificate that does not match its hostname — and no certificate check was disabled.',
+  },
+  {
+    id: 'pl-clkp-historia',
+    monitored: true,
+    type: 'government',
+    title: 'Historia laboratorium — Centralne Laboratorium Kryminalistyczne Policji',
+    publisher: 'Centralne Laboratorium Kryminalistyczne Policji (Polska)',
+    url: 'https://clkp.policja.pl/clk/clkp/historia',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'PL',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'stała się instytutem badawczym',
+        'przekształcony w jednostkę organizacyjną Policji',
+      ],
+    },
+    note: 'SCOPE: the institutional form of the Centralne Laboratorium Kryminalistyczne Policji, and how it has changed. The laboratory’s own page, read directly. Supports that “z dniem 1 października 2010 roku stała się instytutem badawczym pod nazwą Centralne Laboratorium Kryminalistyczne Policji” — from 1 October 2010 it became a RESEARCH INSTITUTE; and that “Od 1 kwietnia 2022 r. Instytut Badawczy CLKP został przekształcony w jednostkę organizacyjną Policji” — from 1 April 2022 the research institute was transformed into an ORGANISATIONAL UNIT OF THE POLICE. Supports that it “posiada kompetencje w zakresie nauk kryminalistycznych oraz metod i technik badawczych stosowanych w procesie identyfikacji i zapobiegania przestępczości”. This is the only dated movement between the two institutional models anywhere in this corpus, and it runs from the arrangement other countries here treat as the independent one toward the arrangement they treat as the police one. The record establishes the change and its dates. It establishes NOTHING about why the change was made, what effect it had, or whether anybody regards it as an improvement, and no such claim is made from it.',
+  },
+  /* ==================================================================== */
+  /* Wave 84 — the Canadian border, and the first module through the gate */
+  /* ==================================================================== */
+  /*
+   * The border gate has four conditions, and the hardest is the first: every body at the border
+   * states its OWN role, so that the division of competence is never taken from one agency's
+   * account of another. An earlier attempt failed Canada on exactly that — the border agency's own
+   * page was read, and nothing established what the federal police did at the border or what was
+   * left with the immigration department.
+   *
+   * Both facts existed and neither was on an "about" page. The allocation between ministers is in
+   * the Immigration and Refugee Protection Act; the police role is on the force's own border
+   * pages, behind a domain change that had sent an earlier attempt to a homepage. This is the same
+   * lesson the oversight wave learned twice: the fact and the page somebody hoped to find it on
+   * are different things.
+   */
+  {
+    id: 'ca-cbsa-act-s3-s5',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Canada Border Services Agency Act (S.C. 2005, c. 38), sections 2, 3 and 5 — establishment, mandate, and the program legislation the Agency administers',
+    publisher: 'Department of Justice Canada — Justice Laws Website',
+    url: 'https://laws-lois.justice.gc.ca/eng/acts/c-1.4/page-1.html',
+    publishedOn: '2005',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'CA',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'The Canada Border Services Agency is established as a body corporate',
+        'program legislation',
+      ],
+    },
+    note: 'SCOPE: what the border agency is and what body of law it administers — not what any other body does. The official consolidated federal text, read directly. Supports s. 3(1), that "The Canada Border Services Agency is established as a body corporate". Supports s. 5(1), that the Agency provides integrated border services supporting national security and public safety by supporting the administration or enforcement of program legislation, implementing agreements with foreign states and provincial governments, implementing arrangements with Canadian departments and agencies, and providing support to other departments for matters for which they have responsibility. Supports that "program legislation" as defined in s. 2 includes the Customs Act, the Immigration and Refugee Protection Act, the Excise Act 2001, the Special Import Measures Act, the Customs Tariff and agricultural and food-safety statutes. That definition is what resolves the biosecurity question for Canada without a separate agency page: the agricultural and food-safety statutes are administered AT THE BORDER by this Agency. The Act reserves nothing expressly to other ministers; s. 5(1)(e) speaks of support to other departments for matters for which they have responsibility, and the allocation itself is elsewhere.',
+  },
+  {
+    id: 'ca-irpa-s4',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Immigration and Refugee Protection Act (S.C. 2001, c. 27), section 4 — responsibility of the Ministers',
+    publisher: 'Department of Justice Canada — Justice Laws Website',
+    url: 'https://laws-lois.justice.gc.ca/eng/acts/i-2.5/section-4.html',
+    publishedOn: '2001',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'CA',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'examinations at ports of entry',
+        'the enforcement of this Act, including arrest, detention and removal',
+      ],
+    },
+    note: 'SCOPE: which minister is responsible for which part of immigration law, and nothing about customs. The official consolidated federal text, read directly. Supports s. 4(1), that the Minister of Citizenship and Immigration is responsible for the administration of the Act, subject to what follows; and s. 4(2), that the Minister of Public Safety and Emergency Preparedness is responsible for "examinations at ports of entry", for "the enforcement of this Act, including arrest, detention and removal", for the establishment of policies respecting enforcement and inadmissibility on grounds of security, violating human or international rights, sanctions, transborder criminality or organized criminality, and for declarations under s. 42.1. Supports s. 4(3), that the Governor in Council may specify which minister is responsible for particular provisions. This is the provision that answers a question no agency page answers: the immigration department administers the Act, and the border examination is somebody else’s. It establishes a division between MINISTERS rather than between agencies, and no claim is made here about which officials exercise the functions.',
+  },
+  {
+    id: 'ca-rcmp-border-integrity',
+    monitored: true,
+    type: 'government',
+    title: 'Border Integrity defined — Royal Canadian Mounted Police',
+    publisher: 'Royal Canadian Mounted Police (Canada)',
+    url: 'https://rcmp.ca/en/federal-policing/border-integrity/border-integrity-defined',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'CA',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'primarily responsible for border security between official ports of entry',
+        'air, land, maritime and the Arctic',
+      ],
+    },
+    note: 'SCOPE: the federal police force’s account of its OWN border role. The force’s own page, read directly; note that the older rcmp-grc.gc.ca address now redirects to rcmp.ca, which is why an earlier attempt landed on a homepage. Supports that "The RCMP is primarily responsible for border security between official ports of entry"; that "The RCMP and Canada Border Services Agency (CBSA) share the responsibility of securing Canada’s borders at and between ports of entry from inbound and outbound criminal threats in all domains: air, land, maritime and the Arctic"; and that the force "has a role at ports of entry when investigations are referred to us by CBSA", where "we assist and support our partners". The between/at distinction is the whole of the Canadian land-border division and it is stated here by the body that holds the "between" half. The page also refers to joint operations with United States law enforcement; those arrangements were not researched and nothing is claimed about them.',
+  },
+  {
+    id: 'ca-coast-guard-about',
+    monitored: true,
+    type: 'government',
+    title: 'Canadian Coast Guard — Government of Canada',
+    publisher: 'Government of Canada',
+    url: 'https://www.canada.ca/en/canadian-coast-guard.html',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'CA',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['safety of mariners in Canadian waters', 'protect Canada’s marine environment'],
+    },
+    note: 'SCOPE: the Coast Guard’s own account of what it is for. The Government of Canada’s page for the service, read directly. Supports that it works "to ensure the safety of mariners in Canadian waters and protect Canada’s marine environment", supports Canada’s economic growth through the safe and efficient movement of maritime trade, and helps "ensure our country’s sovereignty and security through our presence in Canadian waters". NEGATIVE FINDING, and the one the border module needed: the page states NO law-enforcement role and does not mention the RCMP or any enforcement agency. That is recorded as what the page does and does not say, not as a finding that the service has no enforcement function in law — an absence on a landing page is weaker evidence than a statute, and the module says so. Read together with the police force’s claim to the maritime domain between ports of entry, it is enough to establish that the maritime enforcement role is not this body’s to claim on its own account.',
+  },
+  {
+    id: 'ca-ircc-mandate',
+    monitored: true,
+    type: 'government',
+    title: 'Mandate — Immigration, Refugees and Citizenship Canada',
+    publisher: 'Immigration, Refugees and Citizenship Canada',
+    url: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate.html',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'CA',
+    volatility: 'structural',
+    note: 'SCOPE: the immigration department’s own account of its mandate. Read directly. Supports that the department was created to link immigration services with citizenship registration, and that it "facilitates the entry of temporary residents, manages the selection, settlement and integration of newcomers, grants citizenship and issues passports", working to facilitate the legitimate entry of visitors, economic immigrants, sponsored family members and those seeking protection. NO EVIDENCE SCOPE, on purpose. This record is cited for what the page does NOT say, and an anchor watches for the disappearance of a phrase — the wrong instrument entirely for an absence. An anchor drawn from the page’s positive statements would be watching something this citation does not rely on. NEGATIVE FINDING, and the reason this record is cited on a border page at all: the mandate page does NOT address the department’s role at the border or in admissibility decisions, and does not mention the Canada Border Services Agency. That silence is consistent with the statutory allocation, which gives examinations at ports of entry to a different minister, and it is the reason the border division could not be established from agency pages alone.',
+  },
+  {
+    id: 'pt-igai-missao',
+    monitored: true,
+    type: 'government',
+    title: 'Missão, Visão e Valores — Inspeção-Geral da Administração Interna',
+    publisher: 'Inspeção-Geral da Administração Interna (Portugal)',
+    url: 'https://www.igai.pt/pt/SobreNos/MissaoVisaoValores/',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'PT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'auditoria, inspeção e fiscalização de alto nível',
+        'violação grave dos direitos fundamentais',
+      ],
+    },
+    note: 'SCOPE: the inspectorate’s own account of its mission. The body’s own page, read directly — which is the point of this record: Portugal’s oversight module previously described this body from a search result rather than from a fetched official page, and said so. Supports that the IGAI “tem por missão assegurar as funções de auditoria, inspeção e fiscalização de alto nível, relativamente a todas as entidades, serviços e organismos, dependentes, ou cuja atividade é legalmente tutelada ou regulada pelo membro do Governo responsável pela área da Administração Interna”. Supports that its work includes “averiguar todas as notícias de violação grave dos direitos fundamentais de cidadãos/ãs, por parte das forças e serviços de segurança”. Two features are worth separating. Its jurisdiction is defined by MINISTERIAL DEPENDENCY rather than by naming forces, so it reaches every entity under the interior minister rather than the police alone; and its rights mandate is triggered by news of a serious violation rather than only by a complaint. It establishes nothing about the inspectorate’s powers, what follows an inspection, or the internal-affairs arrangements of the forces themselves.',
   },
 ];
 

@@ -30,6 +30,13 @@ describe('Spain dossier', () => {
    * does not describe. The guard that oversight must be absent is replaced by the guard that it
    * must be present, with the scope guards held in the oversight wave's own test file.
    */
+  /*
+   * SUPERSEDED. This asserted that `forensics` was DEFERRED here, because the provider's page had
+   * not been found. It had not been LOOKED for at the right address: the earlier discovery record
+   * listed this country among those that failed on a guessed URL rather than on a refusal, and the
+   * next attempt read it. The guard that forensics must be absent is replaced by the guard that it
+   * must be present, with the content guards in the forensics waves' own test files.
+   */
 
   it('publishes the required minimum set and defers the rest', () => {
     const ids = publishedModules(ES!).map((m) => m.moduleId);
@@ -41,11 +48,12 @@ describe('Spain dossier', () => {
       'investigations',
       'corrections',
       'sources',
+      'forensics',
       'oversight',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['forensics', 'border-and-customs', 'history', 'timeline']) {
+    for (const d of ['border-and-customs', 'history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });
