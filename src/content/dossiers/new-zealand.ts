@@ -431,7 +431,7 @@ export const NEW_ZEALAND: CountryDossier = {
       sources: [],
       blocks: [],
       deferredReason:
-        'Border and customs in New Zealand involve the New Zealand Customs Service and Immigration New Zealand, and could not be researched to the standard required here without risking an inaccurate description of a security-adjacent function.',
+        'Border and customs in New Zealand involve the New Zealand Customs Service, Immigration New Zealand and the Ministry for Primary Industries, whose biosecurity role is one of the things this border is most distinctively organised around and which an earlier version of this note omitted. The first two state their own roles and were read directly; mpi.govt.nz answers an automated request with an interstitial rather than the page, so the third remains unread, and no bot protection was bypassed to change that. The arrangement could not be researched to the standard required here without risking an inaccurate description of a security-adjacent function.',
     },
     {
       moduleId: 'police-recruitment',
