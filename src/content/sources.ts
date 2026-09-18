@@ -7235,6 +7235,111 @@ export const SOURCES: readonly SourceRecord[] = [
    * is not a transient failure.
    */
   /* ==================================================================== */
+  /* Wave 74 — forensic organisation, batch one                            */
+  /* ==================================================================== */
+  /*
+   * Each of these is the forensic provider's own page about itself, read directly. They were
+   * chosen not for prominence but for accessibility: a first batch is the set of countries whose
+   * forensic provider states its own institutional position in a document this platform can
+   * fetch. Where that was not true, the module stays deferred and the attempt is recorded.
+   */
+  {
+    id: 'nl-nfi-over',
+    type: 'institutional',
+    title: 'Over het NFI — Nederlands Forensisch Instituut',
+    publisher: 'Nederlands Forensisch Instituut',
+    url: 'https://www.forensischinstituut.nl/over-het-nfi',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'NL',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'agentschap van het ministerie van Justitie en Veiligheid',
+        'Nederlands Forensisch Instituut',
+      ],
+    },
+    note: "SCOPE: the Netherlands Forensic Institute only. The institute's own page about itself, read directly in Dutch. Supports that the NFI describes itself as the institute for complex and multidisciplinary forensic research and a state knowledge institution; that it is \u201cals agentschap van het ministerie van Justitie en Veiligheid\u201d \u2014 an agency of the Ministry of Justice and Security; that it is based in The Hague with nearly forty research areas under one roof; and that it performs forensic research for the police, the Openbaar Ministerie, the judiciary and investigation services, and for international organisations. It establishes nothing about the police forensic capability that exists alongside it.",
+  },
+  {
+    id: 'ie-fsi-about',
+    type: 'institutional',
+    title: 'Forensic Science Ireland — Welcome',
+    publisher: 'Forensic Science Ireland',
+    url: 'https://www.forensicscience.ie/',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'IE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['associated office of the Department of Justice', 'established in 1975'],
+    },
+    note: "SCOPE: Forensic Science Ireland only. The organisation's own front page, read directly. Supports that FSI \u201cis an associated office of the Department of Justice\u201d; that it was originally known as the Forensic Science Laboratory and was established in 1975 to provide a scientific service to the criminal justice system by analysing samples from crime scenes and providing expert evidence in criminal trials; that it operates from purpose-built premises at Backweston; and that its staff of over 200 includes seconded Garda members alongside scientists and analysts. NOTE ON THE SOURCE: the page carries three placeholder banners containing lorem ipsum text, which is a defect on the publisher's site and not editorial content; nothing is drawn from them.",
+  },
+  {
+    id: 'pt-inmlcf-sobre',
+    type: 'institutional',
+    title: 'Instituto Nacional de Medicina Legal e Ciências Forenses',
+    publisher: 'Instituto Nacional de Medicina Legal e Ciências Forenses (Portugal)',
+    url: 'https://www.inmlcf.mj.pt/',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'PT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Laboratório do Estado com funções periciais', 'administração da justiça'],
+    },
+    note: "SCOPE: the INMLCF only. The institute's own front page, read directly in Portuguese. Supports its self-description as \u201co Laborat\u00f3rio do Estado com fun\u00e7\u00f5es periciais, m\u00e9dico-legais e forenses que atua no \u00e2mbito da administra\u00e7\u00e3o da justi\u00e7a\u201d \u2014 the State Laboratory with expert, medico-legal and forensic functions acting within the administration of justice \u2014 and that the services it offers include medico-legal autopsy, bodily-harm assessment, paternity examination, insertion of a genetic profile in the DNA profile database, toxicological examination and forensic psychiatry or psychology. It establishes nothing about the criminal police forces' own technical capability.",
+  },
+  {
+    id: 'sg-hsa-about',
+    type: 'institutional',
+    title: 'About us — Health Sciences Authority',
+    publisher: 'Health Sciences Authority (Singapore)',
+    url: 'https://www.hsa.gov.sg/about-us',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'SG',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'serve the administration of justice',
+        'forensic medicine, forensic science and analytical chemistry',
+      ],
+    },
+    note: "SCOPE: the Health Sciences Authority's own account of its remit. The authority's about page, read directly. Supports that its mission is \u201cto wisely regulate health products, serve the administration of justice, secure the nation's blood supply and safeguard public health\u201d, and that its applied sciences work \u201cserve[s] the administration of justice with the use of forensic medicine, forensic science and analytical chemistry testing\u201d. It establishes that forensic work sits inside a body whose other functions are health-product regulation and the blood supply; it establishes nothing about the Singapore Police Force's own technical capability.",
+  },
+  {
+    id: 'nz-phf-forensic',
+    type: 'institutional',
+    title: 'Forensic science — PHF Science (Institute of Environmental Science and Research)',
+    publisher: 'PHF Science / Institute of Environmental Science and Research (New Zealand)',
+    url: 'https://www.esr.cri.nz/expertise/forensic-science/',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'NZ',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['key forensic science services to New Zealand Police', 'Forensic science'],
+    },
+    note: "SCOPE: the forensic science provider in New Zealand only. The provider's own page, read directly. Supports that it provides \u201ckey forensic science services to New Zealand Police\u201d and works with other agencies including the New Zealand Customs Service and the Ministry of Health, and that its named service areas include DNA profiling and forensic scene investigation. NOTE ON THE NAME: the page presents the organisation as PHF Science while the address remains esr.cri.nz, the Institute of Environmental Science and Research; both names appear and neither is asserted here as superseding the other.",
+  },
+  /* ==================================================================== */
   /* Wave 69 — the United Kingdom's cross-system bodies, on primary law    */
   /* ==================================================================== */
   /*

@@ -481,17 +481,48 @@ export const NETHERLANDS: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in the Netherlands',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      title: 'Forensic science in the Netherlands',
+      summary:
+        'A single national institute for complex forensic work, constituted as an agency of the Ministry of Justice and Security and serving the police, the prosecution and the courts alike.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'The organisation of forensic science in the Netherlands (the Netherlands Forensic Institute and its relationship to the police and prosecution) has not been read to the standard required, and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
+      sources: ['nl-nfi-over'],
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Forensic science in the Netherlands is organised around the Nederlands Forensisch Instituut (NFI), which describes itself as the institute for complex and multidisciplinary forensic research and as a state knowledge institution for innovation and knowledge-sharing in the field. It is based in The Hague and states that it has nearly forty different research areas under one roof.',
+          claim: 'fact',
+          sources: ['nl-nfi-over'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The institutional position is the part that does not travel. The NFI states that it acts “als agentschap van het ministerie van Justitie en Veiligheid” — as an agency of the Ministry of Justice and Security. It is therefore neither a police laboratory nor an independent body outside government: it sits inside the justice ministry while working for parties who are opposed to each other in a courtroom.',
+          claim: 'fact',
+          sources: ['nl-nfi-over'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'That last point is the structural fact worth carrying away. The institute states that it performs forensic research for the police, the Openbaar Ministerie, the judiciary and other investigation services, and also for international organisations such as the United Nations. A reader from a system where forensic science is a police function should not assume the Dutch arrangement is the same one under a different name.',
+          claim: 'fact',
+          sources: ['nl-nfi-over'],
+        },
+        {
+          kind: 'callout',
+          variant: 'uncertainty',
+          title: 'What this page does not establish',
+          text: 'The Dutch police have technical capability of their own, and nothing read here establishes what it is or where the boundary with the NFI falls. Nor does this page describe accreditation, the admissibility of expert evidence, or how a defence obtains its own examination — each of which would need its own source.',
+        },
+      ],
+      uncertainty: [
+        'The relationship between the NFI and any forensic capability held by the police themselves was not established and is not described.',
+        'Accreditation, quality assurance and the standards regime for forensic evidence in the Netherlands were not researched.',
+        'Nothing here establishes how a defendant obtains an independent forensic examination.',
+      ],
     },
     {
       moduleId: 'border-and-customs',

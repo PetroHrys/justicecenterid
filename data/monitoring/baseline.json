@@ -1040,6 +1040,19 @@
       "sourceId": "id-bnn-profil",
       "url": "https://bnn.go.id/profil/"
     },
+    "ie-fsi-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://forensicscience.ie/",
+      "fingerprint": "0f3fe0233c4b767593a0ac145d782317997cd8adb088135b4093fe24e058523e",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:42:15.268Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/associated office of the Department of Justice\u001festablished in 1975",
+      "sourceId": "ie-fsi-about",
+      "url": "https://www.forensicscience.ie/"
+    },
     "ie-garda-about-us": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -1350,6 +1363,18 @@
       "sourceId": "nl-marechaussee-defensie",
       "url": "https://www.defensie.nl/organisatie/marechaussee"
     },
+    "nl-nfi-over": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "578ece557b3c81458a344bacf664ec3818e58d0af182444e172cffad2b2e6e7b",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:42:13.123Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Nederlands Forensisch Instituut\u001fagentschap van het ministerie van Justitie en Veiligheid",
+      "sourceId": "nl-nfi-over",
+      "url": "https://www.forensischinstituut.nl/over-het-nfi"
+    },
     "nl-politie-opleidingsoverzicht": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -1593,6 +1618,19 @@
       "sourceId": "nz-customs-about",
       "url": "https://www.customs.govt.nz/about-us"
     },
+    "nz-phf-forensic": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://www.phfscience.nz/expertise/forensic-science/",
+      "fingerprint": "ab965a33beee8240ce6d69992e177470cec0b348eb5b5b8e8f6764e89990b3b2",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:42:32.221Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Forensic science\u001fkey forensic science services to New Zealand Police",
+      "sourceId": "nz-phf-forensic",
+      "url": "https://www.esr.cri.nz/expertise/forensic-science/"
+    },
     "nz-police-about-us": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -1757,6 +1795,19 @@
       "sourceId": "pt-gnr-missao",
       "url": "https://www.gnr.pt/missao.aspx"
     },
+    "pt-inmlcf-sobre": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://inmlcf.justica.gov.pt/",
+      "fingerprint": "4d0e7128418b10d573fe13bdac62e1fbd1b734b23c7aa6939c22e1d3b10e5a55",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:42:15.796Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Laboratório do Estado com funções periciais\u001fadministração da justiça",
+      "sourceId": "pt-inmlcf-sobre",
+      "url": "https://www.inmlcf.mj.pt/"
+    },
     "pt-loic": {
       "acceptedOn": "2026-09-17",
       "contentType": "application/pdf",
@@ -1859,6 +1910,19 @@
       "outcome": "content-observed",
       "sourceId": "sg-home-team-academy-about",
       "url": "https://www.hta.gov.sg/about-hta/"
+    },
+    "sg-hsa-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://www.hsa.gov.sg/about-us/",
+      "fingerprint": "0a3bf7bca5ae79f3c8d2a6234705e82a61d59fbae689459825955fcda12bae83",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:42:16.574Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/forensic medicine, forensic science and analytical chemistry\u001fserve the administration of justice",
+      "sourceId": "sg-hsa-about",
+      "url": "https://www.hsa.gov.sg/about-us"
     },
     "sg-police-career-roadmap": {
       "acceptedOn": "2026-09-17",

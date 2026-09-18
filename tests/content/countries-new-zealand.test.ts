@@ -34,10 +34,16 @@ describe('New Zealand dossier', () => {
       'corrections',
       'oversight',
       'sources',
+      'forensics',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['forensics', 'border-and-customs', 'history', 'timeline']) {
+    /*
+     * `forensics` moved out of this list deliberately: the provider's own account of its
+     * institutional position was read directly and the module is published on it. The other
+     * three remain deferred, and the list is the record of which.
+     */
+    for (const d of ['border-and-customs', 'history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });

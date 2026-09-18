@@ -420,17 +420,48 @@ export const PORTUGAL: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Portugal',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      title: 'Forensic science in Portugal',
+      summary:
+        'One State Laboratory carrying both forensic medicine and forensic science, acting within the administration of justice rather than within a police force.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        "The organisation of forensic science in Portugal (the National Institute of Legal Medicine and Forensic Sciences, and the Polícia Judiciária's forensic laboratory) has not been read to the standard required, and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.",
+      sources: ['pt-inmlcf-sobre'],
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Forensic work in Portugal is concentrated in the Instituto Nacional de Medicina Legal e Ciências Forenses, which describes itself as “o Laboratório do Estado com funções periciais, médico-legais e forenses que atua no âmbito da administração da justiça” — the State Laboratory with expert, medico-legal and forensic functions, acting within the administration of justice.',
+          claim: 'fact',
+          sources: ['pt-inmlcf-sobre'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The name is not decorative. Medicina legal and ciências forenses are carried by the same institute, so the pathologist who performs a medico-legal autopsy and the scientist who examines a toxicological sample belong to one body. In several systems on this site those two functions sit in entirely different institutions, and the Portuguese arrangement is the clearer illustration of why “forensics” is not one profession.',
+          claim: 'analysis',
+          sources: ['pt-inmlcf-sobre'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The services the institute lists to the public show the same breadth: medico-legal autopsy, examination of a body and exhumation; assessment of bodily harm; paternity examination; insertion of a genetic profile into the DNA profile database; toxicological examination; and forensic psychiatry or psychology.',
+          claim: 'fact',
+          sources: ['pt-inmlcf-sobre'],
+        },
+        {
+          kind: 'callout',
+          variant: 'uncertainty',
+          title: 'Within the administration of justice',
+          text: 'The institute places itself “no âmbito da administração da justiça” rather than within a police force. What that means for who may commission an examination, and on what terms, was not researched here.',
+        },
+      ],
+      uncertainty: [
+        'The technical capability of the criminal police bodies alongside the institute was not established and is not described.',
+        'Who may commission an examination, and on whose authority, was not researched.',
+        'Accreditation and quality standards for forensic evidence in Portugal were not researched.',
+      ],
     },
     {
       moduleId: 'border-and-customs',

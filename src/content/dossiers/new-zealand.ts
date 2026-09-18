@@ -407,17 +407,49 @@ export const NEW_ZEALAND: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in New Zealand',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-27',
+      title: 'Forensic science in New Zealand',
+      summary:
+        'Forensic science is bought in from a Crown research institute rather than performed inside the police, and the provider serves customs and health agencies as well.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'The organisation of forensic science in New Zealand (the Institute of Environmental Science and Research, which provides forensic services to the Police) has not been read to the standard required, and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
+      sources: ['nz-phf-forensic'],
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Forensic science in New Zealand is provided by a Crown research institute rather than by the police themselves. The provider states that it supplies “key forensic science services to New Zealand Police” and works closely with other agencies including the New Zealand Customs Service and the Ministry of Health.',
+          claim: 'fact',
+          sources: ['nz-phf-forensic'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The named service areas include DNA profiling and forensic scene investigation, alongside testing and analysis and research and development. That a single provider serves the police, the customs service and a health ministry is a feature of the arrangement rather than an incidental fact: the institute is not a police laboratory that also takes outside work.',
+          claim: 'fact',
+          sources: ['nz-phf-forensic'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'A naming caution. The organisation presents itself as PHF Science while its address remains esr.cri.nz, the Institute of Environmental Science and Research. Both names appear on the material read and this page does not assert that either has superseded the other.',
+          claim: 'fact',
+          sources: ['nz-phf-forensic'],
+        },
+        {
+          kind: 'callout',
+          variant: 'uncertainty',
+          title: 'Bought in, not built in',
+          text: 'The provider is separate from New Zealand Police and supplies services to it. On what legal or contractual basis, and with what consequences for the independence of expert evidence, was not established from anything read here.',
+        },
+      ],
+      uncertainty: [
+        'The legal or contractual basis on which the police obtain forensic services was not established.',
+        'Whether New Zealand Police holds forensic capability of its own, and where the boundary lies, was not researched.',
+        'The relationship between the two names the organisation uses was not established.',
+        'Accreditation, quality standards and defence access to independent examination were not researched.',
+      ],
     },
     {
       moduleId: 'border-and-customs',

@@ -530,17 +530,48 @@ export const IRELAND: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Ireland',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-25',
+      title: 'Forensic science in Ireland',
+      summary:
+        'An associated office of the Department of Justice, established in 1975, staffed by scientists alongside seconded Garda members.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'No source on the organisation of forensic science in Ireland (Forensic Science Ireland and the State Laboratory arrangements) has been read to the standard required, and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
+      sources: ['ie-fsi-about'],
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Forensic science in Ireland is provided by Forensic Science Ireland, which states that it “is an associated office of the Department of Justice”. It was originally known as the Forensic Science Laboratory and was established in 1975 to provide a scientific service to the criminal justice system by analysing samples submitted from crime scenes and providing expert evidence in criminal trials.',
+          claim: 'fact',
+          sources: ['ie-fsi-about'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The staffing arrangement is the detail a reader should notice. FSI states that its complement of over two hundred includes seconded Garda members working alongside scientists and analysts trained in forensic testing and reporting. The organisation is not part of An Garda Síochána, and police officers work inside it.',
+          claim: 'fact',
+          sources: ['ie-fsi-about'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'FSI names its analytical divisions as physical analysis, chemical analysis, and DNA and biological analysis, with the analysis of materials thought to contravene the Misuse of Drugs Acts accounting for the highest number of submissions it receives. It operates from purpose-built premises at Backweston.',
+          claim: 'fact',
+          sources: ['ie-fsi-about'],
+        },
+        {
+          kind: 'callout',
+          variant: 'uncertainty',
+          title: 'Associated office, not a police laboratory',
+          text: '“Associated office of the Department of Justice” is a specific constitutional position in the Irish administration and it is the reason this page does not call FSI a police laboratory. What that position entails in terms of direction, budget and independence was not researched here.',
+        },
+      ],
+      uncertainty: [
+        'What an “associated office” of the Department of Justice entails — in direction, budget or operational independence — was not established from any source read.',
+        'The effect of seconding Garda members into the organisation on its independence was not researched and is not characterised.',
+        'Accreditation, quality standards and the route by which a defence obtains its own examination were not researched.',
+      ],
     },
     {
       moduleId: 'border-and-customs',
