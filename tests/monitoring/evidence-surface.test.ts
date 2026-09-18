@@ -301,9 +301,18 @@ describe('Wave 67 — what is inside the scope stays observable', () => {
   });
 
   it('keeps ordering where ordering carries meaning', () => {
-    const a = dated('First the written test, then the interview.');
-    const b = dated('First the interview, then the written test.');
-    expect(fingerprint(a.text)).not.toBe(fingerprint(b.text));
+    /*
+     * Chosen so the two documents are the SAME MULTISET OF WORDS and differ only in their
+     * order. An earlier version of this test used sentences whose punctuation moved with the
+     * words — "test," against "test." — so a mutation that sorted the normalized text still
+     * produced different digests and the test passed. It was asserting punctuation, not order.
+     */
+    const a = dated('applicants sit the written test before the interview');
+    const b = dated('applicants sit the interview before the written test');
+    expect([...a.text].sort().join(''), 'the two documents are not the same words').toBe(
+      [...b.text].sort().join(''),
+    );
+    expect(fingerprint(a.text), 'word order was normalized away').not.toBe(fingerprint(b.text));
   });
 
   it('two pages differing only outside the scope produce the same evidence', () => {
