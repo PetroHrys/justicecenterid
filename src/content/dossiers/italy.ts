@@ -371,6 +371,11 @@ export const ITALY: CountryDossier = {
           title: 'An honest gap',
           text: "Italy has a National Guarantor for the rights of persons deprived of personal liberty, which monitors prisons and police custody as the country's torture-prevention body — noted here, though this pilot reached it only through a search, not a fetched official page. Beyond that, this pilot did not establish a single national general ombudsman (civic-defender offices exist at regional level) or a dedicated independent national police-complaints commission; those are stated as unconfirmed rather than asserted or denied.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The National Guarantor for the rights of persons deprived of liberty was identified via search, not a fetched official page.',

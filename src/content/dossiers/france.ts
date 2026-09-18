@@ -591,6 +591,11 @@ export const FRANCE: CountryDossier = {
           title: 'What this page does not do',
           text: "It states what these bodies are, where each sits, and what its founding texts allow it to do. It does not assess how well any of them works. No caseload, outcome, substantiation rate or public-confidence figure appears here, and none should be inferred: the existence of an oversight body is a fact about institutional design, not evidence about results. France is also not a template — the arrangement described here is one country's, and reading it across to another would be the error this page is written to prevent.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "Whether the IGPN carries an express deontology mandate is not established by the instruments read here. The IGGN's arrêté says so in terms; the IGPN's décret and arrêté do not. Both forces are bound by the same code, so this may be an artefact of which texts were read, and it is recorded as unestablished rather than as an absence.",

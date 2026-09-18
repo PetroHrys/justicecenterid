@@ -245,6 +245,18 @@
       "sourceId": "br-anp-institucional",
       "url": "https://www.gov.br/pf/pt-br/assuntos/academia-nacional-de-policia-anp/institucional"
     },
+    "br-cnmp-sobre": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "87aab048f7e83c7c9cf9f56a4a40bfaf09f74a4c13f4758ed1a80d626279fb1b",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:30.428Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Emenda Constitucional nº 45\u001ffiscalização administrativa, financeira e disciplinar",
+      "sourceId": "br-cnmp-sobre",
+      "url": "https://www.cnmp.mp.br/portal/resultados-de-busca/841-textos-retrateis/12059-sobre-o-cnmp"
+    },
     "br-pf-competencias": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -343,6 +355,18 @@
       "sourceId": "ca-rcmp-act",
       "url": "https://laws-lois.justice.gc.ca/eng/acts/R-10/"
     },
+    "ca-rcmp-act-part-vi-crcc": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "190d766cbbbdac5de4698d0e6922821ba4f16464d706b588b8d1e2a3142422b7",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:31.337Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Civilian Review and Complaints Commission for the Royal Canadian Mounted Police is established\u001fis a member or former member",
+      "sourceId": "ca-rcmp-act-part-vi-crcc",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/R-10/page-7.html"
+    },
     "ca-rcmp-contract": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -407,6 +431,30 @@
       "outcome": "content-observed",
       "sourceId": "ch-institut-suisse-police-organisation",
       "url": "https://www.institut-police.ch/fr/institut/organisation"
+    },
+    "ch-stbog-23-aufsichtsbehoerde": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "fccc7d97403f56b8b609488f2e2603b8e6274b7dfdb579c02c1275925be324a5",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:34.511Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Die Aufsichtsbehörde wird von der Vereinigten Bundesversammlung gewählt\u001fsieben Mitglieder",
+      "sourceId": "ch-stbog-23-aufsichtsbehoerde",
+      "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2010/444/20240101/de/html/fedlex-data-admin-ch-eli-cc-2010-444-20240101-de-html.html"
+    },
+    "ch-stbog-29-weisungen": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "fccc7d97403f56b8b609488f2e2603b8e6274b7dfdb579c02c1275925be324a5",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:34.923Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Ausgeschlossen sind Weisungen im Einzelfall\u001fgenerelle Weisungen über die Wahrnehmung ihrer Aufgaben",
+      "sourceId": "ch-stbog-29-weisungen",
+      "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2010/444/20240101/de/html/fedlex-data-admin-ch-eli-cc-2010-444-20240101-de-html.html"
     },
     "cz-muzeum-policie-historie": {
       "acceptedOn": "2026-09-17",
@@ -490,6 +538,30 @@
       "outcome": "content-observed",
       "sourceId": "de-bayern-polizei-ausbildung",
       "url": "https://team.polizei.bayern.de/deine-ausbildung/"
+    },
+    "de-bdsg-10-unabhaengigkeit": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "0b8e454700baf645ce9090c8e3e412c657c7e935a5261619d817d85b9a838a8e",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:28.480Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Rechnungsprüfung durch den Bundesrechnungshof\u001fvöllig unabhängig",
+      "sourceId": "de-bdsg-10-unabhaengigkeit",
+      "url": "https://www.gesetze-im-internet.de/bdsg_2018/__10.html"
+    },
+    "de-bdsg-9-zustaendigkeit": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "68dcff71ad40e5ec027c2260ca1dc89dcefd70e4e558e44e23d55f6441f09f99",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:28.226Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/nicht zuständig für die Aufsicht über die von den Bundesgerichten\u001fzuständig für die Aufsicht über die öffentlichen Stellen des Bundes",
+      "sourceId": "de-bdsg-9-zustaendigkeit",
+      "url": "https://www.gesetze-im-internet.de/bdsg_2018/__9.html"
     },
     "de-berlin-polizei-ausbildung": {
       "acceptedOn": "2026-09-17",
@@ -586,6 +658,30 @@
       "outcome": "content-observed",
       "sourceId": "de-dhpol-die-hochschule",
       "url": "https://www.dhpol.de/die_hochschule/index.php"
+    },
+    "de-gg-art-17-petitionsrecht": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "b2f9c8a29303ffa631c41a1a82a4cfa36e37d01bebfa21a85154aba872ad9a8b",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:23.813Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Bitten oder Beschwerden\u001fan die zuständigen Stellen und an die Volksvertretung",
+      "sourceId": "de-gg-art-17-petitionsrecht",
+      "url": "https://www.gesetze-im-internet.de/gg/art_17.html"
+    },
+    "de-gg-art-45c-petitionsausschuss": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "6021975de9b93d49ea1e07eca695c49ab24c0ccbed77a88f018afda82c87b28a",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:27.968Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/bestellt einen Petitionsausschuß\u001fregelt ein Bundesgesetz",
+      "sourceId": "de-gg-art-45c-petitionsausschuss",
+      "url": "https://www.gesetze-im-internet.de/gg/art_45c.html"
     },
     "de-polizei-berlin-dienststellen": {
       "acceptedOn": "2026-09-17",
@@ -706,6 +802,18 @@
       "sourceId": "es-centro-fotografia-historica-guardia-civil",
       "url": "https://web.guardiacivil.es/es/institucional/conocenos/museoguacivil/centro_fotografia_historica/"
     },
+    "es-defensor-que-es": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "e65023ae9696f833eba75e2f615142676cb6b8d788ec35b040fca9d266d2a041",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:34.046Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/no recibe órdenes ni instrucciones de ninguna autoridad\u001fpor una mayoría de tres quintos",
+      "sourceId": "es-defensor-que-es",
+      "url": "https://www.defensordelpueblo.es/el-defensor/que-es-el-defensor/"
+    },
     "es-ertzaintza-home": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -742,6 +850,18 @@
       "outcome": "content-observed",
       "sourceId": "es-guardia-civil-naturaleza-militar",
       "url": "https://web.guardiacivil.es/es/institucional/conocenos/idcorporativa/naturalezami-00001/"
+    },
+    "es-lo-3-1981-defensor": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "e92996c6353db78ef513507b91d93d8c8e1a51e9b28818082650f8df75d6564a",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:31.782Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/alto comisionado de las Cortes Generales\u001freferidas al funcionamiento de la Administración de Justicia",
+      "sourceId": "es-lo-3-1981-defensor",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1981-10325"
     },
     "es-lo-9-2015-regimen-personal": {
       "acceptedOn": "2026-09-17",
@@ -2501,6 +2621,30 @@
       "outcome": "content-observed",
       "sourceId": "us-chp-about",
       "url": "https://www.chp.ca.gov/about-us"
+    },
+    "us-doj-crt-special-litigation": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "8cb277583100a82daab8dabd4a51f43314b85ff9d8020a9c71f13eef63ca4afc",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:29.293Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/state or local institutions\u001fstate or local police",
+      "sourceId": "us-doj-crt-special-litigation",
+      "url": "https://www.justice.gov/crt/special-litigation-section"
+    },
+    "us-doj-oig-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "92f373e9a74b56631de094543bd096cc4e398fc284dba651111e63d777829570",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:29.059Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/reports to the Attorney General and Congress\u001fstatutorily created independent entity",
+      "sourceId": "us-doj-oig-about",
+      "url": "https://oig.justice.gov/about"
     },
     "us-fletc-about": {
       "acceptedOn": "2026-09-17",

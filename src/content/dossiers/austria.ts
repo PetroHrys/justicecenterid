@@ -370,6 +370,11 @@ export const AUSTRIA: CountryDossier = {
           title: 'What this page does not do',
           text: 'It names the constitutional oversight body and its torture-prevention role. It does not assess how effective oversight is, and a dedicated independent police-complaints authority was not confirmed from a fetched source — complaints run through the security-authority hierarchy and, for criminal conduct, the ordinary prosecution and courts.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "The Ombudsman Board's annual complaint volume and the exact amendment history of Article 148a were not relied on.",

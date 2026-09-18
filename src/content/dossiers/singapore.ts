@@ -352,6 +352,11 @@ export const SINGAPORE: CountryDossier = {
             },
           ],
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The absences (ombudsman, national human-rights institution, independent police-complaints body) are recorded as researched negatives; the CPIB and the Presidential Council details rest partly on secondary reading, and the commission provision numbers were not re-fetched from the primary.',

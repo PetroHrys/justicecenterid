@@ -23,6 +23,15 @@ describe('Brazil dossier', () => {
   it('records a fixed research date rather than following the clock', () => {
     expect(BR?.factsVerifiedOn).toBe('2026-07-25');
   });
+  /*
+   * SUPERSEDED, and recorded rather than silently applied. This test used to assert that
+   * `oversight` was DEFERRED. The deferral said oversight in this country is not national, and
+   * that a single national page would assert a uniformity that does not exist. That was true, and
+   * it assumed the module had to be national. It does not: the page now published is scoped to the
+   * bodies whose sources were actually read, says so in a scope callout, and names the levels it
+   * does not describe. The guard that oversight must be absent is replaced by the guard that it
+   * must be present, with the scope guards held in the oversight wave's own test file.
+   */
 
   it('publishes exactly the required minimum set and defers the rest', () => {
     const ids = publishedModules(BR!).map((m) => m.moduleId);
@@ -34,16 +43,11 @@ describe('Brazil dossier', () => {
       'investigations',
       'corrections',
       'sources',
+      'oversight',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const deferred of [
-      'forensics',
-      'border-and-customs',
-      'oversight',
-      'history',
-      'timeline',
-    ]) {
+    for (const deferred of ['forensics', 'border-and-customs', 'history', 'timeline']) {
       expect(ids).not.toContain(deferred);
     }
   });
@@ -63,7 +67,6 @@ describe('Brazil dossier', () => {
       'border-and-customs',
       'forensics',
       'history',
-      'oversight',
       'timeline',
     ]);
     const routed = new Set(PUBLIC_ROUTES.map((r) => r.path));
@@ -271,13 +274,7 @@ describe('rendered Brazil HTML', () => {
     const sitemap = await read('out/sitemap.xml');
     expect(sitemap).toMatch(/\/countries\/brazil</);
     expect(sitemap).not.toMatch(/\/countries\/br</);
-    for (const slug of [
-      'oversight',
-      'forensics',
-      'border-and-customs',
-      'history',
-      'timeline',
-    ]) {
+    for (const slug of ['forensics', 'border-and-customs', 'history', 'timeline']) {
       expect(sitemap, `deferred ${slug} leaked into sitemap`).not.toMatch(
         new RegExp(`/countries/brazil/${slug}<`),
       );

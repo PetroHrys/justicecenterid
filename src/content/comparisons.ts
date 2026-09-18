@@ -62,6 +62,30 @@ export const COMPARISONS: readonly Comparison[] = [
     updatedOn: '2026-09-18',
     factsVerifiedOn: '2026-09-18',
   },
+  {
+    /*
+     * The third, and the first one whose most useful column is about REACH rather than about an
+     * institution. Eight oversight modules had been deferred and seven gave the same reason:
+     * oversight in that country is not national. Once a quarter of the corpus says so, a
+     * comparison that asked only whether a body exists would answer yes for a federal inspector
+     * general and yes for a national ombudsman, and present them as the same answer.
+     *
+     * It meets the registry rule the same way the second did: no new research. Every filled cell
+     * restates a claim already published in that country’s oversight page, citing a source that
+     * page cites — and where the page reached a body through secondary reading, the cell is left
+     * empty rather than laundered.
+     */
+    slug: 'who-watches',
+    title: 'Who watches the justice system, and how far they reach',
+    question:
+      'Is there a body outside the police that takes complaints about it, an ombudsman over the administration, a council governing the judiciary — and does any of it cover the whole country?',
+    summary:
+      'Thirty-two systems against four structural questions about oversight, including how far each arrangement actually reaches. Every filled answer restates a sourced claim from that country’s oversight page, and the empty cells distinguish what was never researched from what was researched and not found.',
+    status: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-18',
+    factsVerifiedOn: '2026-09-18',
+  },
 ];
 
 export const PUBLISHED_COMPARISONS: readonly Comparison[] = COMPARISONS.filter(

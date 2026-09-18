@@ -369,6 +369,11 @@ export const PORTUGAL: CountryDossier = {
           title: 'What this page does not do',
           text: "It states which bodies oversee the courts, the prosecution and the police, and their basis. It does not assess how effective any of them is, and the police inspectorate (IGAI) and the councils' statutes were not fetched in full.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "The IGAI's mandate was reached through a search, not a fetched official page; the Ombudsman and the councils are established from the Constitution.",

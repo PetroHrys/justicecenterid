@@ -2112,6 +2112,74 @@ export interface ProsecutionStructure {
   factsVerifiedOn: string;
 }
 
+/* -------------------------------------------------------------------------- */
+/* Oversight structures (Wave 78)                                            */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The four structural questions the third comparison asks.
+ *
+ * Chosen because the thirty-two published oversight modules already answer them, and because
+ * together they separate arrangements that the English word "oversight" hides completely. An
+ * inspection générale inside the French police, a Danish authority independent of both the police
+ * and the prosecution, a Brazilian constitutional council with disciplinary power over judges, and
+ * a German right to petition parliament are four unrelated institutions that a single English noun
+ * presents as one category.
+ *
+ * `coversWholeState` is the question this comparison exists for. Seven of the eight oversight
+ * modules that had been deferred gave the same reason: oversight in that country is not national.
+ * Once that is true of a quarter of the corpus it is not a gap in the data, it is a fact about the
+ * subject — and a comparison that did not ask it would present a federal inspector general and a
+ * national ombudsman as the same kind of answer.
+ *
+ * As with the two comparisons before it: no score, no rank, and no system described as better
+ * overseen than another. The existence of an oversight body is a fact about institutional design
+ * and is not evidence about results, which is why no question here asks how well anything works.
+ */
+export const OVERSIGHT_QUESTIONS = [
+  'externalPoliceComplaints',
+  'generalOmbudsman',
+  'judicialCouncil',
+  'coversWholeState',
+] as const;
+export type OversightQuestion = (typeof OVERSIGHT_QUESTIONS)[number];
+
+/** One answer, for one system, to one structural question. */
+export interface OversightStructureAnswer {
+  state: PresenceState;
+  /** What the cited source actually establishes, or why the cell is not filled. Required. */
+  note: string;
+  /** Source ids. Required for every state except `unknown`. */
+  sources: string[];
+}
+
+/**
+ * How one system's oversight is arranged, in a form that can be compared.
+ *
+ * `unknown` is far commoner here than in the two earlier comparisons, and the reason is worth
+ * stating rather than apologising for. A cell is filled only where the module's OWN cited sources
+ * carry the claim. Several of the earlier country pilots name their oversight bodies accurately
+ * while citing one constitution for a page that also describes a human-rights commission, an
+ * anti-corruption agency and a police-complaints authority — bodies the constitution does not
+ * establish and which those pages say, in terms, were reached through secondary reading.
+ *
+ * Those pages are not wrong. But a comparison cell is a claim made in a new place, and restating a
+ * secondary-sourced sentence inside a table would launder it into something that looks like the
+ * primary-sourced cell beside it. So the cell stays empty and the note says why — which makes this
+ * comparison, as a by-product, a map of where the oversight corpus rests on primary sources.
+ */
+export interface OversightStructure {
+  countrySlug: string;
+  countryCode: string;
+  countryName: string;
+  /** One sentence a reader could take away on its own. */
+  summary: string;
+  answers: Record<OversightQuestion, OversightStructureAnswer>;
+  /** The level the described bodies actually reach, where it is narrower than the state. */
+  scopeNote?: string;
+  factsVerifiedOn: string;
+}
+
 export interface PolicingStructure {
   countrySlug?: string;
   countryCode: string;

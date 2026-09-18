@@ -391,6 +391,11 @@ export const FINLAND: CountryDossier = {
           title: 'What this page does not do',
           text: "It states which bodies supervise the legality of official action and their constitutional basis. It does not assess how effective they are, nor research the boundary between the two guardians' jurisdictions in detail.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The precise division of labour between the Chancellor of Justice and the Parliamentary Ombudsman was not researched.',

@@ -328,6 +328,11 @@ export const SCOTLAND: CountryDossier = {
           claim: 'fact',
           sources: ['sc-pfra-2012-s1'],
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The statutory powers of the Police Investigations and Review Commissioner were not researched.',

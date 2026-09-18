@@ -360,6 +360,11 @@ export const INDONESIA: CountryDossier = {
           title: 'What this page does not do',
           text: "It names the oversight bodies and their basis. It does not assess how effective any of them is; the contested effect of the 2019 KPK amendment is attributed to its sources, not stated in this site's voice.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The oversight bodies are named from official Indonesian hosts; their detailed powers and the effect of the 2019 KPK amendment are described by attribution.',

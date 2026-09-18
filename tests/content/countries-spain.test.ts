@@ -21,6 +21,15 @@ describe('Spain dossier', () => {
   it('records a fixed research date', () => {
     expect(ES?.factsVerifiedOn).toBe('2026-07-26');
   });
+  /*
+   * SUPERSEDED, and recorded rather than silently applied. This test used to assert that
+   * `oversight` was DEFERRED. The deferral said oversight in this country is not national, and
+   * that a single national page would assert a uniformity that does not exist. That was true, and
+   * it assumed the module had to be national. It does not: the page now published is scoped to the
+   * bodies whose sources were actually read, says so in a scope callout, and names the levels it
+   * does not describe. The guard that oversight must be absent is replaced by the guard that it
+   * must be present, with the scope guards held in the oversight wave's own test file.
+   */
 
   it('publishes the required minimum set and defers the rest', () => {
     const ids = publishedModules(ES!).map((m) => m.moduleId);
@@ -32,10 +41,11 @@ describe('Spain dossier', () => {
       'investigations',
       'corrections',
       'sources',
+      'oversight',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['forensics', 'border-and-customs', 'oversight', 'history', 'timeline']) {
+    for (const d of ['forensics', 'border-and-customs', 'history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });

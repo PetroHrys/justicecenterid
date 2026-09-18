@@ -357,6 +357,11 @@ export const SOUTH_KOREA: CountryDossier = {
           title: 'What this page does not do',
           text: 'It names the oversight bodies and their basis. It does not assess how effective any of them is, and the human-rights, anti-corruption and senior-official-investigation bodies are named from secondary reading — only the court-administration point is from a fetched source.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'Only the court-administration point (U.S. Federal Judicial Center) was directly fetched; the commissions and the senior-official investigation office are named from secondary/tertiary reading.',

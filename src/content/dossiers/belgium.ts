@@ -392,6 +392,11 @@ export const BELGIUM: CountryDossier = {
           title: 'An honest gap',
           text: 'Belgium has a standing external committee that oversees the police and reports to Parliament, and a federal ombudsman, but this pilot did not confirm their mandates from reachable official sources, so they are not described here beyond this note. Their absence from the page is a limit of our research, stated rather than filled.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The police-oversight committee (Comité P / Comité permanent de contrôle des services de police) and the federal ombudsman are named in general terms but were not confirmed from a primary official source.',

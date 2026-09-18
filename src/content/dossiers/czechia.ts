@@ -360,6 +360,11 @@ export const CZECHIA: CountryDossier = {
           title: 'What this page does not do',
           text: 'It names the bodies that oversee the courts, the prosecution and the security forces, and their basis. It does not assess how effective any of them is.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The detailed powers and findings of these bodies were not researched beyond their remits.',

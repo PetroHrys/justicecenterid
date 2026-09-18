@@ -7905,6 +7905,282 @@ export const SOURCES: readonly SourceRecord[] = [
     health: 'healthy',
     note: "SCOPE: the Botswana Police Service only. The Government of Botswana's own page for the service, on the official gov.bw portal, read directly. Supports the official name, the abbreviation BPS, and the service's own statement that it is established by an Act of Parliament under Section 6 of the Police Act, Cap. 21:01. Supports the mandate as the page quotes it from that Act: that the Service shall be employed throughout Botswana to protect life and property, prevent and detect crime, repress internal disturbances, maintain security and public tranquility, apprehend offenders, bring offenders to justice, enforce the written laws with which it is directly charged, and generally maintain peace. Supports the divisional and departmental structure the page lists. The Police Act itself was NOT fetched; the section number and the quoted wording rest on the government's own citation of it. The page offers no website for the service other than a social profile, which is not published as an official presence.",
   },
+  /* ==================================================================== */
+  /* Wave 78 — oversight, read at the scope each source actually covers   */
+  /* ==================================================================== */
+  /*
+   * Eight dossiers deferred their oversight module, and seven of the eight deferrals gave the
+   * same reason in different words: oversight in that country is not national. Federal states
+   * put police complaints at the Land, state, provincial or cantonal level; asymmetric states
+   * put ombudsmen at the community level. A single page called "Oversight in X" would assert a
+   * uniform national model that does not exist.
+   *
+   * The deferrals were right about the danger and wrong about the remedy. They assumed the
+   * module had to be national, so the only alternatives were a false page or no page. There is a
+   * third: publish at the scope the sources cover and name that scope on the page. Wave 75 had
+   * already done exactly this for the German forensics institute — a federal body described as
+   * federal, with the Länder named as undescribed — and the pattern transfers.
+   *
+   * So every record below states its SCOPE in its first words, and the scope is usually
+   * narrower than the country. A statute establishing a federal supervisory authority supports
+   * claims about that authority, and nothing whatever about a cantonal police force.
+   *
+   * ACCESS, recorded for whoever reads next. Four hosts would not serve an automated request
+   * this wave: nacc.gov.au timed out twice at 60 seconds, ombudsman.gov.au answered 403,
+   * cnj.jus.br answered 403, and crcc-ccetp.gc.ca presented a certificate that would not verify.
+   * Three more are client-rendered and serve a shell rather than the text: fedlex.admin.ch at
+   * its ELI addresses (the filestore HTML used below is the readable route, as earlier waves
+   * found), laws.e-gov.go.jp, and legislation.gov.au. No bot protection was bypassed, no proxy
+   * rotated, no browser spoofed, no CAPTCHA solved. Japan and Australia are deferred as a direct
+   * result, with their reasons rewritten to say what was tried.
+   */
+  {
+    id: 'de-gg-art-17-petitionsrecht',
+    type: 'legislation',
+    title: 'Grundgesetz für die Bundesrepublik Deutschland, Artikel 17 (Petitionsrecht)',
+    publisher: 'Bundesministerium der Justiz — Gesetze im Internet',
+    url: 'https://www.gesetze-im-internet.de/gg/art_17.html',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'DE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'Bitten oder Beschwerden',
+        'an die zuständigen Stellen und an die Volksvertretung',
+      ],
+    },
+    note: 'SCOPE: the constitutional right of petition, and nothing about who acts on a petition. The official consolidated German text, read directly. Supports Art. 17 in full: “Jedermann hat das Recht, sich einzeln oder in Gemeinschaft mit anderen schriftlich mit Bitten oder Beschwerden an die zuständigen Stellen und an die Volksvertretung zu wenden.” Two features are worth holding separately from anything else on the German page. The right is held by “Jedermann” — every person, not every citizen. And it runs both to the competent authorities and to the representative assembly, which is why parliamentary petition is a route against an administration rather than merely a political gesture. This record establishes a right. It establishes no body, no power of investigation, and nothing about any Land.',
+  },
+  {
+    id: 'de-gg-art-45c-petitionsausschuss',
+    type: 'legislation',
+    title: 'Grundgesetz für die Bundesrepublik Deutschland, Artikel 45c (Petitionsausschuss)',
+    publisher: 'Bundesministerium der Justiz — Gesetze im Internet',
+    url: 'https://www.gesetze-im-internet.de/gg/art_45c.html',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'DE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['bestellt einen Petitionsausschuß', 'regelt ein Bundesgesetz'],
+    },
+    note: 'SCOPE: the Bundestag committee that handles Article 17 petitions. The official consolidated German text, read directly. Supports Art. 45c in full: “(1) Der Bundestag bestellt einen Petitionsausschuß, dem die Behandlung der nach Artikel 17 an den Bundestag gerichteten Bitten und Beschwerden obliegt. (2) Die Befugnisse des Ausschusses zur Überprüfung von Beschwerden regelt ein Bundesgesetz.” The second sentence is the one that matters and the one an oversight page is tempted to skip: the Basic Law creates the committee but leaves its investigative POWERS to ordinary federal legislation, which this record does not contain. So this record supports that the committee exists and must handle what Article 17 sends it. It does not support any statement about what the committee may compel, and no such statement is made from it.',
+  },
+  {
+    id: 'de-bdsg-9-zustaendigkeit',
+    type: 'legislation',
+    title: 'Bundesdatenschutzgesetz (BDSG), § 9 — Zuständigkeit',
+    publisher: 'Bundesministerium der Justiz — Gesetze im Internet',
+    url: 'https://www.gesetze-im-internet.de/bdsg_2018/__9.html',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'DE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'zuständig für die Aufsicht über die öffentlichen Stellen des Bundes',
+        'nicht zuständig für die Aufsicht über die von den Bundesgerichten',
+      ],
+    },
+    note: 'SCOPE: which bodies the federal data-protection supervisor supervises, and which it does not. The official consolidated German text, read directly. Supports that the Bundesbeauftragte “ist zuständig für die Aufsicht über die öffentlichen Stellen des Bundes, auch soweit sie als öffentlich-rechtliche Unternehmen am Wettbewerb teilnehmen”, and — the reason this record exists rather than a summary of the office — that the Bundesbeauftragte “ist nicht zuständig für die Aufsicht über die von den Bundesgerichten im Rahmen ihrer justiziellen Tätigkeit vorgenommenen Verarbeitungen.” A supervisory competence that stops at the courtroom door is a different institution from one that does not, and a page listing this office among the bodies that watch the justice system without the second sentence would describe the wrong institution. Federal bodies only: the supervisory authorities of the Länder are established elsewhere and are not in this record.',
+  },
+  {
+    id: 'de-bdsg-10-unabhaengigkeit',
+    type: 'legislation',
+    title: 'Bundesdatenschutzgesetz (BDSG), § 10 — Unabhängigkeit',
+    publisher: 'Bundesministerium der Justiz — Gesetze im Internet',
+    url: 'https://www.gesetze-im-internet.de/bdsg_2018/__10.html',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'DE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['völlig unabhängig', 'Rechnungsprüfung durch den Bundesrechnungshof'],
+    },
+    note: 'SCOPE: the independence of the federal data-protection supervisor, in the terms the statute uses. The official consolidated German text, read directly. Supports § 10(1): “Die oder der Bundesbeauftragte handelt bei der Erfüllung ihrer oder seiner Aufgaben und bei der Ausübung ihrer oder seiner Befugnisse völlig unabhängig. Sie oder er unterliegt weder direkter noch indirekter Beeinflussung von außen und ersucht weder um Weisung noch nimmt sie oder er Weisungen entgegen.” And § 10(2): “Die oder der Bundesbeauftragte unterliegt der Rechnungsprüfung durch den Bundesrechnungshof, soweit hierdurch ihre oder seine Unabhängigkeit nicht beeinträchtigt wird.” The pair is the point. German law states the independence absolutely and then names the one audit that survives it, with its own limit written in. Independence here is a drafted arrangement, not an adjective.',
+  },
+  {
+    id: 'us-doj-oig-about',
+    type: 'government',
+    title: 'About the Office — Office of the Inspector General, U.S. Department of Justice',
+    publisher: 'U.S. Department of Justice, Office of the Inspector General',
+    url: 'https://oig.justice.gov/about',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'US',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'statutorily created independent entity',
+        'reports to the Attorney General and Congress',
+      ],
+    },
+    note: 'SCOPE: one federal inspector general, inside one federal department. The office’s own about page, read directly. Supports that the OIG describes itself as “a statutorily created independent entity” within the Department of Justice; that the Inspector General is “appointed by the President subject to Senate confirmation” and “reports to the Attorney General and Congress”; that its work is to detect and deter “waste, fraud, abuse, and misconduct in the DOJ”; and that its reach runs to “DOJ employees, operations, grantees, and contractors”. The dual reporting line is the institutional fact, because an office that reports only to the department it examines is a different thing. NEGATIVE, and load-bearing for the American page: nothing here extends to a state or local police department, of which there are many thousands. This is a departmental office with a departmental remit, and it is cited as one.',
+  },
+  {
+    id: 'us-doj-crt-special-litigation',
+    type: 'government',
+    title: 'Special Litigation Section — Civil Rights Division, U.S. Department of Justice',
+    publisher: 'U.S. Department of Justice, Civil Rights Division',
+    url: 'https://www.justice.gov/crt/special-litigation-section',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'US',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['state or local institutions', 'state or local police'],
+    },
+    note: 'SCOPE: the federal civil-rights route into state and local institutions, as the section describes it. The section’s own page, read directly. Supports that its work covers “the rights of people in state or local institutions, including: jails, prisons, juvenile detention facilities, and health care facilities for persons with disabilities” and “the rights of people who interact with state or local police or sheriffs’ departments”, and that the page names as the authorities it works under the Civil Rights of Institutionalized Persons Act (42 U.S.C. § 1997), the Violent Crime Control and Law Enforcement Act of 1994 (34 U.S.C. § 12601) and the Religious Land Use and Institutionalized Persons Act (42 U.S.C. § 2000cc). This record is cited for the SHAPE of the mechanism: a federal civil route that reaches police forces the federal government does not run. The statutory texts themselves were not read this wave — the official U.S. Code hosts refused the connection or returned 404 — so no wording of § 12601 is quoted anywhere from this record, and no claim is made about what a court has held.',
+  },
+  {
+    id: 'br-cnmp-sobre',
+    type: 'government',
+    title: 'Sobre o CNMP — Conselho Nacional do Ministério Público',
+    publisher: 'Conselho Nacional do Ministério Público (Brasil)',
+    url: 'https://www.cnmp.mp.br/portal/resultados-de-busca/841-textos-retrateis/12059-sobre-o-cnmp',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'BR',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'Emenda Constitucional nº 45',
+        'fiscalização administrativa, financeira e disciplinar',
+      ],
+    },
+    note: 'SCOPE: the council’s own account of itself. The CNMP’s own page, read directly. Supports that it was “Criado em 30 de dezembro de 2004 pela Emenda Constitucional nº 45”; that it “É responsável pela fiscalização administrativa, financeira e disciplinar do Ministério Público brasileiro e de seus membros”; and that it “é composto por 14 membros, os Conselheiros Nacionais, provenientes de representantes do Ministério Público, da magistratura, da advocacia e da sociedade”. Three of the four benches named are drawn from outside the Ministério Público, which is the composition fact worth stating. The page does not break down which segments of the Ministério Público fall inside the council’s reach beyond that general wording, and nothing more precise is claimed from it. No serving councillor is named here, because a name is the fastest thing on such a page to go out of date.',
+  },
+  {
+    id: 'ca-rcmp-act-part-vi-crcc',
+    type: 'legislation',
+    title:
+      'Royal Canadian Mounted Police Act (R.S.C., 1985, c. R-10), Part VI — Civilian Review and Complaints Commission, sections 45.29 to 45.37',
+    publisher: 'Department of Justice Canada — Justice Laws Website',
+    url: 'https://laws-lois.justice.gc.ca/eng/acts/R-10/page-7.html',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'CA',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'The Civilian Review and Complaints Commission for the Royal Canadian Mounted Police is established',
+        'is a member or former member',
+      ],
+    },
+    note: 'SCOPE: one commission, for one police force — the RCMP — and no other force in Canada. The official consolidated federal text on the Justice Laws Website, read directly. Supports s. 45.29(1), that “The Civilian Review and Complaints Commission for the Royal Canadian Mounted Police is established, consisting of a Chairperson and not more than four other members”; s. 45.29(2), that a person is not eligible to be a member if that person “is a member or former member” or is not a Canadian citizen or a permanent resident; s. 45.33, that “The Commission shall exercise or perform the powers, duties and functions that are assigned to it by this Act”; s. 45.34(1), that for the purpose of ensuring that the activities of the Force are carried out in accordance with the Act, the Witness Protection Program Act, regulations, ministerial directions or any policy, procedure or guideline relating to the operation of the Force, the Commission may, on the request of the Minister or on its own initiative, conduct a review of specified activities of the Force; and s. 45.37, that the Commission must establish and make public service standards for the time limits within which it deals with complaints. The eligibility bar is the provision to hold onto: Parliament wrote the exclusion of FORMER members into the statute, so civilian composition is a legislated requirement rather than an appointment practice. This record establishes nothing about any provincial police oversight body.',
+  },
+  {
+    id: 'es-lo-3-1981-defensor',
+    type: 'legislation',
+    title: 'Ley Orgánica 3/1981, de 6 de abril, del Defensor del Pueblo (texto consolidado)',
+    publisher: 'Agencia Estatal Boletín Oficial del Estado (BOE)',
+    url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1981-10325',
+    publishedOn: '1981-04-06',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'ES',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'alto comisionado de las Cortes Generales',
+        'referidas al funcionamiento de la Administración de Justicia',
+      ],
+    },
+    note: 'SCOPE: the state-level ombudsman, its investigative reach, and the one subject it must hand on. The official consolidated Spanish text on the BOE, read directly. Supports Art. 1, that “El Defensor del Pueblo es el alto comisionado de las Cortes Generales designado por éstas para la defensa de los derechos comprendidos en el Título I de la Constitución”; Art. 9, that it “podrá iniciar y proseguir de oficio o a petición de parte, cualquier investigación conducente al esclarecimiento de los actos y resoluciones de la Administración pública”, its attributions extending to “la actividad de los ministros, autoridades administrativas, funcionarios”; and Art. 13, that where it receives complaints “referidas al funcionamiento de la Administración de Justicia”, it must direct them to the Ministerio Fiscal to investigate, or pass them to the Consejo General del Poder Judicial as the case requires. Article 13 is why this record is cited by section rather than as an Act: the ombudsman’s reach over the administration and its EXPLICIT non-reach over the administration of justice are the same institution’s two halves, and a page carrying only the first would overstate it. Nothing here establishes any autonomous-community ombudsman, each of which has its own statute.',
+  },
+  {
+    id: 'es-defensor-que-es',
+    type: 'government',
+    title: '¿Qué es el Defensor? — Defensor del Pueblo',
+    publisher: 'Defensor del Pueblo (España)',
+    url: 'https://www.defensordelpueblo.es/el-defensor/que-es-el-defensor/',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'ES',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'por una mayoría de tres quintos',
+        'no recibe órdenes ni instrucciones de ninguna autoridad',
+      ],
+    },
+    note: 'SCOPE: the institution’s own account of what it is and how it is chosen. The Defensor’s own page, read directly. Supports that it is “encargada de defender los derechos constitucionales de los ciudadanos mediante la supervisión de la actividad de las administraciones públicas españolas”; that “El Defensor del Pueblo es elegido por el Congreso de los Diputados y el Senado, por una mayoría de tres quintos”; and that it acts “con independencia e imparcialidad, con autonomía y según su criterio” and “no recibe órdenes ni instrucciones de ninguna autoridad”. The three-fifths threshold is the fact worth keeping: it is a supermajority, so the office cannot be filled by a bare parliamentary majority acting alone. The page also quotes the constitutional provision under which a ley orgánica regulates the institution as “alto comisionado de las Cortes Generales”. It does not state whether the office may supervise the administration of justice; that question is answered by the organic law rather than here, and it is answered there in the negative.',
+  },
+  {
+    id: 'ch-stbog-23-aufsichtsbehoerde',
+    type: 'legislation',
+    title:
+      'Bundesgesetz über die Organisation der Strafbehörden des Bundes (Strafbehördenorganisationsgesetz, StBOG; SR 173.71), Art. 23 — Wahl und Zusammensetzung der Aufsichtsbehörde',
+    publisher: 'Schweizerische Eidgenossenschaft — Fedlex',
+    url: 'https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2010/444/20240101/de/html/fedlex-data-admin-ch-eli-cc-2010-444-20240101-de-html.html',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'CH',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'Die Aufsichtsbehörde wird von der Vereinigten Bundesversammlung gewählt',
+        'sieben Mitglieder',
+      ],
+    },
+    note: 'SCOPE: the federal supervisory authority over the Office of the Attorney General of Switzerland — a federal body supervising a federal body, and nothing cantonal. The consolidated German text of 1 January 2024, read directly from the Fedlex filestore HTML, which is the readable route: the ELI addresses are client-rendered and serve a shell. Supports Art. 23, that “Die Aufsichtsbehörde wird von der Vereinigten Bundesversammlung gewählt” and that it “umfasst sieben Mitglieder”. Election by the United Federal Assembly rather than appointment by the executive is the structural fact: the body supervising federal prosecution is constituted by parliament. German is authoritative here; this record carries no English wording of the statute. It establishes nothing about the police, who in Switzerland are overwhelmingly cantonal.',
+  },
+  {
+    id: 'ch-stbog-29-weisungen',
+    type: 'legislation',
+    title:
+      'Bundesgesetz über die Organisation der Strafbehörden des Bundes (Strafbehördenorganisationsgesetz, StBOG; SR 173.71), Art. 29 — Aufsicht und Weisungsbefugnisse',
+    publisher: 'Schweizerische Eidgenossenschaft — Fedlex',
+    url: 'https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2010/444/20240101/de/html/fedlex-data-admin-ch-eli-cc-2010-444-20240101-de-html.html',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'CH',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'generelle Weisungen über die Wahrnehmung ihrer Aufgaben',
+        'Ausgeschlossen sind Weisungen im Einzelfall',
+      ],
+    },
+    note: 'SCOPE: what the supervisory authority may and may not tell the federal prosecution service to do. The same consolidated German text, read directly. Supports Art. 29, that the authority “kann gegenüber der Bundesanwaltschaft generelle Weisungen über die Wahrnehmung ihrer Aufgaben erlassen”, and that “Ausgeschlossen sind Weisungen im Einzelfall betreffend Einleitung, Durchführung und Abschluss eines Verfahrens”. This is the sharpest line drawn by any source in this wave, and it is the reason the record exists: Swiss law grants a supervisory power and then removes from it exactly the cases where supervision would become direction. A body that could instruct on the opening, conduct and closing of an individual prosecution would not be supervising the prosecution service; it would be running it. German is authoritative; no English wording of the article is carried here.',
+  },
 ];
 
 const SOURCE_INDEX = new Map(SOURCES.map((source) => [source.id, source]));

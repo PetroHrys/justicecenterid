@@ -477,6 +477,11 @@ export const IRELAND: CountryDossier = {
           title: 'What this page does not do',
           text: "It states which bodies currently oversee An Garda Síochána and which they replaced. It does not assess how effective any of them is — the existence of an oversight body is not evidence that oversight is effective, and this pilot has not researched the bodies' findings or powers in the detail that such an assessment would require.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The powers, procedures and findings of Fiosrú and the Policing and Community Safety Authority have not been researched in detail; only their identity, statutory basis and commencement date are stated.',

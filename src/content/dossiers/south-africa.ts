@@ -361,6 +361,11 @@ export const SOUTH_AFRICA: CountryDossier = {
           title: 'What this page does not do',
           text: 'It names the oversight bodies and their basis. It does not assess how effective any of them is, and the JICS and the detailed IPID mandate were not re-fetched line by line.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The Chapter 9 institutions and the JSC are established from the Constitution; the IPID from its Act; the JICS statute was not re-fetched in detail.',

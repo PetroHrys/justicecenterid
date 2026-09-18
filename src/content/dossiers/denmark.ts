@@ -388,6 +388,11 @@ export const DENMARK: CountryDossier = {
           title: 'What this page does not do',
           text: 'It states which bodies oversee the police, the administration and the courts, and their statutory basis. It does not assess how effective any of them is, nor research their findings, which would require sources beyond those consulted here.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The constitutional section number authorising the Ombudsman was not asserted (the accessible rendering and the widely-cited official number differ); the statutory basis is used instead.',

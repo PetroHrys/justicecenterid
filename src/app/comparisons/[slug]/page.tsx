@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { WhoPolicesWhatPage } from '@/components/pages/WhoPolicesWhatPage';
 import { WhoProsecutesPage } from '@/components/pages/WhoProsecutesPage';
+import { WhoWatchesPage } from '@/components/pages/WhoWatchesPage';
 import {
   PUBLISHED_COMPARISONS,
   getComparison,
@@ -17,6 +18,7 @@ const PAGES: Record<
 > = {
   'who-polices-what': WhoPolicesWhatPage,
   'who-prosecutes': WhoProsecutesPage,
+  'who-watches': WhoWatchesPage,
 };
 
 export const dynamicParams = false;

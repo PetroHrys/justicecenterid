@@ -355,6 +355,11 @@ export const NEW_ZEALAND: CountryDossier = {
           title: 'What this page does not do',
           text: 'It names the bodies that oversee the police, detention and judicial conduct, and their basis. It does not assess how effective any of them is, and the Ombudsman and judicial-conduct details rest on secondary reading where the official sites were not reachable.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "Only the IPCA page was directly fetched; the Ombudsman's OPCAT role and the judicial-conduct statute names come from secondary reading and are described with that limit.",

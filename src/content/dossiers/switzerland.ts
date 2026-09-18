@@ -436,16 +436,73 @@ export const SWITZERLAND: CountryDossier = {
     {
       moduleId: 'oversight',
       title: 'Oversight and accountability in Switzerland',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      summary:
+        'The federal supervisory authority over the Office of the Attorney General: elected by parliament, seven members, empowered to give general instructions and expressly barred from giving them in an individual case. Swiss policing is cantonal and its oversight is not described here.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'not-required',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'Oversight of the police and justice system in Switzerland is overwhelmingly cantonal — each canton has its own arrangements — with parliamentary and judicial oversight at the federal level for federal bodies. Presenting a national oversight picture would imply a uniformity that does not exist, and the cantonal bodies were not researched to the required standard, so the module is deferred. Direct-democratic control (referendums and initiatives) is noted on the justice-system page.',
+      sources: ['ch-stbog-23-aufsichtsbehoerde', 'ch-stbog-29-weisungen', 'ch-constitution'],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'This page describes one federal body, in a country whose police are cantonal',
+          text: 'The Federal Constitution leaves the organisation of the courts and the administration of criminal justice to the cantons, and the police are cantonal with them. Each canton’s arrangements for supervising its own police were not researched and are not described here. What is described is the authority that federal law places over the federal prosecution service.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Switzerland supplies the most precisely drawn oversight provision read anywhere in this wave, and it is precise about a limit rather than a power. The federal supervisory authority over the Bundesanwaltschaft may issue general instructions about how the prosecution service performs its tasks — and the same article then removes from that power the individual case, by name and by stage.',
+          claim: 'analysis',
+          sources: ['ch-stbog-29-weisungen'],
+        },
+        {
+          kind: 'definitionList',
+          items: [
+            {
+              term: 'Who constitutes it — Art. 23 StBOG',
+              description:
+                '“Die Aufsichtsbehörde wird von der Vereinigten Bundesversammlung gewählt”, and it “umfasst sieben Mitglieder”. The authority supervising federal prosecution is elected by the United Federal Assembly, not appointed by the executive. Where a supervisory body comes from is part of what it is.',
+            },
+            {
+              term: 'What it may instruct — Art. 29 StBOG',
+              description:
+                'The authority “kann gegenüber der Bundesanwaltschaft generelle Weisungen über die Wahrnehmung ihrer Aufgaben erlassen” — general instructions about the performance of the prosecution service’s tasks.',
+            },
+            {
+              term: 'What it may not instruct — Art. 29 StBOG, same provision',
+              description:
+                '“Ausgeschlossen sind Weisungen im Einzelfall betreffend Einleitung, Durchführung und Abschluss eines Verfahrens.” Instructions in the individual case are excluded — and the exclusion names the stages: the opening, the conduct and the conclusion of proceedings. The drafting does not leave the boundary to be inferred.',
+            },
+          ],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'Where supervision would become direction, the statute stops it',
+          text: 'A supervisory body that could tell a prosecution service when to open a case, how to run it and when to end it would not be supervising the service. It would be running it, with the supervisory label attached. Swiss law grants the power at the level of general practice and withdraws it at the level of the case, which is the line between holding an institution to account for how it works and taking over its decisions. Few systems write that line down this explicitly, and it is the single most transferable idea on this page.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'The reason this page is federal is constitutional rather than accidental. The Federal Constitution makes the Confederation responsible for legislation in criminal law and criminal procedure while leaving to the cantons “the organisation of the courts, the administration of justice in criminal cases as well as for the execution of penalties and measures”. Criminal law is unified; its administration is not. So a federal oversight provision reaches federal prosecution, and a reader’s question about a cantonal police officer is answered in that canton.',
+          claim: 'fact',
+          sources: ['ch-constitution'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
+      ],
+      uncertainty: [
+        'Cantonal oversight was not researched. Each canton has its own arrangements for its own police and courts, there are twenty-six of them, and none is described here.',
+        'The supervisory authority’s remaining powers were not established. The articles read cover its composition and its instruction power; the rest of its functions — including anything concerning the appointment, discipline or removal of the Attorney General — were not read and nothing is claimed about them.',
+        'Parliamentary oversight at federal level, exercised through the control committees of the Federal Assembly, was not researched and is not described.',
+        'The German text is authoritative. The provisions quoted here are given in German only; no English rendering of them is offered, because the English texts on the federal portal are expressly non-authoritative.',
+      ],
     },
     {
       moduleId: 'history',

@@ -386,6 +386,11 @@ export const SWEDEN: CountryDossier = {
           title: 'What this page does not do',
           text: "It states which bodies supervise the authorities and the courts, and their constitutional basis. It does not assess how effective any of them is, and — because its site was unreachable — it does not describe the Chancellor of Justice's other functions.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "The Chancellor of Justice's functions beyond its constitutional placement and disciplinary role were not verified (its website was unreachable).",

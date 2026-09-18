@@ -361,6 +361,11 @@ export const MEXICO: CountryDossier = {
           title: 'What this page does not do',
           text: 'It names the oversight bodies and their basis. It does not assess how effective any of them is, and the new judicial-discipline and administration bodies are described from the constitutional text as reformed in 2024.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The oversight bodies are described from the Constitution; the operation of the new judicial-discipline and administration bodies was not researched.',

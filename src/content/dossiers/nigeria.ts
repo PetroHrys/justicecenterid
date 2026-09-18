@@ -376,6 +376,11 @@ export const NIGERIA: CountryDossier = {
           title: 'What this page does not do',
           text: 'It names the oversight bodies and their basis. It does not assess how effective any of them is, and the Public Complaints Commission and the detailed membership of the police-oversight bodies were not re-fetched line by line.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The NJC and the police-oversight bodies are established from the Constitution; the NHRC from its Act (amended after 1995, assented in 2011); the Public Complaints Commission statute was not re-fetched.',

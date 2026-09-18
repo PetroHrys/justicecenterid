@@ -373,6 +373,11 @@ export const KENYA: CountryDossier = {
           title: 'What this page does not do',
           text: 'It names the oversight bodies and their basis. It does not assess how effective any of them is, and the statutory Acts behind IPOA and the Article 59 commissions were not re-fetched line by line.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The Article 59 commissions, the JSC and the NPSC are established from the Constitution; IPOA is a statutory body whose establishing Act was not re-fetched in detail.',

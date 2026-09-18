@@ -29,6 +29,15 @@ describe('Canada dossier', () => {
   it('records a fixed research date', () => {
     expect(CA?.factsVerifiedOn).toBe('2026-07-26');
   });
+  /*
+   * SUPERSEDED, and recorded rather than silently applied. This test used to assert that
+   * `oversight` was DEFERRED. The deferral said oversight in this country is not national, and
+   * that a single national page would assert a uniformity that does not exist. That was true, and
+   * it assumed the module had to be national. It does not: the page now published is scoped to the
+   * bodies whose sources were actually read, says so in a scope callout, and names the levels it
+   * does not describe. The guard that oversight must be absent is replaced by the guard that it
+   * must be present, with the scope guards held in the oversight wave's own test file.
+   */
 
   it('publishes the required minimum set and defers the rest (incl. oversight)', () => {
     const ids = publishedModules(CA!).map((m) => m.moduleId);
@@ -40,16 +49,11 @@ describe('Canada dossier', () => {
       'investigations',
       'corrections',
       'sources',
+      'oversight',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const deferred of [
-      'forensics',
-      'border-and-customs',
-      'oversight',
-      'history',
-      'timeline',
-    ]) {
+    for (const deferred of ['forensics', 'border-and-customs', 'history', 'timeline']) {
       expect(ids).not.toContain(deferred);
     }
   });
@@ -60,7 +64,6 @@ describe('Canada dossier', () => {
       'border-and-customs',
       'forensics',
       'history',
-      'oversight',
       'timeline',
     ]);
     const routed = new Set(PUBLIC_ROUTES.map((r) => r.path));
@@ -290,7 +293,7 @@ describe('rendered Canada HTML', () => {
       expect(sitemap).not.toMatch(new RegExp(`/countries/canada/${slug}<`));
       expect(sitemap).not.toMatch(new RegExp(`/countries/${slug}<`));
     }
-    for (const m of ['oversight', 'forensics', 'border-and-customs', 'history', 'timeline']) {
+    for (const m of ['forensics', 'border-and-customs', 'history', 'timeline']) {
       expect(sitemap).not.toMatch(new RegExp(`/countries/canada/${m}<`));
     }
   });

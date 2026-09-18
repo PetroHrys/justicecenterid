@@ -355,6 +355,11 @@ export const INDIA: CountryDossier = {
           title: 'What this page does not do',
           text: 'It names the principal oversight bodies and their basis. It does not assess how effective any of them is, and several — the NHRC, the collegium restoration, and the Prakash Singh directions — are described from reputable secondary sources rather than primary-fetched instruments.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The NHRC, the collegium/NJAC history, and the Prakash Singh directions are from secondary sources; the Constitution supplies Article 235.',

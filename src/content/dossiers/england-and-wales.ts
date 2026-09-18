@@ -362,6 +362,11 @@ export const ENGLAND_AND_WALES: CountryDossier = {
           claim: 'fact',
           sources: ['ew-cra-2005-s3'],
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'What powers the Independent Office for Police Conduct holds, and what it may compel, were not researched.',

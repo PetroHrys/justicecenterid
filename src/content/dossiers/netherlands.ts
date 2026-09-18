@@ -427,6 +427,11 @@ export const NETHERLANDS: CountryDossier = {
           title: 'An honest gap',
           text: "This pilot did not establish, from an official source, a dedicated independent police-complaints authority of the kind Ireland has in Fiosrú. In practice complaints about police conduct run through the force's internal procedure with recourse to the National Ombudsman. Any separate statutory complaints commission is not described here because it was not confirmed from a primary source — an absence in our research, stated rather than filled.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'Whether a dedicated statutory police-complaints body exists separately from the National Ombudsman was not established from an official source.',

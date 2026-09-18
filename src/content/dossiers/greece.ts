@@ -357,6 +357,11 @@ export const GREECE: CountryDossier = {
           title: 'What this page does not do',
           text: "It names the constitutional oversight body and the judicial councils, and their basis. It does not assess how effective oversight is, and whether a dedicated independent external police-complaints body (separate from the Ombudsman and the police's internal-affairs division) exists was not established from a source read.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'Whether an independent external police-complaints authority exists separate from the Ombudsman and internal affairs was not established from a fetched source.',

@@ -388,6 +388,11 @@ export const NORWAY: CountryDossier = {
           title: 'What this page does not do',
           text: 'It states which bodies oversee the police, the administration and the courts, and their basis. It does not assess how effective any of them is, and the Supervisory Committee for Judges and the Judicial Appointments Board are noted from the Constitution rather than described in detail.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The Supervisory Committee for Judges (Tilsynsutvalget for dommere) and the Judicial Appointments Board (Innstillingsrådet for dommere) are anchored to Constitution Article 90 but their own pages were not fetched.',
