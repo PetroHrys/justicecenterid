@@ -9310,6 +9310,79 @@ export const SOURCES: readonly SourceRecord[] = [
     },
     note: 'SCOPE: who executes criminal sentences in Ukraine, and what the legislation is for. The official consolidated Ukrainian text, read directly from the print route. Supports Art. 1, that the criminal-executive legislation «регламентує порядок і умови виконання та відбування кримінальних покарань з метою захисту інтересів особи, суспільства і держави». Supports Art. 11, that the bodies executing sentences are «центральний орган виконавчої влади, що реалізує державну політику у сфері виконання кримінальних покарань та пробації, його територіальні органи, уповноважені органи з питань пробації» — a central executive body, its territorial organs, and authorised probation bodies. Custody and probation sit under one policy authority here, which is not the arrangement everywhere. NO STATISTICAL CLAIM is supported: prison population, capacity, staffing and conditions are restricted categories on this platform and this record establishes none of them.',
   },
+  /* ==================================================================== */
+  /* Wave 92 — forensic organisation, batch four: the federal dimension   */
+  /* ==================================================================== */
+  /*
+   * The published forensics set had a gap nobody had named: every country in it is unitary or is
+   * described at one level. Canada and Australia are federations, and in both the national force's
+   * forensic service covers some of the country and not the rest — for reasons that are structural
+   * rather than accidental.
+   *
+   * That is a third shape, beside "outside the police" and "inside the police". Here it is inside
+   * the police AND bounded by federalism, which means a reader asking "who does forensic work in
+   * Canada" gets a different answer depending on which province they are in.
+   */
+  {
+    id: 'ca-rcmp-fsis',
+    type: 'government',
+    title: 'Forensic Science and Identification Services — Royal Canadian Mounted Police',
+    publisher: 'Royal Canadian Mounted Police (Canada)',
+    url: 'https://rcmp.ca/en/specialized-policing-services/forensic-science-and-identification-services',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'CA',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['integral part of National Police Services', 'National DNA Data Bank'],
+    },
+    note: 'SCOPE: the RCMP’s own forensic service, and nothing about provincial laboratories. The force’s own page, read directly. Supports that FS&IS "is an integral part of National Police Services, with a mandate to provide quality investigative support services for frontline policing", and that it "provides a wide range of forensic programs and services to clients in Canada and internationally through forensic science services, crime scene forensic identification, fingerprint identification and criminal record repositories and the National DNA Data Bank". The institutional fact is the placement: this forensic service is INSIDE the national police force, which is the arrangement five of the first six countries published on this platform do not have. It establishes nothing about accreditation, nothing about what any technique can show, and nothing about the provincial laboratories.',
+  },
+  {
+    id: 'ca-rcmp-nfls',
+    type: 'government',
+    title: 'National Forensic Laboratory Services — Royal Canadian Mounted Police',
+    publisher: 'Royal Canadian Mounted Police (Canada)',
+    url: 'https://rcmp.ca/en/forensic-science-and-identification-services/national-forensic-laboratory-services',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'CA',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['excluding Ontario and Quebec', 'single public laboratory system'],
+    },
+    note: 'SCOPE: the national laboratory service and the boundary of what it covers. The force’s own page, read directly. Supports that NFLS "provides forensic services in biology, firearms, toxicology and trace evidence" — four named disciplines — "for police from across Canada, excluding Ontario and Quebec who have their own public forensic laboratories for provincial and municipal investigations". Supports that "It operates as a single public laboratory system with 3 sites located in Ottawa, Edmonton and Surrey". THE EXCLUSION IS THE FINDING, and it is stated by the national service itself rather than inferred: the two most populous provinces are outside the national laboratory’s coverage and run their own. A page describing this as Canada’s forensic system would be wrong about most of Canada’s population. This record establishes nothing about those provincial laboratories, which were not read.',
+  },
+  {
+    id: 'au-afp-forensics-command',
+    type: 'government',
+    title: 'Team member — Forensics: AFP Forensics Command',
+    publisher: 'Australian Federal Police',
+    url: 'https://www.afp.gov.au/jobs/roles/examiner-or-investigator-forensics',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Australian Capital Territory, national and international policing'],
+    },
+    note: 'SCOPE: the Australian Federal Police’s own forensic command, and only what this page states about it. Supports that "Forensics Command members support Australian Capital Territory, national and international policing", and the disciplines it names: crime scene investigation; firearms identification and armoury services; biological and chemical criminalistics; identification sciences including fingerprint and facial identification; document sciences; imagery and geomatics; digital forensics; audio and video analysis; bomb or hazardous scene examination; disaster victim identification; weapons and technical intelligence; forensic intelligence; and forensic drug intelligence. THE SCOPE SENTENCE IS THE FINDING: the command supports the Australian Capital Territory, national and international policing — and the states, which do the great majority of Australian policing, are not among them. LIMITATION, and it is the same one Sweden’s record carries: the page read is in the force’s recruitment section rather than an institutional description, so it establishes what the command covers and which disciplines it holds, and nothing about its legal basis, its governance, or its accreditation. The page gives no facility locations and none is claimed.',
+  },
 ];
 
 const SOURCE_INDEX = new Map(SOURCES.map((source) => [source.id, source]));

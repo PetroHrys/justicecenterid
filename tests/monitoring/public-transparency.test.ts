@@ -145,12 +145,38 @@ describe('no monitoring state reaches a reader', () => {
       'content-differs',
       'destination-changed',
       'normalizerVersion',
-      'fingerprint',
     ];
+
+    /*
+     * `fingerprint` was in the list above and had to come out of it, which is worth explaining
+     * because the fix is not a weakening.
+     *
+     * It is monitoring vocabulary here — a content fingerprint is how an observation is compared —
+     * and it is ALSO the name of a forensic discipline. A guard banning the bare word survived
+     * until forensic pages were published for forces whose own services are called fingerprint
+     * identification and fingerprint examination. At that point the word is the subject matter, and
+     * banning it would have meant paraphrasing what an institution calls its own work in order to
+     * satisfy a test about something else.
+     *
+     * So the monitoring sense is banned and the forensic sense is not. The monitoring sense never
+     * appears alone: it travels with the machinery around it.
+     */
+    const MONITORING_FINGERPRINT = [
+      /fingerprint["']?\s*[:=]/i,
+      /\bfingerprints?\b[^.]{0,40}\b(?:baseline|normaliz|observation|sha-?256|hash)\b/i,
+      /\b(?:baseline|normaliz|observation|sha-?256|hash)\b[^.]{0,40}\bfingerprints?\b/i,
+    ];
+
     for (const file of html()) {
       const text = readFileSync(file, 'utf8');
       for (const word of VOCABULARY) {
         expect(text.includes(word), `${file} leaks the monitoring term "${word}"`).toBe(false);
+      }
+      for (const pattern of MONITORING_FINGERPRINT) {
+        expect(
+          pattern.test(text),
+          `${file} uses "fingerprint" in its monitoring sense, which is operational data`,
+        ).toBe(false);
       }
     }
   });

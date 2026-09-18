@@ -140,6 +140,18 @@
       "sourceId": "au-afp-actpolicing",
       "url": "https://www.afp.gov.au/about-us/our-organisation/act-policing"
     },
+    "au-afp-forensics-command": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "439bd0f10291aa6fe352600ba2cef58df60a2805a2400edf4d9c48deaf70abdd",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T11:02:49.544Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Australian Capital Territory, national and international policing",
+      "sourceId": "au-afp-forensics-command",
+      "url": "https://www.afp.gov.au/jobs/roles/examiner-or-investigator-forensics"
+    },
     "au-nacc-act-2022": {
       "acceptedOn": "2026-09-18",
       "contentType": "text/html",
@@ -468,6 +480,18 @@
       "sourceId": "ca-rcmp-contract",
       "url": "https://rcmp.ca/en/contract-policing/about"
     },
+    "ca-rcmp-fsis": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "783963cb93de81646c74a279026039cfa550f8e783ddb40cfb5c3e2efa2bcde5",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T11:02:48.754Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/National DNA Data Bank\u001fintegral part of National Police Services",
+      "sourceId": "ca-rcmp-fsis",
+      "url": "https://rcmp.ca/en/specialized-policing-services/forensic-science-and-identification-services"
+    },
     "ca-rcmp-heritage-centre-national-museum": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -485,6 +509,18 @@
       "outcome": "content-observed",
       "sourceId": "ca-rcmp-heritage-centre-national-museum",
       "url": "https://www.canada.ca/en/prairies-economic-development/news/2025/03/government-of-canada-reaffirms-commitment-to-a-national-rcmp-museum.html"
+    },
+    "ca-rcmp-nfls": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "365da80a59ead47344a8679e9cb7618fd78dd1a417f1b4d7be63d184845d6177",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T11:02:49.324Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/excluding Ontario and Quebec\u001fsingle public laboratory system",
+      "sourceId": "ca-rcmp-nfls",
+      "url": "https://rcmp.ca/en/forensic-science-and-identification-services/national-forensic-laboratory-services"
     },
     "ch-fedpol": {
       "acceptedOn": "2026-09-17",

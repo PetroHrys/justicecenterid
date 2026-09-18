@@ -427,17 +427,49 @@ export const AUSTRALIA: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Australia',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      title: 'Forensic science in Australia',
+      summary:
+        'A Commonwealth forensic command supporting the Australian Capital Territory, national and international policing — and not the states, which do most of Australia’s policing.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'Forensic science in Australia is delivered through separate state and territory forensic services, and has not been read to the standard required. Forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
+      sources: ['au-afp-forensics-command'],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'Commonwealth only, in a country where the states run the police',
+          text: 'Each state and territory has its own police force, and the forensic arrangements serving those forces were not researched and are not described here. What this page covers is the Australian Federal Police’s own forensic command. On the axis that decides whose page a reader needs, this is the smaller half.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'The Australian Federal Police states that "Forensics Command members support Australian Capital Territory, national and international policing". Those three are the whole of what the page claims, and the states are not among them — which follows from the constitutional position described on Australia’s other pages, where the general police power stayed with the states at federation.',
+          claim: 'fact',
+          sources: ['au-afp-forensics-command'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The disciplines the command names are broad: crime scene investigation; firearms identification and armoury services; biological and chemical criminalistics; identification sciences including fingerprint and facial identification; document sciences; imagery and geomatics; digital forensics; audio and video analysis; bomb or hazardous scene examination; disaster victim identification; weapons and technical intelligence; forensic intelligence; and forensic drug intelligence.',
+          claim: 'fact',
+          sources: ['au-afp-forensics-command'],
+        },
+        {
+          kind: 'callout',
+          variant: 'uncertainty',
+          title: 'This page rests on a recruitment page, and says so',
+          text: 'The only reachable institutional statement was in the force’s recruitment section; the page describing what the AFP does answered HTTP 403 to an automated request, and no bot protection was bypassed. So this page establishes what the command covers and which disciplines it holds, and nothing about its legal basis, its governance, or its accreditation. The page names no facility locations and none is claimed here.',
+        },
+      ],
+      uncertainty: [
+        'The forensic arrangements of the state and territory police forces were not researched, and they do the great majority of Australian policing.',
+        'This page rests on a recruitment page. The force’s own "what we do" section answered HTTP 403 to an automated request and no bot protection was bypassed.',
+        'Accreditation, quality standards and the command’s legal basis were not established.',
+        'How a defence obtains an independent forensic examination in Australia was not researched, and nothing here says what any technique can establish.',
+      ],
     },
     {
       moduleId: 'border-and-customs',

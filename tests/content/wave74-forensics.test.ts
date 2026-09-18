@@ -60,7 +60,20 @@ const BATCH_TWO = ['germany'];
  */
 const BATCH_THREE = ['spain', 'sweden', 'poland'];
 
-const PUBLISHED_FORENSICS = [...BATCH_ONE, ...BATCH_TWO, ...BATCH_THREE];
+/*
+ * Batch four: the federal dimension the set did not have. Every country published before this was
+ * unitary or described at one level. Canada and Australia are federations where the national
+ * force's forensic service covers some of the country and not the rest — Canada's national
+ * laboratory excludes Ontario and Quebec, which run their own; Australia's Commonwealth command
+ * supports the ACT, national and international policing, and not the states.
+ *
+ * That is a third shape beside "outside the police" and "inside the police": inside the police AND
+ * bounded by federalism, so that "who does forensic work here" has a different answer depending on
+ * which part of the country the investigation is in.
+ */
+const BATCH_FOUR = ['canada', 'australia'];
+
+const PUBLISHED_FORENSICS = [...BATCH_ONE, ...BATCH_TWO, ...BATCH_THREE, ...BATCH_FOUR];
 
 const forensics = (slug: string) =>
   COUNTRY_DOSSIERS.find((d) => d.slug === slug)!.modules.find(
@@ -359,6 +372,104 @@ describe('Wave 83 — batch three, and the movement it found', () => {
     );
     expect(prose, 'the page stopped refusing the inference about police capability').toMatch(
       /not evidence that Spanish police forces have no forensic capability/i,
+    );
+  });
+});
+
+describe('Wave 92 — the federal dimension', () => {
+  it('Canada states the exclusion rather than leaving a reader to find it', () => {
+    /*
+     * The national laboratory serves all of Canada EXCEPT Ontario and Quebec, which between them
+     * hold most of the population. A page describing this as "forensic science in Canada" without
+     * the exclusion would be wrong about most Canadians — and the exclusion is stated by the
+     * national service itself, so there is no excuse for losing it.
+     */
+    const prose = forensics('canada')
+      .blocks.map((b) =>
+        'text' in b
+          ? (b as { text: string }).text
+          : 'title' in b
+            ? (b as { title: string }).title
+            : '',
+      )
+      .join(' ');
+    expect(prose, 'the exclusion of Ontario and Quebec is gone').toMatch(
+      /excluding Ontario and Quebec/,
+    );
+    expect(prose, 'the page stopped placing the service inside the national police').toMatch(
+      /integral part of National Police Services/,
+    );
+  });
+
+  it('Australia states which policing its command does NOT support', () => {
+    const prose = forensics('australia')
+      .blocks.map((b) =>
+        'text' in b
+          ? (b as { text: string }).text
+          : 'title' in b
+            ? (b as { title: string }).title
+            : '',
+      )
+      .join(' ');
+    expect(prose, 'the scope sentence is gone').toMatch(
+      /Australian Capital Territory, national and international policing/,
+    );
+    /*
+     * Assertive form. /states/ alone was satisfied by "the Australian Federal Police STATES that",
+     * which is the verb, not the polity — a guard that would have passed over a page saying nothing
+     * at all about the state forces.
+     */
+    expect(prose, 'the page stopped saying the state forces are outside this page').toMatch(
+      /state and territory (?:has|police)|the states are not among them|states.{0,40}were not researched/i,
+    );
+  });
+
+  it('both say what kind of source they rest on, on both surfaces', () => {
+    /*
+     * Australia's rests on a recruitment page because the force's own "what we do" section answered
+     * 403 — the same limitation Sweden carries, and the same obligation to state it.
+     *
+     * Checked on the callout AND the uncertainty list, separately. A mutation proof falsified the
+     * callout a reader meets at the top of the page while the uncertainty list at the bottom still
+     * said the right thing, and a guard reading only the list held. That is the failure this whole
+     * programme keeps making in a new costume: a guard satisfied by one surface while the surface a
+     * reader actually reads first says something else.
+     */
+    const found = forensics('australia');
+    const au = (found as { uncertainty?: string[] }).uncertainty ?? [];
+
+    /*
+     * Title and body held apart, not concatenated. A mutation replaced the body's "the only
+     * reachable institutional statement was in the force's recruitment section" with "the force
+     * publishes an institutional statement" — leaving a callout headed "This page rests on a
+     * recruitment page" above a body saying the opposite — and a guard that searched the two
+     * joined together found the phrase in the title and passed. Joining the surfaces let one of
+     * them vouch for the other.
+     */
+    const callout = (key: 'title' | 'text') =>
+      found.blocks
+        .filter((b) => b.kind === 'callout')
+        .map((b) => (key in b ? String((b as Record<string, unknown>)[key]) : ''))
+        .join(' ');
+
+    expect(au.join(' '), 'the recruitment-page limitation left the uncertainty list').toMatch(
+      /recruitment page/i,
+    );
+    expect(callout('title'), 'the callout heading stopped naming the kind of source').toMatch(
+      /recruitment page/i,
+    );
+    expect(
+      callout('text'),
+      'the callout body stopped saying the reachable statement was the recruitment one',
+    ).toMatch(/only reachable institutional statement.{0,40}recruitment section/i);
+    expect(au.join(' '), 'the refusal to bypass left the uncertainty list').toMatch(
+      /403|HTTP 403/i,
+    );
+    expect(au.join(' '), 'the uncertainty list stopped recording the refusal').toMatch(
+      /no bot protection was bypassed/i,
+    );
+    expect(callout('text'), 'the callout body stopped recording the refusal to bypass').toMatch(
+      /no bot protection was bypassed/i,
     );
   });
 });

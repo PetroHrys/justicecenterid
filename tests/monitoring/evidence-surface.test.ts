@@ -14,6 +14,7 @@ import { classifyChange, comparability, type BaselineEntry } from '@/monitoring/
 import { mayAutoRenew } from '@/publication/lease';
 import type { MonitoringPolicy, Observation } from '@/monitoring/types';
 import type { SourceRecord } from '@/content/types';
+import { SOURCES } from '@/content/sources';
 
 /**
  * Waves 66-67 — what the monitor is looking at, and whether it found it.
@@ -521,5 +522,102 @@ describe('Wave 66 — an alternate observation target is hard to get', () => {
         source({ observationUrl: 'https://www.example.gov/other', observationUrlReason: '  ' }),
       ).rejected,
     ).toBe('unjustified-target');
+  });
+});
+
+/**
+ * Wave 92 — the scope that narrows nothing and reports success.
+ *
+ * ---------------------------------------------------------------------------
+ * HOW THIS WAS FOUND
+ * ---------------------------------------------------------------------------
+ * A mutation proof on a Canadian forensics source emptied its `anchors` array and expected the
+ * suite to go red. The suite stayed green, and reading `normalizeScoped` explains why: the anchor
+ * loop ends with `found !== declared.length`, and with nothing declared, nothing is found, and the
+ * two zeroes agree. The function returns `scope-found` — its one success value — having verified
+ * that the document contains none of the things the author never said it must contain.
+ *
+ * That is this programme's recurring failure wearing a fifth costume. Every previous instance was
+ * a page recording the route that failed as though it were the only route to the fact; this one is
+ * a monitor recording a check that was never performed as though it had passed. A source in that
+ * state would be fingerprinted whole, and its lease would renew on the strength of a check whose
+ * result was structurally guaranteed.
+ *
+ * ---------------------------------------------------------------------------
+ * WHY THIS IS A CORPUS INVARIANT AND NOT A FIFTH OUTCOME
+ * ---------------------------------------------------------------------------
+ * `SCOPE_OUTCOMES` documents which of its values the corpus can actually produce, and reasons
+ * explicitly that an unreachable value is a value nobody maintains. An anchorless document scope
+ * is not something a publisher can do to us at observation time — it is something an author writes
+ * into `sources.ts` and nobody notices. It belongs where the data is, checked statically, which is
+ * also the only place it can be caught before a monitor has already renewed on it.
+ *
+ * No source is in this state today. That is exactly when to nail the door shut: the cost is one
+ * assertion, and the alternative is discovering it from a lease that renewed for a year on a check
+ * that could not fail.
+ */
+describe('Wave 92 — a document scope declares what it is a scope of', () => {
+  it('scoping with no anchors reports success while proving nothing', () => {
+    /*
+     * The trap itself, asserted rather than described, so that anyone who deletes the corpus guard
+     * below can see what it was holding shut. If this ever stops being true — if an anchorless
+     * document scope starts refusing instead — the guard has been fixed at the root and this test
+     * is the one that should be rewritten first.
+     */
+    const html = '<html><body><main>Ottawa, Edmonton and Surrey.</main></body></html>';
+    const none = normalizeScoped(html, { mode: 'document', version: 1, anchors: [] });
+
+    expect(none.outcome, 'an anchorless document scope stopped reporting success').toBe(
+      'scope-found',
+    );
+    expect(none.diagnostics.anchorsDeclared).toBe(0);
+    expect(none.diagnostics.anchorsFound).toBe(0);
+    expect(scopeResolved(none.outcome), 'the monitor would decline to use this evidence').toBe(
+      true,
+    );
+
+    /*
+     * And the contrast that makes it a defect rather than a quirk: declare one anchor that is not
+     * there and the same document is refused. The difference between a check that cannot fail and
+     * a check that can is one array element.
+     */
+    const one = normalizeScoped(html, {
+      mode: 'document',
+      version: 1,
+      anchors: ['excluding Ontario and Quebec'],
+    });
+    expect(one.outcome).toBe('anchor-missing');
+    expect(one.text, 'a failed scope produced text to fingerprint').toBe('');
+  });
+
+  it('every document scope in the corpus declares at least one anchor', () => {
+    const offenders = SOURCES.filter(
+      (source) =>
+        source.evidenceScope?.mode === 'document' &&
+        (source.evidenceScope.anchors?.length ?? 0) === 0,
+    ).map((source) => source.id);
+
+    expect(
+      offenders,
+      `these sources narrow to a document region and name nothing that must be in it, so their ` +
+        `anchor check passes by arithmetic: ${offenders.join(', ')}`,
+    ).toEqual([]);
+  });
+
+  it('a monitored source that narrows its scope says what the narrowing is for', () => {
+    /*
+     * The anchors are the author's statement of which facts this platform published FROM this
+     * document. A scope narrowed without them is narrower monitoring, not stricter monitoring —
+     * it watches a smaller region for changes while checking nothing about what that region says.
+     */
+    for (const source of SOURCES) {
+      if (source.evidenceScope?.mode !== 'document') continue;
+      for (const anchor of source.evidenceScope.anchors ?? []) {
+        expect(
+          anchor.trim().length,
+          `${source.id} declares an empty anchor, which every document contains`,
+        ).toBeGreaterThan(0);
+      }
+    }
   });
 });

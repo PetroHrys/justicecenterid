@@ -47,6 +47,13 @@ describe('Canada dossier', () => {
    * country through the border gate, and the gate's own test file records the condition-by-
    * condition reasoning.
    */
+  /*
+   * SUPERSEDED. This asserted that `forensics` was DEFERRED here. It is published: the national
+   * force's own forensic pages were readable once the right addresses were used, and both this
+   * country's arrangement and its limits are now stated. The guard that forensics must be absent is
+   * replaced by the guard that it must be present, with the content guards in the forensics waves'
+   * own test file.
+   */
 
   it('publishes the required minimum set and defers the rest (incl. oversight)', () => {
     const ids = publishedModules(CA!).map((m) => m.moduleId);
@@ -58,23 +65,20 @@ describe('Canada dossier', () => {
       'investigations',
       'corrections',
       'sources',
+      'forensics',
       'border-and-customs',
       'oversight',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const deferred of ['forensics', 'history', 'timeline']) {
+    for (const deferred of ['history', 'timeline']) {
       expect(ids).not.toContain(deferred);
     }
   });
 
   it('gives every deferred module a stated reason, no content, and no route', () => {
     const deferred = deferredModules(CA!);
-    expect(deferred.map((m) => m.moduleId).sort()).toEqual([
-      'forensics',
-      'history',
-      'timeline',
-    ]);
+    expect(deferred.map((m) => m.moduleId).sort()).toEqual(['history', 'timeline']);
     const routed = new Set(PUBLIC_ROUTES.map((r) => r.path));
     for (const m of deferred) {
       expect(m.deferredReason, `${m.moduleId} defers without a reason`).toBeTruthy();
@@ -302,7 +306,7 @@ describe('rendered Canada HTML', () => {
       expect(sitemap).not.toMatch(new RegExp(`/countries/canada/${slug}<`));
       expect(sitemap).not.toMatch(new RegExp(`/countries/${slug}<`));
     }
-    for (const m of ['forensics', 'history', 'timeline']) {
+    for (const m of ['history', 'timeline']) {
       expect(sitemap).not.toMatch(new RegExp(`/countries/canada/${m}<`));
     }
   });

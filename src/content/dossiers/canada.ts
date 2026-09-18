@@ -473,17 +473,50 @@ export const CANADA: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Canada',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      title: 'Forensic science in Canada',
+      summary:
+        'Inside the national police, and covering all of Canada except the two most populous provinces, which run their own public laboratories.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        "Forensic science in Canada is delivered through the RCMP's national forensic laboratories and separate provincial forensic services in Ontario and Quebec, and has not been read to the standard required. Forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.",
+      sources: ['ca-rcmp-fsis', 'ca-rcmp-nfls'],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title:
+            'This page describes the federal service, and it does not cover most Canadians',
+          text: 'The national laboratory serves police across Canada except Ontario and Quebec, which have their own public forensic laboratories for provincial and municipal investigations. Those laboratories were not researched and are not described here. Between them the two provinces hold most of the country’s population, so a reader who takes this page for "forensic science in Canada" will be reading about the smaller part of it.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Forensic Science and Identification Services is, on the force’s own account, "an integral part of National Police Services, with a mandate to provide quality investigative support services for frontline policing". It provides forensic science services, crime scene forensic identification, fingerprint identification and criminal record repositories, and the National DNA Data Bank.',
+          claim: 'fact',
+          sources: ['ca-rcmp-fsis'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The laboratory arm is narrower and more precisely stated. National Forensic Laboratory Services "provides forensic services in biology, firearms, toxicology and trace evidence" — four named disciplines — "for police from across Canada, excluding Ontario and Quebec who have their own public forensic laboratories for provincial and municipal investigations". It "operates as a single public laboratory system with 3 sites located in Ottawa, Edmonton and Surrey".',
+          claim: 'fact',
+          sources: ['ca-rcmp-nfls'],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'A third shape, beside inside and outside the police',
+          text: 'Most systems described on this platform place forensic science either outside the police or inside it. Canada is inside — and bounded by federalism as well. The national force runs the laboratory, and two provinces sit outside its coverage by their own arrangement. So "who does forensic work in Canada" has no single answer: it depends which province the investigation is in, and the national service says so itself rather than leaving a reader to discover it.',
+        },
+      ],
+      uncertainty: [
+        'The Ontario and Quebec public forensic laboratories were not researched. They are named here only because the national service names them as outside its coverage.',
+        'Accreditation and quality standards were not established. Neither page read states an accreditation standard, and none is claimed.',
+        'How a defence obtains an independent forensic examination in Canada was not researched.',
+        'Nothing on this page says anything about what a forensic technique can establish. That is a claim about evidence in criminal cases and needs a different kind of source.',
+      ],
     },
     {
       moduleId: 'border-and-customs',
