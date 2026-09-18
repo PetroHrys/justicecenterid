@@ -379,6 +379,11 @@ export const FRANCE: CountryDossier = {
           claim: 'fact',
           sources: ['fr-justice-parquet'],
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The composition and powers of the Conseil supérieur de la magistrature in relation to parquet appointments and discipline have not been researched from primary sources and are not described here.',
@@ -585,6 +590,11 @@ export const FRANCE: CountryDossier = {
           variant: 'scope',
           title: 'What this page does not do',
           text: "It states what these bodies are, where each sits, and what its founding texts allow it to do. It does not assess how well any of them works. No caseload, outcome, substantiation rate or public-confidence figure appears here, and none should be inferred: the existence of an oversight body is a fact about institutional design, not evidence about results. France is also not a template — the arrangement described here is one country's, and reading it across to another would be the error this page is written to prevent.",
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
         },
       ],
       uncertainty: [

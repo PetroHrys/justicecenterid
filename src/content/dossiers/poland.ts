@@ -240,6 +240,11 @@ export const POLAND: CountryDossier = {
           title: 'A proposed separation, recorded as proposed',
           text: 'The European Commission\'s 2025 Rule of Law Report (8 July 2025) records that steps have been taken toward separating the office of the Minister of Justice from that of the Prosecutor-General, but that "a law to that end is yet to be adopted". So as of the sources read, the 2016 personal union still stands; a separation is proposed, not enacted. This is stated by attribution, with its date, and nothing beyond it is implied.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'Later developments in the separation proposal, reported only by news media, are excluded; the page carries only what the dated Commission report states.',
@@ -357,6 +362,11 @@ export const POLAND: CountryDossier = {
           variant: 'scope',
           title: 'What is contested, stated only by attribution',
           text: 'The assessment of these and related judiciary changes is contested, and this site adds no view of its own. The Court of Justice of the EU held, in Commission v Poland (Case C-204/21, judgment of 5 June 2023), that Poland had failed to fulfil obligations under Article 19(1) TEU read with Article 47 of the Charter by, among other things, conferring on the Disciplinary Chamber of the Supreme Court, "whose independence and impartiality are not guaranteed", jurisdiction over matters affecting judges\' status. The European Commission\'s 2025 Rule of Law Report (8 July 2025) records that certain judiciary laws had not entered into force because the President referred them to the Constitutional Tribunal, and that a law to separate the Prosecutor-General from the Minister of Justice "is yet to be adopted". Each statement is attributed and dated; the site takes no position.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
         },
       ],
       uncertainty: [

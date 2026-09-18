@@ -224,6 +224,11 @@ export const SOUTH_KOREA: CountryDossier = {
           title: 'An enacted 2025 restructuring, recorded as a scheduled change',
           text: "A further, enacted-but-not-yet-effective step goes much further. An amendment to the Government Organization Act, approved by the Cabinet on 30 September 2025, is set to abolish the Supreme Prosecutors' Office on 1 October 2026 (after a one-year grace period) and split its powers — investigation to a new agency under the Ministry of the Interior and Safety, indictment to a new office within the Ministry of Justice — separating the power to investigate from the power to indict. Its proponents present this as curbing the concentration of prosecutorial power; its constitutionality has been contested. This is recorded neutrally and by attribution to Korea Herald reporting; the current arrangement remains in force until the effective date.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "The 2025 restructuring rests on Korea Herald reporting; the primary gazette and implementing statutes were not fetchable. The exact current number of prosecutors' direct-investigation categories is not stated.",
@@ -351,6 +356,11 @@ export const SOUTH_KOREA: CountryDossier = {
           variant: 'scope',
           title: 'What this page does not do',
           text: 'It names the oversight bodies and their basis. It does not assess how effective any of them is, and the human-rights, anti-corruption and senior-official-investigation bodies are named from secondary reading — only the court-administration point is from a fetched source.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
         },
       ],
       uncertainty: [

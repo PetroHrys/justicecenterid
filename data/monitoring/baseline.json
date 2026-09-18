@@ -245,6 +245,18 @@
       "sourceId": "br-anp-institucional",
       "url": "https://www.gov.br/pf/pt-br/assuntos/academia-nacional-de-policia-anp/institucional"
     },
+    "br-cnmp-sobre": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "87aab048f7e83c7c9cf9f56a4a40bfaf09f74a4c13f4758ed1a80d626279fb1b",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:30.428Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Emenda Constitucional nº 45\u001ffiscalização administrativa, financeira e disciplinar",
+      "sourceId": "br-cnmp-sobre",
+      "url": "https://www.cnmp.mp.br/portal/resultados-de-busca/841-textos-retrateis/12059-sobre-o-cnmp"
+    },
     "br-pf-competencias": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -343,6 +355,18 @@
       "sourceId": "ca-rcmp-act",
       "url": "https://laws-lois.justice.gc.ca/eng/acts/R-10/"
     },
+    "ca-rcmp-act-part-vi-crcc": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "190d766cbbbdac5de4698d0e6922821ba4f16464d706b588b8d1e2a3142422b7",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:31.337Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Civilian Review and Complaints Commission for the Royal Canadian Mounted Police is established\u001fis a member or former member",
+      "sourceId": "ca-rcmp-act-part-vi-crcc",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/R-10/page-7.html"
+    },
     "ca-rcmp-contract": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -407,6 +431,30 @@
       "outcome": "content-observed",
       "sourceId": "ch-institut-suisse-police-organisation",
       "url": "https://www.institut-police.ch/fr/institut/organisation"
+    },
+    "ch-stbog-23-aufsichtsbehoerde": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "fccc7d97403f56b8b609488f2e2603b8e6274b7dfdb579c02c1275925be324a5",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:34.511Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Die Aufsichtsbehörde wird von der Vereinigten Bundesversammlung gewählt\u001fsieben Mitglieder",
+      "sourceId": "ch-stbog-23-aufsichtsbehoerde",
+      "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2010/444/20240101/de/html/fedlex-data-admin-ch-eli-cc-2010-444-20240101-de-html.html"
+    },
+    "ch-stbog-29-weisungen": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "fccc7d97403f56b8b609488f2e2603b8e6274b7dfdb579c02c1275925be324a5",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:34.923Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Ausgeschlossen sind Weisungen im Einzelfall\u001fgenerelle Weisungen über die Wahrnehmung ihrer Aufgaben",
+      "sourceId": "ch-stbog-29-weisungen",
+      "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2010/444/20240101/de/html/fedlex-data-admin-ch-eli-cc-2010-444-20240101-de-html.html"
     },
     "cz-muzeum-policie-historie": {
       "acceptedOn": "2026-09-17",
@@ -491,6 +539,30 @@
       "sourceId": "de-bayern-polizei-ausbildung",
       "url": "https://team.polizei.bayern.de/deine-ausbildung/"
     },
+    "de-bdsg-10-unabhaengigkeit": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "0b8e454700baf645ce9090c8e3e412c657c7e935a5261619d817d85b9a838a8e",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:28.480Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Rechnungsprüfung durch den Bundesrechnungshof\u001fvöllig unabhängig",
+      "sourceId": "de-bdsg-10-unabhaengigkeit",
+      "url": "https://www.gesetze-im-internet.de/bdsg_2018/__10.html"
+    },
+    "de-bdsg-9-zustaendigkeit": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "68dcff71ad40e5ec027c2260ca1dc89dcefd70e4e558e44e23d55f6441f09f99",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:28.226Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/nicht zuständig für die Aufsicht über die von den Bundesgerichten\u001fzuständig für die Aufsicht über die öffentlichen Stellen des Bundes",
+      "sourceId": "de-bdsg-9-zustaendigkeit",
+      "url": "https://www.gesetze-im-internet.de/bdsg_2018/__9.html"
+    },
     "de-berlin-polizei-ausbildung": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -545,6 +617,18 @@
       "sourceId": "de-bka-home",
       "url": "https://www.bka.de/DE/Home/home_node.html"
     },
+    "de-bka-kriminaltechnik": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "416694c56d71a1641ae30552a75de568ccf70b1b7e12ae88e56e2a3457eff455",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:46:02.105Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/DIN EN ISO / IEC 17025\u001fKriminaltechnische Institut",
+      "sourceId": "de-bka-kriminaltechnik",
+      "url": "https://www.bka.de/DE/UnsereAufgaben/Ermittlungsunterstuetzung/Kriminaltechnik/kriminaltechnik_node.html"
+    },
     "de-bundespolizei-home": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -574,6 +658,30 @@
       "outcome": "content-observed",
       "sourceId": "de-dhpol-die-hochschule",
       "url": "https://www.dhpol.de/die_hochschule/index.php"
+    },
+    "de-gg-art-17-petitionsrecht": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "b2f9c8a29303ffa631c41a1a82a4cfa36e37d01bebfa21a85154aba872ad9a8b",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:23.813Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Bitten oder Beschwerden\u001fan die zuständigen Stellen und an die Volksvertretung",
+      "sourceId": "de-gg-art-17-petitionsrecht",
+      "url": "https://www.gesetze-im-internet.de/gg/art_17.html"
+    },
+    "de-gg-art-45c-petitionsausschuss": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "6021975de9b93d49ea1e07eca695c49ab24c0ccbed77a88f018afda82c87b28a",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:27.968Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/bestellt einen Petitionsausschuß\u001fregelt ein Bundesgesetz",
+      "sourceId": "de-gg-art-45c-petitionsausschuss",
+      "url": "https://www.gesetze-im-internet.de/gg/art_45c.html"
     },
     "de-polizei-berlin-dienststellen": {
       "acceptedOn": "2026-09-17",
@@ -694,6 +802,18 @@
       "sourceId": "es-centro-fotografia-historica-guardia-civil",
       "url": "https://web.guardiacivil.es/es/institucional/conocenos/museoguacivil/centro_fotografia_historica/"
     },
+    "es-defensor-que-es": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "e65023ae9696f833eba75e2f615142676cb6b8d788ec35b040fca9d266d2a041",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:34.046Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/no recibe órdenes ni instrucciones de ninguna autoridad\u001fpor una mayoría de tres quintos",
+      "sourceId": "es-defensor-que-es",
+      "url": "https://www.defensordelpueblo.es/el-defensor/que-es-el-defensor/"
+    },
     "es-ertzaintza-home": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -730,6 +850,18 @@
       "outcome": "content-observed",
       "sourceId": "es-guardia-civil-naturaleza-militar",
       "url": "https://web.guardiacivil.es/es/institucional/conocenos/idcorporativa/naturalezami-00001/"
+    },
+    "es-lo-3-1981-defensor": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "e92996c6353db78ef513507b91d93d8c8e1a51e9b28818082650f8df75d6564a",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:31.782Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/alto comisionado de las Cortes Generales\u001freferidas al funcionamiento de la Administración de Justicia",
+      "sourceId": "es-lo-3-1981-defensor",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1981-10325"
     },
     "es-lo-9-2015-regimen-personal": {
       "acceptedOn": "2026-09-17",
@@ -833,6 +965,66 @@
       "sourceId": "eu-cepol-mission",
       "url": "https://www.cepol.europa.eu/about/mission-vision-and-values"
     },
+    "ew-cps-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "eb68be3118b41ce81283c898548e4597c18f8aaa80244940ec1746e7f3e05b34",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:34.011Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/independent of police and the government\u001fnon-ministerial department",
+      "sourceId": "ew-cps-about",
+      "url": "https://www.cps.gov.uk/about-cps"
+    },
+    "ew-cra-2005-s3": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "28c00b21ba2a8725b09644edba55e78f903519555e6d7cd42a33daaf07ef57b6",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:33.587Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/U.K.\u001fmust uphold the continued independence of the judiciary",
+      "sourceId": "ew-cra-2005-s3",
+      "url": "https://www.legislation.gov.uk/ukpga/2005/4/section/3"
+    },
+    "ew-hmpps-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "055b981ee15ac68b3b7edb385087198fbbaf43f9f9686754d328df291046d463",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:34.409Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/HM Prison and Probation Service\u001fcarry out the sentences given by the courts",
+      "sourceId": "ew-hmpps-about",
+      "url": "https://www.gov.uk/government/organisations/hm-prison-and-probation-service/about"
+    },
+    "ew-home-office-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "41dd0c5b4cd92e01aef79170bec65302573a3fe5830d3624f66a144ac37f1767",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:35.804Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Home Office\u001flead government department for immigration and passports",
+      "sourceId": "ew-home-office-about",
+      "url": "https://www.gov.uk/government/organisations/home-office/about"
+    },
+    "ew-iopc-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "af4b1c7331d16ccbdf5ef5752ada719b16ecff913f73c5c1c71929176726ba7a",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:34.865Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Independent Office for Police Conduct\u001foversee the police complaints system in England and Wales",
+      "sourceId": "ew-iopc-about",
+      "url": "https://www.policeconduct.gov.uk/about-us"
+    },
     "ew-joining-police-entry-routes": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -851,6 +1043,54 @@
       "sourceId": "ew-joining-police-entry-routes",
       "url": "https://www.joiningthepolice.co.uk/application-process/ways-in-to-policing/apprenticeship-pcda-entry-route"
     },
+    "ew-judiciary-jurisdictions": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "fe06ae6a018fe5d8e61f39d30dac9de7b8527bed50d0c4c332f850e5c2b596e5",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:35.357Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Civil justice in England and Wales is mainly dealt with in the County Courts\u001fJurisdictions",
+      "sourceId": "ew-judiciary-jurisdictions",
+      "url": "https://www.judiciary.uk/about-the-judiciary/our-justice-system/jurisdictions/"
+    },
+    "ew-pace-1984-s24": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "7154052ee7442c89239aca561723927f2a49bb18b14f34ac0ea155f95b4ce316",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:32.874Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/A constable may arrest without a warrant\u001fE+W",
+      "sourceId": "ew-pace-1984-s24",
+      "url": "https://www.legislation.gov.uk/ukpga/1984/60/section/24"
+    },
+    "ew-pcc-act-2011-s1": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "51397c337ec988fa46fa1f47b6877a3685c22177273039ac6328c975ebbb11a1",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:31.618Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/E+W\u001fThere is to be a police and crime commissioner for each police area",
+      "sourceId": "ew-pcc-act-2011-s1",
+      "url": "https://www.legislation.gov.uk/ukpga/2011/13/section/1"
+    },
+    "ew-police-act-1996-s1": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "d80ba53ef5217a3aabfd8b5e188573f0549652d39dcb83eb0aa139476755d5d1",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:30.862Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/E+W\u001fEngland and Wales shall be divided into police areas",
+      "sourceId": "ew-police-act-1996-s1",
+      "url": "https://www.legislation.gov.uk/ukpga/1996/16/section/1"
+    },
     "ew-police-eligibility-criteria": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -868,6 +1108,18 @@
       "outcome": "content-observed",
       "sourceId": "ew-police-eligibility-criteria",
       "url": "https://www.joiningthepolice.co.uk/is-policing-right-for-me/common-questions"
+    },
+    "ew-posa-1985-s3": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "c5142e0417d70f0b7658e92407304592b20d8bbc6e664fe5f99fc4c9b8105a53",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:32.091Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/E+W\u001funder the superintendence of the Attorney General",
+      "sourceId": "ew-posa-1985-s3",
+      "url": "https://www.legislation.gov.uk/ukpga/1985/23/section/3"
     },
     "fi-intermin-police": {
       "acceptedOn": "2026-09-17",
@@ -1039,6 +1291,19 @@
       "outcome": "content-observed",
       "sourceId": "id-bnn-profil",
       "url": "https://bnn.go.id/profil/"
+    },
+    "ie-fsi-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://forensicscience.ie/",
+      "fingerprint": "0f3fe0233c4b767593a0ac145d782317997cd8adb088135b4093fe24e058523e",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:42:15.268Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/associated office of the Department of Justice\u001festablished in 1975",
+      "sourceId": "ie-fsi-about",
+      "url": "https://www.forensicscience.ie/"
     },
     "ie-garda-about-us": {
       "acceptedOn": "2026-09-17",
@@ -1302,6 +1567,55 @@
       "sourceId": "ng-constitution",
       "url": "https://nigeriarights.gov.ng/files/constitution.pdf"
     },
+    "ni-courts-tribunals": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "c4be2e50997e092be6694dc8d33845e9590e62f44e776b8a8d804d90935de0bb",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:57:25.039Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Courts and Tribunals\u001fNICTS",
+      "sourceId": "ni-courts-tribunals",
+      "url": "https://www.justice-ni.gov.uk/topics/courts-and-tribunals"
+    },
+    "ni-police-act-2000-s32": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "7111fc958f8ceb00203adc52c3954f08444fa0a72855cc32e79455f914d932e1",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:57:24.603Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/General functions of the police\u001fto protect life and property",
+      "sourceId": "ni-police-act-2000-s32",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/32"
+    },
+    "ni-pps-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://www.ppsni.gov.uk/about-pps",
+      "fingerprint": "856d2150e7141ada319a81093e42fba8af9ad339a4fe2e5d6f4c86789f193841",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:57:24.858Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Public Prosecution Service\u001fprincipal prosecuting authority in Northern Ireland",
+      "sourceId": "ni-pps-about",
+      "url": "https://www.ppsni.gov.uk/about-us"
+    },
+    "ni-prisons-doj": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "25e8afb59f15b1d8a67a546ab57ee0c14121c0b7230da70742916c5d9ed51db2",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:57:25.247Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Northern Ireland Prison Service\u001fPrisons",
+      "sourceId": "ni-prisons-doj",
+      "url": "https://www.justice-ni.gov.uk/topics/prisons"
+    },
     "nl-fiod-what": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -1349,6 +1663,18 @@
       "outcome": "content-observed",
       "sourceId": "nl-marechaussee-defensie",
       "url": "https://www.defensie.nl/organisatie/marechaussee"
+    },
+    "nl-nfi-over": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "578ece557b3c81458a344bacf664ec3818e58d0af182444e172cffad2b2e6e7b",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:42:13.123Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Nederlands Forensisch Instituut\u001fagentschap van het ministerie van Justitie en Veiligheid",
+      "sourceId": "nl-nfi-over",
+      "url": "https://www.forensischinstituut.nl/over-het-nfi"
     },
     "nl-politie-opleidingsoverzicht": {
       "acceptedOn": "2026-09-17",
@@ -1593,6 +1919,19 @@
       "sourceId": "nz-customs-about",
       "url": "https://www.customs.govt.nz/about-us"
     },
+    "nz-phf-forensic": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://www.phfscience.nz/expertise/forensic-science/",
+      "fingerprint": "ab965a33beee8240ce6d69992e177470cec0b348eb5b5b8e8f6764e89990b3b2",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:42:32.221Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Forensic science\u001fkey forensic science services to New Zealand Police",
+      "sourceId": "nz-phf-forensic",
+      "url": "https://www.esr.cri.nz/expertise/forensic-science/"
+    },
     "nz-police-about-us": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -1757,6 +2096,19 @@
       "sourceId": "pt-gnr-missao",
       "url": "https://www.gnr.pt/missao.aspx"
     },
+    "pt-inmlcf-sobre": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://inmlcf.justica.gov.pt/",
+      "fingerprint": "4d0e7128418b10d573fe13bdac62e1fbd1b734b23c7aa6939c22e1d3b10e5a55",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:42:15.796Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Laboratório do Estado com funções periciais\u001fadministração da justiça",
+      "sourceId": "pt-inmlcf-sobre",
+      "url": "https://www.inmlcf.mj.pt/"
+    },
     "pt-loic": {
       "acceptedOn": "2026-09-17",
       "contentType": "application/pdf",
@@ -1794,6 +2146,80 @@
       "outcome": "content-observed",
       "sourceId": "ro-politia-de-frontiera-atributii",
       "url": "https://www.politiadefrontiera.ro/ro/main/i-atributii-13.html"
+    },
+    "sc-copfs-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "7631014bbc6fa18dd8b3792d2e97b63555177ca25df67afc12a137b2738c795d",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:57:22.825Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/on behalf of the Lord Advocate\u001fprosecution service and death investigation authority",
+      "sourceId": "sc-copfs-about",
+      "url": "https://www.copfs.gov.uk/about-copfs/"
+    },
+    "sc-pfra-2012-s1": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "0898ba774f8c0036d38527efbdeb5636d383f850f3cef9245e637f5666c53c91",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:57:22.400Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Scottish Police Authority\u001fbody corporate",
+      "sourceId": "sc-pfra-2012-s1",
+      "url": "https://www.legislation.gov.uk/asp/2012/8/section/1"
+    },
+    "sc-pfra-2012-s6": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "f0406abbed19b9db1c5cbe4d040f66cd6ce9f4b3b1d9f881151905bb1b1f4546",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:57:21.965Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Police Service of Scotland\u001fa constable holding the office of chief constable",
+      "sourceId": "sc-pfra-2012-s6",
+      "url": "https://www.legislation.gov.uk/asp/2012/8/section/6"
+    },
+    "sc-pirc-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://www.pirc.scot/about",
+      "fingerprint": "84ef8609e8afd26b8242dbf87691006a67227ae204712fbfd691df4e17c61c43",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:57:24.185Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Complaint Handling Reviews\u001fpublic confidence in policing in Scotland",
+      "sourceId": "sc-pirc-about",
+      "url": "https://pirc.scot/about-us/"
+    },
+    "sc-scts-courts": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://www.scotcourts.gov.uk/courts-and-tribunals/",
+      "fingerprint": "b608ae2f90b6f852755b5ac45f77843f02c697361eda684c4e621ae3e3adbccd",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:57:23.461Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/High Court of Justiciary\u001fScottish Courts and Tribunals Service",
+      "sourceId": "sc-scts-courts",
+      "url": "https://www.scotcourts.gov.uk/the-courts/"
+    },
+    "sc-sps-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "fbfa896458c3299bb339365b1cc1aee41de97a09965c8f14eb634b0bf0677970",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:57:23.819Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Executive Agency of the Scottish Government\u001fScottish Prison Service",
+      "sourceId": "sc-sps-about",
+      "url": "https://www.sps.gov.uk/about-us"
     },
     "se-polisen": {
       "acceptedOn": "2026-09-17",
@@ -1859,6 +2285,19 @@
       "outcome": "content-observed",
       "sourceId": "sg-home-team-academy-about",
       "url": "https://www.hta.gov.sg/about-hta/"
+    },
+    "sg-hsa-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://www.hsa.gov.sg/about-us/",
+      "fingerprint": "0a3bf7bca5ae79f3c8d2a6234705e82a61d59fbae689459825955fcda12bae83",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:42:16.574Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/forensic medicine, forensic science and analytical chemistry\u001fserve the administration of justice",
+      "sourceId": "sg-hsa-about",
+      "url": "https://www.hsa.gov.sg/about-us"
     },
     "sg-police-career-roadmap": {
       "acceptedOn": "2026-09-17",
@@ -2182,6 +2621,30 @@
       "outcome": "content-observed",
       "sourceId": "us-chp-about",
       "url": "https://www.chp.ca.gov/about-us"
+    },
+    "us-doj-crt-special-litigation": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "8cb277583100a82daab8dabd4a51f43314b85ff9d8020a9c71f13eef63ca4afc",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:29.293Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/state or local institutions\u001fstate or local police",
+      "sourceId": "us-doj-crt-special-litigation",
+      "url": "https://www.justice.gov/crt/special-litigation-section"
+    },
+    "us-doj-oig-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "92f373e9a74b56631de094543bd096cc4e398fc284dba651111e63d777829570",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T07:16:29.059Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/reports to the Attorney General and Congress\u001fstatutorily created independent entity",
+      "sourceId": "us-doj-oig-about",
+      "url": "https://oig.justice.gov/about"
     },
     "us-fletc-about": {
       "acceptedOn": "2026-09-17",

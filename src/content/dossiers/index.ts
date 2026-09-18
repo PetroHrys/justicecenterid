@@ -7,6 +7,7 @@ import { BELGIUM } from './belgium';
 import { BRAZIL } from './brazil';
 import { CANADA } from './canada';
 import { CZECHIA } from './czechia';
+import { ENGLAND_AND_WALES } from './england-and-wales';
 import { DENMARK } from './denmark';
 import { FINLAND } from './finland';
 import { GREECE } from './greece';
@@ -18,11 +19,13 @@ import { MEXICO } from './mexico';
 import { NETHERLANDS } from './netherlands';
 import { NEW_ZEALAND } from './new-zealand';
 import { NIGERIA } from './nigeria';
+import { NORTHERN_IRELAND } from './northern-ireland';
 import { NORWAY } from './norway';
 import { POLAND } from './poland';
 import { PORTUGAL } from './portugal';
 import { SINGAPORE } from './singapore';
 import { SOUTH_AFRICA } from './south-africa';
+import { SCOTLAND } from './scotland';
 import { SOUTH_KOREA } from './south-korea';
 import { SPAIN } from './spain';
 import { SWEDEN } from './sweden';
@@ -36,6 +39,9 @@ import { UNITED_STATES } from './united-states';
 /** Every country dossier. A country appears here only once it has been researched. */
 export const COUNTRY_DOSSIERS: readonly CountryDossier[] = [
   FRANCE,
+  ENGLAND_AND_WALES,
+  SCOTLAND,
+  NORTHERN_IRELAND,
   GERMANY,
   UNITED_STATES,
   IRELAND,

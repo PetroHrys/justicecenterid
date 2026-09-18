@@ -337,9 +337,16 @@ describe('Wave 41 — the freshness audit is deterministic', () => {
     expect(daysBetween('2026-01-01', '2027-01-01')).toBe(365);
   });
 
-  it('the windows are ordered campaign < procedural < structural', () => {
-    expect(FRESHNESS_WINDOW_DAYS.campaign).toBeLessThan(FRESHNESS_WINDOW_DAYS.procedural);
-    expect(FRESHNESS_WINDOW_DAYS.procedural).toBeLessThan(FRESHNESS_WINDOW_DAYS.structural);
+  it('the windows are ordered campaign < procedural < structural, and `fixed` has none', () => {
+    expect(FRESHNESS_WINDOW_DAYS.campaign!).toBeLessThan(FRESHNESS_WINDOW_DAYS.procedural!);
+    expect(FRESHNESS_WINDOW_DAYS.procedural!).toBeLessThan(FRESHNESS_WINDOW_DAYS.structural!);
+    /*
+     * SUPERSEDED IN PART, and recorded. `fixed` was added when the freshness programme was found
+     * to be reporting a clean queue while covering barely a third of the corpus. Its window is
+     * `null` rather than a large number on purpose: a very long window is an appointment nobody
+     * should keep, and a queue full of those is a queue nobody keeps.
+     */
+    expect(FRESHNESS_WINDOW_DAYS.fixed, 'a fixed source was given a fake window').toBeNull();
   });
 });
 

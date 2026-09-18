@@ -149,7 +149,17 @@ describe('Wave 63 - the border and customs decisions', () => {
     }
   });
 
-  it('no country border-and-customs module was created', () => {
+  it('no country border-and-customs module was created below its gate', () => {
+    /*
+     * Wave 73 wrote the gate this message always referred to, and moved the enforcement to
+     * tests/content/wave73-border-gate.test.ts where the conditions live. This assertion stays
+     * as the Wave 63 decision's own record — it was made when no gate existed, and it is still
+     * true today because no country has passed one.
+     *
+     * It is deliberately NOT deleted. If the gate list ever gains a country, this test failing
+     * is the signal that a Wave 63 decision has been superseded deliberately rather than
+     * eroded, and whoever does it has to come here and say so.
+     */
     const modules = PUBLIC_ROUTE_PATHS.filter((p) =>
       /^\/countries\/[^/]+\/(border|customs|immigration)/.test(p),
     );

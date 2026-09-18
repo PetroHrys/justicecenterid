@@ -314,6 +314,11 @@ export const JAPAN: CountryDossier = {
           title: 'What this page does not settle',
           text: 'The relationship between the Minister of Justice and the public prosecutors — in particular any power of general direction — is deliberately not described here. The Public Prosecutor’s Office Act, which governs it, is not among the statutes available in official English translation, and this pilot does not assert the content of a law it has not read. The page states the structure and the charging power, which the read sources support, and stops there.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The Minister of Justice’s relationship to the prosecution service is not described, because the governing Act is not available in an official English translation and was not read.',
@@ -494,7 +499,7 @@ export const JAPAN: CountryDossier = {
       sources: [],
       blocks: [],
       deferredReason:
-        'Oversight in Japan runs through several channels — the national and prefectural public safety commissions as civilian oversight of the police, the courts, prosecutorial review machinery and administrative complaint routes — that need to be distinguished precisely rather than merged into a single "oversight" description. The public safety commissions are noted on the law-enforcement page for context; a full oversight module was not researched to the required standard and is deferred.',
+        'Oversight in Japan runs through several channels — the National Public Safety Commission and the prefectural commissions as civilian oversight of the police, the courts, the prosecution review machinery and administrative complaint routes — and the point of an oversight page is to distinguish them rather than merge them. That reading was attempted and could not be completed. The National Public Safety Commission is supported by the National Police Agency’s own English report, already cited on the law-enforcement page. The Committee for the Inquest of Prosecution, which is the channel a reader is least likely to know about and most likely to need, could not be read: the Ministry of Justice’s translation database carries no English text of the governing Act, and the official Japanese statute portal serves a shell rather than the law to an automated request. Publishing a Japanese oversight page built on the police commission alone would name one channel and silently omit the one that lets citizens challenge a decision not to prosecute — which is the merging this deferral exists to prevent, achieved by omission instead. No bot protection was bypassed, no proxy rotated, no browser spoofed.',
     },
     {
       moduleId: 'history',

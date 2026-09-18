@@ -250,6 +250,11 @@ export const SWEDEN: CountryDossier = {
           title: 'The prosecutor leads the investigation',
           text: 'In more serious matters the prosecutor leads the preliminary investigation and decides which inquiries the police should make; the police carry out the investigative work. This is set out on the investigations page.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The exact statutory threshold at which the prosecutor rather than the police leads the preliminary investigation (in the Code of Judicial Procedure) was not verified from a fetched source.',
@@ -380,6 +385,11 @@ export const SWEDEN: CountryDossier = {
           variant: 'scope',
           title: 'What this page does not do',
           text: "It states which bodies supervise the authorities and the courts, and their constitutional basis. It does not assess how effective any of them is, and — because its site was unreachable — it does not describe the Chancellor of Justice's other functions.",
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
         },
       ],
       uncertainty: [

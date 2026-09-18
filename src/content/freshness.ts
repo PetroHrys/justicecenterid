@@ -39,7 +39,7 @@ import { SOURCES } from './sources';
  * comfortable, and nobody can say afterwards what a 7.2 meant. A tier is either right or
  * arguable, and the argument is about the rule rather than about the arithmetic.
  */
-export const REVIEW_TIERS = ['overdue', 'due', 'scheduled', 'unclassified'] as const;
+export const REVIEW_TIERS = ['overdue', 'due', 'scheduled', 'unclassified', 'fixed'] as const;
 export type ReviewTier = (typeof REVIEW_TIERS)[number];
 
 /**
@@ -52,10 +52,21 @@ export type ReviewTier = (typeof REVIEW_TIERS)[number];
  *   - `procedural` at 365 days: entry routes and training lengths change with policy cycles.
  *   - `structural` at 1095 days: who recruits changes when a statute changes.
  */
-export const FRESHNESS_WINDOW_DAYS: Record<SourceVolatility, number> = {
+export const FRESHNESS_WINDOW_DAYS: Record<SourceVolatility, number | null> = {
   campaign: 60,
   procedural: 365,
   structural: 1095,
+  /*
+   * `null` is not "very long". It means no age-based schedule exists, because the facts the
+   * source establishes cannot go out of date: a judgment of a named court on a named day, a
+   * statistical report for a stated period, a treaty as adopted, a classical text. Writing a
+   * large number here instead would have produced a queue full of appointments nobody should
+   * keep, and a queue nobody should keep is a queue nobody keeps.
+   *
+   * A `fixed` source is still subject to the health rule above it. Permanence of the document is
+   * not permanence of the URL.
+   */
+  fixed: null,
 };
 
 /** Whole days between two ISO dates. Negative when `verified` is in the future. */
@@ -103,7 +114,14 @@ export function reviewPriority(source: SourceRecord, asOf: string): ReviewAssess
     return { tier: 'unclassified', reason: 'no volatility classification', ageDays };
   }
 
-  const windowDays = FRESHNESS_WINDOW_DAYS[source.volatility];
+  const configuredWindow = FRESHNESS_WINDOW_DAYS[source.volatility];
+  /*
+   * `undefined` rather than `null` on the way out. `ReviewAssessment.windowDays` is optional and
+   * means "this assessment was made against a window"; a `fixed` source was not, so the field is
+   * absent rather than present-and-empty. Two spellings of nothing in one object is how a caller
+   * ends up printing "window: null".
+   */
+  const windowDays = configuredWindow ?? undefined;
 
   if (source.health && source.health !== 'healthy') {
     return {
@@ -124,7 +142,14 @@ export function reviewPriority(source: SourceRecord, asOf: string): ReviewAssess
       windowDays,
     };
   }
-  if (ageDays > windowDays) {
+  if (configuredWindow === null) {
+    return {
+      tier: 'fixed',
+      reason: 'the facts this source establishes do not change; no age-based schedule applies',
+      ageDays,
+    };
+  }
+  if (ageDays > configuredWindow) {
     return {
       tier: 'overdue',
       reason: `${source.volatility} source is ${ageDays} days old, window is ${windowDays}`,
@@ -132,7 +157,7 @@ export function reviewPriority(source: SourceRecord, asOf: string): ReviewAssess
       windowDays,
     };
   }
-  if (ageDays > windowDays / 2) {
+  if (ageDays > configuredWindow / 2) {
     return {
       tier: 'due',
       reason: `${source.volatility} source is past half its ${windowDays}-day window`,
@@ -152,6 +177,30 @@ export function reviewPriority(source: SourceRecord, asOf: string): ReviewAssess
 export const CLASSIFIED_SOURCES: readonly SourceRecord[] = SOURCES.filter((s) => s.volatility);
 
 /**
+ * Every source whose volatility was never set — the ones the programme could not see.
+ *
+ * This existed as a tier in `reviewPriority` from the start and was unreachable in practice,
+ * because `reviewQueue` filtered to `CLASSIFIED_SOURCES` before the function ran. The effect was
+ * a re-verification programme that printed a clean queue while covering barely a third of the
+ * corpus: 349 of 544 sources carried no classification and therefore no schedule, and nothing
+ * anywhere said so. They are all classified now, and this export exists so that the number can be
+ * asserted at zero rather than discovered again.
+ */
+export const UNCLASSIFIED_SOURCES: readonly SourceRecord[] = SOURCES.filter(
+  (s) => !s.volatility,
+);
+
+/**
+ * What `reviewQueue` assesses when a caller does not say.
+ *
+ * Named and exported so that a test can assert the identity. It used to be `CLASSIFIED_SOURCES`,
+ * which made the coverage report's denominator the set of sources already dealt with; the whole
+ * corpus is the only defensible default, and an inline default is not something a guard can hold
+ * once every source happens to be classified.
+ */
+export const FRESHNESS_QUEUE_INPUT: readonly SourceRecord[] = SOURCES;
+
+/**
  * The review queue for a given date, most urgent first, then oldest first.
  *
  * Callers must pass `asOf` explicitly. There is no default: a function that silently reads the
@@ -159,19 +208,32 @@ export const CLASSIFIED_SOURCES: readonly SourceRecord[] = SOURCES.filter((s) =>
  */
 export function reviewQueue(
   asOf: string,
-  sources: readonly SourceRecord[] = CLASSIFIED_SOURCES,
+  /*
+   * The default is the WHOLE corpus, not the classified part of it. It used to be
+   * `CLASSIFIED_SOURCES`, which made the audit's denominator the set of sources that had already
+   * been dealt with — so the queue could only ever look complete. A coverage report whose
+   * denominator excludes what it is meant to find is not a coverage report.
+   */
+  sources: readonly SourceRecord[] = FRESHNESS_QUEUE_INPUT,
 ): { source: SourceRecord; assessment: ReviewAssessment }[] {
-  const order: Record<ReviewTier, number> = {
-    overdue: 0,
-    due: 1,
-    scheduled: 2,
-    unclassified: 3,
-  };
+  /*
+   * Derived from REVIEW_TIERS rather than written out again.
+   *
+   * It WAS written out again — a second literal listing the same five tiers with their ranks —
+   * and a mutation proof found what that costs: reordering one list left the other untouched, so
+   * the documented order and the applied order could disagree with nothing to notice. The array
+   * above says "the order is meaningful and is tested"; this makes it the same order.
+   *
+   * The meaningful part of that order, at the end: `unclassified` is a defect in the data and
+   * should be worked to zero, so it ranks above `fixed`, which is a settled answer and should sit
+   * at the bottom for ever without looking like something waiting to be done.
+   */
+  const order = (tier: ReviewTier) => REVIEW_TIERS.indexOf(tier);
   return sources
     .map((source) => ({ source, assessment: reviewPriority(source, asOf) }))
     .sort(
       (a, b) =>
-        order[a.assessment.tier] - order[b.assessment.tier] ||
+        order(a.assessment.tier) - order(b.assessment.tier) ||
         b.assessment.ageDays - a.assessment.ageDays ||
         a.source.id.localeCompare(b.source.id),
     );

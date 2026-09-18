@@ -291,6 +291,11 @@ export const AUSTRALIA: CountryDossier = {
           title: 'What this page does not settle',
           text: 'This page states which prosecutor handles which offences. It does not describe the relationship between the Commonwealth Attorney-General and the CDPP, or the independence and discretion of the state and territory DPPs, which were not researched from primary sources.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The individual state and territory DPPs are named collectively; none has been researched.',
@@ -460,7 +465,7 @@ export const AUSTRALIA: CountryDossier = {
       sources: [],
       blocks: [],
       deferredReason:
-        'Police and integrity oversight in Australia is non-uniform: each state and territory has its own oversight and anti-corruption bodies, and the Commonwealth has its own (including the National Anti-Corruption Commission within federal scope). Presenting a single national oversight picture would imply a uniformity that does not exist, and the state and territory bodies were not researched to the required standard.',
+        'Police and integrity oversight in Australia is non-uniform: each state and territory has its own oversight and anti-corruption bodies, and the Commonwealth has its own within federal scope. Presenting a single national picture would imply a uniformity that does not exist, and the state and territory bodies were not researched. The Commonwealth half was attempted, on the reasoning that a page scoped to federal bodies and saying so would be publishable — and could not read it. The National Anti-Corruption Commission’s site timed out twice at sixty seconds, the Commonwealth Ombudsman’s site answered HTTP 403, and the Federal Register of Legislation would not serve the text of the Ombudsman Act 1976 to an automated request. Nothing was read, so nothing is published; a Commonwealth oversight page is a matter of access rather than of principle, and it remains available to a later wave that obtains these sources. No bot protection was bypassed, no proxy rotated, no browser spoofed, no CAPTCHA solved.',
     },
     {
       moduleId: 'history',

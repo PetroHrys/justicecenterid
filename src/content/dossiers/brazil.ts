@@ -365,6 +365,11 @@ export const BRAZIL: CountryDossier = {
           title: 'What this page does not settle',
           text: 'This page states the constitutional character, structure and functions of the Ministério Público. It does not research or characterise how its independence operates in any individual case, the balance between its criminal and civil roles in practice, or the relationship between the Procurador-Geral da República and the executive that appoints them.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "The full list of the Ministério Público's functions (Article 129 has nine) is summarised rather than enumerated.",
@@ -551,16 +556,68 @@ export const BRAZIL: CountryDossier = {
     {
       moduleId: 'oversight',
       title: 'Oversight and accountability in Brazil',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-25',
+      summary:
+        'Two national councils written into the Constitution — one over the judiciary, one over the Ministério Público — each with disciplinary power over the institution it watches, and each composed so that outsiders sit on it. Police oversight in Brazil is a state matter and is not described here.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'not-required',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'Oversight in Brazil runs through several channels — the Conselho Nacional de Justiça for the courts, the Conselho Nacional do Ministério Público for the prosecution service, the corregedorias and ouvidorias of the police, and the external control of police activity by the Ministério Público — that must be distinguished precisely rather than merged. The CNJ and CNMP are named on the courts and prosecution pages for context; a full oversight module was not researched to the required standard and is deferred.',
+      sources: ['br-cf-1988', 'br-cnmp-sobre'],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'This page describes oversight of the courts and the Ministério Público',
+          text: 'The police in Brazil are state institutions, and the bodies that examine them — the corregedorias and ouvidorias of each state police, and the external control of police activity exercised by the Ministério Público — were not researched for this page. What is described here is the constitutional machinery that watches the judiciary and the prosecution service. It is national, and it is not the whole of Brazilian oversight.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Brazil put its oversight of the legal professions into the Constitution itself rather than into ordinary legislation, and it created two councils rather than one: the Conselho Nacional de Justiça for the judiciary and the Conselho Nacional do Ministério Público for the prosecution service. Both arrived in the same constitutional amendment. Keeping them apart matters, because they are not a single body with two departments — the judiciary and the Ministério Público are separate institutions in Brazilian constitutional law, and each has its own council.',
+          claim: 'fact',
+          sources: ['br-cf-1988', 'br-cnmp-sobre'],
+        },
+        {
+          kind: 'definitionList',
+          items: [
+            {
+              term: 'Conselho Nacional de Justiça — Art. 103-B § 4º',
+              description:
+                'The Constitution gives the CNJ competence for “o controle da atuação administrativa e financeira do Poder Judiciário e do cumprimento dos deveres funcionais dos juízes”. Under the same paragraph it safeguards the autonomy of the Judiciary and issues regulatory acts; it may review the legality of administrative acts of members or organs of the Judiciary and annul them, revise them or set a period for compliance; and it receives complaints against members or organs of the Judiciary — including its auxiliary services and the delegated notarial and registry services — may take over disciplinary proceedings already in course, and may order removal, availability or retirement and apply other administrative sanctions.',
+            },
+            {
+              term: 'Conselho Nacional do Ministério Público — Art. 130-A',
+              description:
+                'The council’s own account states that it was “Criado em 30 de dezembro de 2004 pela Emenda Constitucional nº 45” and that it “É responsável pela fiscalização administrativa, financeira e disciplinar do Ministério Público brasileiro e de seus membros”. It “é composto por 14 membros, os Conselheiros Nacionais, provenientes de representantes do Ministério Público, da magistratura, da advocacia e da sociedade” — four benches, of which three are drawn from outside the institution being supervised.',
+            },
+          ],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'Administrative and disciplinary, not judicial',
+          text: 'The constitutional wording for the CNJ is “controle da atuação administrativa e financeira” and compliance with judges’ functional duties. That is control of how the judiciary is run and how its members behave, and it is not review of what a court decided. A reader who took the CNJ for an appeal body would have the institution exactly wrong. The same distinction runs through the CNMP, whose stated remit is administrative, financial and disciplinary supervision.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'The composition is what gives the arrangement its character. A disciplinary body made up entirely of the profession it disciplines is a familiar arrangement and a familiar problem. Brazil’s answer was to write mixed composition into the design of both councils, so that the judiciary, the bar and civil society sit alongside the members of the institution under supervision. This page states that as a feature of the design; it makes no claim about how the councils have used their powers, which would need a different kind of source.',
+          claim: 'analysis',
+          sources: ['br-cnmp-sobre'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
+      ],
+      uncertainty: [
+        'Police oversight was not researched and is not described. The corregedorias and ouvidorias of the state police forces, and the external control of police activity by the Ministério Público, are the mechanisms that apply to policing in Brazil, and none of them was read.',
+        'The CNJ’s own pages could not be read. cnj.jus.br answered an automated request with HTTP 403, so everything said here about the CNJ comes from the constitutional text rather than from the council’s own account of itself. No bot protection was bypassed.',
+        'The composition of the CNJ was not established. The constitutional text read for this page supports the council’s competences under Art. 103-B § 4º; its membership is set out in other parts of Art. 103-B, which were not read.',
+        'Nothing here states how many proceedings either council has handled, what it has decided, or how effective either is. Those are claims of a different kind and would need dated sources of a different kind.',
+      ],
     },
     {
       moduleId: 'history',

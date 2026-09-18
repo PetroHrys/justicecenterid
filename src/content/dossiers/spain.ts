@@ -277,6 +277,11 @@ export const SPAIN: CountryDossier = {
           title: 'What this page does not settle',
           text: 'This page states the constitutional character and national reach of the Ministerio Fiscal. It does not describe the appointment of the Fiscal General del Estado, the relationship with the Government, or the role of the investigating judge (juez de instrucción) in Spanish criminal procedure, which were not researched from primary sources.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The role of the investigating judge in the Spanish inquisitorial-influenced procedure is not described.',
@@ -439,16 +444,73 @@ export const SPAIN: CountryDossier = {
     {
       moduleId: 'oversight',
       title: 'Oversight and accountability in Spain',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      summary:
+        'The state ombudsman: elected by a three-fifths majority of both chambers, free to investigate the public administration on its own initiative — and required by its own statute to hand on anything about the administration of justice. The autonomous communities have their own ombudsmen, not described here.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'not-required',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'Oversight in Spain runs through several channels — the Defensor del Pueblo and the community ombudsmen, parliamentary control, the internal-affairs units of the national and autonomous police, and judicial review — that must be distinguished precisely and, given the asymmetry, would need the community bodies researched to avoid implying a national uniformity that does not exist. It was not researched to that standard and is deferred.',
+      sources: ['es-lo-3-1981-defensor', 'es-defensor-que-es'],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'This page describes the state ombudsman only',
+          text: 'Several autonomous communities have their own ombudsmen, each established by its own statute, and those statutes were not read for this page. The internal-affairs arrangements of the national and autonomous police forces were not researched either. What is described here is the office created by the Constitution and the Ley Orgánica 3/1981 at state level.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'The Defensor del Pueblo is easy to place approximately and worth placing exactly. Its own account is that it is “encargada de defender los derechos constitucionales de los ciudadanos mediante la supervisión de la actividad de las administraciones públicas españolas”, and that it acts “con independencia e imparcialidad, con autonomía y según su criterio” and “no recibe órdenes ni instrucciones de ninguna autoridad”. The organic law gives the same office in the constitutional formula: “El Defensor del Pueblo es el alto comisionado de las Cortes Generales designado por éstas para la defensa de los derechos comprendidos en el Título I de la Constitución.”',
+          claim: 'fact',
+          sources: ['es-lo-3-1981-defensor', 'es-defensor-que-es'],
+        },
+        {
+          kind: 'definitionList',
+          items: [
+            {
+              term: 'How the office is filled — a supermajority',
+              description:
+                'The institution states that “El Defensor del Pueblo es elegido por el Congreso de los Diputados y el Senado, por una mayoría de tres quintos”. Three fifths of both chambers is not a governing majority. An office filled on that threshold cannot be filled by one side of the chamber acting alone, which is a structural protection of a different kind from the declarations of independence that accompany it.',
+            },
+            {
+              term: 'What it may investigate — Art. 9',
+              description:
+                'The organic law provides that the Defensor “podrá iniciar y proseguir de oficio o a petición de parte, cualquier investigación conducente al esclarecimiento de los actos y resoluciones de la Administración pública”, with its attributions extending to “la actividad de los ministros, autoridades administrativas, funcionarios”. Two things follow: the office can start on its own initiative rather than only on complaint, and it reaches ministers as well as officials.',
+            },
+            {
+              term: 'What it must hand on — Art. 13',
+              description:
+                'Where the Defensor receives complaints “referidas al funcionamiento de la Administración de Justicia”, it must direct them to the Ministerio Fiscal to investigate, or pass them to the Consejo General del Poder Judicial as the case requires. The administration of justice is not within the office’s own investigative competence; the statute routes it elsewhere.',
+            },
+          ],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'An ombudsman for the administration is not an ombudsman for the courts',
+          text: 'Article 13 is the provision this page exists to carry. A reader who knows only Article 9 would reasonably conclude that the Defensor may investigate anything the Spanish state does, and would then be surprised in the one area they were most likely to ask about. Spanish law draws the line inside the ombudsman’s own statute, and routes court-related complaints to the prosecution service or to the judiciary’s own governing council instead. The reach and the non-reach are two halves of one institution.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'The office’s own page does not mention this limit at all. That is not a criticism of the page, which is a short institutional self-description, but it is the reason a page like this one cites the organic law alongside it. An institution’s account of itself reliably states what it does; the statute is where the boundaries are written down.',
+          claim: 'analysis',
+          sources: ['es-lo-3-1981-defensor', 'es-defensor-que-es'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
+      ],
+      uncertainty: [
+        'The ombudsmen of the autonomous communities were not researched. Several communities have their own, each under its own statute, and Spain’s asymmetry means a reader’s route may lie through one of them rather than through the state office.',
+        'The internal-affairs arrangements of the Policía Nacional, the Guardia Civil and the autonomous police forces were not researched and are not described. Nothing here tells a reader how a complaint about a particular officer is handled.',
+        'The Consejo General del Poder Judicial is named on this page only because Article 13 routes complaints to it. Its composition, appointment and powers were not researched — poderjudicial.es returned a 404 to the page attempted — and nothing is claimed about it beyond that routing.',
+        'What the Defensor may do at the end of an investigation — recommendations, reports to the Cortes, and whether anything binds — was not established from the articles read, and no claim about its remedies appears here.',
+      ],
     },
     {
       moduleId: 'history',

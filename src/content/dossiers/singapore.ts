@@ -224,6 +224,11 @@ export const SINGAPORE: CountryDossier = {
           title: 'What this page does not settle',
           text: "The current sitting Attorney-General is not named, and the internal organisation of the Attorney-General's Chambers beyond the Crime Division's prosecution role was not researched.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The incumbent Attorney-General is not asserted; no source naming the sitting office-holder was fetched.',
@@ -347,6 +352,11 @@ export const SINGAPORE: CountryDossier = {
             },
           ],
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The absences (ombudsman, national human-rights institution, independent police-complaints body) are recorded as researched negatives; the CPIB and the Presidential Council details rest partly on secondary reading, and the commission provision numbers were not re-fetched from the primary.',
@@ -397,17 +407,48 @@ export const SINGAPORE: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Singapore',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-27',
+      title: 'Forensic science in Singapore',
+      summary:
+        'Forensic medicine and forensic science sit inside the national health-products regulator, alongside the blood supply — an arrangement with no parallel elsewhere on this site.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        "The organisation of forensic science in Singapore (the Health Sciences Authority's forensic services) has not been read to the standard required, and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.",
+      sources: ['sg-hsa-about'],
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Singapore places its forensic work inside the Health Sciences Authority, whose stated mission is “to wisely regulate health products, serve the administration of justice, secure the nation’s blood supply and safeguard public health”. Serving the administration of justice is one of four functions in a single body.',
+          claim: 'fact',
+          sources: ['sg-hsa-about'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The authority describes the relevant work as applied sciences: it “serve[s] the administration of justice with the use of forensic medicine, forensic science and analytical chemistry testing”. Forensic medicine and forensic science are therefore in the same organisation as health-product regulation and the national blood supply.',
+          claim: 'fact',
+          sources: ['sg-hsa-about'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'This is the most distinctive arrangement in the forensic pages published here so far. The Netherlands places forensic science in an agency of the justice ministry; Ireland in an associated office of the justice department; Portugal in a State Laboratory within the administration of justice. Singapore places it in a health authority. The function is comparable; the institutional home is not, and the difference is the reason a reader cannot carry an assumption from one system to another.',
+          claim: 'analysis',
+          sources: ['sg-hsa-about'],
+        },
+        {
+          kind: 'callout',
+          variant: 'uncertainty',
+          title: 'A regulator and an expert witness in one body',
+          text: 'Nothing read here addresses how the authority separates its regulatory role from its role in providing evidence to courts, or whether it does. The arrangement is recorded because the sources establish it; its implications are not characterised.',
+        },
+      ],
+      uncertainty: [
+        'How the authority separates its health-product regulatory functions from its forensic evidence functions was not established.',
+        'The Singapore Police Force’s own technical capability, and the boundary with the authority, were not researched.',
+        'Accreditation, quality standards and defence access to independent examination were not researched.',
+      ],
     },
     {
       moduleId: 'border-and-customs',

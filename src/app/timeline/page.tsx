@@ -36,14 +36,19 @@ export default function TimelinePage() {
           than its sourcing is how invented dates enter a reference site.
         </Callout>
 
-        <Callout variant="uncertainty" title="A known gap in this selection">
-          The current entries are weighted towards European and international instruments. That
-          reflects what we have been able to verify so far, not a judgement about where the
-          relevant history lies. Expanding beyond it is explicit work in our{' '}
+        <Callout variant="uncertainty" title="What decides which entries are here">
+          Every entry restates a dated fact already published on a country page, citing the same
+          source that page cites. Nothing here was researched for this timeline, which is the
+          only way it can grow without outrunning its sourcing. That also decides its shape: a
+          country contributes entries in proportion to how many dated statutes of its own have
+          been read for this platform, which reflects where the reading has gone rather than
+          where the history is. Europe is still over-represented, and whole regions are absent.
+          A gap here is an absence of reading, never a judgement that nothing happened. It
+          remains a selection and not a chronology. The{' '}
           <Link href="/history" className="link-inline">
             history section
-          </Link>
-          .
+          </Link>{' '}
+          is where that work would be extended.
         </Callout>
       </div>
 

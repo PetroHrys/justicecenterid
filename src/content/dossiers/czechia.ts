@@ -238,6 +238,11 @@ export const CZECHIA: CountryDossier = {
           title: 'A 2024 reform, recorded with its dates',
           text: "The European Commission's 2024 Rule of Law Report records that an amendment to Act No. 283/1993 was adopted by Parliament on 7 March 2024 and entered into force on 1 July 2024, introducing a seven-year, non-renewable term for the Prosecutor General and providing that chief prosecutors may be dismissed only through disciplinary proceedings. This is stated as enacted law, with its dates, attributed to the Commission — not characterised beyond what that source records.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "The prosecution's day-to-day supervision of pre-trial proceedings rests on the Constitution and the service's own account; the exact Criminal Procedure Code section was not fetched from primary text.",
@@ -354,6 +359,11 @@ export const CZECHIA: CountryDossier = {
           variant: 'scope',
           title: 'What this page does not do',
           text: 'It names the bodies that oversee the courts, the prosecution and the security forces, and their basis. It does not assess how effective any of them is.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
         },
       ],
       uncertainty: [

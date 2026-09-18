@@ -1,5 +1,12 @@
 /**
- * Recruitment freshness audit — the maintenance command.
+ * Source freshness audit — the maintenance command.
+ *
+ * It was called the RECRUITMENT freshness audit, because that is the corpus it was built for.
+ * The name outlived the truth: the queue it printed had long since covered every classified
+ * source on the platform, and — worse — its denominator was the classified sources alone, so a
+ * source with no volatility could never appear in it. 349 of 544 sources were in that position,
+ * and the command reported a clean queue throughout. The denominator is now the whole corpus and
+ * the name says what it audits.
  *
  *   node scripts/freshness-audit.mjs                    # as of today, UTC
  *   node scripts/freshness-audit.mjs --as-of=2027-01-15 # as of an explicit date
@@ -25,7 +32,8 @@ import { pathToFileURL } from 'node:url';
 
 register(new URL('./ts-resolve-hook.mjs', import.meta.url), pathToFileURL('./'));
 
-const { reviewQueue, FRESHNESS_WINDOW_DAYS } = await import('../src/content/freshness.ts');
+const { reviewQueue, FRESHNESS_WINDOW_DAYS, UNCLASSIFIED_SOURCES } =
+  await import('../src/content/freshness.ts');
 
 const args = process.argv.slice(2);
 const arg = (name) => args.find((a) => a.startsWith(`--${name}=`))?.split('=')[1];
@@ -51,13 +59,23 @@ const dataErrors = queue.filter(
     e.assessment.reason === 'verification date is in the future',
 );
 
+/*
+ * An unclassified source is a defect of the same kind, and for a while it was an invisible one.
+ * A source with no volatility has no window, so it has no schedule, so nobody will ever be told
+ * to read it again — and because the old queue filtered it out before assessing it, nothing said
+ * so. It fails the command for the same reason a missing date does: it is wrong today and would
+ * be wrong on any as-of date.
+ */
+const unclassified = UNCLASSIFIED_SOURCES;
+
 if (asJson) {
   console.log(
     JSON.stringify(
       {
         asOf,
         windows: FRESHNESS_WINDOW_DAYS,
-        classified: queue.length,
+        sources: queue.length,
+        unclassified: unclassified.length,
         entries: queue.map((e) => ({
           id: e.source.id,
           url: e.source.url,
@@ -74,9 +92,9 @@ if (asJson) {
     ),
   );
 } else {
-  console.log(`Recruitment freshness, as of ${asOf} (UTC)`);
+  console.log(`Source freshness, as of ${asOf} (UTC)`);
   console.log(
-    `Windows: campaign ${FRESHNESS_WINDOW_DAYS.campaign}d · procedural ${FRESHNESS_WINDOW_DAYS.procedural}d · structural ${FRESHNESS_WINDOW_DAYS.structural}d`,
+    `Windows: campaign ${FRESHNESS_WINDOW_DAYS.campaign}d · procedural ${FRESHNESS_WINDOW_DAYS.procedural}d · structural ${FRESHNESS_WINDOW_DAYS.structural}d · fixed: no schedule`,
   );
   console.log('');
 
@@ -103,12 +121,26 @@ if (asJson) {
       .join(' · ') || 'nothing classified',
   );
   console.log('');
+  console.log(
+    `coverage: ${queue.length - unclassified.length} of ${queue.length} sources classified`,
+  );
+  console.log('');
   console.log('This is a queue, not a failure. Re-verifying a fact means reading the source.');
+}
+
+if (unclassified.length > 0) {
+  console.error('');
+  console.error(
+    `✖ ${unclassified.length} source record(s) carry no volatility, so nothing will ever schedule them:`,
+  );
+  for (const s of unclassified.slice(0, 20)) console.error(`  ${s.id}`);
+  if (unclassified.length > 20) console.error(`  … and ${unclassified.length - 20} more`);
 }
 
 if (dataErrors.length > 0) {
   console.error('');
   console.error(`✖ ${dataErrors.length} source record(s) carry a date defect:`);
   for (const e of dataErrors) console.error(`  ${e.source.id}: ${e.assessment.reason}`);
-  process.exit(1);
 }
+
+if (dataErrors.length > 0 || unclassified.length > 0) process.exit(1);

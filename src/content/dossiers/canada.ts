@@ -327,6 +327,11 @@ export const CANADA: CountryDossier = {
           title: 'What this page does not settle',
           text: 'This page states who prosecutes which offences and where. It does not describe the relationship between the Director of Public Prosecutions and the Attorney General of Canada, the independence of the provincial Crown services, or the exercise of prosecutorial discretion, which were not researched from primary sources.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The precise allocation of concurrent prosecutions (for example Criminal Code counts joined to federal charges) is stated only in general terms.',
@@ -497,16 +502,83 @@ export const CANADA: CountryDossier = {
     {
       moduleId: 'oversight',
       title: 'Oversight and accountability in Canada',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      summary:
+        'One statutory commission for one police force, with civilian composition written into the Act rather than left to appointment practice. Every province with its own police has its own oversight bodies, and those are not described here.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'not-required',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'Police oversight in Canada is deliberately non-uniform: the Civilian Review and Complaints Commission handles the RCMP, while each province with its own police has its own oversight and special-investigations bodies. Presenting a single national oversight picture would imply a uniformity that does not exist, and the provincial bodies were not researched to the required standard, so the module is deferred. The RCMP complaints commission is noted on the law-enforcement page for context.',
+      sources: ['ca-rcmp-act-part-vi-crcc'],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'This page is about the RCMP, and much Canadian policing is not the RCMP',
+          text: 'Ontario, Quebec and the municipalities with their own services are policed by forces the federal Parliament does not legislate for, and each has its own complaints and special-investigations bodies established under provincial law. None of those was researched for this page. What is described here is the commission Parliament created for the Royal Canadian Mounted Police, and it reaches no other force.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Canada’s federal answer is a single body with a single subject, and the Act that creates it is unusually explicit about what that body must be made of. Rather than describing the commission as civilian and leaving membership to whoever appoints it, Parliament wrote the exclusion into the statute. That is the fact most worth carrying away from this page, because it is the difference between a practice that can change quietly and a requirement that cannot.',
+          claim: 'analysis',
+          sources: ['ca-rcmp-act-part-vi-crcc'],
+        },
+        {
+          kind: 'definitionList',
+          items: [
+            {
+              term: 'Establishment — s. 45.29(1)',
+              description:
+                '“The Civilian Review and Complaints Commission for the Royal Canadian Mounted Police is established, consisting of a Chairperson and not more than four other members”. A statutory body with a statutory ceiling on its size.',
+            },
+            {
+              term: 'Who may not sit — s. 45.29(2)',
+              description:
+                'A person is not eligible to be a member of the Commission if that person “is a member or former member” — the Act excludes not only serving RCMP members but those who once were — or is not a Canadian citizen or a permanent resident. Civilian composition is therefore a legislated requirement.',
+            },
+            {
+              term: 'Powers — s. 45.33',
+              description:
+                '“The Commission shall exercise or perform the powers, duties and functions that are assigned to it by this Act.” The powers are those the Act gives and no others, which is worth stating rather than assuming: this is a body of enumerated functions.',
+            },
+            {
+              term: 'Review on its own initiative — s. 45.34(1)',
+              description:
+                'For the purpose of ensuring that the activities of the Force are carried out in accordance with the Act, the Witness Protection Program Act, any regulations or ministerial directions made under them, or any policy, procedure or guideline relating to the operation of the Force, the Commission may — “on the request of the Minister or on its own initiative” — conduct a review of specified activities of the Force. The power to start without being asked is the one that distinguishes a reviewing body from a complaints desk.',
+            },
+            {
+              term: 'Service standards — s. 45.37',
+              description:
+                'The Commission must establish, and make public, service standards for the time limits within which it deals with complaints. A duty to publish its own timeliness commitments is itself a form of accountability, and it is in the statute rather than in policy.',
+            },
+          ],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'Two powers, and they answer different questions',
+          text: 'Section 45.34 gives a power to review activities of the Force against the rules the Force is meant to follow; section 45.37 assumes a complaints function with published time limits. Complaints handling answers “what happened to this person”. Activity review answers “is the Force doing this lawfully at all”, and it can be started by the Commission itself. A body with only the first is reactive by construction; the Canadian statute gives both.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'The limit is equally worth stating. This is one commission, created by federal statute, for one police force. In a country where policing is delivered by the RCMP under contract in some provinces and by provincial or municipal forces in others, a reader’s question about a particular officer may fall entirely outside it — and which side of the line they fall on depends on where they are.',
+          claim: 'analysis',
+          sources: ['ca-rcmp-act-part-vi-crcc'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
+      ],
+      uncertainty: [
+        'Provincial and municipal oversight bodies were not researched. Each province with its own police has its own complaints and special-investigations arrangements, established under provincial law, and none of them is described here.',
+        'The Commission’s own pages could not be read. crcc-ccetp.gc.ca presented a certificate that would not verify to an automated request, so everything here comes from the statute rather than from the Commission’s account of itself. No certificate check was disabled and no bot protection was bypassed.',
+        'The complaints procedure itself was not described. Part VI contains the process for making, investigating and reviewing a complaint; the sections read for this page establish the Commission, its eligibility rule, its review power and its duty to publish service standards, and not the procedure.',
+        'No claim is made about how many complaints the Commission receives, how it decides them, or what effect its findings have. Those need sources of a different kind.',
+      ],
     },
     {
       moduleId: 'history',

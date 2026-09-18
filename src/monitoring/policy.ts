@@ -327,7 +327,29 @@ export function policyFor(source: SourceRecord): MonitoringPolicy {
 export function monitoredSources(
   sources: readonly SourceRecord[] = SOURCES,
 ): readonly SourceRecord[] {
-  return sources.filter((source) => Boolean(source.volatility));
+  /*
+   * This used to read `Boolean(source.volatility)`, and it worked for as long as the sources that
+   * were classified and the sources that were watched were the same set — which they were only
+   * because one wave introduced both.
+   *
+   * Classifying the rest of the corpus for the re-verification programme broke the coincidence and
+   * showed what it had been hiding: enrolment in monitoring costs a recurring fetch, an accepted
+   * baseline and a place in the fail-closed publication check, while classification for freshness
+   * costs nothing and should apply to every source. Keying the expensive decision off the free one
+   * meant a bookkeeping edit could enrol 337 sources in a network programme as a side effect, and
+   * it very nearly did.
+   *
+   * Enrolment is now stated on the record. The set is unchanged: it is exactly the sources that
+   * already held an accepted baseline.
+   */
+  return sources.filter((source) => source.monitored === true);
+}
+
+/** Sources NOT enrolled in monitoring — printed by the plan audit rather than left to inference. */
+export function unmonitoredSources(
+  sources: readonly SourceRecord[] = SOURCES,
+): readonly SourceRecord[] {
+  return sources.filter((source) => source.monitored !== true);
 }
 
 /** The eligible subset, with its policy, in a stable order. */

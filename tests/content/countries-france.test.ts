@@ -82,6 +82,14 @@ describe('France dossier', () => {
       'canada',
       'czechia',
       'denmark',
+      /*
+       * Wave 76. A legal system rather than a country, and the only entry in this list that is
+       * one — England and Wales is one of the three legal systems of the United Kingdom, and the
+       * dossier says so in its summary. It is here because a reader looking for it will look
+       * here, and its jurisdiction record carries `level: 'legal-system'` so nothing downstream
+       * can read it as a state.
+       */
+      'england-and-wales',
       'finland',
       'france',
       'germany',
@@ -96,9 +104,12 @@ describe('France dossier', () => {
       'netherlands',
       'new-zealand',
       'nigeria',
+      /* Wave 77. The other two legal systems of the United Kingdom, completing the set. */
+      'northern-ireland',
       'norway',
       'poland',
       'portugal',
+      'scotland',
       'singapore',
       'south-africa',
       'south-korea',

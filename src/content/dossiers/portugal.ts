@@ -241,6 +241,11 @@ export const PORTUGAL: CountryDossier = {
           title: 'What this page does not settle',
           text: 'This page states the constitutional autonomy and structure. It does not research the Estatuto do Ministério Público or how the criminal policy defined by the sovereignty organs is translated into prosecutorial priorities.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The Estatuto do Ministério Público (the prosecution statute) is named but was not directly fetched; the autonomy is established from Constitution Article 219.',
@@ -364,6 +369,11 @@ export const PORTUGAL: CountryDossier = {
           title: 'What this page does not do',
           text: "It states which bodies oversee the courts, the prosecution and the police, and their basis. It does not assess how effective any of them is, and the police inspectorate (IGAI) and the councils' statutes were not fetched in full.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "The IGAI's mandate was reached through a search, not a fetched official page; the Ombudsman and the councils are established from the Constitution.",
@@ -415,17 +425,48 @@ export const PORTUGAL: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Portugal',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      title: 'Forensic science in Portugal',
+      summary:
+        'One State Laboratory carrying both forensic medicine and forensic science, acting within the administration of justice rather than within a police force.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        "The organisation of forensic science in Portugal (the National Institute of Legal Medicine and Forensic Sciences, and the Polícia Judiciária's forensic laboratory) has not been read to the standard required, and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.",
+      sources: ['pt-inmlcf-sobre'],
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Forensic work in Portugal is concentrated in the Instituto Nacional de Medicina Legal e Ciências Forenses, which describes itself as “o Laboratório do Estado com funções periciais, médico-legais e forenses que atua no âmbito da administração da justiça” — the State Laboratory with expert, medico-legal and forensic functions, acting within the administration of justice.',
+          claim: 'fact',
+          sources: ['pt-inmlcf-sobre'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The name is not decorative. Medicina legal and ciências forenses are carried by the same institute, so the pathologist who performs a medico-legal autopsy and the scientist who examines a toxicological sample belong to one body. In several systems on this site those two functions sit in entirely different institutions, and the Portuguese arrangement is the clearer illustration of why “forensics” is not one profession.',
+          claim: 'analysis',
+          sources: ['pt-inmlcf-sobre'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The services the institute lists to the public show the same breadth: medico-legal autopsy, examination of a body and exhumation; assessment of bodily harm; paternity examination; insertion of a genetic profile into the DNA profile database; toxicological examination; and forensic psychiatry or psychology.',
+          claim: 'fact',
+          sources: ['pt-inmlcf-sobre'],
+        },
+        {
+          kind: 'callout',
+          variant: 'uncertainty',
+          title: 'Within the administration of justice',
+          text: 'The institute places itself “no âmbito da administração da justiça” rather than within a police force. What that means for who may commission an examination, and on what terms, was not researched here.',
+        },
+      ],
+      uncertainty: [
+        'The technical capability of the criminal police bodies alongside the institute was not established and is not described.',
+        'Who may commission an examination, and on whose authority, was not researched.',
+        'Accreditation and quality standards for forensic evidence in Portugal were not researched.',
+      ],
     },
     {
       moduleId: 'border-and-customs',

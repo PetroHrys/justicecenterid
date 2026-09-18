@@ -271,6 +271,11 @@ export const BELGIUM: CountryDossier = {
           title: 'What this page does not settle',
           text: "This page states the constitutional position of the prosecution as the sources describe it. It does not research how the minister's power to order prosecutions or to set criminal policy is used in practice, nor the internal hierarchy of the prosecutors' offices.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "The organisation of the prosecutors' offices (the federal prosecutor, the prosecutors general at the courts of appeal, the King's prosecutors) was not researched in detail.",
@@ -386,6 +391,11 @@ export const BELGIUM: CountryDossier = {
           variant: 'scope',
           title: 'An honest gap',
           text: 'Belgium has a standing external committee that oversees the police and reports to Parliament, and a federal ombudsman, but this pilot did not confirm their mandates from reachable official sources, so they are not described here beyond this note. Their absence from the page is a limit of our research, stated rather than filled.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
         },
       ],
       uncertainty: [

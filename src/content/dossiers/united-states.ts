@@ -362,6 +362,11 @@ export const UNITED_STATES: CountryDossier = {
           title: 'What this page does not settle',
           text: 'The relationship between United States Attorneys and the Attorney General and Department of Justice, and the degree of independence of elected local prosecutors, are important questions this pilot has not researched from primary sources. The page states who is appointed or elected and what they prosecute; it does not characterise the independence of either.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The relationship between United States Attorneys and the Department of Justice hierarchy has not been researched from primary sources.',
@@ -556,16 +561,68 @@ export const UNITED_STATES: CountryDossier = {
     {
       moduleId: 'oversight',
       title: 'Oversight and accountability in the United States',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
+      summary:
+        'Two federal offices with two different reaches — an inspector general confined to one department, and a civil-rights section whose subject is police forces the federal government does not run. The thousands of state and local mechanisms are not described here.',
+      status: 'published',
+      review: 'fact-checked',
       safetyReview: 'not-required',
-      updatedOn: '2026-07-24',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'Oversight in the US is as fragmented as the institutions it watches — federal inspectors general, state and local mechanisms, courts, civilian review boards that exist in some cities and not others, and elections themselves as a form of accountability for sheriffs and prosecutors. A single national oversight page would imply a uniform national model that does not exist, and none of these mechanisms has been researched to the standard required.',
+      sources: ['us-doj-oig-about', 'us-doj-crt-special-litigation'],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'This page is about two federal offices, not about American policing',
+          text: 'Most policing in the United States is done by state, county and municipal agencies, and most oversight of it is state and local: civilian review boards that exist in some cities and not others, state attorneys general, county prosecutors and sheriffs who face election. None of that was researched and none of it is described here. This page describes two offices inside one federal department, because those are what was read.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'The two offices are worth putting side by side because they answer different questions, and confusing them is the commonest way to get American oversight wrong. One looks inward at a federal department. The other looks outward at police forces and institutions the federal government has no authority to run. Neither is a national police complaints body, and the United States does not have one.',
+          claim: 'analysis',
+          sources: ['us-doj-oig-about', 'us-doj-crt-special-litigation'],
+        },
+        {
+          kind: 'definitionList',
+          items: [
+            {
+              term: 'Office of the Inspector General — inward, and departmental',
+              description:
+                'The office describes itself as “a statutorily created independent entity” within the Department of Justice. Its head is “appointed by the President subject to Senate confirmation” and “reports to the Attorney General and Congress”. Its work is to detect and deter “waste, fraud, abuse, and misconduct in the DOJ”, and its reach runs to “DOJ employees, operations, grantees, and contractors”. The dual reporting line is the institutional fact: an office that reported only to the department it examines would be a different kind of office.',
+            },
+            {
+              term: 'Special Litigation Section, Civil Rights Division — outward, and civil',
+              description:
+                'The section states that its work covers “the rights of people in state or local institutions, including: jails, prisons, juvenile detention facilities, and health care facilities for persons with disabilities”, and “the rights of people who interact with state or local police or sheriffs’ departments”. It names as the authorities it works under the Civil Rights of Institutionalized Persons Act (42 U.S.C. § 1997), the Violent Crime Control and Law Enforcement Act of 1994 (34 U.S.C. § 12601) and the Religious Land Use and Institutionalized Persons Act (42 U.S.C. § 2000cc). This is the mechanism by which a federal authority reaches a police department it does not employ, does not fund and cannot command.',
+            },
+          ],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'A federal remedy for a non-federal problem',
+          text: 'The Special Litigation Section is the more interesting of the two precisely because of what it is not. It is not a complaints body, it does not act for the individual who was harmed, and it is not a criminal route. It is a civil litigating section whose subject is the conduct of agencies belonging to other governments. In a country where the federal level runs almost none of the police, that is the shape a federal answer has to take — and knowing its shape is what tells a reader why it is used rarely rather than routinely.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'What this page cannot tell a reader is the thing most readers want to know: what happens to a complaint about a particular police officer. In the United States that depends on which of thousands of agencies employs the officer, which state they are in, and whether that city has a review board — and the answer is not federal. Saying so plainly is more useful than assembling a national picture out of the two federal offices that happen to have readable pages.',
+          claim: 'analysis',
+          sources: ['us-doj-oig-about'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
+      ],
+      uncertainty: [
+        'State and local oversight was not researched. Civilian review boards, state attorneys general, county prosecutors, sheriffs facing election and state commissions on police standards are the mechanisms that actually apply to most American policing, and none of them is described here.',
+        'The statutes were not read. The two pages read for this module name their authorities by citation; the texts of 42 U.S.C. § 1997, 34 U.S.C. § 12601 and 42 U.S.C. § 2000cc were not obtained, because the official United States Code hosts refused the connection or returned a 404 to an automated request. Nothing on this page quotes any of them.',
+        'Federal inspectors general other than the Department of Justice’s were not researched, and there are many; nothing here describes the system of inspectors general as a whole.',
+        'No claim is made about how often either office acts, how many investigations either has opened, or what any court has decided. Those are different kinds of claim needing different sources.',
+      ],
     },
     {
       moduleId: 'police-recruitment',

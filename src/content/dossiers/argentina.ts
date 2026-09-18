@@ -227,6 +227,11 @@ export const ARGENTINA: CountryDossier = {
           title: 'What this page does not settle',
           text: "The current Procurator-General is not named, and the individual provincial prosecutions were not researched. A contested 2026 proposal about the Procurator-General's term is not described here.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "The provincial prosecutions are described from the federal framework; no province's Public Ministry was researched.",
@@ -343,6 +348,11 @@ export const ARGENTINA: CountryDossier = {
           variant: 'scope',
           title: 'What this page does not do',
           text: 'It names the principal oversight bodies and their basis. It does not assess how effective any of them is, and it does not claim a dedicated independent federal police-complaints body, which was not established from a source.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
         },
       ],
       uncertainty: [

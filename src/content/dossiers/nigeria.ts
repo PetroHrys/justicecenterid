@@ -243,6 +243,11 @@ export const NIGERIA: CountryDossier = {
           title: 'What this page does not settle',
           text: 'The current office-holders are not named; the internal structure of the federal and state ministries of justice, and the statutes governing the EFCC and the ICPC, were not researched in detail.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The EFCC and ICPC are named from secondary sources; their establishing Acts were not re-fetched.',
@@ -370,6 +375,11 @@ export const NIGERIA: CountryDossier = {
           variant: 'scope',
           title: 'What this page does not do',
           text: 'It names the oversight bodies and their basis. It does not assess how effective any of them is, and the Public Complaints Commission and the detailed membership of the police-oversight bodies were not re-fetched line by line.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
         },
       ],
       uncertainty: [

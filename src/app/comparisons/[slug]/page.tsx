@@ -1,8 +1,25 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { WhoPolicesWhatPage } from '@/components/pages/WhoPolicesWhatPage';
-import { PUBLISHED_COMPARISONS, getComparison, comparisonPath } from '@/content/comparisons';
+import { WhoProsecutesPage } from '@/components/pages/WhoProsecutesPage';
+import { WhoWatchesPage } from '@/components/pages/WhoWatchesPage';
+import {
+  PUBLISHED_COMPARISONS,
+  getComparison,
+  comparisonPath,
+  type Comparison,
+} from '@/content/comparisons';
 import { buildMetadata } from '@/lib/metadata';
+
+/** Every published comparison must name the component that renders it. */
+const PAGES: Record<
+  string,
+  ((props: { comparison: Comparison }) => React.ReactElement) | undefined
+> = {
+  'who-polices-what': WhoPolicesWhatPage,
+  'who-prosecutes': WhoProsecutesPage,
+  'who-watches': WhoWatchesPage,
+};
 
 export const dynamicParams = false;
 
@@ -32,8 +49,11 @@ export default async function Page({ params }: RouteParams) {
   if (!comparison) notFound();
 
   /*
-   * One comparison, one component. When a second is published this becomes a lookup; building
-   * the lookup now would be architecture for a page that does not exist.
+   * The lookup the previous version of this file promised. It is an exhaustive map rather than a
+   * default-plus-special-cases, so publishing a comparison without writing its page is a type
+   * error at build time rather than a blank page at read time.
    */
-  return <WhoPolicesWhatPage comparison={comparison} />;
+  const Page = PAGES[comparison.slug];
+  if (!Page) notFound();
+  return <Page comparison={comparison} />;
 }

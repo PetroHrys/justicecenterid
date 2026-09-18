@@ -210,6 +210,24 @@ export const JURISDICTION_LEVELS = [
   'federal',
   'constituent-country',
   /*
+   * Added by the England and Wales dossier (Wave 76). A legal system is not a state and not a
+   * constituent country, and the United Kingdom is the case that forces the distinction: it is
+   * one state containing THREE legal systems, and "England and Wales" spans two constituent
+   * countries while being a single system for policing, prosecution, courts and corrections.
+   *
+   * `constituent-country` is the nearest existing fit and it is wrong in both directions.
+   * England is a constituent country and is not a legal system on its own; England and Wales is
+   * a legal system and is not a constituent country. Filing it under either would collapse the
+   * three-systems distinction this platform has held since the recruitment work, where England
+   * and Wales recruit under one national set of criteria, Police Scotland runs its own, and
+   * Northern Ireland is a third.
+   *
+   * The test of whether a level earns its place here has been reuse. This one is earned before
+   * it is reused: Scotland and Northern Ireland are the same category of thing, and a model that
+   * could not name what England and Wales IS would have to misname all three.
+   */
+  'legal-system',
+  /*
    * Added by the Spain pilot. A Spanish autonomous community (comunidad autónoma) is a
    * politically autonomous region with its own Statute of Autonomy, elected assembly and
    * devolved competences — some run their own police and prison administration. Filing it under
@@ -606,8 +624,30 @@ export interface RestrictedClaim {
  *     Changes when a policy changes — years, not decades.
  *   - `campaign`: anything anchored to a named competition or intake. An age window closing
  *     "at midnight on Thursday, 8th of February 2024" is not a rule about Irish policing.
+ *
+ * `fixed` was added later, and the reason is worth keeping. The three above are all windows: a
+ * number of days after which somebody should read the source again. But a large part of this
+ * corpus establishes facts that cannot change, because the source IS a dated instance — a
+ * judgment of a named court on a named day, a statistical report for a stated period, a treaty as
+ * adopted, a classical text. Article 9 of the Twelve Tables will not be amended. Scheduling it for
+ * re-verification in 1095 days is a fake appointment, and leaving it unclassified hides it from
+ * the programme entirely, which is worse.
+ *
+ *   - `fixed`: the facts this source establishes do not change, because the source is a published
+ *     instance rather than a maintained page. No age-based schedule applies. This is NOT a claim
+ *     that the URL will keep working — a `fixed` source whose health stops being `healthy` is
+ *     overdue like any other, because a link that no longer serves the cited document cannot
+ *     support a claim whatever the document's permanence.
+ *
+ * The rule for assigning it is deliberately conservative, because the two errors are not
+ * symmetric: calling a maintained page `fixed` removes it from the queue for ever and a real
+ * change goes unnoticed, while calling a fixed publication `structural` costs somebody a re-read
+ * that finds nothing. So anything arguable is `structural`. A consolidated statute is
+ * `structural` even where it has not been amended in decades, because the page is maintained to
+ * reflect amendment; a gazette or an as-enacted PDF of the same Act is a harder call and is also
+ * `structural` here, for the same reason.
  */
-export const SOURCE_VOLATILITIES = ['structural', 'procedural', 'campaign'] as const;
+export const SOURCE_VOLATILITIES = ['structural', 'procedural', 'campaign', 'fixed'] as const;
 export type SourceVolatility = (typeof SOURCE_VOLATILITIES)[number];
 
 /**
@@ -710,13 +750,40 @@ export interface SourceRecord {
    */
   authoritativeLanguage?: string;
   /**
-   * How fast what this source establishes changes (Wave 41).
+   * How fast what this source establishes changes.
    *
-   * Set on every source a recruitment module cites, and required there by test. Optional
-   * elsewhere, because most of the corpus rests on constitutions and statutes whose
-   * volatility is not an interesting question.
+   * It began as a recruitment-only field, optional elsewhere on the reasoning that "most of the
+   * corpus rests on constitutions and statutes whose volatility is not an interesting question".
+   * That reasoning was wrong in a way that took a long time to surface: the re-verification
+   * programme schedules from this field, so a source without it has no schedule, and 349 of 544
+   * sources were in that position while the freshness audit reported a clean queue.
+   *
+   * Every source now carries it, and the audit fails if one does not. It stays optional in the
+   * TYPE only because a required field would make every scaffold and fixture carry a guess; the
+   * requirement is a test, which can explain itself.
    */
   volatility?: SourceVolatility;
+  /**
+   * Whether this source is enrolled in the content-monitoring programme.
+   *
+   * ---------------------------------------------------------------------------
+   * WHY THIS FIELD EXISTS AT ALL
+   * ---------------------------------------------------------------------------
+   * It did not, and `monitoredSources()` keyed enrolment on `volatility` being set. That worked
+   * for as long as the two coincided, and they coincided only because the same wave introduced
+   * both: a source was classified when it was watched.
+   *
+   * Classifying the rest of the corpus broke the coincidence and showed what the coupling had
+   * been hiding. Enrolling a source in monitoring costs a recurring HTTPS fetch, an accepted
+   * baseline, and a place in the fail-closed publication check; classifying one for freshness
+   * costs nothing and should apply to everything. Keying the expensive decision off the free one
+   * meant a bookkeeping edit could enrol 337 sources in a network programme as a side effect.
+   *
+   * So enrolment is stated. Absence means not enrolled, and the monitoring plan audit prints the
+   * unenrolled count rather than leaving it to be inferred — the same discipline the freshness
+   * audit had to learn.
+   */
+  monitored?: true;
   /**
    * Whether the URL still serves the document, as last checked (Wave 41).
    *
@@ -2035,6 +2102,133 @@ export interface PolicingStructureAnswer {
  * apparatus exists to let a reader see several systems side by side without a number implying
  * that one of them is better organised than another.
  */
+/* -------------------------------------------------------------------------- */
+/* Prosecution structures (Wave 72)                                          */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The five structural questions the second comparison asks.
+ *
+ * Chosen because the thirty-two prosecution modules already answer them from primary sources,
+ * and because together they separate arrangements that the English word "prosecutor" hides.
+ * Italy's magistrate-prosecutor, Portugal's autonomous service, Austria's chain of instruction
+ * ending in a minister, Poland's Prosecutor-General who IS the Minister of Justice, and the
+ * United States' elected county attorney are five different institutions sharing one noun.
+ *
+ * The first three are deliberately overlapping rather than one "where does it sit" field. A
+ * single enumerated placement would force a choice on systems that genuinely occupy two
+ * positions at once — Austria's service is constitutionally an organ of the ordinary judiciary
+ * AND bound by instructions terminating in the executive — and forcing that choice is how a
+ * comparison starts lying. Three presence questions let a system answer yes to more than one,
+ * and `different-function` carries the cases where neither yes nor no is honest.
+ */
+export const PROSECUTION_QUESTIONS = [
+  'singleNationalService',
+  'insideJudiciary',
+  'underJusticeMinistry',
+  'constitutionallyAutonomous',
+  'directsInvestigation',
+] as const;
+export type ProsecutionQuestion = (typeof PROSECUTION_QUESTIONS)[number];
+
+/** One answer, for one system, to one structural question. */
+export interface ProsecutionStructureAnswer {
+  state: PresenceState;
+  /** What the source actually establishes. Required — a bare state is not an answer. */
+  note: string;
+  /** Source ids. Required for every state except `unknown`. */
+  sources: string[];
+}
+
+/**
+ * How one system's prosecution is arranged, in a form that can be compared.
+ *
+ * As with the policing comparison: no score, no rank, and no system described as better
+ * organised than another. `unknown` is a first-class answer and appears often here on purpose —
+ * several dossiers state explicitly that they did not research the minister's power to instruct
+ * in an individual case, and a comparison that filled those cells would be inventing the most
+ * contested fact in the whole subject.
+ */
+export interface ProsecutionStructure {
+  countrySlug: string;
+  countryCode: string;
+  countryName: string;
+  /** One sentence a reader could take away on its own. */
+  summary: string;
+  answers: Record<ProsecutionQuestion, ProsecutionStructureAnswer>;
+  /** Where the system departs from its own general pattern, or from its neighbours. */
+  asymmetryNote?: string;
+  factsVerifiedOn: string;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Oversight structures (Wave 78)                                            */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The four structural questions the third comparison asks.
+ *
+ * Chosen because the thirty-two published oversight modules already answer them, and because
+ * together they separate arrangements that the English word "oversight" hides completely. An
+ * inspection générale inside the French police, a Danish authority independent of both the police
+ * and the prosecution, a Brazilian constitutional council with disciplinary power over judges, and
+ * a German right to petition parliament are four unrelated institutions that a single English noun
+ * presents as one category.
+ *
+ * `coversWholeState` is the question this comparison exists for. Seven of the eight oversight
+ * modules that had been deferred gave the same reason: oversight in that country is not national.
+ * Once that is true of a quarter of the corpus it is not a gap in the data, it is a fact about the
+ * subject — and a comparison that did not ask it would present a federal inspector general and a
+ * national ombudsman as the same kind of answer.
+ *
+ * As with the two comparisons before it: no score, no rank, and no system described as better
+ * overseen than another. The existence of an oversight body is a fact about institutional design
+ * and is not evidence about results, which is why no question here asks how well anything works.
+ */
+export const OVERSIGHT_QUESTIONS = [
+  'externalPoliceComplaints',
+  'generalOmbudsman',
+  'judicialCouncil',
+  'coversWholeState',
+] as const;
+export type OversightQuestion = (typeof OVERSIGHT_QUESTIONS)[number];
+
+/** One answer, for one system, to one structural question. */
+export interface OversightStructureAnswer {
+  state: PresenceState;
+  /** What the cited source actually establishes, or why the cell is not filled. Required. */
+  note: string;
+  /** Source ids. Required for every state except `unknown`. */
+  sources: string[];
+}
+
+/**
+ * How one system's oversight is arranged, in a form that can be compared.
+ *
+ * `unknown` is far commoner here than in the two earlier comparisons, and the reason is worth
+ * stating rather than apologising for. A cell is filled only where the module's OWN cited sources
+ * carry the claim. Several of the earlier country pilots name their oversight bodies accurately
+ * while citing one constitution for a page that also describes a human-rights commission, an
+ * anti-corruption agency and a police-complaints authority — bodies the constitution does not
+ * establish and which those pages say, in terms, were reached through secondary reading.
+ *
+ * Those pages are not wrong. But a comparison cell is a claim made in a new place, and restating a
+ * secondary-sourced sentence inside a table would launder it into something that looks like the
+ * primary-sourced cell beside it. So the cell stays empty and the note says why — which makes this
+ * comparison, as a by-product, a map of where the oversight corpus rests on primary sources.
+ */
+export interface OversightStructure {
+  countrySlug: string;
+  countryCode: string;
+  countryName: string;
+  /** One sentence a reader could take away on its own. */
+  summary: string;
+  answers: Record<OversightQuestion, OversightStructureAnswer>;
+  /** The level the described bodies actually reach, where it is narrower than the state. */
+  scopeNote?: string;
+  factsVerifiedOn: string;
+}
+
 export interface PolicingStructure {
   countrySlug?: string;
   countryCode: string;

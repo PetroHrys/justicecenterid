@@ -16,6 +16,136 @@ import type { FunctionScope, JurisdictionLevel, JurisdictionRecord } from './typ
  */
 export const JURISDICTIONS: readonly JurisdictionRecord[] = [
   /* ---------------------------------------------------------------------- */
+  /* United Kingdom — the state, which is not a legal system                */
+  /* ---------------------------------------------------------------------- */
+  /*
+   * This record exists to be a PARENT, and for no other reason.
+   *
+   * This platform publishes no United Kingdom dossier, no UK comparison row and no generic "UK
+   * police" record — Wave 69 guards all three, because the United Kingdom is one state
+   * containing three legal systems and a page about "UK justice" would have to be wrong about
+   * at least two of them.
+   *
+   * A jurisdiction record is a different object from a dossier. The registry's own validator
+   * requires every non-country level to name its parent, and England and Wales does have one:
+   * the state. Recording it here, with `none` on the functions that genuinely are not organised
+   * at this level, is what lets the three-systems structure be expressed rather than implied.
+   *
+   * `legalSystemScope: 'none'` is the load-bearing value. The United Kingdom does not have a
+   * legal system; it has three, and each is recorded separately.
+   */
+  {
+    id: 'gb',
+    slug: 'united-kingdom',
+    name: 'United Kingdom of Great Britain and Northern Ireland',
+    shortName: 'United Kingdom',
+    countryCode: 'GB',
+    level: 'country',
+    legalSystemScope: 'none',
+    policingScope: 'none',
+    courtScope: 'none',
+    prosecutionScope: 'none',
+    correctionalScope: 'none',
+    temporalScope: 'current',
+    coverage: 'partial',
+    sources: ['ew-cra-2005-s3'],
+    notes:
+      'The state, recorded so that its legal systems have a parent. It is not itself a legal system: section 3 of the Constitutional Reform Act 2005 extends to the whole United Kingdom and then disapplies its own duty where imposing it would be within the legislative competence of the Scottish Parliament, which is the clearest short demonstration that a United Kingdom extent does not mean a uniform rule. This platform publishes no United Kingdom dossier and no United Kingdom comparison row, and the functional scopes above are `none` for that reason rather than for want of research.',
+    status: 'published',
+  },
+
+  /* ---------------------------------------------------------------------- */
+  /* England and Wales — a legal system that is not a country               */
+  /* ---------------------------------------------------------------------- */
+  /*
+   * The record this registry was missing, and the reason it is worth having.
+   *
+   * England and Wales is a LEGAL SYSTEM, not a state. The United Kingdom is the state; it
+   * contains three legal systems, and this platform has modelled that distinction since the
+   * recruitment work — England and Wales recruit under one national set of criteria, Police
+   * Scotland runs its own, Northern Ireland is a third. Wave 69 then placed three
+   * cross-system bodies against the same three systems.
+   *
+   * `countryCode` is `GB` because that is the state this system belongs to, and `level` is
+   * `legal-system` rather than `country` for the same reason. Reading the code as "the United
+   * Kingdom" would undo the distinction the whole model exists to hold.
+   */
+  {
+    id: 'gb-ew',
+    parentJurisdictionId: 'gb',
+    slug: 'england-and-wales',
+    name: 'England and Wales',
+    shortName: 'England and Wales',
+    countryCode: 'GB',
+    level: 'legal-system',
+    legalSystemScope: 'own',
+    policingScope: 'own',
+    courtScope: 'own',
+    prosecutionScope: 'own',
+    correctionalScope: 'own',
+    temporalScope: 'current',
+    coverage: 'partial',
+    sources: ['ew-police-act-1996-s1', 'ew-cra-2005-s3'],
+    notes:
+      'One of the three legal systems of the United Kingdom, and the one this dossier describes. Section 1 of the Police Act 1996, section 1 of the Police Reform and Social Responsibility Act 2011, section 3 of the Prosecution of Offences Act 1985 and section 24 of the Police and Criminal Evidence Act 1984 are each shown as extending to England and Wales (E+W) and not beyond it. Section 3 of the Constitutional Reform Act 2005 extends to the whole United Kingdom, and carves Scotland out inside itself — which is why a U.K. extent does not mean a uniform rule.',
+    status: 'published',
+  },
+
+  /* ---------------------------------------------------------------------- */
+  /* Scotland and Northern Ireland — the other two legal systems             */
+  /* ---------------------------------------------------------------------- */
+  /*
+   * The reuse that earns the `legal-system` level. Wave 76 added it for England and Wales and
+   * said so plainly: the level was earned before it was reused, because Scotland and Northern
+   * Ireland are the same category of thing and a model that could not name what England and
+   * Wales IS would have to misname all three. Wave 77 is that reuse.
+   *
+   * Each has its own statutes with its own extent — `S` for the Police and Fire Reform
+   * (Scotland) Act 2012, `N.I.` for the Police (Northern Ireland) Act 2000 — which is what
+   * makes them separate systems rather than local variations of one.
+   */
+  {
+    id: 'gb-sct',
+    parentJurisdictionId: 'gb',
+    slug: 'scotland',
+    name: 'Scotland',
+    shortName: 'Scotland',
+    countryCode: 'GB',
+    level: 'legal-system',
+    legalSystemScope: 'own',
+    policingScope: 'own',
+    courtScope: 'own',
+    prosecutionScope: 'own',
+    correctionalScope: 'own',
+    temporalScope: 'current',
+    coverage: 'partial',
+    sources: ['sc-pfra-2012-s6', 'sc-copfs-about'],
+    notes:
+      'One of the three legal systems of the United Kingdom, with its own police service, its own prosecution service, its own courts and its own prison service. Sections 1 and 6 of the Police and Fire Reform (Scotland) Act 2012 — an Act of the Scottish Parliament — are shown as extending to Scotland (S). Scotland is also a constituent country of the United Kingdom; this record is about the legal system, which is why the level is `legal-system` and not `constituent-country`.',
+    status: 'published',
+  },
+  {
+    id: 'gb-nir',
+    parentJurisdictionId: 'gb',
+    slug: 'northern-ireland',
+    name: 'Northern Ireland',
+    shortName: 'Northern Ireland',
+    countryCode: 'GB',
+    level: 'legal-system',
+    legalSystemScope: 'own',
+    policingScope: 'own',
+    courtScope: 'own',
+    prosecutionScope: 'own',
+    correctionalScope: 'own',
+    temporalScope: 'current',
+    coverage: 'partial',
+    sources: ['ni-police-act-2000-s32', 'ni-pps-about'],
+    notes:
+      'The third legal system of the United Kingdom, with its own police service, its own prosecuting authority, its own courts and its own prison service. Section 32 of the Police (Northern Ireland) Act 2000 is shown as extending to Northern Ireland (N.I.). The police service itself and the Police Ombudsman both decline automated requests, so both are described only where another official source carries the fact.',
+    status: 'published',
+  },
+
+  /* ---------------------------------------------------------------------- */
   /* France — national                                                      */
   /* ---------------------------------------------------------------------- */
   {

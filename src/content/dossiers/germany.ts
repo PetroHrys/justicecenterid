@@ -354,6 +354,11 @@ export const GERMANY: CountryDossier = {
           title: 'A federal point that is easy to miss',
           text: 'Read § 147 alongside the federal structure and something becomes clear: the Federal Minister of Justice’s supervisory power reaches the federal prosecutors and stops there. Supervision of a Land prosecutor is a matter for that Land’s justice administration. There is no single ministry supervising prosecution across Germany.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The competences of the Generalbundesanwalt have not been researched from the relevant provisions and are not enumerated here.',
@@ -518,17 +523,55 @@ export const GERMANY: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Germany',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-24',
+      title: 'Forensic science in Germany',
+      summary:
+        'The federal forensic institute sits inside the federal police and publishes the accreditation standards it works to — an arrangement the other published forensic pages on this site do not share.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'No source describing the institutional organisation of forensic services in Germany has been read. Forensic work is distributed across federal and Land institutions, which means a description assembled from general knowledge would almost certainly assert a national uniformity that does not exist — in a safety-sensitive section where the editorial policy forbids exactly that.',
+      sources: ['de-bka-kriminaltechnik'],
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Forensic work at federal level in Germany is done by the Kriminaltechnische Institut (KT), which is part of the Bundeskriminalamt. The institute states that its guiding principle is the competent handling of forensic questions at the state of forensic science and making optimal use of its resources.',
+          claim: 'fact',
+          sources: ['de-bka-kriminaltechnik'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'It publishes the standards it is accredited to: DIN EN ISO/IEC 17025 as a testing laboratory and DIN EN ISO/IEC 17020 as an inspection body. That is the first accreditation statement carried by any forensic page on this site, and it is worth noting precisely because the other published pages say in terms that accreditation was not established for their systems.',
+          claim: 'fact',
+          sources: ['de-bka-kriminaltechnik'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The institute names its working areas as crime-scene work, an identification commission (IDKO), firearms and toolmarks, explosives and arson offences, biometrics, materials analysis, information and communications technology, and documents and identity systems.',
+          claim: 'fact',
+          sources: ['de-bka-kriminaltechnik'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'Germany is the counter-case to every other forensic page published here. The Netherlands, Ireland, Portugal, Singapore and New Zealand all place forensic science outside the police — in a justice-ministry agency, an associated office, a State Laboratory, a health authority and a Crown research institute respectively. The German federal institute is inside the federal police force itself.',
+          claim: 'analysis',
+          sources: ['de-bka-kriminaltechnik'],
+        },
+        {
+          kind: 'callout',
+          variant: 'uncertainty',
+          title: 'This is the federal institute, and Germany is federal',
+          text: 'Policing in Germany is overwhelmingly a Land matter, and the Länder have forensic institutes of their own which do most of the casework. Nothing read here establishes what those are, how they relate to the federal institute, or whether they work to the same standards. A reader should not take this page as a description of German forensic science as a whole.',
+        },
+      ],
+      uncertainty: [
+        'The Land forensic institutes, which do most German casework, were not researched and are not described. This page is about the federal institute only.',
+        'Whether the Land institutes hold the same accreditation, or any, was not established.',
+        'How forensic evidence is commissioned, and how a defence obtains an independent examination, were not researched.',
+        'Nothing here establishes what any technique can or cannot show.',
+      ],
     },
     {
       moduleId: 'border-and-customs',
@@ -547,16 +590,78 @@ export const GERMANY: CountryDossier = {
     {
       moduleId: 'oversight',
       title: 'Oversight and accountability in Germany',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
+      summary:
+        'What the federal level provides — a right of petition held by every person, the Bundestag committee that must handle it, and a data-protection supervisor whose competence stops at the courtroom door. Police complaints in Germany are a Land matter and are not described here.',
+      status: 'published',
+      review: 'fact-checked',
       safetyReview: 'not-required',
-      updatedOn: '2026-07-24',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'Oversight in Germany is itself federally divided — federal and Land parliaments, federal and Land data-protection authorities, Land-level police complaint arrangements that differ between Länder. Publishing a single national oversight page without that differentiation would imply a uniform national complaints model that does not exist, and listing bodies without establishing their powers would imply effective accountability without evidence.',
+      sources: [
+        'de-gg-art-17-petitionsrecht',
+        'de-gg-art-45c-petitionsausschuss',
+        'de-bdsg-9-zustaendigkeit',
+        'de-bdsg-10-unabhaengigkeit',
+      ],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'This page describes the federal level, and Germany’s police are not federal',
+          text: 'Policing in Germany is overwhelmingly a matter for the Länder, and so are the arrangements for complaining about it. Those arrangements differ from one Land to the next and none of them was read for this page. What is described here is what federal law establishes for federal bodies. A reader who takes this page for an account of how to complain about a police officer in Germany will be reading the wrong page.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'The German federal level does not provide what a reader arriving from a centralised system expects to find: there is no single federal body here with a general mandate to investigate complaints against the police. What federal law provides instead is narrower and more precisely drawn — a constitutional right to complain, a parliamentary committee that must deal with what that right sends it, and a supervisory office with one subject-matter and a stated boundary.',
+          claim: 'analysis',
+          sources: ['de-gg-art-17-petitionsrecht', 'de-gg-art-45c-petitionsausschuss'],
+        },
+        {
+          kind: 'definitionList',
+          items: [
+            {
+              term: 'Artikel 17 GG — the right of petition',
+              description:
+                'The Basic Law provides: “Jedermann hat das Recht, sich einzeln oder in Gemeinschaft mit anderen schriftlich mit Bitten oder Beschwerden an die zuständigen Stellen und an die Volksvertretung zu wenden.” Two words in that sentence do the work. It is “Jedermann” — every person, not every citizen, so the right does not turn on nationality. And it runs in two directions at once: to the competent authorities, and to the representative assembly. A complaint about an administration can therefore be addressed to parliament rather than only to the administration complained of.',
+            },
+            {
+              term: 'Artikel 45c GG — the Petitionsausschuss',
+              description:
+                'The Basic Law continues: “Der Bundestag bestellt einen Petitionsausschuß, dem die Behandlung der nach Artikel 17 an den Bundestag gerichteten Bitten und Beschwerden obliegt”, and then: “Die Befugnisse des Ausschusses zur Überprüfung von Beschwerden regelt ein Bundesgesetz.” The committee is constitutionally required and its handling duty is constitutionally imposed. Its investigative POWERS are not in the Basic Law at all; they are left to ordinary federal legislation, which was not read for this page. So this page states that the committee exists and must handle what reaches it, and states nothing about what it can compel.',
+            },
+            {
+              term: 'Die oder der Bundesbeauftragte für den Datenschutz — the federal data-protection supervisor',
+              description:
+                '§ 9 BDSG makes this office “zuständig für die Aufsicht über die öffentlichen Stellen des Bundes, auch soweit sie als öffentlich-rechtliche Unternehmen am Wettbewerb teilnehmen”. § 10 BDSG states that it acts “völlig unabhängig”, is subject to “weder direkter noch indirekter Beeinflussung von außen”, and neither seeks nor accepts instructions — while remaining subject to audit by the Bundesrechnungshof “soweit hierdurch ihre oder seine Unabhängigkeit nicht beeinträchtigt wird”. One subject-matter, federal bodies only, independence stated absolutely and then qualified in exactly one named respect.',
+            },
+          ],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'The most useful sentence on this page is a negative one',
+          text: '§ 9 BDSG does not stop at saying what the supervisor supervises. It adds that the office “ist nicht zuständig für die Aufsicht über die von den Bundesgerichten im Rahmen ihrer justiziellen Tätigkeit vorgenommenen Verarbeitungen” — it is not competent over what the federal courts do in their judicial capacity. A page that listed this office among the bodies watching the German justice system, and omitted that sentence, would describe an institution that does not exist. Supervisory competence that stops at the courtroom door is a different arrangement from one that does not, and the difference is deliberate.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Independence is worth reading carefully here rather than accepting as a label. § 10 BDSG does not say the office is independent and leave it there. It states the independence in absolute terms, forbids indirect influence as well as direct, forbids the office from even seeking instructions — and then names the single exception, financial audit, with its own internal limit attached. That is an arrangement somebody drafted, and the shape of the exception tells a reader more about the independence than the adjective does.',
+          claim: 'analysis',
+          sources: ['de-bdsg-10-unabhaengigkeit'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on four structural questions about oversight — including how far each arrangement actually reaches — is set out in [who watches the justice system, and how far they reach](/comparisons/who-watches).',
+          claim: 'fact',
+        },
+      ],
+      uncertainty: [
+        'The Land-level arrangements were not researched. Police complaints in Germany are handled at Land level, the arrangements differ between Länder, and none of them is described here. Nothing on this page should be read as telling anyone how to complain about a police officer.',
+        'The powers of the Petitionsausschuss were not established. Article 45c leaves them to a federal law, that law was not read, and so this page says the committee must handle petitions without saying what it may compel.',
+        'The Land data-protection supervisors were not researched. § 9 BDSG covers federal bodies; the equivalent offices for the Länder rest on other statutes that were not read.',
+        'Parliamentary committees of inquiry, judicial review of administrative acts, and the disciplinary law applying to federal officials were not researched and are not described.',
+      ],
     },
     {
       moduleId: 'police-recruitment',
