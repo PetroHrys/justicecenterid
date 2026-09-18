@@ -1,4 +1,5 @@
-import { globSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ALL_GUIDES } from '@/content/guides';
 import { SOURCES } from '@/content/sources';
@@ -129,10 +130,23 @@ describe('the source files are character-clean too', () => {
      *
      * Tab, newline and carriage return are excluded: those are whitespace, not smuggled data.
      */
+    /*
+     * Walked rather than globbed. `fs.globSync` exists at runtime on this Node but is not in the
+     * type definitions, so vitest — which transpiles without typechecking — was happy and `tsc`
+     * was not. A twelve-line walk works on every Node this project supports and needs no types
+     * anybody has to keep in step.
+     */
+    const walk = (dir: string, extensions: string[]): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        if (entry.name === 'node_modules' || entry.name.startsWith('.')) return [];
+        const path = join(dir, entry.name);
+        if (entry.isDirectory()) return walk(path, extensions);
+        return extensions.some((extension) => path.endsWith(extension)) ? [path] : [];
+      });
     const files = [
-      ...globSync('src/**/*.{ts,tsx}'),
-      ...globSync('scripts/**/*.mjs'),
-      ...globSync('tests/**/*.ts'),
+      ...walk('src', ['.ts', '.tsx']),
+      ...walk('scripts', ['.mjs']),
+      ...walk('tests', ['.ts']),
     ];
     expect(files.length, 'nothing was scanned, so this proves nothing').toBeGreaterThan(50);
     for (const file of files) {
