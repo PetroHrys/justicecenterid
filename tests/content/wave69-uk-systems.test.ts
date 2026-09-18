@@ -156,8 +156,10 @@ describe('Wave 69 — the three legal systems stay three', () => {
      * a third. Nothing in this wave may collapse them into a United Kingdom process.
      */
     const names = RECRUITMENT_DESTINATIONS.map((d) => d.countryName);
-    expect(names).toContain('England and Wales');
-    expect(names).toContain('Scotland');
+    expect(names, 'England and Wales stopped being its own recruitment system').toContain(
+      'England and Wales',
+    );
+    expect(names, 'Scotland stopped being its own recruitment system').toContain('Scotland');
     for (const collapsed of ['United Kingdom', 'UK', 'Great Britain', 'Britain']) {
       expect(names, `${collapsed} appeared as a single recruitment system`).not.toContain(
         collapsed,
@@ -182,8 +184,10 @@ describe('Wave 69 — British Transport Police', () => {
 
   it('is not Scotland-only, and is not territorial', () => {
     /* The two errors available. It was reachable only from the Scotland comparison row. */
-    expect(scope().systems).toContain('scotland');
-    expect(scope().systems).toContain('england-and-wales');
+    expect(scope().systems, 'BTP lost Scotland').toContain('scotland');
+    expect(scope().systems, 'BTP was narrowed to one legal system').toContain(
+      'england-and-wales',
+    );
     expect(scope().systems.length, 'BTP was narrowed to one legal system').toBeGreaterThan(1);
     expect(scope().kind, 'BTP was described as territorial').toBe('estate');
     expect(unionName(scope().systems)).toBe('Great Britain');
