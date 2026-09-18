@@ -78,7 +78,31 @@ const prose = () => readFileSync(RECORD, 'utf8').replace(/\s+/g, ' ');
  *      publisher for the other three agencies. What the service says ABOUT ITSELF is still
  *      unread and the module says so; its role is established from its own statute.
  */
-const COUNTRIES_MEETING_THE_GATE: readonly string[] = ['canada', 'united-states'];
+/*
+ * ---------------------------------------------------------------------------
+ * AUSTRALIA, AND THE BORDER WHOSE AGENCIES PUBLISH NOTHING
+ * ---------------------------------------------------------------------------
+ * Both agency sites are empty. abf.gov.au and homeaffairs.gov.au each answer with over a megabyte
+ * of HTML containing about fifteen hundred characters of visible text — navigation, a language
+ * picker, an acknowledgement of country, and a "Page Content" placeholder with nothing in it. A
+ * client-rendered site rather than a refusal, and the same shape Wave 90 declined China on.
+ *
+ *   1. Every body states its own role, from its own primary source. The Force from the Australian
+ *      Border Force Act 2015; biosecurity from the Biosecurity Act 2015, which runs through two
+ *      other portfolios entirely. A statute is a body's own primary source for what that body IS,
+ *      which is how Canada established the division no agency page stated.
+ *   2. The union dimension. Australia is in no customs union, travel area or shared external-border
+ *      regime; the module says so. The trans-Tasman arrangement was not researched and the page
+ *      says that too.
+ *   3. No body described from another body's page. Held per source, and trivially here: nothing
+ *      either agency says about itself is used anywhere.
+ *   4. Any body that cannot be read is named as unread. The shells are named. The Customs,
+ *      Migration and Maritime Powers Acts are named as NOT READ — the Force's Act names them as
+ *      the source of its powers, and what those powers are is not established. The two Directors
+ *      under the Biosecurity Act are named as not established, because ss. 540 and 544 fall
+ *      outside the part of the document fetched.
+ */
+const COUNTRIES_MEETING_THE_GATE: readonly string[] = ['canada', 'united-states', 'australia'];
 
 describe('Wave 73 — the gate is a condition, not a prohibition', () => {
   it('routes a country border module only for a country that meets the gate', () => {
@@ -116,8 +140,26 @@ describe('Wave 73 — the gate is a condition, not a prohibition', () => {
       const sources = borderModule!.sources
         .map((id) => getSource(id))
         .filter((s) => s !== undefined);
+
+      /*
+       * WAVE 95 — the proxy was measuring the wrong thing, and Australia is what showed it.
+       *
+       * This counted distinct PUBLISHERS, which works while the sources are agency pages, because
+       * there the publisher IS the body. Australia's border is described from two Acts, both
+       * served by the Federal Register of Legislation — one publisher, two entirely different
+       * authorities, one of which (the Biosecurity Act) runs through portfolios the border force
+       * has no part in. The old count would have refused that while accepting two pages from one
+       * department's website, which is the arrangement the condition exists to refuse.
+       *
+       * So the key is the AUTHORITY rather than the host: a statute is its own authority and is
+       * counted by title; anything else is counted by publisher. "One agency's account of the
+       * whole border" still fails, which is the rule this was always standing in for.
+       */
+      const authorities = new Set(
+        sources.map((s) => (s!.type === 'legislation' ? s!.title : s!.publisher)),
+      );
       expect(
-        new Set(sources.map((s) => s!.publisher)).size,
+        authorities.size,
         `${slug} describes its whole border from fewer than two bodies' own sources`,
       ).toBeGreaterThan(1);
     }

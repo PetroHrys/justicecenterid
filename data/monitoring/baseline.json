@@ -103,6 +103,18 @@
       "sourceId": "at-sicherheitsakademie",
       "url": "https://www.bmi.gv.at/104/start.aspx"
     },
+    "au-abf-act-2015": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "670eeb60685d4d3756269dd71ac60a0a23f97ecb3e7e6e1a4d850083e04f0deb",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T11:32:04.377Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/There is an Australian Border Force within the Department\u001fthe control of the operations of the Australian Border Force",
+      "sourceId": "au-abf-act-2015",
+      "url": "https://www.legislation.gov.au/C2015A00040/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+    },
     "au-afp-act": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -151,6 +163,18 @@
       "scopeIdentity": "document/1/Australian Capital Territory, national and international policing",
       "sourceId": "au-afp-forensics-command",
       "url": "https://www.afp.gov.au/jobs/roles/examiner-or-investigator-forensics"
+    },
+    "au-biosecurity-act-2015": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "d8bcb2f88849a79d26896347eb6221f8bffb688a33d8eb9a99bbbb5524241cf7",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T11:32:06.378Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Agriculture Department means the Department administered by the Agriculture Minister\u001fDirector of Biosecurity",
+      "sourceId": "au-biosecurity-act-2015",
+      "url": "https://www.legislation.gov.au/C2015A00061/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html"
     },
     "au-nacc-act-2022": {
       "acceptedOn": "2026-09-18",

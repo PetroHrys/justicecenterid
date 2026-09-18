@@ -52,7 +52,12 @@ describe('Australia dossier', () => {
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['border-and-customs', 'history', 'timeline']) {
+    /*
+     * Wave 95 published border-and-customs from the Australian Border Force Act 2015 and the
+     * Biosecurity Act 2015, after the border gate recorded Australia as meeting its four
+     * conditions. The other two stay deferred.
+     */
+    for (const d of ['history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });
@@ -231,7 +236,7 @@ describe('rendered Australia HTML', () => {
     ]) {
       expect(sitemap).not.toMatch(new RegExp(`/countries/australia/${slug}<`));
     }
-    for (const m of ['border-and-customs', 'history', 'timeline']) {
+    for (const m of ['history', 'timeline']) {
       expect(sitemap).not.toMatch(new RegExp(`/countries/australia/${m}<`));
     }
   });

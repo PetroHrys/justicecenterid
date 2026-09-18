@@ -9148,6 +9148,78 @@ export const SOURCES: readonly SourceRecord[] = [
     },
     note: 'SCOPE: the Coast Guard\u2019s law-enforcement authority and the capacity in which it exercises it. The official codified text, read directly. Supports § 522(a), that the Coast Guard "may make inquiries, examinations, inspections, searches, seizures, and arrests upon the high seas and waters over which the United States has jurisdiction, for the prevention, detection, and suppression of violations of laws of the United States". THE INSTITUTIONAL FINDING IS § 522(b)(1): officers enforcing a law of the United States under this section "shall be deemed to be acting as agents of the particular executive department or independent establishment charged with the administration of the particular law". That is what resolves the maritime dimension for this platform without describing any operation — at sea the Coast Guard enforces whoever\u2019s law it is, as that department\u2019s agent, rather than holding a border mandate of its own. Establishes nothing about immigration procedure, nothing about interdiction practice, and nothing about what happens to a person after an arrest.',
   },
+  /* ==================================================================== */
+  /* Wave 95 — the Australian border: a force inside a department          */
+  /* ==================================================================== */
+  /*
+   * Both agency sites are empty shells. abf.gov.au and homeaffairs.gov.au each answer with over a
+   * megabyte of HTML containing about fifteen hundred characters of visible text — navigation,
+   * a language picker, an acknowledgement of country, and an empty "Page Content" slot. That is a client-rendered site rather than a refusal, and it is the same shape
+   * as the Chinese court pages that Wave 90 declined on.
+   *
+   * The statutes were reachable, and that is what these records rest on.
+   *
+   * THE ROUTE, which is the fourth national portal in this programme to have one. The Federal
+   * Register of Legislation serves an Angular shell at /latest/text: about eighty-seven thousand
+   * characters of table of contents and no provisions. Embedded in that shell is a link to the
+   * document itself, as static HTML, inside the EPUB package:
+   *
+   *   /C2015A00040/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html
+   *
+   * The pattern generalises — it was confirmed on a second Act before being used — and it joins
+   * the Swiss fedlex filestore, the Japanese e-Gov lawdata API and the Ukrainian zakon.rada
+   * /print route as a static document behind a rendered front.
+   */
+  {
+    id: 'au-abf-act-2015',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Australian Border Force Act 2015 (No. 40, 2015), sections 3 and 9 — the simplified outline, and the Commissioner’s control of operations',
+    publisher: 'Federal Register of Legislation (Australia)',
+    url: 'https://www.legislation.gov.au/C2015A00040/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html',
+    publishedOn: '2015',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'There is an Australian Border Force within the Department',
+        'the control of the operations of the Australian Border Force',
+      ],
+    },
+    note: 'SCOPE: what the Australian Border Force is, where it sits, and who directs it — and nothing about biosecurity, which is a different Act and a different portfolio. The official consolidated text, read directly through the register’s static document route. Supports s. 3, the simplified outline: "There is an Australian Border Force within the Department"; that the Commissioner "is to have the control of the operations of the Australian Border Force"; that the Commissioner and APS employees in the Force "are able to exercise powers under the Customs Act 1901, the Migration Act 1958, the Maritime Powers Act 2013 and other Commonwealth laws"; and that the Secretary may give directions to Immigration and Border Protection workers to do with the administration and control of the Department. Supports s. 9(2), that the Commissioner "has, under the Minister, the control of the operations of the Australian Border Force". THE STRUCTURAL FINDING IS "WITHIN THE DEPARTMENT": this is not a body corporate like Canada’s agency, nor an agency established in a department like the United States’, but a force inside the department itself, with two directing authorities over the same workers. The register records the Act as administered by the Department of Home Affairs. Establishes nothing about how any power is exercised, nothing about detention, and nothing about the content of the Customs, Migration or Maritime Powers Acts, none of which were read.',
+  },
+  {
+    id: 'au-biosecurity-act-2015',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Biosecurity Act 2015 (No. 61, 2015) — the definitions placing biosecurity administration in the Agriculture and Health portfolios',
+    publisher: 'Federal Register of Legislation (Australia)',
+    url: 'https://www.legislation.gov.au/C2015A00061/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html',
+    publishedOn: '2015',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'Agriculture Department means the Department administered by the Agriculture Minister',
+        'Director of Biosecurity',
+      ],
+    },
+    note: 'SCOPE: which portfolios administer biosecurity, and nothing more. The official consolidated text, read directly through the register’s static document route. Supports the definition "Agriculture Department means the Department administered by the Agriculture Minister", and "Agriculture Secretary means the Secretary of the Agriculture Department". Supports that the Act’s scheme runs through the Agriculture and Health portfolios: its provisions speak of "the Agriculture Minister or the Health Minister", "the Agriculture Secretary or the Health Secretary", "the Director of Biosecurity or the Director of Human Biosecurity", and "an APS employee in the Agriculture Department or the Health Department". THE FINDING IS WHO IS ABSENT: neither the Australian Border Force nor the Home Affairs portfolio appears in that scheme, which is the exact opposite of Canada, where the border agency’s own Act defines the agricultural and food-safety statutes as program legislation it administers. LIMITATION: who the two Directors actually are is fixed by ss. 540 and 544, which fall outside the part of the document fetched and were NOT read. This record establishes the portfolios, not the officeholders. Establishes nothing about biosecurity procedure at the border, and nothing about what is inspected.',
+  },
   {
     id: 'ca-cbsa-act-s3-s5',
     monitored: true,
