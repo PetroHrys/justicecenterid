@@ -254,3 +254,59 @@ refused to delete an entry whose fingerprint was not the empty-document hash.
    change twice may change tomorrow.
 5. **The anchors on the at-bmi family are body names.** A ministry that reorganised while keeping
    the names would not trip them. That is the honest ceiling of a presence check.
+
+---
+
+## 10. Two bounded live runs
+
+Taken after the deterministic gate and reported separately, because no deterministic gate may
+require the internet. The interval between them was the mutation work of this programme rather
+than a sleep.
+
+| Run | Sources | `scope-found` | `unchanged` | `content-differs` | scope failures | revocations |
+| --- | ------- | ------------- | ----------- | ----------------- | -------------- | ----------- |
+| 1   | 11      | 11            | 11          | 0                 | 0              | 0           |
+| 2   | 15      | 15            | 14          | 1                 | 0              | 0           |
+
+Run 2 added four unscoped control sources — `ie-garda-about-us`, `ch-fedpol`, `se-polisen`,
+`dk-politi` — so the migrated set could be read against something.
+
+### What the runs establish
+
+**`at-bmi` is quiet, and quiet for the right reason.** It reported a difference on nearly every
+run before this programme. It reported `unchanged` twice here, because the citation now points at
+a page that states the fact instead of a page that carries a news feed. No news class was deleted
+to achieve that.
+
+**Every scoped source resolved its region.** Eleven anchors sets, twice, `scope-found` each time.
+That is the mechanism working, not a promise about the pages.
+
+**The one difference is in the control group.** `dk-politi` is unscoped and reported
+`content-differs`, which entered the review queue and was not accepted. That is the system
+behaving exactly as it did before this programme, on a source this programme did not touch.
+
+### What they do NOT establish
+
+Two stable runs are evidence of technical behaviour, not proof that a page will not change
+tomorrow. Eleven sources over two runs is a convenience sample, and **no false-positive rate is
+claimed from it** — the honest statement is that the source which used to differ every run did
+not differ twice, and that nothing which should have been detected went undetected in a set where
+nothing changed.
+
+### Precision, stated as counts rather than as a rate
+
+| Measure                               | Run 1 | Run 2 |
+| ------------------------------------- | ----- | ----- |
+| Sources observed                      | 11    | 15    |
+| Of those, scoped                      | 11    | 11    |
+| Document-level differences            | 0     | 1     |
+| Evidence-level differences (in-scope) | 0     | 0     |
+| Outside-scope-only differences        | 0     | 0     |
+| Missing or ambiguous scopes           | 0     | 0     |
+| Inconclusive                          | 0     | 0     |
+| Revocations generated                 | 0     | 0     |
+| Editorial findings                    | 0     | 1     |
+
+The outside-scope-only row is zero **by construction rather than by luck**: content outside a
+declared evidence scope never reaches a fingerprint, so there is nothing for such a difference to
+be counted from. That is the guarantee; the row exists to say so.
