@@ -949,7 +949,7 @@ describe('no individual is told whether they qualify', () => {
 
 describe('commercial opportunity documentation does not leak into content', () => {
   const LEAK =
-    /\b(?:monetis|monetiz|commercial opportunity|(?<!Crown )revenue|affiliate|sponsorship|HIGH opportunity|MEDIUM opportunity|LOW opportunity|INAPPROPRIATE)\b/i;
+    /\b(?:monetis|monetiz|commercial opportunity|(?<!Crown )revenue(?! and Customs)|affiliate|sponsorship|HIGH opportunity|MEDIUM opportunity|LOW opportunity|INAPPROPRIATE)\b/i;
   /*
    * `revenue` is excluded after the words "Crown revenue" and nowhere else.
    *

@@ -426,7 +426,7 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
       gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
     },
     asymmetryNote:
-      'British Transport Police operates across England, Wales and Scotland under the Department for Transport, so a force defined by an estate crosses the boundary this row is drawn around.',
+      'Two of the bodies listed here are not Scottish forces, and this row is drawn around a territory they do not belong to. British Transport Police polices the railway estate, and the Civil Nuclear Constabulary civil nuclear sites and the material they hold; both are constituted under Acts whose relevant jurisdiction provisions extend to England, Wales and Scotland alike (Railways and Transport Safety Act 2003 s.31; Energy Act 2004 s.56). They appear here because they operate in Scotland, not because Scotland is their system — each page states its own cross-system scope.',
     institutionSlugs: [
       'police-scotland',
       'british-transport-police',

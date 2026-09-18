@@ -6056,7 +6056,7 @@ export const SOURCES: readonly SourceRecord[] = [
         'Politihøgskolen',
       ],
     },
-    note: 'SCOPE: the organisational units of the Norwegian police. The service’s own organisation page, read directly. Supports that the service comprises Politidirektoratet, twelve named politidistrikter (Agder, Finnmark, Innlandet, Møre og Romsdal, Nordland, Oslo, Sør-Vest, Sør-Øst, Troms, Trøndelag, Vest, Øst) and særorganer including Kripos, Nasjonalt ID-senter, Politiets fellestjenester, Politiets IT-enhet, Politihøgskolen, Utrykningspolitiet and Økokrim. The page lists these units WITHOUT describing what each does, so no function is asserted for any særorgan from this source, and the position of PST is not established by it.',
+    note: 'SCOPE: the organisational units of the Norwegian police. The service’s own organisation page, read directly. Supports that the service comprises Politidirektoratet, twelve named politidistrikter (Agder, Finnmark, Innlandet, Møre og Romsdal, Nordland, Oslo, Sør-Vest, Sør-Øst, Troms, Trøndelag, Vest, Øst) and særorganer including Kripos, Nasjonalt ID-senter, Politiets fellestjenester, Politiets IT-enhet, Politihøgskolen, Utrykningspolitiet and Økokrim. The page lists these units WITHOUT describing what each does, so no function is asserted for any særorgan from this source, and the position of PST is not established by it. OBSERVED ON THE BODY rather than on the marked main region: politiet.no assembles its pages in the browser and serves an empty <main>, while the organisation list itself — which is this citation’s whole claim — arrives in the response as the site’s own navigation. The body region therefore includes navigation and chrome by design, which is acceptable here precisely because the cited claim IS a list of unit names.',
   },
   {
     id: 'es-ertzaintza-home',
@@ -7234,6 +7234,127 @@ export const SOURCES: readonly SourceRecord[] = [
    * that returned HTTP 403 in Wave 57: retrying a known refusal is hammering it, and a bot wall
    * is not a transient failure.
    */
+  /* ==================================================================== */
+  /* Wave 69 — the United Kingdom's cross-system bodies, on primary law    */
+  /* ==================================================================== */
+  /*
+   * Read on legislation.gov.uk, which is the official consolidated text published by The
+   * National Archives. Each record cites ONE section, because the point of citing a statute is
+   * the provision rather than the Act: three of the four claims this wave makes about these
+   * bodies turn on the EXTENT of a single section, and an Act-level citation cannot carry that.
+   *
+   * Each carries anchors drawn from the operative words themselves, so a monitoring run proves
+   * it is still reading the provision rather than the site around it.
+   */
+  {
+    id: 'uk-rtsa-2003-s31',
+    type: 'legislation',
+    title:
+      'Railways and Transport Safety Act 2003, section 31 (Jurisdiction) — legislation.gov.uk',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/2003/20/section/31',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'throughout Great Britain for a purpose connected to a railway',
+        'in a light maintenance depot',
+      ],
+    },
+    note: 'SCOPE: the jurisdiction of British Transport Police constables. The official consolidated text, read directly. Supports that a constable of the Police Force has the powers and privileges of a constable on track, on network, in a station, in a light maintenance depot, on other land used for railway purposes, on other land in which a railway-service provider holds a freehold or leasehold interest, and \u201cthroughout Great Britain for a purpose connected to a railway or to anything occurring on or in relation to a railway\u201d. The section is shown as extending to England, Wales and Scotland (E+W+S). It establishes an estate-based jurisdiction with a Great Britain reach FOR RAILWAY PURPOSES; it does not make the force territorial, and it says nothing about Northern Ireland.',
+  },
+  {
+    id: 'uk-energy-act-2004-s56',
+    type: 'legislation',
+    title: 'Energy Act 2004, section 56 (Jurisdiction of Constabulary) — legislation.gov.uk',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/2004/20/section/56',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'everywhere within 5 kilometres of such a place',
+        'to safeguard nuclear material which is in transit',
+      ],
+    },
+    note: 'SCOPE: the jurisdiction of Civil Nuclear Constabulary members. The official consolidated text, read directly. Supports that a member of the Constabulary has the powers and privileges of a constable at every place comprised in a relevant nuclear site and \u201ceverywhere within 5 kilometres of such a place\u201d; at every trans-shipment site where it appears expedient in order to safeguard nuclear material; at every other place where it appears expedient in order to safeguard nuclear material in transit; and at every place where it appears expedient in order to pursue or detain a person reasonably believed to have unlawfully removed or interfered with nuclear material being safeguarded by the Constabulary. The section is shown as extending to England, Wales and Scotland (E+W+S). It establishes a site-and-material jurisdiction, not a territorial one.',
+  },
+  {
+    id: 'uk-cca-2013-s1',
+    type: 'legislation',
+    title:
+      'Crime and Courts Act 2013, section 1 (The National Crime Agency) — legislation.gov.uk',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/2013/22/section/1',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'the function of the NCA itself instituting criminal proceedings in Scotland',
+        'crime-reduction function',
+      ],
+    },
+    note: "SCOPE: the National Crime Agency's constitution and functions. The official consolidated text, read directly. Supports that the NCA has a crime-reduction function and a criminal intelligence function directed at organised crime and serious crime, and that the crime-reduction function expressly does NOT include the NCA itself prosecuting offences or instituting criminal proceedings in Scotland. The section is shown as extending to the whole United Kingdom (U.K.). It establishes a subject-matter remit; it confers no territorial policing role.",
+  },
+  {
+    id: 'uk-cca-2013-s5',
+    type: 'legislation',
+    title:
+      'Crime and Courts Act 2013, section 5 (Relationships between NCA and other agencies) — legislation.gov.uk',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/2013/22/section/5',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'the chief officer of an England and Wales police force',
+        'the Chief Constable of the British Transport Police',
+      ],
+    },
+    note: 'SCOPE: what the NCA may REQUEST and what it may DIRECT. The official consolidated text, read directly. Supports that the Director General may request a task of the chief officer of a UK police force or a UK law enforcement agency, but may DIRECT only the chief officer of an England and Wales police force, the Chief Constable of the British Transport Police and the Director of the Serious Fraud Office. That asymmetry is the evidence that a United Kingdom remit is not a uniform set of powers across the three legal systems. The section is shown as extending to the whole United Kingdom (U.K.).',
+  },
+  {
+    id: 'uk-cca-2013-s10',
+    type: 'legislation',
+    title:
+      'Crime and Courts Act 2013, section 10 (Operational powers of other NCA officers) — legislation.gov.uk',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/2013/22/section/10',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'the powers and privileges of a constable',
+        'has received adequate training in respect of the exercise of those powers',
+      ],
+    },
+    note: 'SCOPE: how an NCA officer comes to hold police powers. The official consolidated text, read directly. Supports that the Director General MAY DESIGNATE an NCA officer as a person having one or more of the powers and privileges of a constable, the powers of an officer of Revenue and Customs, the powers of a general customs official, or the powers of an immigration officer, and only where satisfied the officer is capable, adequately trained and otherwise suitable. Police powers are therefore conferred by designation on individuals rather than held by the Agency as a force. The section is shown as extending to the whole United Kingdom (U.K.).',
+  },
   {
     id: 'bw-police-gov',
     type: 'government',

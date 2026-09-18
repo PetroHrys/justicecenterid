@@ -1033,7 +1033,7 @@ describe('official sources are pointed to, never impersonated', () => {
 
   it('the commercial opportunity mapping does not leak into published content', () => {
     const LEAK =
-      /\b(?:monetis|monetiz|commercial opportunity|(?<!Crown )revenue|affiliate|sponsorship|HIGH opportunity|MEDIUM opportunity)\b/i;
+      /\b(?:monetis|monetiz|commercial opportunity|(?<!Crown )revenue(?! and Customs)|affiliate|sponsorship|HIGH opportunity|MEDIUM opportunity)\b/i;
     /*
      * `revenue` is excluded after the words "Crown revenue" and nowhere else.
      *

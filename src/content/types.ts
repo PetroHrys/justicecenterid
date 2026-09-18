@@ -1720,6 +1720,107 @@ export interface TrainingInstitution {
   factsVerifiedOn: string;
 }
 
+/* -------------------------------------------------------------------------- */
+/* Cross-system scope (Wave 69)                                              */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The legal systems of the United Kingdom, which is three and not one.
+ *
+ * This platform already publishes three separate police recruitment systems on this basis —
+ * England and Wales recruit under one national set of criteria, Police Scotland runs its own,
+ * and Northern Ireland is a third — and the vocabulary is named here so that nothing quietly
+ * collapses them. "UK-wide" is a statement about reach, never about uniform powers.
+ */
+export const LEGAL_SYSTEMS = ['england-and-wales', 'scotland', 'northern-ireland'] as const;
+export type LegalSystem = (typeof LEGAL_SYSTEMS)[number];
+
+/**
+ * What defines a body's jurisdiction.
+ *
+ * Forced by three United Kingdom bodies that no territorial row can hold. British Transport
+ * Police is defined by the railway ESTATE; the Civil Nuclear Constabulary by nuclear SITES and
+ * the material they hold; the National Crime Agency by a SUBJECT MATTER. Calling any of them
+ * territorial would be the single most misleading thing this registry could say about them, and
+ * before this field existed the only alternative was a hardcoded list of their names.
+ */
+export const JURISDICTION_KINDS = ['territorial', 'estate', 'site', 'subject-matter'] as const;
+export type JurisdictionKind = (typeof JURISDICTION_KINDS)[number];
+
+/**
+ * What kind of body it is, where the distinction is legally real.
+ *
+ * `police-force` and `specialist-constabulary` are both bodies of constables; a `crime-agency`
+ * is not. The NCA's officers hold police powers only where the Director General has designated
+ * them individually, which is a different thing from a force whose members are constables by
+ * virtue of their office.
+ */
+export const POLICE_BODY_TYPES = [
+  'police-force',
+  'specialist-constabulary',
+  'crime-agency',
+] as const;
+export type PoliceBodyType = (typeof POLICE_BODY_TYPES)[number];
+
+/** One system, and what is actually established about the body's position in it. */
+export interface SystemScopeNote {
+  /** `all` where the statement is true of every system listed, rather than one of them. */
+  system: LegalSystem | 'all';
+  note: string;
+  /** Source ids. Required — a claim about one legal system is exactly the kind that drifts. */
+  sources: string[];
+}
+
+/**
+ * A body whose jurisdiction crosses legal systems, or is not territorial at all.
+ *
+ * Present ONLY where the ordinary model misleads. An ordinary territorial force needs none of
+ * this: it belongs to a system, its system has a comparison row, and the row answers the
+ * questions the comparison asks. This exists for the bodies the comparison cannot hold.
+ */
+export interface SystemScope {
+  kind: JurisdictionKind;
+  bodyType: PoliceBodyType;
+  /**
+   * Every legal system in which the body operates, each independently evidenced.
+   *
+   * The union is DERIVED from this list rather than stored beside it — `unionName` turns
+   * England and Wales plus Scotland into "Great Britain" — so a stored label can never disagree
+   * with the systems it is supposed to summarise.
+   */
+  systems: readonly LegalSystem[];
+  /** What the jurisdiction is drawn around: the estate, the sites, the subject matter. */
+  definedBy: string;
+  /** The instrument AND the provision. An Act name alone cannot carry an extent. */
+  statutoryBasis: string;
+  /** The extent of that provision, as the official consolidated text states it. */
+  statutoryExtent: string;
+  /** Where reach, powers or arrangements differ between systems. */
+  systemNotes: readonly SystemScopeNote[];
+  sources: string[];
+}
+
+/**
+ * The name of the union of a set of legal systems.
+ *
+ * Derived, never stored, and this is the function that keeps Great Britain and the United
+ * Kingdom apart. A body operating in England and Wales and in Scotland operates in Great
+ * Britain; it does NOT operate in the United Kingdom, and the difference is Northern Ireland.
+ */
+export function unionName(systems: readonly LegalSystem[]): string {
+  const set = new Set(systems);
+  if (set.size === 3) return 'the United Kingdom';
+  if (set.size === 2 && set.has('england-and-wales') && set.has('scotland')) {
+    return 'Great Britain';
+  }
+  const names: Record<LegalSystem, string> = {
+    'england-and-wales': 'England and Wales',
+    scotland: 'Scotland',
+    'northern-ireland': 'Northern Ireland',
+  };
+  return [...systems].map((system) => names[system]).join(' and ');
+}
+
 export interface PoliceInstitution {
   slug: string;
   /**
@@ -1746,6 +1847,14 @@ export interface PoliceInstitution {
   level: PolicingLevel;
   family: PoliceInstitutionFamily;
   status: PoliceInstitutionStatus;
+  /**
+   * Cross-system or non-territorial scope, where the ordinary model would mislead (Wave 69).
+   *
+   * Absent for every ordinary force. Present where a body's jurisdiction is an estate, a set of
+   * sites or a subject matter, or where it crosses more than one legal system — the cases that
+   * used to be handled by naming three institutions in a test.
+   */
+  systemScope?: SystemScope;
   /** One sentence. What this organisation is, in the reader's words. */
   summary: string;
   /** Longer. What the body is and what distinguishes it inside its own system. */

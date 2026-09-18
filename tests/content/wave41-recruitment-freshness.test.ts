@@ -96,10 +96,14 @@ describe('Wave 41 — a verification date means a person read something', () => 
      *
      * MOVED to 2026-09-17 by Wave 46, which is the deliberate edit this comment describes. Two
      * sources were re-read and re-verified that day after the source monitor found their URLs
-     * returning 404 — ch-fedpol and cz-police. The RULE is unchanged: no source may claim a
-     * verification date later than the last day a person worked on this corpus.
+     * returning 404 — ch-fedpol and cz-police.
+     *
+     * MOVED to 2026-09-18 by Wave 69, for the five sections of United Kingdom primary
+     * legislation read on legislation.gov.uk that day: RTSA 2003 s.31, Energy Act 2004 s.56,
+     * and Crime and Courts Act 2013 ss.1, 5 and 10. The RULE is unchanged: no source may claim
+     * a verification date later than the last day a person worked on this corpus.
      */
-    const LAST_WORKING_DATE = '2026-09-17';
+    const LAST_WORKING_DATE = '2026-09-18';
     const future = SOURCES.filter((s) => (s.verifiedOn ?? '') > LAST_WORKING_DATE).map(
       (s) => s.id,
     );

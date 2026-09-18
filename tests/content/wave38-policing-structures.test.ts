@@ -333,30 +333,33 @@ describe('Wave 38 — the comparison covers only jurisdictions the corpus knows'
     }
   });
 
-  it('every institution published without a dossier has a row saying how little is known', () => {
+  it('every institution published without a dossier is placed, one way or the other', () => {
     /*
-     * The condition that makes a dossier-less organisation page safe rather than a drift, as
-     * Wave 42 set it and Waves 57 and 64 relied on. Without the row, the page is an assertion
-     * about a system nobody researched, with nothing beside it to say so.
+     * THE INVARIANT THAT REPLACED A LIST OF THREE NAMES.
      *
-     * Three United Kingdom bodies predate the rule and do not satisfy it: the UK has no
-     * dossier and no `GB` row, only `GB-SCT` for Scotland, so these three sit in a system the
-     * comparison does not describe. They are named rather than excused - a fourth would fail
-     * here, and this list is the outstanding debt.
+     * Wave 65 found three United Kingdom bodies published without a dossier and without a
+     * policing-structure row, and named them in this test as outstanding debt. A named
+     * exception is a reasonable way to make a gap visible for one wave; it is not
+     * architecture, because the fourth such body would have been added to the list.
+     *
+     * The rule now is a real one, and it has two branches because the corpus genuinely has two
+     * cases. An ordinary force belongs to a system, and its system has a comparison row. A body
+     * whose jurisdiction is an estate, a set of sites or a subject matter does not belong to a
+     * system in that sense at all, and says so in a `systemScope` carrying its statutory basis,
+     * the extent of that provision, and what is established in each legal system it operates
+     * in.
+     *
+     * What this forbids is the third case: published, with no row and no declared scope.
      */
-    const PUBLISHED_BEFORE_THE_RULE = [
-      'british-transport-police',
-      'civil-nuclear-constabulary',
-      'national-crime-agency',
-    ];
     const codes = new Set(ALL.map((s) => s.countryCode));
-    const missing = ROUTED_POLICE_INSTITUTIONS.filter(
-      (i) => !i.countrySlug && !codes.has(i.countryCode),
-    ).map((i) => i.slug);
-    expect(
-      missing.sort(),
-      'an institution is published without a dossier and without a policing-structure row',
-    ).toEqual(PUBLISHED_BEFORE_THE_RULE);
+    for (const institution of ROUTED_POLICE_INSTITUTIONS) {
+      if (institution.countrySlug) continue;
+      const placed = codes.has(institution.countryCode) || Boolean(institution.systemScope);
+      expect(
+        placed,
+        `${institution.slug} is published with no dossier, no policing-structure row and no declared cross-system scope`,
+      ).toBe(true);
+    }
   });
 });
 

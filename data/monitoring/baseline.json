@@ -1887,6 +1887,42 @@
       "sourceId": "uk-btp-what-makes-us-different",
       "url": "https://careers.btp.police.uk/about-us/what-makes-us-different/"
     },
+    "uk-cca-2013-s1": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "76241841ed811e29d3214b99dc7bcf0ac40656bd0a8c415490f7e183c4ff0e39",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T00:07:28.537Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/crime-reduction function\u001fthe function of the NCA itself instituting criminal proceedings in Scotland",
+      "sourceId": "uk-cca-2013-s1",
+      "url": "https://www.legislation.gov.uk/ukpga/2013/22/section/1"
+    },
+    "uk-cca-2013-s10": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "ebaeb780279679979e741161329b9d4df70ca99947fcd32050fedee76d646fba",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T00:07:29.999Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/has received adequate training in respect of the exercise of those powers\u001fthe powers and privileges of a constable",
+      "sourceId": "uk-cca-2013-s10",
+      "url": "https://www.legislation.gov.uk/ukpga/2013/22/section/10"
+    },
+    "uk-cca-2013-s5": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "63c5c81c26cba8165ab24daacc95054c63d55dff9af922a16adf101f04cf82ee",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T00:07:29.297Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/the Chief Constable of the British Transport Police\u001fthe chief officer of an England and Wales police force",
+      "sourceId": "uk-cca-2013-s5",
+      "url": "https://www.legislation.gov.uk/ukpga/2013/22/section/5"
+    },
     "uk-cnc-about": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -1897,6 +1933,18 @@
       "outcome": "content-observed",
       "sourceId": "uk-cnc-about",
       "url": "https://www.gov.uk/government/organisations/civil-nuclear-constabulary/about"
+    },
+    "uk-energy-act-2004-s56": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "997d6fb84d28824f8ee63ea7ce4572e6a7755c74ec6c693fee0df7f64f081054",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T00:07:27.819Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/everywhere within 5 kilometres of such a place\u001fto safeguard nuclear material which is in transit",
+      "sourceId": "uk-energy-act-2004-s56",
+      "url": "https://www.legislation.gov.uk/ukpga/2004/20/section/56"
     },
     "uk-nca-who-we-are": {
       "acceptedOn": "2026-09-17",
@@ -1969,6 +2017,18 @@
       "outcome": "content-observed",
       "sourceId": "uk-police-scotland-pay-grading",
       "url": "https://www.scotland.police.uk/about-us/finance/pay-and-grading-structure/"
+    },
+    "uk-rtsa-2003-s31": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "2f2695c01376aea2983f76d72268af5456ff8e77c8d6517f6e15ac5428a5f519",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T00:07:27.141Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/in a light maintenance depot\u001fthroughout Great Britain for a purpose connected to a railway",
+      "sourceId": "uk-rtsa-2003-s31",
+      "url": "https://www.legislation.gov.uk/ukpga/2003/20/section/31"
     },
     "uk-scotland-police-recruitment-portal": {
       "acceptedOn": "2026-09-17",
