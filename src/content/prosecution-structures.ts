@@ -1290,6 +1290,43 @@ export const PROSECUTION_STRUCTURES: readonly ProsecutionStructure[] = [
       'Unlike the constitutionally independent offices elsewhere in this comparison, Nigeria\u2019s prosecutors are Cabinet ministers.',
     factsVerifiedOn: '2026-09-18',
   },
+  {
+    countrySlug: 'ukraine',
+    countryCode: 'UA',
+    countryName: 'Ukraine',
+    summary:
+      'A single system whose statutory functions run past bringing charges into supervising the bodies that investigate and the execution of sentences.',
+    answers: {
+      singleNationalService: {
+        state: 'present',
+        note: 'The Law on the Prosecutor’s Office provides that «Прокуратура України становить єдину систему» — a single system exercising the functions the Constitution establishes.',
+        sources: ['ua-prosecution-act-1697'],
+      },
+      insideJudiciary: {
+        state: 'unknown',
+        note: 'Not established. The statutes read constitute the service and the courts separately; nothing read places the prosecution inside or outside the judiciary, and the Constitution was not read.',
+        sources: [],
+      },
+      underJusticeMinistry: {
+        state: 'unknown',
+        note: 'Not researched. How the service relates to any ministry, and how prosecutors are appointed or removed, were not established.',
+        sources: [],
+      },
+      constitutionallyAutonomous: {
+        state: 'unknown',
+        note: 'Not established. Article 1 refers to functions «встановлені Конституцією України», but the Constitution itself was not read for these pages and no claim about constitutional footing is made from a reference to it.',
+        sources: [],
+      },
+      directsInvestigation: {
+        state: 'different-function',
+        note: 'Supervision rather than direction, on what was read. Among the service’s four statutory functions is «нагляд за додержанням законів органами, що провадять оперативно-розшукову діяльність, дізнання, досудове слідство» — supervision of the observance of the law by the bodies conducting investigation. Whether that amounts to directing it was not established, and the Code’s article listing those bodies could not be read.',
+        sources: ['ua-prosecution-act-1697', 'ua-cpc-4651-prosecutor'],
+      },
+    },
+    asymmetryNote:
+      'Two of the four statutory functions are not prosecution at all — supervision of investigation, and supervision of the execution of sentences. A row that recorded only the charging function would describe a different institution.',
+    factsVerifiedOn: '2026-09-18',
+  },
 ];
 
 export function getProsecutionStructure(countrySlug: string): ProsecutionStructure | undefined {

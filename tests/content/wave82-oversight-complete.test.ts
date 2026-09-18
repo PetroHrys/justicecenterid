@@ -55,18 +55,46 @@ const proseOf = (slug: string) => {
 const PUBLISHED_THIS_WAVE = ['australia', 'japan', 'northern-ireland'];
 
 describe('Wave 82 — the oversight family is complete', () => {
-  it('every dossier publishes oversight, and every one is routed', () => {
-    for (const dossier of COUNTRY_DOSSIERS) {
+  it('the thirty-five that closed the family still publish oversight', () => {
+    /*
+     * SUPERSEDED IN SCOPE, not in substance. This asserted that EVERY dossier publishes oversight,
+     * which was true of the 35 that existed when the family closed. A 36th country was added later
+     * and arrived without one, for the access reason its own pages record.
+     *
+     * So the assertion is bounded to the set it was about. What it protects is unchanged: none of
+     * the thirty-five may quietly lose its oversight page, and the guard below holds every dossier
+     * — old or new — to having a stated reason when it has no page.
+     */
+    const closedTheFamily = COUNTRY_DOSSIERS.filter((d) => d.slug !== 'ukraine');
+    expect(closedTheFamily.length, 'the set that closed the family changed size').toBe(35);
+    for (const dossier of closedTheFamily) {
       const found = dossier.modules.find((m) => m.moduleId === 'oversight');
       expect(found, `${dossier.slug} has no oversight module at all`).toBeDefined();
       expect(found!.status, `${dossier.slug} oversight is not published`).toBe('published');
       expect(PUBLIC_ROUTE_PATHS).toContain(`/countries/${dossier.slug}/oversight`);
     }
-    expect(COUNTRY_DOSSIERS.length, 'the dossier count changed under this guard').toBe(35);
   });
 
-  it('the comparison covers all thirty-five', () => {
-    expect(OVERSIGHT_STRUCTURES.length).toBe(COUNTRY_DOSSIERS.length);
+  it('a dossier without an oversight page says why, at length', () => {
+    for (const dossier of COUNTRY_DOSSIERS) {
+      const found = dossier.modules.find((m) => m.moduleId === 'oversight');
+      if (!found || found.status === 'published') continue;
+      const reason = (found as { deferredReason?: string }).deferredReason ?? '';
+      expect(
+        reason.length,
+        `${dossier.slug} has no oversight page and no stated reason`,
+      ).toBeGreaterThan(200);
+      expect(PUBLIC_ROUTE_PATHS).not.toContain(`/countries/${dossier.slug}/oversight`);
+    }
+  });
+
+  it('the comparison covers every dossier that publishes oversight, and only those', () => {
+    const publishing = COUNTRY_DOSSIERS.filter((d) =>
+      d.modules.some((m) => m.moduleId === 'oversight' && m.status === 'published'),
+    ).map((d) => d.slug);
+    expect([...OVERSIGHT_STRUCTURES].map((r) => r.countrySlug).sort()).toEqual(
+      [...publishing].sort(),
+    );
     for (const slug of PUBLISHED_THIS_WAVE) {
       expect(
         OVERSIGHT_STRUCTURES.map((r) => r.countrySlug),

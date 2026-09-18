@@ -28,6 +28,7 @@ import { SOUTH_AFRICA } from './south-africa';
 import { SCOTLAND } from './scotland';
 import { SOUTH_KOREA } from './south-korea';
 import { SPAIN } from './spain';
+import { UKRAINE } from './ukraine';
 import { SWEDEN } from './sweden';
 import { SWITZERLAND } from './switzerland';
 import { FRANCE } from './france';
@@ -50,6 +51,7 @@ export const COUNTRY_DOSSIERS: readonly CountryDossier[] = [
   CANADA,
   AUSTRALIA,
   SPAIN,
+  UKRAINE,
   SWITZERLAND,
   NETHERLANDS,
   BELGIUM,

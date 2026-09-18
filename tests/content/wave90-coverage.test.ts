@@ -60,10 +60,10 @@ describe('Wave 90 — the hub states what it covers, not a ratio', () => {
      * inside one state, and counting them as three countries overstates the reach by exactly the
      * amount that matters.
      */
-    expect(PUBLISHED_DOSSIERS.length, 'the dossier count changed under this guard').toBe(35);
-    expect(publishedCodes.size, 'the state count changed under this guard').toBe(33);
+    expect(PUBLISHED_DOSSIERS.length, 'the dossier count changed under this guard').toBe(36);
+    expect(publishedCodes.size, 'the state count changed under this guard').toBe(34);
     expect(hub(), 'the hub stopped distinguishing legal systems from states').toMatch(
-      /35 legal systems described, in 33 states/,
+      /36 legal systems described, in 34 states/,
     );
   });
 
@@ -133,7 +133,7 @@ describe('Wave 90 — the regional shape is derived and cannot drift', () => {
     const byRegion = coverageByRegion(publishedCodes);
     expect(byRegion[0]!.region, 'Europe is no longer the largest share').toBe('Europe');
     expect(byRegion[0]!.states, 'the European share collapsed without the page changing').toBe(
-      18,
+      19,
     );
   });
 });

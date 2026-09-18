@@ -9120,6 +9120,196 @@ export const SOURCES: readonly SourceRecord[] = [
     },
     note: 'SCOPE: the inspectorate’s own account of its mission. The body’s own page, read directly — which is the point of this record: Portugal’s oversight module previously described this body from a search result rather than from a fetched official page, and said so. Supports that the IGAI “tem por missão assegurar as funções de auditoria, inspeção e fiscalização de alto nível, relativamente a todas as entidades, serviços e organismos, dependentes, ou cuja atividade é legalmente tutelada ou regulada pelo membro do Governo responsável pela área da Administração Interna”. Supports that its work includes “averiguar todas as notícias de violação grave dos direitos fundamentais de cidadãos/ãs, por parte das forças e serviços de segurança”. Two features are worth separating. Its jurisdiction is defined by MINISTERIAL DEPENDENCY rather than by naming forces, so it reaches every entity under the interior minister rather than the police alone; and its rights mandate is triggered by news of a serious violation rather than only by a complaint. It establishes nothing about the inspectorate’s powers, what follows an inspection, or the internal-affairs arrangements of the forces themselves.',
   },
+  /* ==================================================================== */
+  /* Wave 91 — Ukraine, on its own statutes                               */
+  /* ==================================================================== */
+  /*
+   * ACCESS, recorded because two countries were declined in the waves immediately before this one
+   * and the difference is instructive rather than lucky.
+   *
+   * Ukraine's official legislation portal renders client-side: a plain request returns a page that
+   * says the text "is being formatted". It also publishes a `/print` route for every law, and that
+   * route serves the full consolidated text. This is the third national portal in this programme to
+   * turn out to have a static route behind a client-rendered front — after the Swiss federal
+   * filestore and the Japanese law-data endpoint — and the first where the route was looked for
+   * BEFORE the country was declined rather than after.
+   *
+   * Two Ukrainian institutions did refuse: the Prosecutor General's Office answered 403, and the
+   * National Police returned 404 to the path tried. Neither mattered, because what the pages needed
+   * was each body's constituting statute, and those are on the portal. That is the lesson three
+   * earlier waves paid for: the fact and the page somebody hoped to find it on are different things.
+   *
+   * LANGUAGE. Every statute here is quoted in Ukrainian, which is the authoritative language. The
+   * English renderings on these pages are this platform's own and carry no legal weight; none is
+   * attributed to the legislator.
+   */
+  {
+    id: 'ua-judiciary-act-1402',
+    type: 'legislation',
+    title:
+      'Закон України «Про судоустрій і статус суддів» (№ 1402-VIII), статті 1, 2 і 17 — судова влада, право на справедливий суд, система судоустрою',
+    publisher: 'Верховна Рада України — Законодавство України',
+    url: 'https://zakon.rada.gov.ua/laws/show/1402-19/print',
+    publishedOn: '2016-06-02',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'UA',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'uk',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Систему судоустрою складають', 'незалежними та безсторонніми судами'],
+    },
+    note: 'SCOPE: the constitution of the Ukrainian court system, and nothing about prosecution or policing. The official consolidated Ukrainian text, read directly from the portal’s print route — the ordinary route renders client-side and serves a notice that the text is being formatted. Supports Art. 1(1), that judicial power in Ukraine «здійснюється незалежними та безсторонніми судами, утвореними законом». Supports Art. 2(1), that a court administering justice on the basis of the rule of law «забезпечує кожному право на справедливий суд». Supports Art. 17(3), that «Систему судоустрою складають: 1) місцеві суди; 2) апеляційні суди; 3) Верховний Суд», with higher specialised courts operating within that framework for defined categories. THREE LEVELS is the fact worth holding: local courts, appellate courts and one Supreme Court, rather than the separate supreme jurisdictions several systems on this platform have. Ukrainian is authoritative; no English wording is attributed to the legislator. This record establishes nothing about judicial appointment, discipline or governance, which are in other provisions not read here.',
+  },
+  {
+    id: 'ua-supreme-court-about',
+    type: 'government',
+    title: 'Про Суд — Верховний Суд',
+    publisher: 'Верховний Суд (Україна)',
+    url: 'https://supreme.court.gov.ua/supreme/pro_sud/',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'UA',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'uk',
+    volatility: 'structural',
+    monitored: true,
+    note: 'SCOPE: the Supreme Court’s own account of its place, and nothing more. The court’s own site, read directly. Supports that «Верховний Суд – це найвищий суд у системі судоустрою України». NO EVIDENCE SCOPE, and the reason is recorded rather than left as an omission: an anchor on that sentence came back missing from an observation of the same URL, because the page is client-rendered and the served markup does not carry the text a reader sees. The host is registered as client-rendered, so this source is watched for availability rather than for content — a content diff here would be a fact about the shell. Cited alongside the Law on the Judiciary rather than instead of it: the statute constitutes the system and the court states its own position within it, and this platform keeps those two kinds of claim on separate records. It establishes nothing about the court’s composition, its chambers, or its caseload.',
+  },
+  {
+    id: 'ua-police-act-580',
+    type: 'legislation',
+    title:
+      'Закон України «Про Національну поліцію» (№ 580-VIII), статті 1 і 2 — статус поліції та завдання',
+    publisher: 'Верховна Рада України — Законодавство України',
+    url: 'https://zakon.rada.gov.ua/laws/show/580-19/print',
+    publishedOn: '2015-07-02',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'UA',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'uk',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['центральний орган виконавчої влади', 'надання поліцейських послуг'],
+    },
+    note: 'SCOPE: the National Police as its own Act constitutes it. The official consolidated Ukrainian text, read directly from the print route. Supports Art. 1(1), that the National Police «це центральний орган виконавчої влади, який служить суспільству шляхом забезпечення охорони прав і свобод люди[ни]» — a central executive body, which places it inside the executive rather than as an independent agency. Supports Art. 2, that its tasks are «надання поліцейських послуг у сферах: 1) забезпечення публічної безпеки і порядку; 2) охорони прав і свобод людини…». The statute frames the whole function as the PROVISION OF POLICING SERVICES rather than as the exercise of authority, which is a drafting choice worth noticing and not one this platform will characterise further. This record establishes nothing about the ministry above the police, about other law-enforcement bodies, or about how a complaint against an officer is handled.',
+  },
+  {
+    id: 'ua-prosecution-act-1697',
+    type: 'legislation',
+    title:
+      'Закон України «Про прокуратуру» (№ 1697-VII), статті 1 і 2 — єдина система та функції прокуратури',
+    publisher: 'Верховна Рада України — Законодавство України',
+    url: 'https://zakon.rada.gov.ua/laws/show/1697-18/print',
+    publishedOn: '2014-10-14',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'UA',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'uk',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['становить єдину систему', 'підтримання державного обвинувачення в суді'],
+    },
+    note: 'SCOPE: the prosecution service as its own Act constitutes it. The official consolidated Ukrainian text, read directly from the print route. Supports Art. 1, that «Прокуратура України становить єдину систему, яка … здійснює встановлені Конституцією України функції з метою захисту прав і свобод людини, загальних інтересів суспільства та держави». Supports Art. 2, that its functions are «підтримання державного обвинувачення в суді»; «представництво інтересів громадянина або держави в суді у випадках, визначених цим Законом»; «нагляд за додержанням законів органами, що провадять оперативно-розшукову діяльність, дізнання, досудове слідство»; and «нагляд за додержанням законів при виконанні судових рішень у кримінальних справах». The third and fourth functions are the ones an English-speaking reader is least likely to expect: supervision over the bodies conducting investigation, and supervision over the execution of sentences. A service defined by those is not the same institution as one that only brings charges. This record establishes nothing about the appointment or removal of prosecutors.',
+  },
+  {
+    id: 'ua-cpc-4651-prosecutor',
+    type: 'legislation',
+    title:
+      'Кримінальний процесуальний кодекс України (№ 4651-VI), стаття 36 — прокурор і його процесуальна самостійність',
+    publisher: 'Верховна Рада України — Законодавство України',
+    url: 'https://zakon.rada.gov.ua/laws/show/4651-17/print',
+    publishedOn: '2012-04-13',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'UA',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'uk',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['є самостійним у своїй процесуальній діяльності'],
+    },
+    note: 'SCOPE: the prosecutor’s position in criminal procedure, and only what Art. 36(1) states. The official consolidated Ukrainian text, read directly from the print route. Supports that the prosecutor, exercising powers under the Code, «є самостійним у своїй процесуальній діяльності» — procedurally independent. LIMITATION, stated because it decides what the investigations page may say: the fetch of this Code is truncated before Art. 38, which lists the bodies that conduct pre-trial investigation, so that list is NOT established from this record and no page claims it from here. The bodies named on the Ukrainian pages are named from their own constituting statutes instead.',
+  },
+  {
+    id: 'ua-sbi-act-794',
+    type: 'legislation',
+    title:
+      'Закон України «Про Державне бюро розслідувань» (№ 794-VIII), статті 1 і 5 — статус і підслідність',
+    publisher: 'Верховна Рада України — Законодавство України',
+    url: 'https://zakon.rada.gov.ua/laws/show/794-19/print',
+    publishedOn: '2015-11-12',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'UA',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'uk',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'державним правоохоронним органом',
+        'суддями та працівниками правоохоронних органів',
+      ],
+    },
+    note: 'SCOPE: the State Bureau of Investigation only. The official consolidated Ukrainian text, read directly from the print route. Supports Art. 1(1), that the Bureau «є державним правоохоронним органом, на який покладаються завдання щодо запобігання, виявлення, припинення, розкриття та розслідування кримінальних правопорушень, віднесених до його компетенції». Supports Art. 5(1), that its jurisdiction covers offences committed by officials, «суддями та працівниками правоохоронних органів», by staff of the anti-corruption bureau and the specialised anti-corruption prosecution, and military offences, with stated exceptions. The design fact worth carrying: this is a body constituted to investigate judges and law-enforcement officers, which is a different arrangement from leaving those cases with the ordinary police. It establishes nothing about the other bodies that conduct pre-trial investigation.',
+  },
+  {
+    id: 'ua-penal-code-1129',
+    type: 'legislation',
+    title:
+      'Кримінально-виконавчий кодекс України (№ 1129-IV), статті 1 і 11 — завдання законодавства та органи виконання покарань',
+    publisher: 'Верховна Рада України — Законодавство України',
+    url: 'https://zakon.rada.gov.ua/laws/show/1129-15/print',
+    publishedOn: '2003-07-11',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'UA',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'uk',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'порядок і умови виконання та відбування кримінальних покарань',
+        'уповноважені органи з питань пробації',
+      ],
+    },
+    note: 'SCOPE: who executes criminal sentences in Ukraine, and what the legislation is for. The official consolidated Ukrainian text, read directly from the print route. Supports Art. 1, that the criminal-executive legislation «регламентує порядок і умови виконання та відбування кримінальних покарань з метою захисту інтересів особи, суспільства і держави». Supports Art. 11, that the bodies executing sentences are «центральний орган виконавчої влади, що реалізує державну політику у сфері виконання кримінальних покарань та пробації, його територіальні органи, уповноважені органи з питань пробації» — a central executive body, its territorial organs, and authorised probation bodies. Custody and probation sit under one policy authority here, which is not the arrangement everywhere. NO STATISTICAL CLAIM is supported: prison population, capacity, staffing and conditions are restricted categories on this platform and this record establishes none of them.',
+  },
 ];
 
 const SOURCE_INDEX = new Map(SOURCES.map((source) => [source.id, source]));

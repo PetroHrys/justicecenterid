@@ -163,6 +163,7 @@ export const REGION_BY_COUNTRY_CODE: Readonly<Record<string, string>> = {
   KE: 'Africa',
   NG: 'Africa',
   ZA: 'Africa',
+  UA: 'Europe',
 };
 
 /**

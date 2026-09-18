@@ -52,7 +52,17 @@ const PUBLISHED_THIS_WAVE = [
  * for access should inherit them rather than re-derive them. An empty list makes them vacuous and
  * a guard below asserts the emptiness itself, so the vacuity cannot go unnoticed.
  */
-const STILL_DEFERRED: string[] = [];
+/*
+ * Ukraine. The list was emptied when the oversight family closed at 35, and the guard below was
+ * written so that a module deferred again would force somebody back here to say why. A country was
+ * added, and it arrived without an oversight page.
+ *
+ * The reason is the same access wall that shaped the rest of that dossier: the two institutions
+ * whose own accounts would start an oversight page are the two that declined an automated request.
+ * Writing one from the prosecution service's supervisory functions alone would present that service
+ * as the whole of Ukrainian oversight, which it is not.
+ */
+const STILL_DEFERRED: string[] = ['ukraine'];
 
 const oversightOf = (slug: string) =>
   getDossier(slug)!.modules.find((m) => m.moduleId === 'oversight')!;
@@ -256,7 +266,17 @@ describe('Wave 78 — the three still deferred, and why', () => {
       deferred,
       'an oversight module is deferred again and STILL_DEFERRED was not updated to match',
     ).toEqual(STILL_DEFERRED);
-    expect(deferred, 'the oversight family is no longer complete').toEqual([]);
+    /*
+     * The second assertion used to require the list to be empty, which was the right thing to say
+     * while the family was closed across every dossier that existed. It stopped being the right
+     * thing when a country was added — so what is held now is the pairing: whatever is deferred is
+     * exactly what STILL_DEFERRED names, and anything deferred carries a stated reason.
+     */
+    for (const slug of deferred) {
+      const found = getDossier(slug)!.modules.find((m) => m.moduleId === 'oversight')!;
+      const reason = (found as { deferredReason?: string }).deferredReason ?? '';
+      expect(reason.length, `${slug} defers oversight without saying why`).toBeGreaterThan(200);
+    }
   });
 
   it('the pages built from statute say the institution’s own site could not be read', () => {

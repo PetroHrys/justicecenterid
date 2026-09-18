@@ -2572,6 +2572,87 @@
       "sourceId": "tt-ttps-about",
       "url": "https://ttps.gov.tt/about/"
     },
+    "ua-cpc-4651-prosecutor": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "7e72bb1c4452230ac3005e414d6fc52843090088034d63995cb035c4243337ac",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T10:55:50.431Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/є самостійним у своїй процесуальній діяльності",
+      "sourceId": "ua-cpc-4651-prosecutor",
+      "url": "https://zakon.rada.gov.ua/laws/show/4651-17/print"
+    },
+    "ua-judiciary-act-1402": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "73682ff8c7623995d3829b27e3ecd05cda2eef20c6bf97008b589a7becb71109",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T10:55:44.509Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Систему судоустрою складають\u001fнезалежними та безсторонніми судами",
+      "sourceId": "ua-judiciary-act-1402",
+      "url": "https://zakon.rada.gov.ua/laws/show/1402-19/print"
+    },
+    "ua-penal-code-1129": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "876294d619cc818b087527c8122e108b78dc7b0ed67d011a0771fede566e8cec",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T10:55:54.747Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/порядок і умови виконання та відбування кримінальних покарань\u001fуповноважені органи з питань пробації",
+      "sourceId": "ua-penal-code-1129",
+      "url": "https://zakon.rada.gov.ua/laws/show/1129-15/print"
+    },
+    "ua-police-act-580": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "8f51069b0e871dfb4598846cbf7cfdc5cb9fd5b60eae4fea3f627379477fdbaa",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T10:55:47.276Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/надання поліцейських послуг\u001fцентральний орган виконавчої влади",
+      "sourceId": "ua-police-act-580",
+      "url": "https://zakon.rada.gov.ua/laws/show/580-19/print"
+    },
+    "ua-prosecution-act-1697": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "6101b813e91556efeb0d8a4f7a8256a8f6321c2342745fd747c567ea7dc534d3",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T10:55:48.530Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/підтримання державного обвинувачення в суді\u001fстановить єдину систему",
+      "sourceId": "ua-prosecution-act-1697",
+      "url": "https://zakon.rada.gov.ua/laws/show/1697-18/print"
+    },
+    "ua-sbi-act-794": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "555d99cd1a520cbd547752296c51510efd95034ca555809990436d6b7a5c8458",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T10:55:51.817Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/державним правоохоронним органом\u001fсуддями та працівниками правоохоронних органів",
+      "sourceId": "ua-sbi-act-794",
+      "url": "https://zakon.rada.gov.ua/laws/show/794-19/print"
+    },
+    "ua-supreme-court-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "history": [],
+      "observedAt": "2026-09-18T10:56:10.220Z",
+      "outcome": "availability-observed",
+      "sourceId": "ua-supreme-court-about",
+      "url": "https://supreme.court.gov.ua/supreme/pro_sud/"
+    },
     "ug-police-history": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
