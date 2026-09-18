@@ -151,6 +151,10 @@ export const ENGLAND_AND_WALES: CountryDossier = {
           title: 'London is different, and this page does not say how',
           text: 'The 2011 Act creates commissioners for the areas OUTSIDE London, and the metropolitan police district and the City of London police area are listed separately in the 1996 Act. The arrangements for both were not researched, and nothing here describes them.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what). England and Wales is the clearest case in that comparison of a system with no national force at all.',
+        },
       ],
       uncertainty: [
         'The London arrangements — the metropolitan police district and the City of London police area — were not researched and are not described.',

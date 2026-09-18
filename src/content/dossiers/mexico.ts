@@ -152,6 +152,10 @@ export const MEXICO: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes which bodies exist and at which tier. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what), where Mexico is one of the few systems whose municipal police tier is constitutional rather than a local arrangement.',
+        },
       ],
       uncertainty: [
         'The Guardia Nacional reform is described from the constitutional text and the gazette date; individual state and municipal forces were not researched.',

@@ -410,6 +410,7 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
     factsVerifiedOn: '2026-09-13',
   },
   {
+    countrySlug: 'scotland',
     countryCode: 'GB-SCT',
     countryName: 'Scotland',
     summary:
@@ -1301,6 +1302,182 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
       'The page lists an International Law Enforcement Agency among the service’s own departments. What that department does was NOT established, and it is not described here.',
     institutionSlugs: ['botswana-police-service'],
     factsVerifiedOn: '2026-09-17',
+  },
+  /* ====================================================================== */
+  /* Wave 93 — the jurisdictions that published a police page and no row     */
+  /* ====================================================================== */
+  /*
+   * Seven dossiers published a law-enforcement module and were absent from this comparison, and
+   * the same seven were the only ones whose pages did not link forward to it. The gap was
+   * self-consistent in both directions, which is why nothing caught it: the comparison did not
+   * claim them, and they did not claim the comparison.
+   *
+   * Four are added here. Every cell restates a claim already published on that jurisdiction's own
+   * pages and cites a source those pages already cite; no new research was done and no new source
+   * was added. Scotland, which had a row but no slug tying it to its dossier, is connected above.
+   *
+   * Two are deliberately still absent and the gate now records why: Northern Ireland, whose page
+   * establishes a general duty of constables and nothing about force structure, so that all five
+   * cells would read "unknown"; and South Korea, whose structural claims were withdrawn in this
+   * same wave for resting on a constitution that does not support them.
+   */
+  {
+    countrySlug: 'england-and-wales',
+    /*
+     * The platform's own identifier, matching the `gb-ew` id this legal system already carries in
+     * JURISDICTIONS. England and Wales spans two ISO 3166-2 subdivisions (GB-ENG, GB-WLS) and has
+     * no ISO code of its own, because ISO enumerates territories and this is a legal system. There
+     * is deliberately no GB-ENG or GB-WLS row: neither England nor Wales is a system on its own.
+     */
+    countryCode: 'GB-EW',
+    countryName: 'England and Wales',
+    summary:
+      'Policing divided by statute into police areas, each with its own force and — outside London — its own directly elected commissioner. Dozens of separate forces, and no national police service.',
+    answers: {
+      nationalForce: {
+        state: 'absent',
+        note: 'Section 1 of the Police Act 1996 provides that "England and Wales shall be divided into police areas". Policing is territorial and plural by statute; no force of general jurisdiction covers the whole legal system.',
+        sources: ['ew-police-act-1996-s1'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'The police areas are constituted directly by Act of Parliament rather than by any intermediate tier of government, and England and Wales is a single legal system rather than a federation.',
+        sources: ['ew-police-act-1996-s1'],
+      },
+      subNationalForces: {
+        state: 'present',
+        note: 'The areas listed in Schedule 1 to the Police Act 1996, together with the metropolitan police district and the City of London police area, are each policed separately. Section 1 of the Police Reform and Social Responsibility Act 2011 provides that "there is to be a police and crime commissioner for each police area listed in Schedule 1 to the Police Act 1996 (police areas outside London)", each a corporation sole.',
+        sources: ['ew-police-act-1996-s1', 'ew-pcc-act-2011-s1'],
+      },
+      municipalForces: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED this wave. The London arrangements — the metropolitan police district and the City of London police area — were not researched, and the City of London is the one force here whose area corresponds to a municipal authority.',
+        sources: [],
+      },
+      gendarmerie: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED this wave.',
+        sources: [],
+      },
+    },
+    asymmetryNote:
+      'The number of forces is not stated, here or on the country page: Schedule 1 was never fetched, and a count taken from anywhere else would not be a reading of the statute. Three bodies that also police in England and Wales — British Transport Police, the Civil Nuclear Constabulary and the National Crime Agency — are not territorial forces and are described on their own pages.',
+    institutionSlugs: [],
+    factsVerifiedOn: '2026-09-18',
+  },
+  {
+    countrySlug: 'greece',
+    countryCode: 'GR',
+    countryName: 'Greece',
+    summary:
+      'A single national force under the Ministry of Citizen Protection, with no regional or municipal police of general competence — stated from a foreign-government report, because the Greek official sites refuse automated requests.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Hellenic Police (Ελληνική Αστυνομία) is a single national force, placed under the Ministry of Citizen Protection. The ministerial attribution comes from the U.S. State Department\u2019s 2022 country report, not from a Greek government source: the Hellenic Police and the ministry both returned HTTP 403 to every fetch method tried.',
+        sources: ['gr-state-dept-2022'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'Policing is national. Greece is not a federation and no federal tier exists beside the national force.',
+        sources: ['gr-state-dept-2022'],
+      },
+      subNationalForces: {
+        state: 'absent',
+        note: 'There are no separate regional police forces of general competence.',
+        sources: ['gr-state-dept-2022'],
+      },
+      municipalForces: {
+        state: 'absent',
+        note: 'There are no separate municipal police forces of general competence.',
+        sources: ['gr-state-dept-2022'],
+      },
+      gendarmerie: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED this wave. Maritime enforcement is separate — the Coast Guard reports to the Ministry of Shipping — but whether any force here is constituted as a gendarmerie was not established.',
+        sources: [],
+      },
+    },
+    asymmetryNote:
+      'This is the only row in the comparison whose cells rest on a foreign government\u2019s report about the country rather than on anything the country publishes. It is used because the Greek official sites refused every automated request and no bot protection was bypassed; the publisher is named so a reader can weigh it accordingly.',
+    institutionSlugs: [],
+    factsVerifiedOn: '2026-09-18',
+  },
+  {
+    countrySlug: 'mexico',
+    countryCode: 'MX',
+    countryName: 'Mexico',
+    summary:
+      'Public security as a shared constitutional function of three tiers at once — a federal force, thirty-two state forces and municipal police — with the investigation itself directed by the prosecutor.',
+    answers: {
+      nationalForce: {
+        state: 'different-function',
+        note: 'Article 21 makes public security a shared function "of the Federation, the states and the municipalities". There is no single force of general jurisdiction over the whole territory; the federal force is one of three constitutional tiers rather than a national police.',
+        sources: ['mx-constitution'],
+      },
+      federalForce: {
+        state: 'present',
+        note: 'The Guardia Nacional is the principal federal force, created in 2019 and placed under the Secretariat of National Defence by a constitutional reform published in the official gazette in September 2024.',
+        sources: ['mx-constitution'],
+      },
+      subNationalForces: {
+        state: 'present',
+        note: 'The thirty-two states each have their own police, holding public security as a constitutional function of their own rather than by delegation from the Federation.',
+        sources: ['mx-constitution'],
+      },
+      municipalForces: {
+        state: 'present',
+        note: 'The municipalities hold public security as a constitutional function and have their own police. Mexico is one of the few systems in this comparison where the municipal tier is constitutional rather than a local arrangement.',
+        sources: ['mx-constitution'],
+      },
+      gendarmerie: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED this wave. The Guardia Nacional sits under the defence secretariat, which is the placement a gendarmerie usually has, but whether it is constituted as one was not established.',
+        sources: [],
+      },
+    },
+    asymmetryNote:
+      'The five questions ask who polices, and in Mexico that is not the whole of the arrangement. Article 21 gives the investigation of crimes to the Public Prosecutor (Ministerio Público) with the police acting under its command — so a reader comparing this row with a common-law row is comparing police forces that answer to different masters during an investigation.',
+    institutionSlugs: [],
+    factsVerifiedOn: '2026-09-18',
+  },
+  {
+    countrySlug: 'ukraine',
+    countryCode: 'UA',
+    countryName: 'Ukraine',
+    summary:
+      'A single national police service constituted as a central executive body, with its whole statutory task framed as the provision of policing services.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'The Law on the National Police constitutes the police as «центральний орган виконавчої влади» — a central executive body serving society by securing the protection of human rights and freedoms. Its tasks are framed as «надання поліцейських послуг»: the provision of policing services in named spheres.',
+        sources: ['ua-police-act-580'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'Ukraine is a unitary state and the police are constituted as an organ of central government rather than of any constituent unit.',
+        sources: ['ua-police-act-580'],
+      },
+      subNationalForces: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED this wave. How the force is organised territorially was not established: the National Police site returned 404 to the path tried, and the constituting Act was read for what the body is rather than for how it is arranged.',
+        sources: [],
+      },
+      municipalForces: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED this wave.',
+        sources: [],
+      },
+      gendarmerie: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED this wave.',
+        sources: [],
+      },
+    },
+    asymmetryNote:
+      'Every cell here comes from the Act that constitutes the force, because the service’s own account of itself could not be obtained. A statute states what a body is for; it cannot describe what the body does, and the operation of Ukrainian policing during the war is not covered anywhere on this platform.',
+    institutionSlugs: [],
+    factsVerifiedOn: '2026-09-18',
   },
 ];
 

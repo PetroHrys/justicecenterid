@@ -48,6 +48,21 @@ function textOf(s: PolicingStructure): string {
   ].join('\n');
 }
 
+/**
+ * The jurisdictions that publish a law-enforcement page and are deliberately NOT in the
+ * who-polices-what comparison. Both can shrink; neither may grow silently.
+ *
+ *   northern-ireland  Section 32 of the Police (Northern Ireland) Act 2000 states the general duty
+ *                     of a constable and nothing about how the service is constituted. All five
+ *                     structural cells would read "unknown", which presents a question as asked and
+ *                     answered when it was neither. The PSNI answers HTTP 403 to automated requests.
+ *   south-korea       Its structural claims were withdrawn in Wave 93 for resting on a constitution
+ *                     that does not support them. Restoring the row means reaching the organic
+ *                     police law through Korea's statute portal, which serves but whose search
+ *                     endpoint refused the request made.
+ */
+const COMPARISON_ABSENTEES = ['northern-ireland', 'south-korea'] as const;
+
 describe('Wave 38 — the comparison is structurally sound', () => {
   it('covers many systems', () => {
     expect(ALL.length).toBeGreaterThanOrEqual(20);
@@ -412,19 +427,58 @@ describe('Wave 38 — the families are connected', () => {
     }
   });
 
-  it('every published dossier with a law-enforcement module links onward to this wave', () => {
+  it('every published dossier with a law-enforcement module links onward, or is a named exception', () => {
+    /*
+     * Wave 93. This assertion used to read `expect(linked.length).toBeGreaterThanOrEqual(25)`,
+     * against thirty-six dossiers publishing a law-enforcement module. Eleven could have stopped
+     * linking to the comparison without the suite noticing, and seven actually had: England and
+     * Wales, Scotland, Northern Ireland, Ukraine, Greece, South Korea and Mexico.
+     *
+     * Those seven were also the only seven absent from the comparison itself, which is why nothing
+     * caught it. The gap was self-consistent in both directions — the comparison did not claim them
+     * and they did not claim the comparison — so every guard that checked one side against the
+     * other agreed. A floor of 25 is not a guard; it is a guard-shaped number that drifts.
+     */
     const withModule = PUBLISHED_DOSSIERS.filter((d) =>
       d.modules.some((m) => m.moduleId === 'law-enforcement' && m.status === 'published'),
     );
-    const linked = withModule.filter((d) => {
-      const leModule = d.modules.find((m) => m.moduleId === 'law-enforcement')!;
-      return leModule.blocks.some(
-        (b) =>
-          (b.kind === 'paragraph' || b.kind === 'callout') &&
-          b.text.includes('/comparisons/who-polices-what'),
-      );
-    });
-    expect(linked.length).toBeGreaterThanOrEqual(25);
+    const unlinked = withModule
+      .filter((d) => {
+        const leModule = d.modules.find((m) => m.moduleId === 'law-enforcement')!;
+        return !leModule.blocks.some(
+          (b) =>
+            (b.kind === 'paragraph' || b.kind === 'callout') &&
+            b.text.includes('/comparisons/who-polices-what'),
+        );
+      })
+      .map((d) => d.slug);
+
+    expect(
+      unlinked.sort(),
+      'a dossier publishes a law-enforcement page that does not reach the comparison',
+    ).toEqual([...COMPARISON_ABSENTEES].sort());
+  });
+
+  it('the jurisdictions absent from the comparison say on their own pages why', () => {
+    /*
+     * An exception list is only honest if the reader meets the same exception. A dossier that is
+     * kept out of a comparison and does not say so leaves a reader to conclude the question was
+     * never interesting here, when the truth is that this platform cannot answer it.
+     */
+    for (const slug of COMPARISON_ABSENTEES) {
+      const dossier = getDossier(slug)!;
+      const leModule = dossier.modules.find((m) => m.moduleId === 'law-enforcement')!;
+      const surfaces = [
+        ...((leModule as { uncertainty?: string[] }).uncertainty ?? []),
+        ...leModule.blocks.map((b) =>
+          b.kind === 'paragraph' || b.kind === 'callout' ? b.text : '',
+        ),
+      ].join(' ');
+      expect(
+        surfaces,
+        `${slug} is kept out of who-polices-what and its own page does not say so`,
+      ).toMatch(/who-polices-what comparison|absent from the who-polices-what/i);
+    }
   });
 
   it('the comparison is routed beneath /comparisons, which is no longer empty', () => {

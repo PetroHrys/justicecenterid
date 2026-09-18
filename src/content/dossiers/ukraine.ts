@@ -197,6 +197,10 @@ export const UKRAINE: CountryDossier = {
           title: 'What this page does not establish',
           text: 'Nothing here describes how a complaint against an officer is handled, what oversight applies, how the force is organised territorially, or what other law-enforcement bodies exist beside it. The ministry above the police is not described. No figure of any kind appears, and the operation of the police during the war is not covered.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what). Three of the five answers there are unestablished, for the reasons this page gives.',
+        },
       ],
       uncertainty: [
         'The National Police’s own account of itself could not be obtained; the path tried returned 404.',

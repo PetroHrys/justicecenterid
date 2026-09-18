@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { getDossier } from '@/content/dossiers';
 import { describe, expect, it } from 'vitest';
 import { ROUTED_POLICE_INSTITUTIONS } from '@/content/police-institutions';
 import { POLICING_STRUCTURES } from '@/content/policing-structures';
@@ -92,15 +93,47 @@ describe('Wave 69 — the invariant that replaced a list of names', () => {
     /*
      * The tempting fix, and the wrong one. A policing-structure row answers "is there a
      * national force, a federal force, sub-national forces, municipal forces, a gendarmerie" —
-     * questions about ONE system. The United Kingdom is three, and this platform has researched
-     * none of them at country level. A row would have made the old test pass while asserting
-     * something nobody established.
+     * questions about ONE system. The United Kingdom is three, and a UK row would assert
+     * something nobody established about any of them.
+     *
+     * Wave 93 narrowed this from a list of codes to the rule the list was standing in for. The
+     * original list included GB-EAW because, when it was written, England and Wales had no
+     * researched policing structure — so a row would have been an invention. That is no longer
+     * the case: the England and Wales pages now carry section 1 of the Police Act 1996 and
+     * section 1 of the Police Reform and Social Responsibility Act 2011, both read directly, and
+     * the row restates them. Keeping the code on the forbidden list would have been keeping the
+     * letter of a rule against its reason.
+     *
+     * What stays forbidden is what remains unresearched or does not exist as a single system:
+     * a UK-wide or GB-wide row (three systems, not one), England or Wales alone (neither is a
+     * legal system; the system is England and Wales together), and Northern Ireland — whose page
+     * establishes a general duty of constables and nothing about how the service is constituted,
+     * which is why it is a named absentee rather than a row of five "unknown" cells.
      */
     const codes = POLICING_STRUCTURES.map((s) => s.countryCode);
-    for (const invented of ['GB', 'UK', 'GB-EAW', 'GB-NIR', 'GB-ENG', 'GB-WLS']) {
+    for (const invented of ['GB', 'UK', 'GB-ENG', 'GB-WLS', 'GB-NIR']) {
       expect(codes, `a ${invented} comparison row was invented`).not.toContain(invented);
     }
-    expect(codes, 'the Scotland row is gone').toContain('GB-SCT');
+    for (const system of ['GB-SCT', 'GB-EW']) {
+      expect(codes, `the ${system} row is gone`).toContain(system);
+    }
+
+    /*
+     * And the rule itself, so that the next code someone reaches for is checked against the
+     * reason rather than against the list: a row for a UK legal system exists only where that
+     * system publishes a law-enforcement page.
+     */
+    for (const row of POLICING_STRUCTURES) {
+      if (!row.countryCode.startsWith('GB')) continue;
+      const dossier = row.countrySlug ? getDossier(row.countrySlug) : undefined;
+      const published = dossier?.modules.some(
+        (m) => m.moduleId === 'law-enforcement' && m.status === 'published',
+      );
+      expect(
+        published,
+        `${row.countryCode} is a UK row for a system with no published law-enforcement page`,
+      ).toBe(true);
+    }
   });
 });
 

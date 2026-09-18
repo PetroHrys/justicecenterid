@@ -116,7 +116,7 @@ export const SOUTH_KOREA: CountryDossier = {
       moduleId: 'law-enforcement',
       title: 'Law enforcement in South Korea',
       summary:
-        'A single national force, the Korean National Police Agency, under the Ministry of the Interior and Safety — with a community-policing layer added in 2021.',
+        'What the Constitution establishes about policing — a unitary state, warrants on a prosecutor’s request, and local self-government that does not extend to justice — and what this page cannot establish about the national force itself.',
       status: 'published',
       review: 'fact-checked',
       safetyReview: 'cleared',
@@ -132,15 +132,21 @@ export const SOUTH_KOREA: CountryDossier = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Policing is a single national function. The Korean National Police Agency (경찰청, Gyeongchalcheong) is one national force under the Ministry of the Interior and Safety; there is no separate state or provincial police. Under the constitutional warrant clause, a judge issues warrants for arrest, detention, seizure or search "upon the request of a prosecutor" (Article 12).',
+          text: 'What the Constitution establishes is the frame rather than the force. Article 3 gives the territory as the Korean peninsula and its adjacent islands — a single indivisible state, with no constituent units holding powers of their own. Articles 117 and 118 provide for local self-government, and confine it to local administrative and welfare matters: the justice function is not among the things a locality governs. Under the warrant clause, a judge issues warrants for arrest, detention, seizure or search "upon the request of a prosecutor" (Article 12).',
           claim: 'fact',
           sources: ['kr-constitution'],
         },
         {
           kind: 'callout',
+          variant: 'uncertainty',
+          title: 'The national force itself is not established on this page',
+          text: 'Earlier versions of this page named the Korean National Police Agency, placed it under the Ministry of the Interior and Safety, and described a 2021 reform creating an autonomous-police (자치경찰) system — all while citing only the Constitution, which establishes none of those things and does not mention the agency. The claims have been withdrawn rather than left standing on a citation that cannot carry them. Which body polices South Korea, which ministry it answers to, and what the 2021 reform did are all unestablished here.',
+        },
+        {
+          kind: 'callout',
           variant: 'note',
-          title: 'National, with a 2021 community-policing layer',
-          text: 'A 2021 reform created an autonomous-police (자치경찰) system of metropolitan and provincial commissions for community-policing functions — but the officers remain part of the single national force. It is administrative decentralisation within one national police, not a set of separate local forces. This is stated from reform reporting rather than a fetched police organic law.',
+          title: 'What was tried, so the next attempt starts further on',
+          text: 'The force’s own site at police.go.kr answers an automated request with a redirect loop that does not terminate. The Ministry of the Interior and Safety serves its English root. Korea’s official statute portals both respond — law.go.kr and the Korea Legislation Research Institute’s English service at elaw.klri.re.kr — and the Institute’s browsable statute index serves plain HTML, but its search endpoint answered HTTP 500 to the request made. The organic police law is almost certainly reachable through that index, and reaching it is what would restore this page. No bot protection was bypassed.',
         },
         {
           kind: 'callout',
@@ -150,7 +156,9 @@ export const SOUTH_KOREA: CountryDossier = {
         },
       ],
       uncertainty: [
-        "The KNPA's ministry placement and internal structure rest on secondary reading; the official police organic law was not fetched.",
+        'Which body polices South Korea is not established on this page. The force’s name, its ministry and its internal structure were previously asserted from the Constitution, which does not support them, and are now withdrawn.',
+        'The 2021 autonomous-police reform is not described. Whether it created separate local forces or decentralised administration inside one national force is exactly the distinction a reader needs, and no source read here settles it.',
+        'South Korea is therefore absent from the who-polices-what comparison. A row would have to answer five structural questions this page cannot answer.',
       ],
     },
     {
