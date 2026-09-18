@@ -149,21 +149,32 @@ describe('Wave 63 - the border and customs decisions', () => {
     }
   });
 
-  it('no country border-and-customs module was created below its gate', () => {
+  it('the only country border module routed is one that passed the gate', () => {
     /*
-     * Wave 73 wrote the gate this message always referred to, and moved the enforcement to
-     * tests/content/wave73-border-gate.test.ts where the conditions live. This assertion stays
-     * as the Wave 63 decision's own record — it was made when no gate existed, and it is still
-     * true today because no country has passed one.
+     * SUPERSEDED DELIBERATELY, and this is the comment the previous version asked for.
      *
-     * It is deliberately NOT deleted. If the gate list ever gains a country, this test failing
-     * is the signal that a Wave 63 decision has been superseded deliberately rather than
-     * eroded, and whoever does it has to come here and say so.
+     * It used to assert that no country border module was routed at all. It said: "It is
+     * deliberately NOT deleted. If the gate list ever gains a country, this test failing is the
+     * signal that a Wave 63 decision has been superseded deliberately rather than eroded, and
+     * whoever does it has to come here and say so."
+     *
+     * The gate list has gained a country. Canada. The Wave 63 decision was made when no gate
+     * existed and a flat prohibition was the only safe rule; the gate now exists, has four written
+     * conditions, and Canada satisfies them on sources this corpus holds — every body at the border
+     * stating its own role, with the division that no agency page states taken from section 4 of
+     * the Immigration and Refugee Protection Act. The condition-by-condition reasoning is in
+     * tests/content/wave73-border-gate.test.ts, where the gate lives.
+     *
+     * What is NOT superseded is the thing the Wave 63 decision was protecting: that a border page
+     * must not collapse several authorities into a single "border force". That is now enforced by
+     * the gate rather than by an absence, which is a stronger guarantee than this test ever was.
      */
     const modules = PUBLIC_ROUTE_PATHS.filter((p) =>
       /^\/countries\/[^/]+\/(border|customs|immigration)/.test(p),
     );
-    expect(modules, 'a country border module appeared below its own gate').toEqual([]);
+    expect(modules, 'a country border module appeared below its own gate').toEqual([
+      '/countries/canada/border-and-customs',
+    ]);
   });
 
   it('the decision record keeps both verdicts', () => {

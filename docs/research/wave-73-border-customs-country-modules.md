@@ -125,7 +125,57 @@ A gate nobody has passed is only a ban if nobody has attempted it. This one was 
 
 ---
 
-## 5. What would change it
+## 5. Second attempt: Canada passes, and both missing facts were available all along
+
+Canada was recorded above as failing condition 1 — the border agency's own page had been read, and
+"nothing read establishes what the RCMP does at the border as against the CBSA, and Immigration,
+Refugees and Citizenship Canada was not read at all."
+
+Both facts existed. Neither was on an "about" page.
+
+- **The police role** is on the force's own border pages. The earlier attempt reached
+  `rcmp-grc.gc.ca/en/forensic-science-and-identification-services` and "landed on the force's
+  homepage" — the whole site now redirects to `rcmp.ca`, and the border pages are there. The force
+  states that it "is primarily responsible for border security between official ports of entry",
+  that it and the Agency "share the responsibility of securing Canada's borders at and between
+  ports of entry … in all domains: air, land, maritime and the Arctic", and that at ports of entry
+  it acts "when investigations are referred to us by CBSA".
+
+- **The immigration division** is not on any agency page, and could not have been. Section 4 of the
+  Immigration and Refugee Protection Act makes the Minister of Citizenship and Immigration
+  responsible for administering the Act, and then gives the Minister of Public Safety "examinations
+  at ports of entry" and "the enforcement of this Act, including arrest, detention and removal".
+  That is why the immigration department's mandate page can describe its work without mentioning
+  the border: the border half belongs to a different minister. A page built from agency pages alone
+  would have had to guess it.
+
+Condition 4 needed two more things and got them without a new agency:
+
+- **Biosecurity** is resolved by the Agency's own Act, whose definition of "program legislation"
+  includes the agricultural and food-safety statutes. At the border, that is the Agency's work.
+- **The maritime enforcement role** is resolved from two directions. The police claim the maritime
+  domain expressly. The Coast Guard's own page describes safety, the marine environment and
+  presence, states no law-enforcement role, and does not mention the RCMP. Neither statement alone
+  settles it; together they do.
+
+Condition 2 is satisfied because Canada is in no customs union, travel area or common
+external-border regime of the kind the condition contemplates. The bilateral arrangements with the
+United States are a different thing, were not researched, and the page says so.
+
+**1 of 32 country border-and-customs modules is now published.** The gate has been passed.
+
+### The lesson, which is the same one two other waves learned
+
+The first attempt recorded the route that failed as though it were the only route to the fact — a
+homepage redirect read as "nothing establishes the police role", an agency page's silence read as
+"the department was not read". The oversight programme made this mistake three times in one wave
+and the forensics programme twice. It is the commonest failure mode in this whole research method,
+and the countermeasure is now written into the blocked-reading register as a required field: say
+what else was considered.
+
+---
+
+## 6. What would change it
 
 For **New Zealand**, the least distance to travel: a reading of the Ministry for Primary
 Industries' own account of its border role, obtained the way this platform obtains anything behind

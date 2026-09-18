@@ -8969,6 +8969,133 @@ export const SOURCES: readonly SourceRecord[] = [
     },
     note: 'SCOPE: the institutional form of the Centralne Laboratorium Kryminalistyczne Policji, and how it has changed. The laboratory’s own page, read directly. Supports that “z dniem 1 października 2010 roku stała się instytutem badawczym pod nazwą Centralne Laboratorium Kryminalistyczne Policji” — from 1 October 2010 it became a RESEARCH INSTITUTE; and that “Od 1 kwietnia 2022 r. Instytut Badawczy CLKP został przekształcony w jednostkę organizacyjną Policji” — from 1 April 2022 the research institute was transformed into an ORGANISATIONAL UNIT OF THE POLICE. Supports that it “posiada kompetencje w zakresie nauk kryminalistycznych oraz metod i technik badawczych stosowanych w procesie identyfikacji i zapobiegania przestępczości”. This is the only dated movement between the two institutional models anywhere in this corpus, and it runs from the arrangement other countries here treat as the independent one toward the arrangement they treat as the police one. The record establishes the change and its dates. It establishes NOTHING about why the change was made, what effect it had, or whether anybody regards it as an improvement, and no such claim is made from it.',
   },
+  /* ==================================================================== */
+  /* Wave 84 — the Canadian border, and the first module through the gate */
+  /* ==================================================================== */
+  /*
+   * The border gate has four conditions, and the hardest is the first: every body at the border
+   * states its OWN role, so that the division of competence is never taken from one agency's
+   * account of another. An earlier attempt failed Canada on exactly that — the border agency's own
+   * page was read, and nothing established what the federal police did at the border or what was
+   * left with the immigration department.
+   *
+   * Both facts existed and neither was on an "about" page. The allocation between ministers is in
+   * the Immigration and Refugee Protection Act; the police role is on the force's own border
+   * pages, behind a domain change that had sent an earlier attempt to a homepage. This is the same
+   * lesson the oversight wave learned twice: the fact and the page somebody hoped to find it on
+   * are different things.
+   */
+  {
+    id: 'ca-cbsa-act-s3-s5',
+    type: 'legislation',
+    title:
+      'Canada Border Services Agency Act (S.C. 2005, c. 38), sections 2, 3 and 5 — establishment, mandate, and the program legislation the Agency administers',
+    publisher: 'Department of Justice Canada — Justice Laws Website',
+    url: 'https://laws-lois.justice.gc.ca/eng/acts/c-1.4/page-1.html',
+    publishedOn: '2005',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'CA',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'The Canada Border Services Agency is established as a body corporate',
+        'program legislation',
+      ],
+    },
+    note: 'SCOPE: what the border agency is and what body of law it administers — not what any other body does. The official consolidated federal text, read directly. Supports s. 3(1), that "The Canada Border Services Agency is established as a body corporate". Supports s. 5(1), that the Agency provides integrated border services supporting national security and public safety by supporting the administration or enforcement of program legislation, implementing agreements with foreign states and provincial governments, implementing arrangements with Canadian departments and agencies, and providing support to other departments for matters for which they have responsibility. Supports that "program legislation" as defined in s. 2 includes the Customs Act, the Immigration and Refugee Protection Act, the Excise Act 2001, the Special Import Measures Act, the Customs Tariff and agricultural and food-safety statutes. That definition is what resolves the biosecurity question for Canada without a separate agency page: the agricultural and food-safety statutes are administered AT THE BORDER by this Agency. The Act reserves nothing expressly to other ministers; s. 5(1)(e) speaks of support to other departments for matters for which they have responsibility, and the allocation itself is elsewhere.',
+  },
+  {
+    id: 'ca-irpa-s4',
+    type: 'legislation',
+    title:
+      'Immigration and Refugee Protection Act (S.C. 2001, c. 27), section 4 — responsibility of the Ministers',
+    publisher: 'Department of Justice Canada — Justice Laws Website',
+    url: 'https://laws-lois.justice.gc.ca/eng/acts/i-2.5/section-4.html',
+    publishedOn: '2001',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'CA',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'examinations at ports of entry',
+        'the enforcement of this Act, including arrest, detention and removal',
+      ],
+    },
+    note: 'SCOPE: which minister is responsible for which part of immigration law, and nothing about customs. The official consolidated federal text, read directly. Supports s. 4(1), that the Minister of Citizenship and Immigration is responsible for the administration of the Act, subject to what follows; and s. 4(2), that the Minister of Public Safety and Emergency Preparedness is responsible for "examinations at ports of entry", for "the enforcement of this Act, including arrest, detention and removal", for the establishment of policies respecting enforcement and inadmissibility on grounds of security, violating human or international rights, sanctions, transborder criminality or organized criminality, and for declarations under s. 42.1. Supports s. 4(3), that the Governor in Council may specify which minister is responsible for particular provisions. This is the provision that answers a question no agency page answers: the immigration department administers the Act, and the border examination is somebody else’s. It establishes a division between MINISTERS rather than between agencies, and no claim is made here about which officials exercise the functions.',
+  },
+  {
+    id: 'ca-rcmp-border-integrity',
+    type: 'government',
+    title: 'Border Integrity defined — Royal Canadian Mounted Police',
+    publisher: 'Royal Canadian Mounted Police (Canada)',
+    url: 'https://rcmp.ca/en/federal-policing/border-integrity/border-integrity-defined',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'CA',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'primarily responsible for border security between official ports of entry',
+        'air, land, maritime and the Arctic',
+      ],
+    },
+    note: 'SCOPE: the federal police force’s account of its OWN border role. The force’s own page, read directly; note that the older rcmp-grc.gc.ca address now redirects to rcmp.ca, which is why an earlier attempt landed on a homepage. Supports that "The RCMP is primarily responsible for border security between official ports of entry"; that "The RCMP and Canada Border Services Agency (CBSA) share the responsibility of securing Canada’s borders at and between ports of entry from inbound and outbound criminal threats in all domains: air, land, maritime and the Arctic"; and that the force "has a role at ports of entry when investigations are referred to us by CBSA", where "we assist and support our partners". The between/at distinction is the whole of the Canadian land-border division and it is stated here by the body that holds the "between" half. The page also refers to joint operations with United States law enforcement; those arrangements were not researched and nothing is claimed about them.',
+  },
+  {
+    id: 'ca-coast-guard-about',
+    type: 'government',
+    title: 'Canadian Coast Guard — Government of Canada',
+    publisher: 'Government of Canada',
+    url: 'https://www.canada.ca/en/canadian-coast-guard.html',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'CA',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['safety of mariners in Canadian waters', 'protect Canada’s marine environment'],
+    },
+    note: 'SCOPE: the Coast Guard’s own account of what it is for. The Government of Canada’s page for the service, read directly. Supports that it works "to ensure the safety of mariners in Canadian waters and protect Canada’s marine environment", supports Canada’s economic growth through the safe and efficient movement of maritime trade, and helps "ensure our country’s sovereignty and security through our presence in Canadian waters". NEGATIVE FINDING, and the one the border module needed: the page states NO law-enforcement role and does not mention the RCMP or any enforcement agency. That is recorded as what the page does and does not say, not as a finding that the service has no enforcement function in law — an absence on a landing page is weaker evidence than a statute, and the module says so. Read together with the police force’s claim to the maritime domain between ports of entry, it is enough to establish that the maritime enforcement role is not this body’s to claim on its own account.',
+  },
+  {
+    id: 'ca-ircc-mandate',
+    type: 'government',
+    title: 'Mandate — Immigration, Refugees and Citizenship Canada',
+    publisher: 'Immigration, Refugees and Citizenship Canada',
+    url: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate.html',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'CA',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'Facilitates the entry of temporary residents',
+        'Immigration and Refugee Protection Act',
+      ],
+    },
+    note: 'SCOPE: the immigration department’s own account of its mandate. Read directly. Supports that the department was created to link immigration services with citizenship registration, and that it "facilitates the entry of temporary residents, manages the selection, settlement and integration of newcomers, grants citizenship and issues passports", working to facilitate the legitimate entry of visitors, economic immigrants, sponsored family members and those seeking protection. NEGATIVE FINDING, and the reason this record is cited on a border page at all: the mandate page does NOT address the department’s role at the border or in admissibility decisions, and does not mention the Canada Border Services Agency. That silence is consistent with the statutory allocation, which gives examinations at ports of entry to a different minister, and it is the reason the border division could not be established from agency pages alone.',
+  },
 ];
 
 const SOURCE_INDEX = new Map(SOURCES.map((source) => [source.id, source]));

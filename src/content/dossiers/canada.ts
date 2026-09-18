@@ -488,16 +488,87 @@ export const CANADA: CountryDossier = {
     {
       moduleId: 'border-and-customs',
       title: 'Border and customs in Canada',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      summary:
+        'One agency at the ports of entry doing customs, immigration examination and food safety together; the federal police between them, in every domain including maritime; and the line between the two drawn by which minister is responsible rather than by which agency is present.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'Border and customs functions in Canada are divided among the Canada Border Services Agency, the RCMP (between ports of entry) and the immigration system, and could not be distinguished to the required standard here. It is better absent than approximated.',
+      sources: [
+        'ca-cbsa-about',
+        'ca-cbsa-act-s3-s5',
+        'ca-irpa-s4',
+        'ca-rcmp-border-integrity',
+        'ca-coast-guard-about',
+        'ca-ircc-mandate',
+      ],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'Every body here describes its own role',
+          text: 'The rule this page was written to satisfy is that no body is described from another body’s page, because collapsing several authorities into a single “border force” is the error a border page most easily commits. The agency at the ports of entry, the federal police between them, the coast guard and the immigration department each speak for themselves below, and where a division could only be settled by statute, the statute is cited rather than an agency’s summary of it.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Canada puts an unusual amount into one agency at the ports of entry and then hands almost everything else to the federal police. The Canada Border Services Agency is established by its own Act as a body corporate, providing “integrated border services”, and the Act’s definition of the law it administers is the part that does the work: program legislation includes the Customs Act, the Immigration and Refugee Protection Act, the Excise Act 2001, the Special Import Measures Act, the Customs Tariff and agricultural and food-safety statutes. Customs, immigration examination and biosecurity at the border are one agency’s job here, where in several systems on this platform they are three.',
+          claim: 'fact',
+          sources: ['ca-cbsa-act-s3-s5', 'ca-cbsa-about'],
+        },
+        {
+          kind: 'definitionList',
+          items: [
+            {
+              term: 'Canada Border Services Agency — at the ports of entry',
+              description:
+                'Established by s. 3(1) of its own Act as a body corporate. Section 5(1) gives it integrated border services in support of national security and public safety, through supporting the administration or enforcement of program legislation, implementing agreements with foreign states and provincial governments, implementing arrangements with Canadian departments, and supporting other departments in matters for which they have responsibility. On its own account it stops prohibited goods and determines who may enter or remain, and it sits beside the RCMP rather than inside it.',
+            },
+            {
+              term: 'Royal Canadian Mounted Police — between them',
+              description:
+                'On the force’s own account, “The RCMP is primarily responsible for border security between official ports of entry”, and the RCMP and the Agency “share the responsibility of securing Canada’s borders at and between ports of entry from inbound and outbound criminal threats in all domains: air, land, maritime and the Arctic”. At the ports of entry the force has a role “when investigations are referred to us by CBSA”, where it assists and supports its partners.',
+            },
+            {
+              term: 'Canadian Coast Guard — present, and not an enforcement body on its own account',
+              description:
+                'The service’s page states that it works “to ensure the safety of mariners in Canadian waters and protect Canada’s marine environment”, supports the movement of maritime trade, and helps ensure sovereignty and security “through our presence in Canadian waters”. It states no law-enforcement role and does not mention the RCMP. That is what the page says and does not say; it is not a finding about what any statute provides.',
+            },
+            {
+              term: 'Immigration, Refugees and Citizenship Canada — not at the border',
+              description:
+                'The department’s mandate page describes facilitating the entry of temporary residents, managing selection, settlement and integration, granting citizenship and issuing passports. It does not address a role at the border or in admissibility decisions and does not mention the border agency at all.',
+            },
+          ],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'The division is between ministers, and no agency page states it',
+          text: 'Section 4 of the Immigration and Refugee Protection Act makes the Minister of Citizenship and Immigration responsible for administering the Act — and then gives the Minister of Public Safety and Emergency Preparedness “examinations at ports of entry”, “the enforcement of this Act, including arrest, detention and removal”, and the policies on enforcement and on inadmissibility for security, human-rights violations, sanctions, transborder criminality and organized criminality. That is why the immigration department’s own mandate page can describe its work without mentioning the border: the border half of immigration law belongs to a different minister. No agency page says this, and a page built only from agency pages would have had to guess it.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'The maritime question resolves the same way, from two directions. The federal police claim the maritime domain expressly as part of what it secures between ports of entry. The coast guard describes itself in terms of safety, the marine environment and presence, and claims no enforcement role. Neither statement alone would settle it; together they say that the enforcement half of the Canadian maritime border is not the coast guard’s to claim.',
+          claim: 'analysis',
+          sources: ['ca-rcmp-border-integrity', 'ca-coast-guard-about'],
+        },
+        {
+          kind: 'callout',
+          variant: 'uncertainty',
+          title: 'What this page does not establish',
+          text: 'Nothing here describes the bilateral arrangements between Canada and the United States, which the police force’s own page mentions and which were not researched. Nothing describes provincial or territorial involvement at the border, or the role of Indigenous governments whose territories the border crosses. The Canadian Food Inspection Agency is not described: the border agency’s own Act places agricultural and food-safety statutes among the law it administers at the border, and what remains with the inspection agency away from the border was not researched. And no figure of any kind appears — no seizure counts, no traveller volumes, no staffing.',
+        },
+      ],
+      uncertainty: [
+        'The Canada–United States bilateral arrangements were not researched. The federal police’s own page refers to joint operations with United States law enforcement, and nothing about those arrangements is described here.',
+        'The Canadian Coast Guard’s statutory position was not read. Its landing page states no enforcement role, which is weaker evidence than a statute would be, and this page treats it as a fact about the page rather than about the law.',
+        'The Canadian Food Inspection Agency was not researched. The border agency’s Act places agricultural and food-safety statutes among its program legislation, which settles who administers them at the border and nothing about the division away from it.',
+        'Provincial and territorial roles, and the position of Indigenous governments whose territories the international border crosses, were not researched and are not described.',
+        'No statistical claim of any kind is made. Seizure counts, traveller volumes and staffing are restricted claims on this platform, and no dated statistical source was obtained for any of them.',
+      ],
     },
     {
       moduleId: 'oversight',
