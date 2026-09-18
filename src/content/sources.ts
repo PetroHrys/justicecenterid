@@ -6518,24 +6518,7 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'nb',
     volatility: 'structural',
     health: 'healthy',
-    /*
-     * Wave 71 corrects Wave 68. This source was made manual-only on the stated ground that
-     * politiet.no never serves its text. That was WRONG, and it was wrong because the shape of
-     * one page — the organisation index, whose served body is navigation — was generalised to
-     * four pages nobody fetched. Each unit page DOES serve its own prose, in custom elements
-     * (`<sds-text>`) outside the streamed, empty `<main>`. So the region is the body, and the
-     * anchors are the sentence this citation actually quotes.
-     */
-    evidenceScope: {
-      mode: 'body',
-      version: 1,
-      anchors: [
-        'den nasjonale enhet for bekjempelse av organisert og annen alvorlig kriminalitet',
-        'Kripos',
-        '1959',
-      ],
-    },
-    note: 'SCOPE: Kripos only. The service’s own page, read directly. Supports that Kripos is "den nasjonale enhet for bekjempelse av organisert og annen alvorlig kriminalitet"; that it was established in 1959; that it gained prosecutorial authority in 2005; and that it sits under the Police Directorate. The staffing figure on the page is the unit’s own and is NOT republished. OBSERVED ON THE BODY, not the streamed and empty <main>: this page renders its prose in custom elements outside that region. The anchors are the quoted sentence, the unit name and the year, so a run that no longer finds them fails rather than comparing navigation.',
+    note: 'SCOPE: Kripos only. The service’s own page, read directly. Supports that Kripos is "den nasjonale enhet for bekjempelse av organisert og annen alvorlig kriminalitet"; that it was established in 1959; that it gained prosecutorial authority in 2005; and that it sits under the Police Directorate. The staffing figure on the page is the unit’s own and is NOT republished. LIMITATION: this page is assembled in the browser. Its prose IS served — it sits in custom elements outside the empty <main> the server sends — but the order in which the server emits the page differs between requests, so two responses minutes apart can carry the same words in a different sequence. Automatic comparison of the text is therefore not meaningful here and is not performed; this platform checks only that the document still answers at this address, and any re-reading of what it says is done by a person.',
   },
   {
     id: 'no-okokrim',
@@ -6551,15 +6534,7 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'nb',
     volatility: 'structural',
     health: 'healthy',
-    evidenceScope: {
-      mode: 'body',
-      version: 1,
-      anchors: [
-        'den sentrale enhet for etterforsking og påtale av økonomisk kriminalitet og miljøkriminalitet',
-        'Økokrim',
-      ],
-    },
-    note: 'SCOPE: Økokrim only. The service’s own page, read directly. Supports that Økokrim is "den sentrale enhet for etterforsking og påtale av økonomisk kriminalitet og miljøkriminalitet" — a single body that is both an investigating unit and a prosecuting authority — and that it takes the most significant and precedent-setting cases in those fields itself. OBSERVED ON THE BODY, not the streamed and empty <main>: this page renders its prose in custom elements outside that region. The anchor is the quoted sentence itself, so the monitor fails rather than comparing navigation if it goes.',
+    note: 'SCOPE: Økokrim only. The service’s own page, read directly. Supports that Økokrim is "den sentrale enhet for etterforsking og påtale av økonomisk kriminalitet og miljøkriminalitet" — a single body that is both an investigating unit and a prosecuting authority — and that it takes the most significant and precedent-setting cases in those fields itself. LIMITATION: this page is assembled in the browser. Its prose IS served — it sits in custom elements outside the empty <main> the server sends — but the order in which the server emits the page differs between requests, so two responses minutes apart can carry the same words in a different sequence. Automatic comparison of the text is therefore not meaningful here and is not performed; this platform checks only that the document still answers at this address, and any re-reading of what it says is done by a person.',
   },
   {
     id: 'no-utrykningspolitiet',
@@ -6575,12 +6550,7 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'nb',
     volatility: 'structural',
     health: 'healthy',
-    evidenceScope: {
-      mode: 'body',
-      version: 1,
-      anchors: ['hovedansvaret for politiets trafikktjeneste', 'Utrykningspolitiet'],
-    },
-    note: 'SCOPE: Utrykningspolitiet only. The service’s own page, read directly. Supports that "Utrykningspolitiet (UP) har hovedansvaret for politiets trafikktjeneste" — it holds the main responsibility for the police traffic service — covering "trafikksikkerhetsinnsats, kriminalitetsbekjempelse på vei samt bistand og beredskap", and that it is the police’s specialist body for developing methods and equipment used in traffic-safety work. Nothing about enforcement method or deployment is supported or claimed. OBSERVED ON THE BODY, not the streamed and empty <main>: this page renders its prose in custom elements outside that region. The anchor is the quoted responsibility itself.',
+    note: 'SCOPE: Utrykningspolitiet only. The service’s own page, read directly. Supports that "Utrykningspolitiet (UP) har hovedansvaret for politiets trafikktjeneste" — it holds the main responsibility for the police traffic service — covering "trafikksikkerhetsinnsats, kriminalitetsbekjempelse på vei samt bistand og beredskap", and that it is the police’s specialist body for developing methods and equipment used in traffic-safety work. Nothing about enforcement method or deployment is supported or claimed. LIMITATION: this page is assembled in the browser. Its prose IS served — it sits in custom elements outside the empty <main> the server sends — but the order in which the server emits the page differs between requests, so two responses minutes apart can carry the same words in a different sequence. Automatic comparison of the text is therefore not meaningful here and is not performed; this platform checks only that the document still answers at this address, and any re-reading of what it says is done by a person.',
   },
   {
     id: 'no-nasjonalt-id-senter',
@@ -6596,15 +6566,7 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'nb',
     volatility: 'structural',
     health: 'healthy',
-    evidenceScope: {
-      mode: 'body',
-      version: 1,
-      anchors: [
-        'ekspertorgan som arbeider med utlendingers identitet og ID-dokumenter',
-        'Nasjonalt ID-senter',
-      ],
-    },
-    note: 'SCOPE: Nasjonalt ID-senter only. The service’s own page, read directly. Supports that it is "et ekspertorgan som arbeider med utlendingers identitet og ID-dokumenter", and that its purpose is to "bidra til å høyne kvaliteten, kompetansen, informasjonsutvekslingen og metodeutviklingen innenfor identitetsarbeidet". It is an expert body rather than an operational police unit, and nothing here supports treating it as one. OBSERVED ON THE BODY, not the streamed and empty <main>: this page renders its prose in custom elements outside that region. The anchor is the quoted description itself.',
+    note: 'SCOPE: Nasjonalt ID-senter only. The service’s own page, read directly. Supports that it is "et ekspertorgan som arbeider med utlendingers identitet og ID-dokumenter", and that its purpose is to "bidra til å høyne kvaliteten, kompetansen, informasjonsutvekslingen og metodeutviklingen innenfor identitetsarbeidet". It is an expert body rather than an operational police unit, and nothing here supports treating it as one. LIMITATION: this page is assembled in the browser. Its prose IS served — it sits in custom elements outside the empty <main> the server sends — but the order in which the server emits the page differs between requests, so two responses minutes apart can carry the same words in a different sequence. Automatic comparison of the text is therefore not meaningful here and is not performed; this platform checks only that the document still answers at this address, and any re-reading of what it says is done by a person.',
   },
   {
     id: 'us-ny-state-police',

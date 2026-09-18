@@ -1437,12 +1437,16 @@
       "acceptedOn": "2026-09-18",
       "contentType": "text/html",
       "finalUrl": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos",
-      "fingerprint": "82259bed6d4180ad026dc3994f4da95b60dc8260c673811407ab18103367f3b4",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:10:42.612Z",
-      "outcome": "content-observed",
-      "scopeIdentity": "body/1/1959\u001fKripos\u001fden nasjonale enhet for bekjempelse av organisert og annen alvorlig kriminalitet",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "82259bed6d4180ad026dc3994f4da95b60dc8260c673811407ab18103367f3b4",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:10:42.612Z"
+        }
+      ],
+      "observedAt": "2026-09-18T06:18:27.738Z",
+      "outcome": "availability-observed",
       "sourceId": "no-kripos",
       "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos/"
     },
@@ -1450,12 +1454,16 @@
       "acceptedOn": "2026-09-18",
       "contentType": "text/html",
       "finalUrl": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/nasjonalt-id-senter",
-      "fingerprint": "e0f993dff148f42dd313c33b24c7a828f2a360b391c691f743825998c6c7f7da",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:10:44.024Z",
-      "outcome": "content-observed",
-      "scopeIdentity": "body/1/Nasjonalt ID-senter\u001fekspertorgan som arbeider med utlendingers identitet og ID-dokumenter",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "e0f993dff148f42dd313c33b24c7a828f2a360b391c691f743825998c6c7f7da",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:10:44.024Z"
+        }
+      ],
+      "observedAt": "2026-09-18T06:18:28.908Z",
+      "outcome": "availability-observed",
       "sourceId": "no-nasjonalt-id-senter",
       "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/nasjonalt-id-senter/"
     },
@@ -1463,12 +1471,16 @@
       "acceptedOn": "2026-09-18",
       "contentType": "text/html",
       "finalUrl": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/okokrim",
-      "fingerprint": "e1daa3441d749dc153a1255ff5ac056ba85a3a9547fdb00b41ec8217f417af7b",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:10:43.090Z",
-      "outcome": "content-observed",
-      "scopeIdentity": "body/1/den sentrale enhet for etterforsking og påtale av økonomisk kriminalitet og miljøkriminalitet\u001fØkokrim",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "e1daa3441d749dc153a1255ff5ac056ba85a3a9547fdb00b41ec8217f417af7b",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:10:43.090Z"
+        }
+      ],
+      "observedAt": "2026-09-18T06:18:28.112Z",
+      "outcome": "availability-observed",
       "sourceId": "no-okokrim",
       "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/okokrim/"
     },
@@ -1557,12 +1569,16 @@
       "acceptedOn": "2026-09-18",
       "contentType": "text/html",
       "finalUrl": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/utrykningspolitiet",
-      "fingerprint": "c3f40376d0a2e739a8d7009e63c57a1930bb17c699daa44dd349531adc9b4cd0",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:10:43.537Z",
-      "outcome": "content-observed",
-      "scopeIdentity": "body/1/Utrykningspolitiet\u001fhovedansvaret for politiets trafikktjeneste",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "c3f40376d0a2e739a8d7009e63c57a1930bb17c699daa44dd349531adc9b4cd0",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:10:43.537Z"
+        }
+      ],
+      "observedAt": "2026-09-18T06:18:28.518Z",
+      "outcome": "availability-observed",
       "sourceId": "no-utrykningspolitiet",
       "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/utrykningspolitiet/"
     },

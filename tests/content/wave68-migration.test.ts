@@ -122,20 +122,20 @@ describe('Wave 68 — politiet.no is split by evidence, not uniformly', () => {
     }
   });
 
-  it('every unit page is observed on its own served prose', () => {
+  it('every unit page is observed for availability, on a measured reason', () => {
     /*
-     * WAVE 71 CORRECTS WAVE 68, and the correction is worth more than the decision it replaces.
+     * WAVE 71 CORRECTED WAVE 68 TWICE, which is worth more than either decision.
      *
-     * Wave 68 made these four manual-only on the stated ground that politiet.no "never serves"
-     * their text. That was false. It was reached by fetching ONE page — the organisation index,
-     * whose served body really is only navigation — and generalising its shape to four pages
-     * nobody fetched. Each of them serves its own prose perfectly well, in custom elements
-     * (`<sds-text>`) outside the streamed and empty `<main>`.
+     * Wave 68 made these manual-only because politiet.no "never serves" their text. False: each
+     * page renders its prose in custom elements outside the streamed, empty `<main>`, and the
+     * conclusion came from fetching ONE page and generalising its shape to four nobody fetched.
      *
-     * The lesson is the one this programme keeps relearning: measure the thing, do not infer it
-     * from a neighbour. So the guard now asserts what is true, and the anchors are the quoted
-     * sentences each citation actually rests on — which is a stronger position than manual-only
-     * ever was, because a vanished sentence now fails loudly instead of waiting for a person.
+     * Wave 71's first answer — body scope with anchors — was right about that and wrong about
+     * comparability. Four fetches of each page yield two distinct fingerprints of identical
+     * length: the site streams chrome and content in whichever order resolves first.
+     *
+     * Availability keeps what is true of both: the page is fetched, so a disappearance is
+     * caught, and nothing is claimed about content that cannot be honestly compared.
      */
     for (const id of [
       'no-kripos',
@@ -145,12 +145,7 @@ describe('Wave 68 — politiet.no is split by evidence, not uniformly', () => {
     ]) {
       const source = getSource(id)!;
       expect(source, `${id} is gone`).toBeDefined();
-      expect(policyFor(source).mode, `${id} stopped being observed`).toBe('content');
-      expect(source.evidenceScope?.mode, `${id} lost its body scope`).toBe('body');
-      expect(
-        (source.evidenceScope?.anchors ?? []).length,
-        `${id} is observed with nothing proving the region is the right one`,
-      ).toBeGreaterThan(0);
+      expect(policyFor(source).mode, `${id} is being compared again`).toBe('availability');
     }
   });
 
@@ -235,6 +230,9 @@ describe('Wave 68 — the migration record survives', () => {
     const text = prose();
     expect(text, 'the correction to the politiet.no decision is gone').toMatch(
       /Wave 71 corrected this/,
+    );
+    expect(text, 'the ordering measurement behind the final answer is gone').toMatch(
+      /two distinct fingerprints of identical length/,
     );
     expect(text, 'the record no longer says what the mistake actually was').toMatch(
       /generalised .{0,80}without fetching/,

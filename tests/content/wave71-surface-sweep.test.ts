@@ -108,71 +108,81 @@ describe('Wave 71 — the extent is watched, not merely asserted', () => {
 });
 
 describe('Wave 71 — the four recovered Norwegian sources', () => {
-  it('each is observed, on the body, anchored on its own quoted sentence', () => {
-    for (const id of NORWEGIAN_UNITS) {
-      const source = getSource(id)!;
-      expect(source, `${id} is gone`).toBeDefined();
-      expect(policyFor(source).mode, `${id} went back to manual-only`).toBe('content');
-      expect(source.evidenceScope?.mode, `${id} lost its body scope`).toBe('body');
-      const anchors = source.evidenceScope?.anchors ?? [];
-      expect(
-        anchors.length,
-        `${id} is observed with nothing proving the region`,
-      ).toBeGreaterThan(0);
-      /*
-       * The anchor has to be the EVIDENCE, not the unit's name. A name appears in the
-       * navigation of every page on the site; the quoted sentence appears only where the claim
-       * does, which is the whole point of anchoring.
-       */
-      const longest = anchors.reduce((a, b) => (a.length >= b.length ? a : b));
-      expect(
-        longest.length,
-        `${id} anchors only on short strings, which navigation would satisfy`,
-      ).toBeGreaterThan(30);
-      /*
-       * The explanation has to be ABOUT the region choice. A bare /body/i match is satisfied by
-       * ordinary prose — one of these notes calls its subject "the police's specialist body for
-       * developing methods" — so the note must name what it is NOT using as well, which is the
-       * only way to explain the choice at all.
-       */
-      const note = source.note ?? '';
-      expect(
-        /body/i.test(note) && note.includes('<main>'),
-        `${id} does not explain why it reads the body rather than the marked main region`,
-      ).toBe(true);
-    }
-  });
-
-  it('each quoted anchor actually appears in the note it is drawn from', () => {
+  it('each is observed for availability, and carries no content fingerprint', () => {
     /*
-     * An anchor is supposed to be the sentence the citation quotes. If the two drift apart, the
-     * monitor proves the presence of something the corpus is not relying on — which looks like
-     * evidence and is not.
+     * THE THIRD ANSWER, and the one the measurement actually supports.
+     *
+     * Wave 68 made these manual-only for a reason that was false. Wave 71 first moved them to
+     * `body` with anchors, which was right about the text being served and wrong about whether
+     * it can be compared: four consecutive fetches of each page produce two distinct
+     * fingerprints of identical length, because the site streams its chrome and its content in
+     * whichever order resolves first.
+     *
+     * Availability is neither of those. It fetches — so a moved or deleted page is still
+     * caught, which manual-only threw away — and it compares nothing, because a fingerprint
+     * over a non-deterministically ordered region is a coin flip.
      */
     for (const id of NORWEGIAN_UNITS) {
       const source = getSource(id)!;
-      const note = source.note ?? '';
-      const quoted = (source.evidenceScope?.anchors ?? []).filter((a) => a.length > 30);
-      for (const anchor of quoted) {
-        expect(
-          note.includes(anchor),
-          `${id} anchors on a sentence its own note does not quote: "${anchor.slice(0, 48)}…"`,
-        ).toBe(true);
-      }
+      expect(source, `${id} is gone`).toBeDefined();
+      expect(policyFor(source).mode, `${id} is being compared again`).toBe('availability');
+      expect(
+        source.evidenceScope,
+        `${id} declares a scope, which an availability source cannot use`,
+      ).toBeUndefined();
     }
   });
 
-  it('none of them still carries the fingerprint of an empty document', () => {
+  it('an availability source expects the content type it actually serves', () => {
+    /*
+     * The bug this would otherwise have. Availability mode was built for PDFs and expected
+     * `application/pdf`; an HTML page in availability mode would have reported
+     * `unsupported-content` on every single run, which is a broken monitor wearing the costume
+     * of a working one.
+     */
+    for (const id of NORWEGIAN_UNITS) {
+      const types = policyFor(getSource(id)!).expectedContentTypes;
+      expect(types, `${id} expects a media type it will never be sent`).toContain('text/html');
+    }
+  });
+
+  it('their notes record the ordering measurement, not a guess', () => {
+    for (const id of NORWEGIAN_UNITS) {
+      const note = getSource(id)!.note ?? '';
+      /*
+       * Stated in the note's own register. A source note is read by editors and rendered to
+       * readers, so it describes the DOCUMENT — its prose is served, its order is not stable —
+       * and not this platform's machinery. The monitoring vocabulary belongs in the monitoring
+       * record, and a guard elsewhere refuses it here.
+       */
+      expect(note, `${id} no longer says its prose IS served`).toMatch(/prose IS served/i);
+      expect(note, `${id} no longer records the ordering finding`).toMatch(
+        /order in which the server emits the page differs between requests/i,
+      );
+    }
+  });
+
+  it('none of them carries a fingerprint at all, let alone the empty one', () => {
     const baseline = JSON.parse(readFileSync('data/monitoring/baseline.json', 'utf8')) as {
-      entries: Record<string, { fingerprint?: string }>;
+      entries: Record<string, { fingerprint?: string; outcome?: string }>;
     };
     for (const id of NORWEGIAN_UNITS) {
       const entry = baseline.entries[id];
       expect(entry, `${id} has no accepted baseline`).toBeDefined();
-      expect(entry!.fingerprint, `${id} fingerprints nothing again`).not.toBe(
-        'd33522d1172cf75fa7cfd66afb2d28b89623366bc8d32097171f6e57e6015984',
+      expect(entry!.outcome, `${id} was accepted as content again`).toBe(
+        'availability-observed',
+      );
+      expect(entry!.fingerprint, `${id} carries a fingerprint it cannot honestly have`).toBe(
+        undefined,
       );
     }
+  });
+
+  it('the organisation index keeps its body scope, because it was measured too', () => {
+    /* Four fetches, one fingerprint: its served body is navigation, emitted deterministically. */
+    const source = getSource('no-politiet-organisasjonen')!;
+    expect(policyFor(source).mode).toBe('content');
+    expect(source.evidenceScope?.mode).toBe('body');
   });
 });
 

@@ -200,28 +200,49 @@ the five bodies is still detectable — the anchors are the bodies' own names.
 
 ### politiet.no
 
-| Source                       | Wave 68 outcome  | Wave 71 outcome                             |
-| ---------------------------- | ---------------- | ------------------------------------------- |
-| `no-politiet-organisasjonen` | `body` + anchors | unchanged                                   |
-| `no-kripos`                  | manual-only      | `body` + anchors on its own quoted sentence |
-| `no-okokrim`                 | manual-only      | `body` + anchors on its own quoted sentence |
-| `no-utrykningspolitiet`      | manual-only      | `body` + anchors on its own quoted sentence |
-| `no-nasjonalt-id-senter`     | manual-only      | `body` + anchors on its own quoted sentence |
+| Source                       | Wave 68 outcome  | Wave 71 outcome       |
+| ---------------------------- | ---------------- | --------------------- |
+| `no-politiet-organisasjonen` | `body` + anchors | unchanged             |
+| `no-kripos`                  | manual-only      | **availability-only** |
+| `no-okokrim`                 | manual-only      | **availability-only** |
+| `no-utrykningspolitiet`      | manual-only      | **availability-only** |
+| `no-nasjonalt-id-senter`     | manual-only      | **availability-only** |
 
-**Wave 68 got four of these five wrong, and Wave 71 corrected this.** The reasoning recorded here
-was that those four cite quoted Norwegian sentences "from pages whose text is never served". That
-is false. It was reached by fetching ONE page — the organisation index, whose served body really
-is only navigation — and **generalised from that one page to four others without fetching them**.
+**Wave 68 stated the wrong reason, and Wave 71 corrected this.** The recorded reasoning was that
+those four cite quoted Norwegian sentences "from pages whose text is never served". That is false,
+and it was reached by fetching ONE page — the organisation index, whose served body really is only
+navigation — and **generalised from that one page to four others without fetching them**.
 
-Every unit page serves its own prose. It is in custom elements (`<sds-text>`, `<sds-heading>`)
-outside the streamed and empty `<main>`, which is why `document` mode found nothing and why a
-glance at `<main>` confirmed the wrong conclusion. Under `body` mode each page yields between
-1,038 and 2,537 characters containing the exact sentence its citation quotes.
+Every unit page serves its own prose, in custom elements (`<sds-text>`, `<sds-heading>`) outside
+the streamed and empty `<main>`. Under `body` mode each yields between 1,038 and 2,537 characters
+containing the exact sentence its citation quotes.
 
-So all four are now observed, anchored on the sentences they rest on. That is a stronger position
-than manual-only: a vanished sentence fails loudly on the next run instead of waiting for a
-person to notice. `no-politiet-organisasjonen` is unchanged — its claim really is the navigation
-list, and the navigation really is what is served.
+**So Wave 71 moved all four to `body` with anchors — and then measured, and moved them again.**
+The served body is not ordered deterministically. Four consecutive fetches of each page produced
+**two distinct fingerprints of identical length**, because the site streams its chrome and its
+content in whichever order resolves first: one response begins "Nødnummer 112 Kontakt politiet Søk
+Meny Økokrim" and the next begins "Økokrim - Politiet.no Nødnummer 112". A fingerprint over that
+region is a coin flip, and all four reported `content-differs` against baselines accepted minutes
+earlier.
+
+The outcome is **availability-only**, which is neither of the two things tried before it:
+
+- It is not manual-only, which means never fetched. That discards the one thing a shell still
+  proves — that the URL resolves — and a moved or deleted page is the commonest failure a monitor
+  exists to catch.
+- It is not content monitoring, because the content cannot honestly be compared.
+
+This is the existing mode's justification applied to a new instance rather than a new idea.
+`availability` was built for documents whose bytes change on every fetch for reasons that are not
+editorial; a PDF carrying a generation timestamp was the worked example, and non-deterministic DOM
+ordering is the same thing with different mechanics.
+
+`no-politiet-organisasjonen` is unchanged, and was re-measured: four fetches, one fingerprint. Its
+served body is pure navigation, which the site emits deterministically, and its claim really is
+that navigation list.
+
+**Three wrong answers preceded the right one**, and what separated them was never reasoning — it
+was fetching the page and counting.
 
 `politiet.no` is recorded in `CLIENT_RENDERED_HOSTS` — a list separate from
 `KNOWN_ACCESS_LIMITATIONS`, because answering 200 with a shell is a different limitation from
@@ -415,9 +436,12 @@ fail its anchor and reach an editor instead of being compared as though nothing 
 | Change                                                   | Entries |
 | -------------------------------------------------------- | ------- |
 | Re-accepted after the extent anchors (five UK sections)  | 5       |
-| Recovered from manual-only (four politiet.no unit pages) | +4      |
+| Recovered from manual-only to availability (politiet.no) | +4      |
 | Unrelated entries modified                               | **0**   |
 | Total                                                    | 151     |
+
+The four recovered entries carry **no fingerprint**, by design: an availability observation
+records that the document answered and nothing else.
 
 Every rescope produced `not-comparable` first. Each acceptance was one source at a time, after
 the page had been read.
