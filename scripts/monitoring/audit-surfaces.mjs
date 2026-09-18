@@ -86,9 +86,16 @@ for (const source of SOURCES) {
     if (!monitored.has(id)) {
       fail(id, 'declares an evidence scope but is in no monitoring programme');
     }
-    /* `body` includes navigation and chrome by construction, so it has to be argued for. */
-    if (scope.mode === 'body' && !/\bbody\b/i.test(source.note ?? '')) {
-      fail(id, 'uses the body scope without explaining why in its note');
+    /*
+     * `body` includes navigation and chrome by construction, so it has to be argued for — and
+     * the argument has to be about the REGION. Matching /body/i alone is satisfied by ordinary
+     * prose: one note in this corpus describes its subject as "the police's specialist body for
+     * developing methods", which explains nothing about where the monitor looks. Naming `<main>`
+     * is the cheapest proof that the author was writing about the choice.
+     */
+    const note = source.note ?? '';
+    if (scope.mode === 'body' && !(/body/i.test(note) && note.includes('<main>'))) {
+      fail(id, 'uses the body scope without explaining, against <main>, why in its note');
     }
   }
 

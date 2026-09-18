@@ -122,11 +122,20 @@ describe('Wave 68 — politiet.no is split by evidence, not uniformly', () => {
     }
   });
 
-  it('the four unit pages are manual-only, because their evidence is never served', () => {
+  it('every unit page is observed for availability, on a measured reason', () => {
     /*
-     * Each cites a quoted Norwegian sentence from a page whose text is streamed in a browser.
-     * No scope can cover a claim that is not in the document, and a manual-only source is
-     * better than a narrow monitor that silently misses a material change.
+     * WAVE 71 CORRECTED WAVE 68 TWICE, which is worth more than either decision.
+     *
+     * Wave 68 made these manual-only because politiet.no "never serves" their text. False: each
+     * page renders its prose in custom elements outside the streamed, empty `<main>`, and the
+     * conclusion came from fetching ONE page and generalising its shape to four nobody fetched.
+     *
+     * Wave 71's first answer — body scope with anchors — was right about that and wrong about
+     * comparability. Four fetches of each page yield two distinct fingerprints of identical
+     * length: the site streams chrome and content in whichever order resolves first.
+     *
+     * Availability keeps what is true of both: the page is fetched, so a disappearance is
+     * caught, and nothing is claimed about content that cannot be honestly compared.
      */
     for (const id of [
       'no-kripos',
@@ -136,10 +145,7 @@ describe('Wave 68 — politiet.no is split by evidence, not uniformly', () => {
     ]) {
       const source = getSource(id)!;
       expect(source, `${id} is gone`).toBeDefined();
-      expect(
-        policyFor(source).mode,
-        `${id} was pointed back at a page that serves no text`,
-      ).toBe('manual-only');
+      expect(policyFor(source).mode, `${id} is being compared again`).toBe('availability');
     }
   });
 
@@ -215,16 +221,42 @@ describe('Wave 68 — the migration record survives', () => {
     );
   });
 
-  it('keeps the four manual-only decisions, which are the easiest to quietly reverse', () => {
+  it('records that Wave 68 got politiet.no wrong, and what was wrong about it', () => {
+    /*
+     * A reversed decision is the easiest thing in a corpus to quietly tidy away, and tidying
+     * this one away would delete the most useful sentence in the record: that a shape was
+     * generalised from one page to four without fetching them.
+     */
     const text = prose();
+    expect(text, 'the correction to the politiet.no decision is gone').toMatch(
+      /Wave 71 corrected this/,
+    );
+    expect(text, 'the ordering measurement behind the final answer is gone').toMatch(
+      /two distinct fingerprints of identical length/,
+    );
+    /*
+     * Both halves of the correction, because either one alone is misleading. "The prose is
+     * served" without the ordering finding invites somebody to re-enable comparison; the
+     * ordering finding without "the prose is served" reads as a restatement of Wave 68's
+     * original, false, reason.
+     */
+    expect(text, 'the record no longer says the prose IS served').toMatch(
+      /serves its own prose/,
+    );
+    expect(text, 'the record no longer says why it cannot be compared').toMatch(
+      /not ordered deterministically/,
+    );
+    expect(text, 'the record no longer says what the mistake actually was').toMatch(
+      /generalised .{0,80}without fetching/,
+    );
     for (const id of [
       'no-kripos',
       'no-okokrim',
       'no-utrykningspolitiet',
       'no-nasjonalt-id-senter',
     ]) {
-      expect(text, `the manual-only decision for ${id} is gone`).toMatch(
-        new RegExp(`\\\`${id}\\\`\\s*\\|\\s*manual-only`),
+      expect(text, `${id} is no longer in the politiet.no table`).toMatch(
+        new RegExp(`\\\`${id}\\\``),
       );
     }
   });

@@ -200,20 +200,49 @@ the five bodies is still detectable — the anchors are the bodies' own names.
 
 ### politiet.no
 
-| Source                       | Outcome                                         |
-| ---------------------------- | ----------------------------------------------- |
-| `no-politiet-organisasjonen` | rescoped to `body` with seven unit-name anchors |
-| `no-kripos`                  | manual-only                                     |
-| `no-okokrim`                 | manual-only                                     |
-| `no-utrykningspolitiet`      | manual-only                                     |
-| `no-nasjonalt-id-senter`     | manual-only                                     |
+| Source                       | Wave 68 outcome  | Wave 71 outcome       |
+| ---------------------------- | ---------------- | --------------------- |
+| `no-politiet-organisasjonen` | `body` + anchors | unchanged             |
+| `no-kripos`                  | manual-only      | **availability-only** |
+| `no-okokrim`                 | manual-only      | **availability-only** |
+| `no-utrykningspolitiet`      | manual-only      | **availability-only** |
+| `no-nasjonalt-id-senter`     | manual-only      | **availability-only** |
 
-The split is evidence-led rather than uniform. `no-politiet-organisasjonen` cites a **list of
-organisational units**, and that list is the site's own navigation, which does arrive in the
-response — so it can be monitored, and an anchor now fails if a unit stops being listed. The
-other four cite **quoted Norwegian sentences** from pages whose text is never served, and no
-scope can cover a claim that is not in the document. Manual-only is the honest outcome, and a
-manual-only source is better than a narrow monitor that silently misses a material change.
+**Wave 68 stated the wrong reason, and Wave 71 corrected this.** The recorded reasoning was that
+those four cite quoted Norwegian sentences "from pages whose text is never served". That is false,
+and it was reached by fetching ONE page — the organisation index, whose served body really is only
+navigation — and **generalised from that one page to four others without fetching them**.
+
+Every unit page serves its own prose, in custom elements (`<sds-text>`, `<sds-heading>`) outside
+the streamed and empty `<main>`. Under `body` mode each yields between 1,038 and 2,537 characters
+containing the exact sentence its citation quotes.
+
+**So Wave 71 moved all four to `body` with anchors — and then measured, and moved them again.**
+The served body is not ordered deterministically. Four consecutive fetches of each page produced
+**two distinct fingerprints of identical length**, because the site streams its chrome and its
+content in whichever order resolves first: one response begins "Nødnummer 112 Kontakt politiet Søk
+Meny Økokrim" and the next begins "Økokrim - Politiet.no Nødnummer 112". A fingerprint over that
+region is a coin flip, and all four reported `content-differs` against baselines accepted minutes
+earlier.
+
+The outcome is **availability-only**, which is neither of the two things tried before it:
+
+- It is not manual-only, which means never fetched. That discards the one thing a shell still
+  proves — that the URL resolves — and a moved or deleted page is the commonest failure a monitor
+  exists to catch.
+- It is not content monitoring, because the content cannot honestly be compared.
+
+This is the existing mode's justification applied to a new instance rather than a new idea.
+`availability` was built for documents whose bytes change on every fetch for reasons that are not
+editorial; a PDF carrying a generation timestamp was the worked example, and non-deterministic DOM
+ordering is the same thing with different mechanics.
+
+`no-politiet-organisasjonen` is unchanged, and was re-measured: four fetches, one fingerprint. Its
+served body is pure navigation, which the site emits deterministically, and its claim really is
+that navigation list.
+
+**Three wrong answers preceded the right one**, and what separated them was never reasoning — it
+was fetching the page and counting.
 
 `politiet.no` is recorded in `CLIENT_RENDERED_HOSTS` — a list separate from
 `KNOWN_ACCESS_LIMITATIONS`, because answering 200 with a shell is a different limitation from
@@ -310,3 +339,127 @@ nothing changed.
 The outside-scope-only row is zero **by construction rather than by luck**: content outside a
 declared evidence scope never reaches a fingerprint, so there is nothing for such a difference to
 be counted from. That is the guarantee; the row exists to say so.
+
+---
+
+## 11. Wave 71 — the sweep, and what it retired
+
+Waves 66–70 left three recommendations. All three were worked, and the most useful result was
+that one of them was wrong and one of the earlier decisions was wrong too.
+
+### 11a. The 31-source watchlist: RETIRED, not worked
+
+Wave 68 produced a watchlist of 31 sources whose `<main>` excluded terms the whole document
+contained, and called it "a watchlist, not a defect list". Wave 71 measured it two independent
+ways and found nothing behind it.
+
+**Measurement one — high-frequency probing.** Every content-monitored source was fetched, its
+declared evidence region normalized and fingerprinted, and the whole set fetched again after the
+rest of this wave's work. A region that differs between two observations minutes apart is
+churning by definition: no editorial change is plausible in that window.
+
+| Result                                      | Count |
+| ------------------------------------------- | ----- |
+| Sources probed twice                        | 138   |
+| Comparable both times (`scope-found` twice) | 137   |
+| **Differed between the two probes**         | **0** |
+
+**Measurement two — the committed history.** Each baseline entry keeps a ring of up to four
+superseded fingerprints. If publishers were churning, the rings would show it.
+
+| History depth | Entries |
+| ------------- | ------- |
+| 0 superseded  | 58      |
+| 1 superseded  | 87      |
+| 2 superseded  | 2       |
+
+The 87 single-entry rings are the `html-text-1` → `html-text-2` normalizer upgrade, which moved
+every fingerprint at once. **The only two entries with deeper rings are `at-bmi` and
+`no-politiet-organisasjonen` — both artefacts of this platform's own migrations, not of any
+publisher.** In the whole committed record, no monitored source has changed twice for reasons of
+its own.
+
+**Conclusion: the watchlist was an artefact of its measure.** It ranked sources by word overlap
+between an English `note` and a page often written in German, Romanian or Norwegian, which
+measures translation, not volatility. It is retired rather than carried forward, and the
+reasoning is recorded here so that nobody reconstructs it from the same proxy.
+
+**What this does NOT establish.** Two probes minutes apart rule out per-request volatility —
+session tokens, timestamps, rotating carousels — which is the class that guarantees a weekly
+false positive. They say nothing about a page that changes once a month. That question needs
+elapsed time, and accumulating it is what the baseline is for.
+
+**A limitation of the probe itself, stated because it affects the count.** One source,
+`ca-opp-who-we-are`, failed both probes while being perfectly reachable: the probe sent only a
+user-agent, and that server wants an `Accept` header, which the real transport layer sends. The
+runner observes it normally. Coverage was therefore 137 of 138, and the failure was in the
+research script rather than in the corpus.
+
+### 11b. `legislation.gov.uk` content-only views: DECLINED
+
+The five UK legislation sources are observed on pages that are roughly 9,600 normalized
+characters, of which the provision is about 1,300. The site offers three narrower official
+representations of the same section, on the same host:
+
+| Representation | Bytes  | Normalized | Carries the provision | Carries the extent |
+| -------------- | ------ | ---------- | --------------------- | ------------------ |
+| the page       | 38,270 | 9,604      | yes                   | **yes**, as text   |
+| `/data.html`   | 8,172  | 1,271      | yes                   | **no**             |
+| `/data.xml`    | 14,171 | —          | yes                   | not evaluated      |
+| `/data.akn`    | 9,549  | —          | yes                   | not evaluated      |
+
+`/data.html` is exactly what an `observationUrl` is for: same authority, same section, HTTPS,
+seven times less noise, and it even carries the commencement and modification annotations.
+
+**It was still declined,** because of the last column. On the page the extent is visible text —
+`31 Jurisdiction E+W+S` — and in `/data.html` it is an attribute, `data-x-extent="E+W+S"`, which
+normalization strips along with every other attribute. Three of the four claims this platform
+makes about British Transport Police, the Civil Nuclear Constabulary and the National Crime
+Agency turn on that extent.
+
+Migrating would therefore have bought a quieter monitor by **removing the monitored status of the
+fact the claims rest on**. That is precisely the trade Wave 66 forbade: never choose a narrower
+scope because it produces fewer changes.
+
+### 11c. The extent was asserted and never watched
+
+Following that finding to its end: the corpus has asserted `E+W+S` and `U.K.` as evidence since
+Wave 69, and **nothing checked that either was still there.** The anchors were provision text
+only.
+
+The extent markers are now anchors on all five sources. Each appears exactly once in the
+normalized text, immediately after the section heading, so a section whose extent changed would
+fail its anchor and reach an editor instead of being compared as though nothing had happened.
+
+### 11d. Net effect on the baseline
+
+| Change                                                   | Entries |
+| -------------------------------------------------------- | ------- |
+| Re-accepted after the extent anchors (five UK sections)  | 5       |
+| Recovered from manual-only to availability (politiet.no) | +4      |
+| Unrelated entries modified                               | **0**   |
+| Total                                                    | 151     |
+
+The four recovered entries carry **no fingerprint**, by design: an availability observation
+records that the document answered and nothing else.
+
+Every rescope produced `not-comparable` first. Each acceptance was one source at a time, after
+the page had been read.
+
+### 11e. The run that settled it
+
+After the gate, over everything this wave touched:
+
+| Source                       | Mode         | Result                   | Review |
+| ---------------------------- | ------------ | ------------------------ | ------ |
+| five UK legislation sections | content      | `unchanged`              | no     |
+| `no-politiet-organisasjonen` | content      | `unchanged`              | no     |
+| the four unit pages          | availability | `availability-confirmed` | no     |
+
+The four that reported `content-differs` against baselines minutes old now report exactly what
+can be established about them: the document still answers, and nothing is claimed about its
+content. The five UK sections compare clean with the extent inside the region being compared.
+
+**No editorial review was generated by anything this wave changed**, which is the point: before
+it, four sources produced a review every run for a reason that was an artefact of how the page is
+assembled, and five asserted an extent nobody was watching.

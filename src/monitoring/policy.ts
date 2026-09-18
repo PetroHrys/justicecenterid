@@ -183,7 +183,7 @@ export const CLIENT_RENDERED_HOSTS: readonly AccessLimitation[] = [
     behaviour:
       'Answers HTTP 200 with a streamed React shell: the served <main> holds template placeholders and normalizes to an empty document.',
     editorialAction:
-      'Re-read in a browser and update verifiedOn by hand. A source here may instead declare an evidenceScope if the evidence is genuinely in the served markup.',
+      'Re-read in a browser and update verifiedOn by hand. A source here may instead declare an evidenceScope, but only if the served markup carries the evidence AND is ordered deterministically — Wave 71 found that politiet.no unit pages satisfy the first and fail the second.',
   },
 ];
 
@@ -196,7 +196,7 @@ function clientRendered(hostname: string): AccessLimitation | undefined {
 function modeFor(
   source: SourceRecord,
   url: URL,
-): { mode: MonitoringMode; limitation?: string } {
+): { mode: MonitoringMode; limitation?: string; expectedContentTypes?: readonly string[] } {
   const limitation = accessLimitation(url.hostname);
   if (limitation) {
     return { mode: 'manual-only', limitation: limitation.behaviour };
@@ -220,7 +220,26 @@ function modeFor(
    */
   const shell = clientRendered(url.hostname);
   if (shell && !source.evidenceScope) {
-    return { mode: 'manual-only', limitation: shell.behaviour };
+    /*
+     * AVAILABILITY, not manual-only (Wave 71).
+     *
+     * Wave 68 made these manual-only, which means never fetched, and that throws away the one
+     * thing a shell still proves: the URL resolves. A moved or deleted page is the commonest
+     * failure a monitor exists to catch, and refusing to look for it because the CONTENT cannot
+     * be compared confuses two different questions.
+     *
+     * This is the mode's existing justification applied to a new instance rather than a new
+     * idea. `availability` was built for documents whose bytes change on every fetch for
+     * reasons that are not editorial — a PDF carrying a generation timestamp is the worked
+     * example. A page whose server streams the same content in a different DOM order on
+     * different requests is exactly that, and Wave 71 measured it: three politiet.no pages
+     * produced two distinct fingerprints across four fetches, with identical lengths.
+     */
+    return {
+      mode: 'availability',
+      limitation: shell.behaviour,
+      expectedContentTypes: NORMALIZABLE_TYPES,
+    };
   }
   return { mode: 'content' };
 }
@@ -258,7 +277,7 @@ export function policyFor(source: SourceRecord): MonitoringPolicy {
   }
 
   const url = new URL(source.url);
-  const { mode, limitation } = modeFor(source, url);
+  const { mode, limitation, expectedContentTypes } = modeFor(source, url);
 
   /*
    * An alternate observation target is resolved here, where eligibility already lives, so a
@@ -283,8 +302,15 @@ export function policyFor(source: SourceRecord): MonitoringPolicy {
     eligible: mode !== 'manual-only',
     mode,
     limitation,
+    /*
+     * What this source is expected to SERVE, which is not always decided by the mode. A PDF in
+     * availability mode expects a PDF; an HTML page in availability mode because its markup is
+     * not deterministically ordered still expects HTML, and treating it as a PDF would report
+     * `unsupported-content` on every run.
+     */
     expectedContentTypes:
-      mode === 'content' ? NORMALIZABLE_TYPES : mode === 'availability' ? PDF_TYPES : [],
+      expectedContentTypes ??
+      (mode === 'content' ? NORMALIZABLE_TYPES : mode === 'availability' ? PDF_TYPES : []),
     evidenceScope: source.evidenceScope,
     target: targetVerdict.target,
   };

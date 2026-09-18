@@ -1433,6 +1433,57 @@
       "sourceId": "nl-politieacademie-over-ons",
       "url": "https://www.politieacademie.nl/over-ons"
     },
+    "no-kripos": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "82259bed6d4180ad026dc3994f4da95b60dc8260c673811407ab18103367f3b4",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:10:42.612Z"
+        }
+      ],
+      "observedAt": "2026-09-18T06:18:27.738Z",
+      "outcome": "availability-observed",
+      "sourceId": "no-kripos",
+      "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos/"
+    },
+    "no-nasjonalt-id-senter": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/nasjonalt-id-senter",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "e0f993dff148f42dd313c33b24c7a828f2a360b391c691f743825998c6c7f7da",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:10:44.024Z"
+        }
+      ],
+      "observedAt": "2026-09-18T06:18:28.908Z",
+      "outcome": "availability-observed",
+      "sourceId": "no-nasjonalt-id-senter",
+      "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/nasjonalt-id-senter/"
+    },
+    "no-okokrim": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/okokrim",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "e1daa3441d749dc153a1255ff5ac056ba85a3a9547fdb00b41ec8217f417af7b",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:10:43.090Z"
+        }
+      ],
+      "observedAt": "2026-09-18T06:18:28.112Z",
+      "outcome": "availability-observed",
+      "sourceId": "no-okokrim",
+      "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/okokrim/"
+    },
     "no-politiet-organisasjonen": {
       "acceptedOn": "2026-09-18",
       "contentType": "text/html",
@@ -1513,6 +1564,23 @@
       "outcome": "content-observed",
       "sourceId": "no-politihogskolen-opptakskrav",
       "url": "https://www.politihogskolen.no/studier/politiutdanning/soknad-og-opptak/opptakskrav/"
+    },
+    "no-utrykningspolitiet": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "finalUrl": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/utrykningspolitiet",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "c3f40376d0a2e739a8d7009e63c57a1930bb17c699daa44dd349531adc9b4cd0",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:10:43.537Z"
+        }
+      ],
+      "observedAt": "2026-09-18T06:18:28.518Z",
+      "outcome": "availability-observed",
+      "sourceId": "no-utrykningspolitiet",
+      "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/utrykningspolitiet/"
     },
     "nz-customs-about": {
       "acceptedOn": "2026-09-17",
@@ -1893,9 +1961,9 @@
       "fingerprint": "76241841ed811e29d3214b99dc7bcf0ac40656bd0a8c415490f7e183c4ff0e39",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T00:07:28.537Z",
+      "observedAt": "2026-09-18T06:08:38.577Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/crime-reduction function\u001fthe function of the NCA itself instituting criminal proceedings in Scotland",
+      "scopeIdentity": "document/1/U.K.\u001fcrime-reduction function\u001fthe function of the NCA itself instituting criminal proceedings in Scotland",
       "sourceId": "uk-cca-2013-s1",
       "url": "https://www.legislation.gov.uk/ukpga/2013/22/section/1"
     },
@@ -1905,9 +1973,9 @@
       "fingerprint": "ebaeb780279679979e741161329b9d4df70ca99947fcd32050fedee76d646fba",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T00:07:29.999Z",
+      "observedAt": "2026-09-18T06:08:39.500Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/has received adequate training in respect of the exercise of those powers\u001fthe powers and privileges of a constable",
+      "scopeIdentity": "document/1/U.K.\u001fhas received adequate training in respect of the exercise of those powers\u001fthe powers and privileges of a constable",
       "sourceId": "uk-cca-2013-s10",
       "url": "https://www.legislation.gov.uk/ukpga/2013/22/section/10"
     },
@@ -1917,9 +1985,9 @@
       "fingerprint": "63c5c81c26cba8165ab24daacc95054c63d55dff9af922a16adf101f04cf82ee",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T00:07:29.297Z",
+      "observedAt": "2026-09-18T06:08:39.039Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/the Chief Constable of the British Transport Police\u001fthe chief officer of an England and Wales police force",
+      "scopeIdentity": "document/1/U.K.\u001fthe Chief Constable of the British Transport Police\u001fthe chief officer of an England and Wales police force",
       "sourceId": "uk-cca-2013-s5",
       "url": "https://www.legislation.gov.uk/ukpga/2013/22/section/5"
     },
@@ -1940,9 +2008,9 @@
       "fingerprint": "997d6fb84d28824f8ee63ea7ce4572e6a7755c74ec6c693fee0df7f64f081054",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T00:07:27.819Z",
+      "observedAt": "2026-09-18T06:08:38.070Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/everywhere within 5 kilometres of such a place\u001fto safeguard nuclear material which is in transit",
+      "scopeIdentity": "document/1/E+W+S\u001feverywhere within 5 kilometres of such a place\u001fto safeguard nuclear material which is in transit",
       "sourceId": "uk-energy-act-2004-s56",
       "url": "https://www.legislation.gov.uk/ukpga/2004/20/section/56"
     },
@@ -2024,9 +2092,9 @@
       "fingerprint": "2f2695c01376aea2983f76d72268af5456ff8e77c8d6517f6e15ac5428a5f519",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T00:07:27.141Z",
+      "observedAt": "2026-09-18T06:08:37.571Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/in a light maintenance depot\u001fthroughout Great Britain for a purpose connected to a railway",
+      "scopeIdentity": "document/1/E+W+S\u001fin a light maintenance depot\u001fthroughout Great Britain for a purpose connected to a railway",
       "sourceId": "uk-rtsa-2003-s31",
       "url": "https://www.legislation.gov.uk/ukpga/2003/20/section/31"
     },
