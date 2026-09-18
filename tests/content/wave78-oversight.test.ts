@@ -39,7 +39,20 @@ const PUBLISHED_THIS_WAVE = [
   'switzerland',
 ];
 
-const STILL_DEFERRED = ['northern-ireland', 'japan', 'australia'];
+/*
+ * SUPERSEDED, and within one wave of being written. All three were published once the fact each
+ * page needed was separated from the route that had failed: Australia from the Federal Register
+ * once the right identifiers were used, Japan from the statute portal's data route rather than its
+ * rendered pages, Northern Ireland from the Act that creates the ombudsman rather than the
+ * ombudsman's own site, which still answers 403.
+ *
+ * The list is kept, empty, rather than deleted along with the tests below it. Those tests assert
+ * the properties a deferral must have — a reason of real length, a recorded refusal to bypass a
+ * wall, a named obstacle, and no wave numbers in reader-facing text — and the next module deferred
+ * for access should inherit them rather than re-derive them. An empty list makes them vacuous and
+ * a guard below asserts the emptiness itself, so the vacuity cannot go unnoticed.
+ */
+const STILL_DEFERRED: string[] = [];
 
 const oversightOf = (slug: string) =>
   getDossier(slug)!.modules.find((m) => m.moduleId === 'oversight')!;
@@ -228,19 +241,50 @@ describe('Wave 78 — the three still deferred, and why', () => {
     }
   });
 
-  it('the deferrals name the specific obstacle rather than a general one', () => {
+  it('every oversight module is published, so the list above is empty on purpose', () => {
     /*
-     * A deferral that says "not researched" teaches the next wave nothing. These say which host
-     * refused, and how — which is the difference between a closed door and a door nobody tried.
+     * The guard that keeps the vacuity honest. The tests in this block iterate STILL_DEFERRED,
+     * which is now empty, so they assert nothing — and that is correct rather than broken, because
+     * the family is complete. If a module is ever deferred again the list gains a member, those
+     * tests start biting, and this one fails to say the situation changed.
      */
+    const deferred = COUNTRY_DOSSIERS.filter((d) => {
+      const found = d.modules.find((m) => m.moduleId === 'oversight');
+      return found && found.status !== 'published';
+    }).map((d) => d.slug);
     expect(
-      (oversightOf('japan') as { deferredReason?: string }).deferredReason ?? '',
-      'the Japanese obstacle is no longer named',
-    ).toMatch(/no English text of the governing Act|serves a shell/i);
-    expect(
-      (oversightOf('australia') as { deferredReason?: string }).deferredReason ?? '',
-      'the Australian obstacle is no longer named',
-    ).toMatch(/timed out|403/i);
+      deferred,
+      'an oversight module is deferred again and STILL_DEFERRED was not updated to match',
+    ).toEqual(STILL_DEFERRED);
+    expect(deferred, 'the oversight family is no longer complete').toEqual([]);
+  });
+
+  it('the pages built from statute say the institution’s own site could not be read', () => {
+    /*
+     * What replaced the deferral guards. Northern Ireland is written entirely from the Act because
+     * the ombudsman's site answers 403, and Australia from two statutes because neither office's
+     * site could be read. A page resting on statute alone, for that reason, has to say so — or a
+     * reader takes the absence of the institution's own voice for an editorial choice.
+     */
+    for (const slug of ['northern-ireland', 'australia']) {
+      const uncertainty = (oversightOf(slug) as { uncertainty?: string[] }).uncertainty ?? [];
+      expect(
+        uncertainty.join(' '),
+        `${slug} oversight rests on statute and no longer says the institution could not be read`,
+        /*
+         * The pattern allows the negation to sit anywhere in the sentence. The first version
+         * required the literal "could not be", and Australia's page says "Neither office's own
+         * account of itself could be obtained" — correct English, carrying the negation in
+         * "Neither", and invisible to a guard that expected the negative next to the verb.
+         */
+      ).toMatch(
+        /could not be (?:obtained|read)|[Nn]either[^.]*could be obtained|answers HTTP 403/,
+      );
+      expect(
+        uncertainty.join(' '),
+        `${slug} oversight no longer records the refusal to bypass a wall`,
+      ).toMatch(/No bot protection was bypassed/i);
+    }
   });
 
   it('no reader-facing deferral text refers to a numbered wave', () => {

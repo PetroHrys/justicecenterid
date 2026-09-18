@@ -22,6 +22,13 @@ describe('Australia dossier', () => {
   it('records a fixed research date', () => {
     expect(AU?.factsVerifiedOn).toBe('2026-07-26');
   });
+  /*
+   * SUPERSEDED, and recorded rather than silently applied. This asserted that `oversight` was
+   * DEFERRED here, on the ground that it could not be read. It could: the fact the page needed was
+   * never on the page the deferral named. The guard that oversight must be absent is replaced by
+   * the guard that it must be present, with the scope and source guards held in the oversight
+   * waves' own test files.
+   */
 
   it('publishes the required minimum set and defers the rest', () => {
     const ids = publishedModules(AU!).map((m) => m.moduleId);
@@ -33,10 +40,11 @@ describe('Australia dossier', () => {
       'investigations',
       'corrections',
       'sources',
+      'oversight',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['forensics', 'border-and-customs', 'oversight', 'history', 'timeline']) {
+    for (const d of ['forensics', 'border-and-customs', 'history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });
@@ -215,7 +223,7 @@ describe('rendered Australia HTML', () => {
     ]) {
       expect(sitemap).not.toMatch(new RegExp(`/countries/australia/${slug}<`));
     }
-    for (const m of ['oversight', 'forensics', 'border-and-customs', 'history', 'timeline']) {
+    for (const m of ['forensics', 'border-and-customs', 'history', 'timeline']) {
       expect(sitemap).not.toMatch(new RegExp(`/countries/australia/${m}<`));
     }
   });

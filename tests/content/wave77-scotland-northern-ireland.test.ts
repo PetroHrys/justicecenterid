@@ -192,20 +192,43 @@ describe('Wave 77 — Scotland', () => {
 describe('Wave 77 — Northern Ireland, and what it refuses to write', () => {
   const ni = () => getDossier('northern-ireland')!;
 
-  it('defers oversight, and says it is because the ombudsman could not be read', () => {
+  it('publishes oversight from the statute, the ombudsman’s site still being unreadable', () => {
     /*
-     * The decision that makes this dossier honest. An accountability page that omitted the body
-     * which investigates the police would be worse than no page, so there is no page.
+     * SUPERSEDED, and the reasoning is worth keeping because the half that was right is still
+     * right.
+     *
+     * This test used to assert that oversight was DEFERRED, on the ground that the Police
+     * Ombudsman answers HTTP 403 and that "an accountability page that omitted the body which
+     * investigates the police would describe police accountability by leaving out its centre".
+     * That danger was real and the conclusion did not follow: the office is created by statute,
+     * the statute is published by The National Archives, and the provisions that matter most were
+     * never on the ombudsman's website. The deferral had recorded the route that failed as though
+     * it were the only route to the fact.
+     *
+     * So the assertion inverts, and what it now holds is that the page exists, rests on the Act,
+     * and still says the office's own account could not be obtained — because a reader who is not
+     * told that will take the absence of the institution's voice for an editorial choice.
      */
     const oversight = ni().modules.find((m) => m.moduleId === 'oversight');
     expect(oversight, 'the oversight module is gone entirely').toBeDefined();
-    expect(oversight!.status, 'oversight was published without the ombudsman').toBe('draft');
-    const reason = (oversight as { deferredReason?: string }).deferredReason ?? '';
-    expect(reason, 'the reason for deferring oversight is gone').toMatch(/Police Ombudsman/i);
-    expect(reason, 'the refusal to bypass the wall is gone').toMatch(
+    expect(oversight!.status, 'oversight stopped being published').toBe('published');
+    expect(PUBLIC_ROUTE_PATHS).toContain('/countries/northern-ireland/oversight');
+
+    expect(
+      oversight!.sources,
+      'the oversight page no longer rests on the Act that creates the office',
+    ).toContain('ni-police-act-1998-s51');
+
+    const uncertainty = (oversight as { uncertainty?: string[] }).uncertainty ?? [];
+    expect(
+      uncertainty.join(' '),
+      'the page stopped saying the ombudsman’s own account could not be obtained',
+    ).toMatch(
+      /policeombudsman\.org answers HTTP 403|own account of its work could not be obtained/i,
+    );
+    expect(uncertainty.join(' '), 'the refusal to bypass the wall is gone').toMatch(
       /No bot protection was bypassed/i,
     );
-    expect(PUBLIC_ROUTE_PATHS).not.toContain('/countries/northern-ireland/oversight');
   });
 
   it('never uses anything from the two bodies that declined', () => {

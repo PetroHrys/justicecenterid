@@ -8757,6 +8757,142 @@ export const SOURCES: readonly SourceRecord[] = [
     },
     note: 'SCOPE: what the supervisory authority may and may not tell the federal prosecution service to do. The same consolidated German text, read directly. Supports Art. 29, that the authority “kann gegenüber der Bundesanwaltschaft generelle Weisungen über die Wahrnehmung ihrer Aufgaben erlassen”, and that “Ausgeschlossen sind Weisungen im Einzelfall betreffend Einleitung, Durchführung und Abschluss eines Verfahrens”. This is the sharpest line drawn by any source in this wave, and it is the reason the record exists: Swiss law grants a supervisory power and then removes from it exactly the cases where supervision would become direction. A body that could instruct on the opening, conduct and closing of an individual prosecution would not be supervising the prosecution service; it would be running it. German is authoritative; no English wording of the article is carried here.',
   },
+  /* ==================================================================== */
+  /* Wave 82 — the three blocked oversight modules, on primary law        */
+  /* ==================================================================== */
+  /*
+   * All three were recorded as blocked by access. All three were readable, and the way each one
+   * opened is worth recording, because the same mistake produced all three deferrals.
+   *
+   * AUSTRALIA. The Federal Register of Legislation was recorded as refusing to serve the
+   * Ombudsman Act 1976. It does not refuse anything. The register identifiers used were simply
+   * wrong — they resolved to an appropriation Act, an income tax Act and an air navigation Act,
+   * each of which the register served perfectly well. That is a failed guess, and this repository
+   * has a standing distinction between a failed guess and a refusal which the earlier attempt
+   * failed to apply to itself.
+   *
+   * JAPAN. The official statute portal serves a client-rendered shell to an automated request,
+   * which was true and was not the end of the matter: the same portal publishes the law as data
+   * at a second address, and the data route serves the full text. This is the pattern an earlier
+   * wave already found on the Swiss federal portal, where the ELI addresses render client-side
+   * and the filestore serves static HTML. Once is an observation; twice is a method.
+   *
+   * NORTHERN IRELAND. The Police Ombudsman's own site does answer 403, and still does. But the
+   * office is created by statute, the statute is on legislation.gov.uk, and legislation.gov.uk
+   * has never refused anything. The blocked reading was recorded as "the ombudsman's own account
+   * of its remit" when what the page actually needed was the office's statutory basis — which was
+   * never blocked at all.
+   *
+   * The common error: recording the route that failed as though it were the only route to the
+   * fact. A wall in front of one door is not a wall around the building.
+   */
+  {
+    id: 'au-ombudsman-act-1976-s4-5',
+    type: 'legislation',
+    title:
+      'Ombudsman Act 1976 (Cth), sections 4 and 5 — establishment of the offices, and functions of the Ombudsman',
+    publisher: 'Office of Parliamentary Counsel — Federal Register of Legislation (Australia)',
+    url: 'https://www.legislation.gov.au/C2004A01611/latest/text',
+    publishedOn: '1976',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Functions of Ombudsman', 'Establishment of offices of Ombudsman'],
+    },
+    note: 'SCOPE: the Commonwealth Ombudsman only — a Commonwealth office with a Commonwealth remit, and nothing about any State or Territory ombudsman. The authorised compilation in force on 4 June 2026, read directly from the Register; the operative text was read from the compilation document the citation page links to, because the citation page itself serves a table of contents. Supports s. 4(1), that for the purposes of the Act there shall be "(a) a Commonwealth Ombudsman; and (b) at least one, and not more than 3, Deputy Commonwealth Ombudsmen". Supports s. 5(1), that the Ombudsman "shall investigate action, being action that relates to a matter of administration, taken either before or after the commencement of this Act by a Department, or by a prescribed authority, and in respect of which a complaint has been made to the Ombudsman", and "may, of his or her own motion, investigate any action" of the same kind. Two things follow and are stated on the page from this record: the office must act on a complaint and may act without one, and its reach is defined by "a Department, or by a prescribed authority" — Commonwealth terms of art, which is what confines the office to the Commonwealth. It establishes nothing about the Ombudsman’s powers during an investigation, which are in later sections not read here.',
+  },
+  {
+    id: 'au-nacc-act-2022',
+    type: 'legislation',
+    title:
+      'National Anti-Corruption Commission Act 2022 (Cth), sections 8, 10 and 20 — corrupt conduct, public official, and establishment of the Commission',
+    publisher: 'Office of Parliamentary Counsel — Federal Register of Legislation (Australia)',
+    url: 'https://www.legislation.gov.au/C2022A00088/latest/text',
+    publishedOn: '2022',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Meaning of corrupt conduct', 'Meaning of public official'],
+    },
+    note: 'SCOPE: the Commonwealth anti-corruption commission and the conduct it may examine. Compilation No. 13, in force 1 July 2026, read directly from the Register. Supports s. 20, that "The National Anti-Corruption Commission (the NACC) is established by this section". Supports s. 10, that "Each of the following is a public official: (a) a parliamentarian; (b) a staff member of a Commonwealth agency; (c) a staff member of the NACC", together with persons acting as their deputies or delegates. Supports s. 8(1), that corrupt conduct includes "any conduct of any person (whether or not a public official) that adversely affects, or that could adversely affect, either directly or indirectly: (i) the honest or impartial exercise of any public official’s powers as a public official; or (ii) the honest or impartial performance of any public official’s functions or duties as a public official", and further covers breach of public trust, abuse of office and misuse of information acquired in an official capacity. The definitional structure is the fact worth carrying: the conduct of ANY person is within reach, and it is the public official at the other end of that conduct who anchors the jurisdiction. This record establishes nothing about the Commission’s powers, its procedures, or whether it may hold public hearings.',
+  },
+  {
+    id: 'jp-inquest-act-1948',
+    type: 'legislation',
+    title:
+      '検察審査会法（昭和二十三年法律第百四十七号）— Act on Committee for Inquest of Prosecution, Arts. 1, 2, 4, 39-5, 41-6 and 41-9',
+    publisher: 'Ministry of Internal Affairs and Communications — e-Gov (Japan)',
+    url: 'https://laws.e-gov.go.jp/api/1/lawdata/323AC0000000147',
+    publishedOn: '1948',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'JP',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'ja',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['検察審査会', '起訴議決'],
+    },
+    note: 'SCOPE: the Committee for Inquest of Prosecution, and nothing else in Japanese oversight. The authoritative Japanese text, read directly from the official law-data route; the portal’s rendered pages are client-side and serve a shell to an automated request, while this address serves the statute itself. There is no English translation of this Act in the Ministry of Justice database, so every quotation here is Japanese and no English wording is attributed to the statute. Supports Art. 1, that committees are placed at the seats of district courts and their branches designated by Cabinet Order “公訴権の実行に関し民意を反映させてその適正を図るため” — to reflect the popular will in the exercise of the power to prosecute and secure its propriety. Supports Art. 2, that the committee’s business is the examination of whether a prosecutor’s decision not to prosecute was proper, and recommendations on the improvement of prosecutorial administration. Supports Art. 4, that a committee is composed of eleven members “くじで選定した” — selected by lot from those holding the right to vote in House of Representatives elections within the committee’s district. Supports Art. 39-5, which provides three forms of resolution: that prosecution is appropriate, that the decision not to prosecute was improper, and that it was proper; a resolution that prosecution is appropriate requires a majority of eight or more. Supports Art. 41-6(1), that a 起訴議決 — a resolution that prosecution SHALL be brought — is available only at the second examination and likewise requires eight or more, and that the committee must first give the prosecutor an opportunity to attend and state an opinion. Supports Arts. 41-9 and 41-10, that after such a resolution the district court designates an attorney from among lawyers to perform the duties of a prosecutor, who must bring the prosecution promptly, subject to stated exceptions such as the death of the suspect. This record establishes nothing about how often any of this happens, and no claim about frequency or outcome is made from it.',
+  },
+  {
+    id: 'ni-police-act-1998-s51',
+    type: 'legislation',
+    title:
+      'Police (Northern Ireland) Act 1998, section 51 — the Police Ombudsman for Northern Ireland',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/1998/32/section/51',
+    publishedOn: '1998',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['there shall be a Police Ombudsman for Northern Ireland', 'N.I.'],
+    },
+    note: 'SCOPE: the office of the Police Ombudsman for Northern Ireland, as the statute constitutes it — not the office’s own account of itself, which could not be obtained. The official consolidated text, read directly. Supports that "For the purposes of this Part there shall be a Police Ombudsman for Northern Ireland", that the holder is a corporation sole, and that the Ombudsman shall exercise the powers conferred so as to secure "(a) the efficiency, effectiveness and independence of the police complaints system; and (b) the confidence of the public and of members of the police force in that system". The second limb is the one worth holding: the statutory objective names confidence among police officers alongside confidence among the public, which is a different design from an office charged only with satisfying complainants. The section is shown as extending to Northern Ireland (N.I.). It establishes nothing about what the Ombudsman may do in an investigation, which is in other sections.',
+  },
+  {
+    id: 'ni-police-act-1998-s55',
+    type: 'legislation',
+    title:
+      'Police (Northern Ireland) Act 1998, section 55 — matters referred to the Ombudsman without a complaint',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/1998/32/section/55',
+    publishedOn: '1998',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['may have resulted in the death of some other person', 'N.I.'],
+    },
+    note: 'SCOPE: the duties to refer matters to the Ombudsman where nobody has complained. The official consolidated text, read directly. Supports s. 55(2), that "The Chief Constable shall refer to the Ombudsman any matter which appears to the Chief Constable to indicate that conduct of a member of the police force may have resulted in the death of some other person" — a mandatory referral, owed by the head of the force, triggered by a death rather than by a complaint. Supports s. 55(4A), that the Director shall refer any matter appearing to indicate that a police officer may have committed a criminal offence, or may in the course of a criminal investigation have behaved in a manner justifying disciplinary proceedings, where that matter is not the subject of a complaint. Supports s. 55(1), that the Board, the Department of Justice or the Secretary of State may refer a matter where it appears an officer may have committed an offence or behaved in such a manner and the public interest requires investigation. This is the provision that makes the office something other than a complaints desk, and it is why the oversight page could be written from statute when the office’s own site could not be read. The section is shown as extending to Northern Ireland (N.I.).',
+  },
 ];
 
 const SOURCE_INDEX = new Map(SOURCES.map((source) => [source.id, source]));

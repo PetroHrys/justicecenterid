@@ -116,6 +116,27 @@ describe('Wave 81 — the blocked-reading register', () => {
       ).toBeGreaterThan(40);
       expect(entry.unblocks.length, `${entry.id} unblocks nothing`).toBeGreaterThan(0);
       expect(entry.attempted.length, `${entry.id} records no attempt`).toBeGreaterThan(0);
+      /*
+       * Added one wave after this file, because omitting it is how three of the register's first
+       * entries came to be wrong. Australia was recorded as a host refusing to serve an Act it
+       * serves perfectly well — the identifiers were wrong. Japan was recorded as a portal serving
+       * a shell, which was true of its rendered pages and not of its data route. Northern Ireland
+       * asked for the ombudsman's own page when what was needed was the statute that creates the
+       * office, published elsewhere and never blocked.
+       *
+       * An entry whose author cannot say what else was considered has usually not finished
+       * looking.
+       */
+      expect(
+        entry.alternativesConsidered.length,
+        `${entry.id} names no alternative route to the same fact`,
+      ).toBeGreaterThan(0);
+      for (const alternative of entry.alternativesConsidered) {
+        expect(
+          alternative.length,
+          `${entry.id} dismisses an alternative without saying why`,
+        ).toBeGreaterThan(40);
+      }
     }
   });
 
@@ -216,20 +237,32 @@ describe('Wave 81 — the blocked-reading register', () => {
     }
   });
 
-  it('covers the three oversight modules and the border module that are actually stuck', () => {
+  it('no longer claims the oversight modules are blocked, because they are not', () => {
     /*
-     * Not a count for its own sake. These four are the specific deferrals that earlier waves
-     * attributed to access rather than to research, and the register is the thing that turns that
-     * attribution into a queue.
+     * SUPERSEDED IN FULL, and this is the useful half of the story.
+     *
+     * The first version of this test asserted that three oversight modules and one border module
+     * were registered as blocked on access. Within a wave, all three oversight modules were
+     * published — Australia from the Federal Register once the right identifiers were used, Japan
+     * from the statute portal's data route, Northern Ireland from the Act that creates the office.
+     * None of the three was blocked. The register had recorded the route that failed as though it
+     * were the only route to the fact.
+     *
+     * So the assertion is inverted: a module that IS published must not appear in the register,
+     * which is checked below for every entry, and the one module still genuinely stuck on a wall
+     * is named here.
      */
-    for (const target of [
-      'northern-ireland/oversight',
+    expect(
+      BLOCKED_MODULES,
+      'the New Zealand border module is stuck on a wall and is not registered',
+    ).toContain('new-zealand/border-and-customs');
+    for (const gone of [
       'japan/oversight',
       'australia/oversight',
-      'new-zealand/border-and-customs',
+      'northern-ireland/oversight',
     ]) {
-      expect(BLOCKED_MODULES, `${target} is stuck on access and is not registered`).toContain(
-        target,
+      expect(BLOCKED_MODULES, `${gone} is published but still listed as blocked`).not.toContain(
+        gone,
       );
     }
   });

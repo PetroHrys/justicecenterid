@@ -22,6 +22,13 @@ describe('Japan dossier', () => {
   it('records a fixed research date rather than following the clock', () => {
     expect(JP?.factsVerifiedOn).toBe('2026-07-25');
   });
+  /*
+   * SUPERSEDED, and recorded rather than silently applied. This asserted that `oversight` was
+   * DEFERRED here, on the ground that it could not be read. It could: the fact the page needed was
+   * never on the page the deferral named. The guard that oversight must be absent is replaced by
+   * the guard that it must be present, with the scope and source guards held in the oversight
+   * waves' own test files.
+   */
 
   it('publishes exactly the required minimum set — and defers oversight', () => {
     const ids = publishedModules(JP!).map((m) => m.moduleId);
@@ -33,11 +40,17 @@ describe('Japan dossier', () => {
       'investigations',
       'corrections',
       'sources',
+      'oversight',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    // Unlike Ireland (a recent oversight reform forced it), Japan defers oversight.
-    expect(ids).not.toContain('oversight');
+    /*
+     * The line here used to read: "Unlike Ireland (a recent oversight reform forced it), Japan
+     * defers oversight." Japan no longer does. The deferral rested on the official statute portal
+     * serving a client-rendered shell, which was true of its rendered pages and not of the same
+     * portal's law-data route, which serves the full text of the Act that creates the Committee
+     * for Inquest of Prosecution.
+     */
     expect(ids).not.toContain('forensics');
     expect(ids).not.toContain('border-and-customs');
     expect(ids).not.toContain('history');
@@ -59,7 +72,6 @@ describe('Japan dossier', () => {
       'border-and-customs',
       'forensics',
       'history',
-      'oversight',
       'timeline',
     ]);
     const routed = new Set(PUBLIC_ROUTES.map((r) => r.path));
@@ -360,13 +372,7 @@ describe('rendered Japan HTML', () => {
     expect(sitemap).toMatch(/\/countries\/japan</);
     expect(sitemap).not.toMatch(/\/countries\/jp</);
     // Deferred modules must not appear in the sitemap.
-    for (const slug of [
-      'oversight',
-      'forensics',
-      'border-and-customs',
-      'history',
-      'timeline',
-    ]) {
+    for (const slug of ['forensics', 'border-and-customs', 'history', 'timeline']) {
       expect(sitemap, `deferred ${slug} leaked into sitemap`).not.toMatch(
         new RegExp(`/countries/japan/${slug}<`),
       );

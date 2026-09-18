@@ -35,6 +35,30 @@
  *
  * No entry licenses publication. Nothing may be written from a blocked reading until the reading
  * happens and a source record carries `retrievalRoute: 'person-in-browser'` with its own date.
+ *
+ * ---------------------------------------------------------------------------
+ * A CORRECTION, ONE WAVE AFTER THIS FILE WAS WRITTEN
+ * ---------------------------------------------------------------------------
+ * The first twelve entries contained a design mistake, and three of them were simply wrong.
+ *
+ * The mistake: each entry named the ROUTE that failed as though it were the only route to the
+ * fact. It is not. A wall in front of one door is not a wall around the building.
+ *
+ *   - Australia was recorded as the Federal Register of Legislation refusing to serve the
+ *     Ombudsman Act. The register refuses nothing; the identifiers used were wrong, and resolved
+ *     to an appropriation Act, an income tax Act and an air navigation Act, each served perfectly
+ *     well. That is a failed guess — the exact thing this file says must never be entered here,
+ *     entered here.
+ *   - Japan was recorded as the official statute portal serving a shell, which was true of the
+ *     rendered pages and not of the same portal's law-data route, which serves the full text.
+ *   - Northern Ireland asked for "the ombudsman's own account of its remit". The office's site
+ *     does answer 403 and still does. But what the page needed was the office's STATUTORY BASIS,
+ *     which is published by The National Archives and was never blocked at all.
+ *
+ * So `readingNeeded` must now name the FACT to be established, never the page one hoped to get it
+ * from, and `alternativesConsidered` is required: the other routes to the same fact that were
+ * thought about and why they do not serve. An entry that cannot fill that field honestly is
+ * usually not blocked. It is unfinished.
  */
 
 export interface BlockedReading {
@@ -51,6 +75,16 @@ export interface BlockedReading {
   unblocks: readonly string[];
   /** Every route already tried, so that nobody spends a wave re-trying them. */
   attempted: readonly string[];
+  /**
+   * Other routes to the SAME FACT, and why they do not serve.
+   *
+   * Required, because omitting it is how three of this file's first entries came to be wrong. A
+   * statute is published in more places than the institution it creates; a law portal that renders
+   * client-side often serves the same text as data; an identifier that returns the wrong Act is a
+   * mistake in the identifier rather than a refusal by the host. An entry whose author cannot say
+   * what else was considered has usually not finished looking.
+   */
+  alternativesConsidered: readonly string[];
   /**
    * The route that remains open.
    *
@@ -69,9 +103,12 @@ export const BLOCKED_READINGS: readonly BlockedReading[] = [
     behaviour: 'Returns HTTP 403 to an automated request.',
     observedOn: '2026-09-18',
     readingNeeded:
-      'The Police Ombudsman for Northern Ireland’s own account of its remit: what it may investigate, who may complain to it, and what it may do at the end of an investigation.',
-    unblocks: ['northern-ireland/oversight'],
-    attempted: ['Direct request to the institution’s own site, which answered 403.'],
+      'What the Police Ombudsman for Northern Ireland actually does with a matter once it reaches the office — how an investigation proceeds and what may follow it. The office exists and its duties to receive are established from statute; what it may DO is not.',
+    unblocks: ['northern-ireland/oversight (what follows an investigation)'],
+    attempted: ['Direct request to the institution\u2019s own site, which answered 403.'],
+    alternativesConsidered: [
+      'The Police (Northern Ireland) Act 1998 on legislation.gov.uk, which was read and which established the office, its statutory objective and the duties to refer \u2014 the oversight page is written from it. The investigative powers are in further sections of the same Act and remain a reading nobody has done rather than a blocked one.',
+    ],
     permittedRoute: 'person-in-browser',
   },
   {
@@ -84,46 +121,8 @@ export const BLOCKED_READINGS: readonly BlockedReading[] = [
       'The Police Service of Northern Ireland’s own account of itself, to describe the service rather than only the statutory duty that constitutes it.',
     unblocks: ['northern-ireland/law-enforcement (fuller account)'],
     attempted: ['Direct request to the service’s own site, which answered 403.'],
-    permittedRoute: 'person-in-browser',
-  },
-  {
-    id: 'jp-inquest-of-prosecution-act',
-    host: 'laws.e-gov.go.jp',
-    behaviour:
-      'Serves a search-interface shell rather than the statute text to an automated request; the page is client-rendered.',
-    observedOn: '2026-09-18',
-    readingNeeded:
-      'The 検察審査会法 (Act on Committee for Inquest of Prosecution, Act No. 147 of 1948): the committee’s purpose, how its members are selected, and the effect of a second resolution that a prosecution is appropriate.',
-    unblocks: ['japan/oversight'],
-    attempted: [
-      'The official statute portal, which served a shell.',
-      'The Ministry of Justice translation database, which carries no English text of this Act.',
-      'The Supreme Court’s English pages, where the path tried returned 404.',
-    ],
-    permittedRoute: 'person-in-browser',
-  },
-  {
-    id: 'au-nacc',
-    host: 'nacc.gov.au',
-    behaviour: 'Did not respond within sixty seconds, on two separate attempts.',
-    observedOn: '2026-09-18',
-    readingNeeded:
-      'The National Anti-Corruption Commission’s own account of its jurisdiction: whose conduct it may investigate within Commonwealth scope, and what falls outside it.',
-    unblocks: ['australia/oversight'],
-    attempted: ['Two requests to the commission’s own site, both of which timed out.'],
-    permittedRoute: 'person-in-browser',
-  },
-  {
-    id: 'au-commonwealth-ombudsman',
-    host: 'ombudsman.gov.au',
-    behaviour: 'Returns HTTP 403 to an automated request.',
-    observedOn: '2026-09-18',
-    readingNeeded:
-      'The Commonwealth Ombudsman’s statutory basis and the agencies it may investigate, together with the limit that keeps it inside Commonwealth scope.',
-    unblocks: ['australia/oversight'],
-    attempted: [
-      'Direct request to the office’s own site, which answered 403.',
-      'The Federal Register of Legislation, which would not serve the Ombudsman Act 1976 to an automated request.',
+    alternativesConsidered: [
+      'The Police (Northern Ireland) Act 2000 on legislation.gov.uk, already cited for the service\u2019s statutory duty. It constitutes the service and cannot describe it.',
     ],
     permittedRoute: 'person-in-browser',
   },
@@ -137,6 +136,9 @@ export const BLOCKED_READINGS: readonly BlockedReading[] = [
       'The Ministry for Primary Industries’ own account of its role at the New Zealand border, sufficient to establish the division of competence between biosecurity, customs and immigration.',
     unblocks: ['new-zealand/border-and-customs'],
     attempted: ['Direct request to the ministry’s own site, which returned an interstitial.'],
+    alternativesConsidered: [
+      'The Biosecurity Act 1993 on legislation.govt.nz, which would establish powers but not the division of operational competence at the border that the module gate requires.',
+    ],
     permittedRoute: 'person-in-browser',
   },
   {
@@ -148,6 +150,9 @@ export const BLOCKED_READINGS: readonly BlockedReading[] = [
       'The Conselho Nacional de Justiça’s own account of itself, principally its composition, which the constitutional provisions read so far do not establish.',
     unblocks: ['brazil/oversight (composition of the CNJ)'],
     attempted: ['Direct request to the council’s own site, which answered 403.'],
+    alternativesConsidered: [
+      'The Constitution on the Planalto site, already read, which establishes the CNJ\u2019s competences under Art. 103-B \u00a7 4\u00ba but not the composition, which is in other parts of Art. 103-B not yet read. That is a reading nobody has done rather than a blocked one, and it may close this entry without the council\u2019s own page.',
+    ],
     permittedRoute: 'person-in-browser',
   },
   {
@@ -161,6 +166,9 @@ export const BLOCKED_READINGS: readonly BlockedReading[] = [
     attempted: [
       'Direct request to the commission’s own site, whose certificate would not verify. No certificate check was disabled.',
     ],
+    alternativesConsidered: [
+      'Part VI of the RCMP Act on the Justice Laws Website, already read for the Commission\u2019s constitution and review power. The complaints PROCEDURE is in further sections of the same Part and is a reading nobody has done rather than a blocked one.',
+    ],
     permittedRoute: 'person-in-browser',
   },
   {
@@ -172,6 +180,9 @@ export const BLOCKED_READINGS: readonly BlockedReading[] = [
       'The FBI Laboratory’s own account of its institutional position and services, sufficient to place forensic science within United States federal law enforcement.',
     unblocks: ['united-states/forensics'],
     attempted: ['Direct request to the bureau’s own site, which answered 403.'],
+    alternativesConsidered: [
+      'No alternative identified. The bureau\u2019s own institutional description has no statutory equivalent, because the laboratory is an administrative arrangement rather than a body created by statute.',
+    ],
     permittedRoute: 'person-in-browser',
   },
   {
@@ -184,6 +195,9 @@ export const BLOCKED_READINGS: readonly BlockedReading[] = [
       'The ministry’s own account of the forensic services of the police nationale and the gendarmerie nationale, and the boundary between them.',
     unblocks: ['france/forensics'],
     attempted: ['Direct request to the ministry’s own site, which answered 403.'],
+    alternativesConsidered: [
+      'Legifrance, which publishes the decrees organising the police nationale and the gendarmerie nationale and is itself on the declining-host list. Those decrees would establish structure rather than the forensic services\u2019 own account of what they do.',
+    ],
     permittedRoute: 'person-in-browser',
   },
   {
@@ -195,6 +209,9 @@ export const BLOCKED_READINGS: readonly BlockedReading[] = [
       'The Institut National de Criminalistique et de Criminologie’s own account of its institutional position and its relationship to the police and the prosecution.',
     unblocks: ['belgium/forensics'],
     attempted: ['Direct request to the institute’s own site, which answered 403.'],
+    alternativesConsidered: [
+      'The law establishing the institute, which was not located on a Belgian official portal; that is a reading nobody has done rather than a blocked one.',
+    ],
     permittedRoute: 'person-in-browser',
   },
   {
@@ -206,6 +223,9 @@ export const BLOCKED_READINGS: readonly BlockedReading[] = [
       'The Hellenic Police’s own account of its forensic science division and where that division sits within the force.',
     unblocks: ['greece/forensics'],
     attempted: ['Direct request to the force’s own site, which answered 403.'],
+    alternativesConsidered: [
+      'No alternative identified. The division is an internal organisational unit rather than a body created by a published instrument.',
+    ],
     permittedRoute: 'person-in-browser',
   },
 ];
