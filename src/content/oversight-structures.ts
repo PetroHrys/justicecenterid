@@ -588,8 +588,8 @@ export const OVERSIGHT_STRUCTURES: readonly OversightStructure[] = [
     answers: {
       externalPoliceComplaints: {
         state: 'present',
-        note: 'The Inspeção-Geral da Administração Interna is the external-control service of the security forces under the Ministry of Internal Administration — the Guarda Nacional Republicana and the Polícia de Segurança Pública — with an emphasis on rights protection. The dossier records that its detail was reached through a search rather than a fetched official page.',
-        sources: ['pt-constitution'],
+        note: 'The Inspeção-Geral da Administração Interna states its own mission as “auditoria, inspeção e fiscalização de alto nível” over every entity answering to the minister responsible for internal administration, and its work as including “averiguar todas as notícias de violação grave dos direitos fundamentais de cidadãos/ãs, por parte das forças e serviços de segurança”. Its jurisdiction is drawn by ministerial dependency rather than by naming forces.',
+        sources: ['pt-igai-missao'],
       },
       generalOmbudsman: {
         state: 'present',

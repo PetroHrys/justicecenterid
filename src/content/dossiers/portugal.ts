@@ -340,7 +340,7 @@ export const PORTUGAL: CountryDossier = {
       reviewedOn: '2026-07-26',
       factsVerifiedOn: '2026-07-26',
       temporalScope: 'current',
-      sources: ['pt-constitution'],
+      sources: ['pt-constitution', 'pt-igai-missao'],
       relatedGuides: ['why-justice-systems-need-oversight', 'what-is-justice'],
       blocks: [
         {
@@ -357,9 +357,9 @@ export const PORTUGAL: CountryDossier = {
                 'The council that appoints, places, transfers, promotes and disciplines the judges of the judicial courts (Article 217), chaired by the President of the Supreme Court of Justice, with members appointed by the President of the Republic, elected by Parliament, and elected by judges. A separate council exists for the administrative and tax judges, and the prosecution has its own High Council.',
             },
             {
-              term: 'Inspectorate of Internal Administration (IGAI)',
+              term: 'Inspeção-Geral da Administração Interna (IGAI)',
               description:
-                'The external-control service of the security forces under the Ministry of Internal Administration — the Guarda Nacional Republicana and the Polícia de Segurança Pública — with an emphasis on rights protection. It is named here as the police-oversight body; its detail was reached through a search rather than a fetched official page.',
+                'On its own account the IGAI “tem por missão assegurar as funções de auditoria, inspeção e fiscalização de alto nível, relativamente a todas as entidades, serviços e organismos, dependentes, ou cuja atividade é legalmente tutelada ou regulada pelo membro do Governo responsável pela área da Administração Interna” — its jurisdiction is defined by which minister a body answers to, rather than by naming forces. Its work includes “averiguar todas as notícias de violação grave dos direitos fundamentais de cidadãos/ãs, por parte das forças e serviços de segurança”: triggered by news of a serious violation rather than only by a complaint. What follows an inspection, and what the inspectorate may compel, were not established.',
             },
           ],
         },
@@ -376,7 +376,7 @@ export const PORTUGAL: CountryDossier = {
         },
       ],
       uncertainty: [
-        "The IGAI's mandate was reached through a search, not a fetched official page; the Ombudsman and the councils are established from the Constitution.",
+        "The IGAI's mission now rests on the inspectorate's own page, read directly; the Ombudsman and the councils are established from the Constitution. What the inspectorate may compel, and what follows an inspection, were not established.",
         'The detailed powers and findings of these bodies were not researched.',
       ],
     },
