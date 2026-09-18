@@ -473,15 +473,20 @@ describe('Wave 66 — an alternate observation target is hard to get', () => {
     }
   });
 
-  it('refuses a different authority', () => {
-    expect(
-      resolveTarget(
-        source({
-          observationUrl: 'https://mirror.example.com/copy',
-          observationUrlReason: 'a mirror',
-        }),
-      ).rejected,
-    ).toBe('host-transition');
+  it('refuses a different authority, including a lookalike on the same TLD', () => {
+    /*
+     * The second case is the one worth having. A mirror on another TLD is obvious; a host that
+     * shares the citation's top-level domain and differs by a hyphen is what an attacker would
+     * actually register, and a same-site check that compared only the last label would accept
+     * it. Mutation found exactly that gap.
+     */
+    for (const url of ['https://mirror.example.com/copy', 'https://example-mirror.gov/copy']) {
+      expect(
+        resolveTarget(source({ observationUrl: url, observationUrlReason: 'a mirror' }))
+          .rejected,
+        `${url} was accepted as the same authority`,
+      ).toBe('host-transition');
+    }
   });
 
   it('refuses plain HTTP, credentials, private hosts, ports and the metadata address', () => {
