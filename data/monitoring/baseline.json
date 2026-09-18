@@ -845,6 +845,66 @@
       "sourceId": "eu-cepol-mission",
       "url": "https://www.cepol.europa.eu/about/mission-vision-and-values"
     },
+    "ew-cps-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "eb68be3118b41ce81283c898548e4597c18f8aaa80244940ec1746e7f3e05b34",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:34.011Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/independent of police and the government\u001fnon-ministerial department",
+      "sourceId": "ew-cps-about",
+      "url": "https://www.cps.gov.uk/about-cps"
+    },
+    "ew-cra-2005-s3": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "28c00b21ba2a8725b09644edba55e78f903519555e6d7cd42a33daaf07ef57b6",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:33.587Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/U.K.\u001fmust uphold the continued independence of the judiciary",
+      "sourceId": "ew-cra-2005-s3",
+      "url": "https://www.legislation.gov.uk/ukpga/2005/4/section/3"
+    },
+    "ew-hmpps-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "055b981ee15ac68b3b7edb385087198fbbaf43f9f9686754d328df291046d463",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:34.409Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/HM Prison and Probation Service\u001fcarry out the sentences given by the courts",
+      "sourceId": "ew-hmpps-about",
+      "url": "https://www.gov.uk/government/organisations/hm-prison-and-probation-service/about"
+    },
+    "ew-home-office-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "41dd0c5b4cd92e01aef79170bec65302573a3fe5830d3624f66a144ac37f1767",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:35.804Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Home Office\u001flead government department for immigration and passports",
+      "sourceId": "ew-home-office-about",
+      "url": "https://www.gov.uk/government/organisations/home-office/about"
+    },
+    "ew-iopc-about": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "af4b1c7331d16ccbdf5ef5752ada719b16ecff913f73c5c1c71929176726ba7a",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:34.865Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Independent Office for Police Conduct\u001foversee the police complaints system in England and Wales",
+      "sourceId": "ew-iopc-about",
+      "url": "https://www.policeconduct.gov.uk/about-us"
+    },
     "ew-joining-police-entry-routes": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -863,6 +923,54 @@
       "sourceId": "ew-joining-police-entry-routes",
       "url": "https://www.joiningthepolice.co.uk/application-process/ways-in-to-policing/apprenticeship-pcda-entry-route"
     },
+    "ew-judiciary-jurisdictions": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "fe06ae6a018fe5d8e61f39d30dac9de7b8527bed50d0c4c332f850e5c2b596e5",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:35.357Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Civil justice in England and Wales is mainly dealt with in the County Courts\u001fJurisdictions",
+      "sourceId": "ew-judiciary-jurisdictions",
+      "url": "https://www.judiciary.uk/about-the-judiciary/our-justice-system/jurisdictions/"
+    },
+    "ew-pace-1984-s24": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "7154052ee7442c89239aca561723927f2a49bb18b14f34ac0ea155f95b4ce316",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:32.874Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/A constable may arrest without a warrant\u001fE+W",
+      "sourceId": "ew-pace-1984-s24",
+      "url": "https://www.legislation.gov.uk/ukpga/1984/60/section/24"
+    },
+    "ew-pcc-act-2011-s1": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "51397c337ec988fa46fa1f47b6877a3685c22177273039ac6328c975ebbb11a1",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:31.618Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/E+W\u001fThere is to be a police and crime commissioner for each police area",
+      "sourceId": "ew-pcc-act-2011-s1",
+      "url": "https://www.legislation.gov.uk/ukpga/2011/13/section/1"
+    },
+    "ew-police-act-1996-s1": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "d80ba53ef5217a3aabfd8b5e188573f0549652d39dcb83eb0aa139476755d5d1",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:30.862Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/E+W\u001fEngland and Wales shall be divided into police areas",
+      "sourceId": "ew-police-act-1996-s1",
+      "url": "https://www.legislation.gov.uk/ukpga/1996/16/section/1"
+    },
     "ew-police-eligibility-criteria": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -880,6 +988,18 @@
       "outcome": "content-observed",
       "sourceId": "ew-police-eligibility-criteria",
       "url": "https://www.joiningthepolice.co.uk/is-policing-right-for-me/common-questions"
+    },
+    "ew-posa-1985-s3": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "c5142e0417d70f0b7658e92407304592b20d8bbc6e664fe5f99fc4c9b8105a53",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:52:32.091Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/E+W\u001funder the superintendence of the Attorney General",
+      "sourceId": "ew-posa-1985-s3",
+      "url": "https://www.legislation.gov.uk/ukpga/1985/23/section/3"
     },
     "fi-intermin-police": {
       "acceptedOn": "2026-09-17",

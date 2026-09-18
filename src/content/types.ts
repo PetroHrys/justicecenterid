@@ -210,6 +210,24 @@ export const JURISDICTION_LEVELS = [
   'federal',
   'constituent-country',
   /*
+   * Added by the England and Wales dossier (Wave 76). A legal system is not a state and not a
+   * constituent country, and the United Kingdom is the case that forces the distinction: it is
+   * one state containing THREE legal systems, and "England and Wales" spans two constituent
+   * countries while being a single system for policing, prosecution, courts and corrections.
+   *
+   * `constituent-country` is the nearest existing fit and it is wrong in both directions.
+   * England is a constituent country and is not a legal system on its own; England and Wales is
+   * a legal system and is not a constituent country. Filing it under either would collapse the
+   * three-systems distinction this platform has held since the recruitment work, where England
+   * and Wales recruit under one national set of criteria, Police Scotland runs its own, and
+   * Northern Ireland is a third.
+   *
+   * The test of whether a level earns its place here has been reuse. This one is earned before
+   * it is reused: Scotland and Northern Ireland are the same category of thing, and a model that
+   * could not name what England and Wales IS would have to misname all three.
+   */
+  'legal-system',
+  /*
    * Added by the Spain pilot. A Spanish autonomous community (comunidad autónoma) is a
    * politically autonomous region with its own Statute of Autonomy, elected assembly and
    * devolved competences — some run their own police and prison administration. Filing it under

@@ -280,11 +280,60 @@ describe('England and Wales is never widened to the United Kingdom', () => {
 /* -------------------------------------------------------------------------- */
 
 describe('no sovereign country is invented to carry a jurisdiction', () => {
-  it('no dossier exists for England and Wales or the United Kingdom', () => {
+  it('no dossier describes England and Wales as a sovereign state', () => {
+    /*
+     * SUPERSEDED DELIBERATELY BY WAVE 76, and narrowed to what this guard was always FOR.
+     *
+     * Until Wave 76 this asserted that no dossier existed for England and Wales at all. The
+     * comment above it says why: "England and Wales is never described as a sovereign state —
+     * that is the whole reason it has no dossier, and the reason the entity model was not bent
+     * to give it one."
+     *
+     * Wave 76 published the dossier, and satisfies that reason by a different mechanism. The
+     * page says in its summary that England and Wales "is a legal system rather than a state";
+     * its jurisdiction record carries `level: 'legal-system'` under a `gb` parent; the countries
+     * hub labels it "a legal system, not a state" by deriving that from the jurisdiction
+     * registry; and the assertions below refuse the sovereign vocabulary outright.
+     *
+     * The absence WAS the protection. It is not any more, so the protection is stated directly
+     * instead — which is a stronger position, because a dossier that says what it is beats a
+     * gap that says nothing.
+     *
+     * What has NOT changed: there is still no United Kingdom dossier and there never should be.
+     * A page about "UK justice" would have to be wrong about at least two of the three legal
+     * systems in every sentence about policing, prosecution, courts or prisons.
+     */
     const slugs = PUBLISHED_DOSSIERS.map((d) => d.slug);
-    expect(slugs).not.toContain('england-and-wales');
-    expect(slugs).not.toContain('united-kingdom');
-    expect(slugs).not.toContain('great-britain');
+    expect(slugs, 'a United Kingdom dossier was created').not.toContain('united-kingdom');
+    expect(slugs, 'a Great Britain dossier was created').not.toContain('great-britain');
+
+    const ew = PUBLISHED_DOSSIERS.find((d) => d.slug === 'england-and-wales');
+    if (!ew) return;
+
+    expect(ew.countryCode, 'England and Wales carries an invented country code').toBe('GB');
+    expect(
+      ew.summary,
+      'the England and Wales dossier no longer says it is a legal system rather than a state',
+    ).toMatch(/legal system rather than a state/i);
+
+    const prose = [
+      ew.summary,
+      ew.officialName ?? '',
+      ...(ew.uncertainty ?? []),
+      ...ew.modules.flatMap((m) =>
+        m.blocks.map((b) => ('text' in b ? (b as { text: string }).text : '')),
+      ),
+    ].join(' ');
+    for (const sovereign of [
+      /England and Wales is an? (?:sovereign |independent )?(?:country|state|nation)\b/i,
+      /the country of England and Wales/i,
+      /\bEngland and Wales,? a (?:country|state|nation)\b/i,
+    ]) {
+      expect(
+        sovereign.test(prose),
+        `the England and Wales dossier describes it as a sovereign state: ${sovereign}`,
+      ).toBe(false);
+    }
   });
 
   it('every dossier country code is a two-letter ISO alpha-2 code', () => {

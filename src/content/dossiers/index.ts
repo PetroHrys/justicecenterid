@@ -7,6 +7,7 @@ import { BELGIUM } from './belgium';
 import { BRAZIL } from './brazil';
 import { CANADA } from './canada';
 import { CZECHIA } from './czechia';
+import { ENGLAND_AND_WALES } from './england-and-wales';
 import { DENMARK } from './denmark';
 import { FINLAND } from './finland';
 import { GREECE } from './greece';
@@ -36,6 +37,7 @@ import { UNITED_STATES } from './united-states';
 /** Every country dossier. A country appears here only once it has been researched. */
 export const COUNTRY_DOSSIERS: readonly CountryDossier[] = [
   FRANCE,
+  ENGLAND_AND_WALES,
   GERMANY,
   UNITED_STATES,
   IRELAND,

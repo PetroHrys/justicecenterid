@@ -12,6 +12,22 @@ import {
   plannedCountriesByRegion,
 } from '@/content/countries';
 import { PUBLISHED_DOSSIERS, publishedModules } from '@/content/dossiers';
+import { JURISDICTIONS } from '@/content/jurisdictions';
+import type { CountryDossier } from '@/content/types';
+
+/**
+ * Whether a dossier describes a LEGAL SYSTEM rather than a state.
+ *
+ * Derived from the jurisdiction registry rather than declared on the dossier, so the two cannot
+ * disagree. England and Wales is the case this exists for: it is one of the three legal systems
+ * of the United Kingdom, it belongs in this list because a reader looking for it will look here,
+ * and calling it a country would be false.
+ */
+function isLegalSystem(dossier: CountryDossier): boolean {
+  return (dossier.jurisdictionIds ?? []).some(
+    (id) => JURISDICTIONS.find((j) => j.id === id)?.level === 'legal-system',
+  );
+}
 import { PRESENCE_STATES } from '@/content/types';
 import { buildMetadata } from '@/lib/metadata';
 
@@ -70,7 +86,14 @@ export default function CountriesPage() {
                   {dossier.name}
                 </Link>{' '}
                 <span className="text-ink-muted">
-                  — {publishedModules(dossier).length} of {dossier.modules.length} modules
+                  {isLegalSystem(dossier) ? (
+                    <>
+                      — <strong>a legal system, not a state</strong>;{' '}
+                    </>
+                  ) : (
+                    '— '
+                  )}
+                  {publishedModules(dossier).length} of {dossier.modules.length} modules
                   researched and published; the rest are listed on the country page as gaps.
                 </span>
               </li>

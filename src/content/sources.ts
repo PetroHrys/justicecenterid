@@ -7363,6 +7363,208 @@ export const SOURCES: readonly SourceRecord[] = [
     note: "SCOPE: the Bundeskriminalamt's own forensic institute only. The BKA's own page, read directly in German. Supports that the Kriminaltechnische Institut (KT) is part of the BKA and exists to handle forensic questions at the state of forensic science; that it is accredited to DIN EN ISO/IEC 17025 as a testing laboratory and DIN EN ISO/IEC 17020 as an inspection body; and that its named areas include crime-scene work, an identification commission, firearms and toolmarks, explosives and arson, biometrics, materials analysis, information and communications technology, and documents and identity systems. It establishes nothing about the Land forensic institutes, which do most German casework, and nothing about any Land's arrangements.",
   },
   /* ==================================================================== */
+  /* Wave 76 — England and Wales                                           */
+  /* ==================================================================== */
+  /*
+   * The legal system this platform has modelled around the edges for eleven waves without ever
+   * describing. Every statutory citation names a PROVISION and records its extent, because the
+   * extent is the fact that keeps England and Wales distinct from Scotland and Northern Ireland
+   * — the same discipline Wave 69 used for the cross-system bodies.
+   */
+  {
+    id: 'ew-police-act-1996-s1',
+    type: 'legislation',
+    title: 'Police Act 1996, section 1 (Police areas) — legislation.gov.uk',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/1996/16/section/1',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['England and Wales shall be divided into police areas', 'E+W'],
+    },
+    note: 'SCOPE: the division of England and Wales into police areas. The official consolidated text, read directly. Supports that \u201cEngland and Wales shall be divided into police areas\u201d and that those areas are the ones listed in Schedule 1 together with the metropolitan police district and the City of London police area. The section is shown as extending to England and Wales (E+W). The extent marker is an anchor: this platform relies on it, so a run that no longer finds it fails.',
+  },
+  {
+    id: 'ew-pcc-act-2011-s1',
+    type: 'legislation',
+    title:
+      'Police Reform and Social Responsibility Act 2011, section 1 (Police and crime commissioners) — legislation.gov.uk',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/2011/13/section/1',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['There is to be a police and crime commissioner for each police area', 'E+W'],
+    },
+    note: 'SCOPE: who governs a police force outside London. The official consolidated text, read directly. Supports that \u201cthere is to be a police and crime commissioner for each police area listed in Schedule 1 to the Police Act 1996 (police areas outside London)\u201d and that a commissioner is a corporation sole. The section is shown as extending to England and Wales (E+W). It establishes nothing about the London arrangements, which are different and were not researched here.',
+  },
+  {
+    id: 'ew-posa-1985-s3',
+    type: 'legislation',
+    title:
+      'Prosecution of Offences Act 1985, section 3 (Functions of the Director) — legislation.gov.uk',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/1985/23/section/3',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['under the superintendence of the Attorney General', 'E+W'],
+    },
+    note: "SCOPE: the statutory position of the Director of Public Prosecutions. The official consolidated text, read directly. Supports that \u201cthe Director shall discharge his functions under this or any other enactment under the superintendence of the Attorney General\u201d, and that it is the Director's duty to take over the conduct of all criminal proceedings other than specified proceedings instituted on behalf of a police force. The section is shown as extending to England and Wales (E+W). It is the provision that has to be read alongside the Crown Prosecution Service's own description of itself as independent of government.",
+  },
+  {
+    id: 'ew-pace-1984-s24',
+    type: 'legislation',
+    title:
+      'Police and Criminal Evidence Act 1984, section 24 (Arrest without warrant: constables) — legislation.gov.uk',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/1984/60/section/24',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['A constable may arrest without a warrant', 'E+W'],
+    },
+    note: "SCOPE: a constable's power of arrest without warrant. The official consolidated text, read directly. Supports that a constable may arrest without a warrant anyone who is about to commit an offence, is in the act of committing one, or whom the constable has reasonable grounds for suspecting to be about to commit or to be committing one; and that where a constable has reasonable grounds for suspecting an offence has been committed, the constable may arrest anyone reasonably suspected of being guilty of it. The section is shown as extending to England and Wales (E+W). Nothing here describes the further conditions the section imposes on the exercise of that power, which were not set out on this page.",
+  },
+  {
+    id: 'ew-cra-2005-s3',
+    type: 'legislation',
+    title:
+      'Constitutional Reform Act 2005, section 3 (Guarantee of continued judicial independence) — legislation.gov.uk',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/2005/4/section/3',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['must uphold the continued independence of the judiciary', 'U.K.'],
+    },
+    note: 'SCOPE: the statutory guarantee of judicial independence. The official consolidated text, read directly. Supports that the Lord Chancellor, other Ministers of the Crown and all with responsibility for matters relating to the judiciary or otherwise to the administration of justice must uphold the continued independence of the judiciary, and that subsection (2) disapplies the duty where imposing it would be within the legislative competence of the Scottish Parliament. The section is shown as extending to the whole United Kingdom (U.K.), and the Scottish carve-out inside it is the reason a U.K. extent does not mean a uniform rule.',
+  },
+  {
+    id: 'ew-cps-about',
+    type: 'government',
+    title: 'About CPS — Crown Prosecution Service',
+    publisher: 'Crown Prosecution Service (England and Wales)',
+    url: 'https://www.cps.gov.uk/about-cps',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['independent of police and the government', 'non-ministerial department'],
+    },
+    note: "SCOPE: the Crown Prosecution Service's own account of itself. The service's about page, read directly. Supports that the CPS describes itself as \u201can independent organisation that prosecutes criminal cases investigated by police and other bodies in England and Wales\u201d and as \u201cindependent of police and the government\u201d; that its responsibilities include deciding which cases to prosecute, determining charges for complex cases, advising police during investigations, presenting cases in court and supporting victims and witnesses; and that it is \u201ca non-ministerial department (a government department led by civil servants, not a minister)\u201d accountable to Parliament and the public. It is a self-description and is published here alongside the statutory provision that qualifies it.",
+  },
+  {
+    id: 'ew-hmpps-about',
+    type: 'government',
+    title: 'About us — HM Prison and Probation Service',
+    publisher: 'HM Prison and Probation Service (England and Wales)',
+    url: 'https://www.gov.uk/government/organisations/hm-prison-and-probation-service/about',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'carry out the sentences given by the courts',
+        'HM Prison and Probation Service',
+      ],
+    },
+    note: "SCOPE: HMPPS's own account of its remit. The agency's about page on gov.uk, read directly. Supports that HMPPS carries out the sentences given by the courts, in custody and in the community; that within England and Wales it is responsible for running prison and probation services, rehabilitation services for people leaving prison, and contract-managing private-sector prisons and services including prisoner escort and electronic tagging; and that the agency is made up of HM Prison Service, the Probation Service, the Youth Custody Service and a headquarters. It establishes nothing about prison population, capacity, staffing or conditions, none of which is claimed here.",
+  },
+  {
+    id: 'ew-iopc-about',
+    type: 'government',
+    title: 'About us — Independent Office for Police Conduct',
+    publisher: 'Independent Office for Police Conduct (England and Wales)',
+    url: 'https://www.policeconduct.gov.uk/about-us',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'oversee the police complaints system in England and Wales',
+        'Independent Office for Police Conduct',
+      ],
+    },
+    note: "SCOPE: the IOPC's own account of its remit. The office's about page, read directly. Supports that it oversees the police complaints system in England and Wales, investigates the most serious matters relating to police conduct including deaths following police contact, and sets the standards by which the police should handle complaints. It establishes nothing about the arrangements in Scotland or Northern Ireland, which are separate and were not researched.",
+  },
+  {
+    id: 'ew-judiciary-jurisdictions',
+    type: 'government',
+    title: 'Jurisdictions — Courts and Tribunals Judiciary',
+    publisher: 'Courts and Tribunals Judiciary (England and Wales)',
+    url: 'https://www.judiciary.uk/about-the-judiciary/our-justice-system/jurisdictions/',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'Civil justice in England and Wales is mainly dealt with in the County Courts',
+        'Jurisdictions',
+      ],
+    },
+    note: "SCOPE: the jurisdictions into which judicial work is divided. The judiciary's own page, read directly. Supports that the work is presented as six jurisdictions \u2014 civil, criminal, family, tribunals, military and coroners \u2014 and that civil justice in England and Wales is mainly dealt with in the County Courts. It is an overview page and establishes nothing about the hierarchy of individual courts, rights of appeal, or the composition of any bench.",
+  },
+  {
+    id: 'ew-home-office-about',
+    type: 'government',
+    title: 'About us — Home Office',
+    publisher: 'Home Office (United Kingdom)',
+    url: 'https://www.gov.uk/government/organisations/home-office/about',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['lead government department for immigration and passports', 'Home Office'],
+    },
+    note: "SCOPE: the Home Office's own account of its remit. The department's about page on gov.uk, read directly. Supports that it is \u201cthe lead government department for immigration and passports, drugs policy, crime, counter-terrorism and police\u201d and that its responsibilities include supporting visible, responsible and accountable policing. The department's remit is United Kingdom-wide for some functions and not for others; nothing here establishes which, and no claim about Scotland or Northern Ireland is made from it.",
+  },
+  /* ==================================================================== */
   /* Wave 69 — the United Kingdom's cross-system bodies, on primary law    */
   /* ==================================================================== */
   /*

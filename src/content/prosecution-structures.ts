@@ -36,6 +36,43 @@ import type { ProsecutionStructure } from './types';
  */
 export const PROSECUTION_STRUCTURES: readonly ProsecutionStructure[] = [
   {
+    countrySlug: 'england-and-wales',
+    countryCode: 'GB',
+    countryName: 'England and Wales',
+    summary:
+      'A prosecution service that describes itself as independent of police and government, headed by a Director who by statute acts under the superintendence of the Attorney General.',
+    answers: {
+      singleNationalService: {
+        state: 'present',
+        note: 'The Crown Prosecution Service prosecutes criminal cases investigated by police and other bodies across England and Wales.',
+        sources: ['ew-cps-about'],
+      },
+      insideJudiciary: {
+        state: 'absent',
+        note: 'The service describes itself as a non-ministerial department — a government department led by civil servants — not as part of the courts.',
+        sources: ['ew-cps-about'],
+      },
+      underJusticeMinistry: {
+        state: 'different-function',
+        note: 'Neither answer is honest on its own. The service states that it is “independent of police and the government”, and section 3 of the Prosecution of Offences Act 1985 provides that the Director “shall discharge his functions … under the superintendence of the Attorney General”. Both are recorded; what superintendence entails was not researched.',
+        sources: ['ew-cps-about', 'ew-posa-1985-s3'],
+      },
+      constitutionallyAutonomous: {
+        state: 'absent',
+        note: 'The independence the service claims is a matter of its own description and its statutory form, not a separate constitutional standing.',
+        sources: ['ew-cps-about'],
+      },
+      directsInvestigation: {
+        state: 'different-function',
+        note: 'The police investigate. The service states that it determines charges for complex cases and advises police during investigations, which is neither directing the investigation nor standing apart from it.',
+        sources: ['ew-cps-about'],
+      },
+    },
+    asymmetryNote:
+      'This row is England and Wales, not the United Kingdom. Scotland and Northern Ireland have their own prosecution arrangements, neither of which is described here or anywhere else on this platform.',
+    factsVerifiedOn: '2026-09-18',
+  },
+  {
     countrySlug: 'france',
     countryCode: 'FR',
     countryName: 'France',
