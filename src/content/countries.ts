@@ -97,3 +97,96 @@ export function countryCoverageTotal(publishedCodes: ReadonlySet<string>): numbe
   const remainingPlanned = COUNTRIES.filter((c) => !publishedCodes.has(c.code)).length;
   return publishedCodes.size + remainingPlanned;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Where the coverage actually is (Wave 90)                                   */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The world region each covered state belongs to.
+ *
+ * ---------------------------------------------------------------------------
+ * WHY THIS EXISTS, AND WHAT IT REPLACED
+ * ---------------------------------------------------------------------------
+ * The countries hub told a reader "35 of 34 countries have researched coverage". Two faults in one
+ * sentence, and it was live.
+ *
+ * The arithmetic was wrong because it compared DOSSIERS against COUNTRIES. There are 35 dossiers
+ * and 33 states, because the United Kingdom contributes three legal systems and one country code.
+ * Mixing the two units produced a number larger than its own denominator.
+ *
+ * The framing was worse. "N of M" invites a reader to read M as the universe, and M was 34 only
+ * because the planning registry happened to hold a single remaining entry. A reader would
+ * reasonably conclude the site was within one country of complete. It describes 33 states out of
+ * roughly two hundred.
+ *
+ * So the hub now states what it covers rather than a ratio, and this map is what lets it say WHERE
+ * the coverage is without anybody hand-writing a count that can drift. A test requires every
+ * published dossier to appear here, so a new country cannot be added without its region being
+ * stated — which is the mechanism that keeps the shape honest as the shape changes.
+ *
+ * Regions are the ordinary geographic ones. No judgement is implied by any grouping, and the
+ * Anglosphere entry is a linguistic-institutional grouping used because those four systems share a
+ * legal tradition that the geography would obscure.
+ */
+export const REGION_BY_COUNTRY_CODE: Readonly<Record<string, string>> = {
+  AT: 'Europe',
+  BE: 'Europe',
+  CH: 'Europe',
+  CZ: 'Europe',
+  DE: 'Europe',
+  DK: 'Europe',
+  ES: 'Europe',
+  FI: 'Europe',
+  FR: 'Europe',
+  GB: 'Europe',
+  GR: 'Europe',
+  IE: 'Europe',
+  IT: 'Europe',
+  NL: 'Europe',
+  NO: 'Europe',
+  PL: 'Europe',
+  PT: 'Europe',
+  SE: 'Europe',
+  AU: 'Anglosphere (non-European)',
+  CA: 'Anglosphere (non-European)',
+  NZ: 'Anglosphere (non-European)',
+  US: 'Anglosphere (non-European)',
+  ID: 'Asia',
+  IN: 'Asia',
+  JP: 'Asia',
+  KR: 'Asia',
+  SG: 'Asia',
+  AR: 'Latin America',
+  BR: 'Latin America',
+  MX: 'Latin America',
+  KE: 'Africa',
+  NG: 'Africa',
+  ZA: 'Africa',
+};
+
+/**
+ * How many STATES are covered in each region, most first.
+ *
+ * States, not dossiers — the distinction the broken headline lost. Three of the dossiers describe
+ * legal systems within one state, and counting them as three countries would overstate the reach
+ * of the coverage by exactly the amount that matters.
+ */
+export function coverageByRegion(
+  publishedCodes: ReadonlySet<string>,
+): { region: string; states: number }[] {
+  const counts = new Map<string, number>();
+  for (const code of publishedCodes) {
+    const region = REGION_BY_COUNTRY_CODE[code];
+    if (!region) continue;
+    counts.set(region, (counts.get(region) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .map(([region, states]) => ({ region, states }))
+    .toSorted((a, b) => b.states - a.states || a.region.localeCompare(b.region, 'en'));
+}
+
+/** Covered states with no region recorded. Must be empty; a test holds it there. */
+export function statesMissingARegion(publishedCodes: ReadonlySet<string>): string[] {
+  return [...publishedCodes].filter((code) => !REGION_BY_COUNTRY_CODE[code]).toSorted();
+}
