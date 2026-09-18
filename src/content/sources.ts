@@ -8790,6 +8790,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'au-ombudsman-act-1976-s4-5',
+    monitored: true,
     type: 'legislation',
     title:
       'Ombudsman Act 1976 (Cth), sections 4 and 5 — establishment of the offices, and functions of the Ombudsman',
@@ -8811,6 +8812,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'au-nacc-act-2022',
+    monitored: true,
     type: 'legislation',
     title:
       'National Anti-Corruption Commission Act 2022 (Cth), sections 8, 10 and 20 — corrupt conduct, public official, and establishment of the Commission',
@@ -8846,15 +8848,11 @@ export const SOURCES: readonly SourceRecord[] = [
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'ja',
     volatility: 'structural',
-    evidenceScope: {
-      mode: 'document',
-      version: 1,
-      anchors: ['検察審査会', '起訴議決'],
-    },
-    note: 'SCOPE: the Committee for Inquest of Prosecution, and nothing else in Japanese oversight. The authoritative Japanese text, read directly from the official law-data route; the portal’s rendered pages are client-side and serve a shell to an automated request, while this address serves the statute itself. There is no English translation of this Act in the Ministry of Justice database, so every quotation here is Japanese and no English wording is attributed to the statute. Supports Art. 1, that committees are placed at the seats of district courts and their branches designated by Cabinet Order “公訴権の実行に関し民意を反映させてその適正を図るため” — to reflect the popular will in the exercise of the power to prosecute and secure its propriety. Supports Art. 2, that the committee’s business is the examination of whether a prosecutor’s decision not to prosecute was proper, and recommendations on the improvement of prosecutorial administration. Supports Art. 4, that a committee is composed of eleven members “くじで選定した” — selected by lot from those holding the right to vote in House of Representatives elections within the committee’s district. Supports Art. 39-5, which provides three forms of resolution: that prosecution is appropriate, that the decision not to prosecute was improper, and that it was proper; a resolution that prosecution is appropriate requires a majority of eight or more. Supports Art. 41-6(1), that a 起訴議決 — a resolution that prosecution SHALL be brought — is available only at the second examination and likewise requires eight or more, and that the committee must first give the prosecutor an opportunity to attend and state an opinion. Supports Arts. 41-9 and 41-10, that after such a resolution the district court designates an attorney from among lawyers to perform the duties of a prosecutor, who must bring the prosecution promptly, subject to stated exceptions such as the death of the suspect. This record establishes nothing about how often any of this happens, and no claim about frequency or outcome is made from it.',
+    note: 'SCOPE: the Committee for Inquest of Prosecution, and nothing else in Japanese oversight. NOT MONITORED, and the reason is specific rather than an omission: the readable route is the portal’s law-data endpoint, which serves XML. This platform’s normalizer supports HTML and plain text, so an observation here returns `unsupported-content` — a statement about our tooling and not about the document. Declaring anchors that nothing can check would be worse than declaring none. The authoritative Japanese text, read directly from the official law-data route; the portal’s rendered pages are client-side and serve a shell to an automated request, while this address serves the statute itself. There is no English translation of this Act in the Ministry of Justice database, so every quotation here is Japanese and no English wording is attributed to the statute. Supports Art. 1, that committees are placed at the seats of district courts and their branches designated by Cabinet Order “公訴権の実行に関し民意を反映させてその適正を図るため” — to reflect the popular will in the exercise of the power to prosecute and secure its propriety. Supports Art. 2, that the committee’s business is the examination of whether a prosecutor’s decision not to prosecute was proper, and recommendations on the improvement of prosecutorial administration. Supports Art. 4, that a committee is composed of eleven members “くじで選定した” — selected by lot from those holding the right to vote in House of Representatives elections within the committee’s district. Supports Art. 39-5, which provides three forms of resolution: that prosecution is appropriate, that the decision not to prosecute was improper, and that it was proper; a resolution that prosecution is appropriate requires a majority of eight or more. Supports Art. 41-6(1), that a 起訴議決 — a resolution that prosecution SHALL be brought — is available only at the second examination and likewise requires eight or more, and that the committee must first give the prosecutor an opportunity to attend and state an opinion. Supports Arts. 41-9 and 41-10, that after such a resolution the district court designates an attorney from among lawyers to perform the duties of a prosecutor, who must bring the prosecution promptly, subject to stated exceptions such as the death of the suspect. This record establishes nothing about how often any of this happens, and no claim about frequency or outcome is made from it.',
   },
   {
     id: 'ni-police-act-1998-s51',
+    monitored: true,
     type: 'legislation',
     title:
       'Police (Northern Ireland) Act 1998, section 51 — the Police Ombudsman for Northern Ireland',
@@ -8876,6 +8874,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ni-police-act-1998-s55',
+    monitored: true,
     type: 'legislation',
     title:
       'Police (Northern Ireland) Act 1998, section 55 — matters referred to the Ombudsman without a complaint',
@@ -8910,6 +8909,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'es-intcf-que-es',
+    monitored: true,
     type: 'government',
     title: '¿Qué es el INTCF? — Instituto Nacional de Toxicología y Ciencias Forenses',
     publisher: 'Ministerio de Justicia (España)',
@@ -8932,6 +8932,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'se-nfc-jobba',
+    monitored: true,
     type: 'government',
     title: 'Nationellt forensiskt centrum — Polismyndigheten',
     publisher: 'Polismyndigheten (Sverige)',
@@ -8951,6 +8952,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pl-clkp-historia',
+    monitored: true,
     type: 'government',
     title: 'Historia laboratorium — Centralne Laboratorium Kryminalistyczne Policji',
     publisher: 'Centralne Laboratorium Kryminalistyczne Policji (Polska)',
@@ -8989,6 +8991,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'ca-cbsa-act-s3-s5',
+    monitored: true,
     type: 'legislation',
     title:
       'Canada Border Services Agency Act (S.C. 2005, c. 38), sections 2, 3 and 5 — establishment, mandate, and the program legislation the Agency administers',
@@ -9013,6 +9016,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-irpa-s4',
+    monitored: true,
     type: 'legislation',
     title:
       'Immigration and Refugee Protection Act (S.C. 2001, c. 27), section 4 — responsibility of the Ministers',
@@ -9037,6 +9041,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-rcmp-border-integrity',
+    monitored: true,
     type: 'government',
     title: 'Border Integrity defined — Royal Canadian Mounted Police',
     publisher: 'Royal Canadian Mounted Police (Canada)',
@@ -9059,6 +9064,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-coast-guard-about',
+    monitored: true,
     type: 'government',
     title: 'Canadian Coast Guard — Government of Canada',
     publisher: 'Government of Canada',
@@ -9078,6 +9084,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-ircc-mandate',
+    monitored: true,
     type: 'government',
     title: 'Mandate — Immigration, Refugees and Citizenship Canada',
     publisher: 'Immigration, Refugees and Citizenship Canada',
@@ -9088,18 +9095,11 @@ export const SOURCES: readonly SourceRecord[] = [
     retrievalRoute: 'automated',
     jurisdiction: 'CA',
     volatility: 'structural',
-    evidenceScope: {
-      mode: 'document',
-      version: 1,
-      anchors: [
-        'Facilitates the entry of temporary residents',
-        'Immigration and Refugee Protection Act',
-      ],
-    },
-    note: 'SCOPE: the immigration department’s own account of its mandate. Read directly. Supports that the department was created to link immigration services with citizenship registration, and that it "facilitates the entry of temporary residents, manages the selection, settlement and integration of newcomers, grants citizenship and issues passports", working to facilitate the legitimate entry of visitors, economic immigrants, sponsored family members and those seeking protection. NEGATIVE FINDING, and the reason this record is cited on a border page at all: the mandate page does NOT address the department’s role at the border or in admissibility decisions, and does not mention the Canada Border Services Agency. That silence is consistent with the statutory allocation, which gives examinations at ports of entry to a different minister, and it is the reason the border division could not be established from agency pages alone.',
+    note: 'SCOPE: the immigration department’s own account of its mandate. Read directly. Supports that the department was created to link immigration services with citizenship registration, and that it "facilitates the entry of temporary residents, manages the selection, settlement and integration of newcomers, grants citizenship and issues passports", working to facilitate the legitimate entry of visitors, economic immigrants, sponsored family members and those seeking protection. NO EVIDENCE SCOPE, on purpose. This record is cited for what the page does NOT say, and an anchor watches for the disappearance of a phrase — the wrong instrument entirely for an absence. An anchor drawn from the page’s positive statements would be watching something this citation does not rely on. NEGATIVE FINDING, and the reason this record is cited on a border page at all: the mandate page does NOT address the department’s role at the border or in admissibility decisions, and does not mention the Canada Border Services Agency. That silence is consistent with the statutory allocation, which gives examinations at ports of entry to a different minister, and it is the reason the border division could not be established from agency pages alone.',
   },
   {
     id: 'pt-igai-missao',
+    monitored: true,
     type: 'government',
     title: 'Missão, Visão e Valores — Inspeção-Geral da Administração Interna',
     publisher: 'Inspeção-Geral da Administração Interna (Portugal)',
