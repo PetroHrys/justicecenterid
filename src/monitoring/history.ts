@@ -421,7 +421,9 @@ export function acceptObservation(
     previous.contentType === observation.contentType &&
     previous.normalizerVersion === observation.normalizerVersion &&
     previous.finalUrl === observation.finalUrl &&
-    previous.url === observation.requestedUrl
+    previous.url === observation.requestedUrl &&
+    (previous.scopeIdentity ?? DEFAULT_SCOPE_IDENTITY) ===
+      (observation.scopeIdentity ?? DEFAULT_SCOPE_IDENTITY)
   ) {
     return baseline;
   }
@@ -456,6 +458,14 @@ export function acceptObservation(
   if (observation.contentType) entry.contentType = observation.contentType;
   if (observation.fingerprint) entry.fingerprint = observation.fingerprint;
   if (observation.normalizerVersion) entry.normalizerVersion = observation.normalizerVersion;
+  /*
+   * Only when it is not the default. Writing "document/1/" onto all 142 pre-Wave-66 entries
+   * would be a mass rebaseline dressed up as a field addition, and an absent value already
+   * means the default everywhere it is read.
+   */
+  if (observation.scopeIdentity && observation.scopeIdentity !== DEFAULT_SCOPE_IDENTITY) {
+    entry.scopeIdentity = observation.scopeIdentity;
+  }
 
   return {
     schema: BASELINE_SCHEMA_VERSION,

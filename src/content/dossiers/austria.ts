@@ -124,7 +124,14 @@ export const AUSTRIA: CountryDossier = {
       reviewedOn: '2026-07-26',
       factsVerifiedOn: '2026-07-26',
       temporalScope: 'current',
-      sources: ['at-bvg', 'at-bmi'],
+      sources: [
+        'at-bvg',
+        'at-bmi',
+        'at-bmi-bundespolizei',
+        'at-bmi-bundeskriminalamt',
+        'at-bmi-dsn',
+        'at-bmi-cobra',
+      ],
       relatedGuides: [
         'why-societies-need-law-enforcement',
         'police-and-law-enforcement-difference',
@@ -134,7 +141,13 @@ export const AUSTRIA: CountryDossier = {
           kind: 'paragraph',
           text: 'Policing in Austria is federal. The Federal Minister of the Interior is the supreme security authority, with the nine Land police directorates (Landespolizeidirektionen) subordinate to that Minister (Article 78a(1)), one for each Land (Article 78b(1)). Those directorates are federal authorities, not police forces run by the Länder. Within the Federal Ministry of the Interior sit the national police (Bundespolizei), the federal criminal police office (Bundeskriminalamt), the state-protection and intelligence directorate, and the special unit Cobra.',
           claim: 'fact',
-          sources: ['at-bvg', 'at-bmi'],
+          sources: [
+            'at-bvg',
+            'at-bmi-bundespolizei',
+            'at-bmi-bundeskriminalamt',
+            'at-bmi-dsn',
+            'at-bmi-cobra',
+          ],
         },
         {
           kind: 'callout',

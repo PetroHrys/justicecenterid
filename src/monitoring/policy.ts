@@ -156,6 +156,43 @@ export const LIMITS = {
  */
 const PDF_TYPES = ['application/pdf'] as const;
 
+/**
+ * Publishers who answer 200 and send no document (Wave 68).
+ *
+ * A DIFFERENT LIMITATION FROM A REFUSAL, and it earns its own list for that reason. A host in
+ * `KNOWN_ACCESS_LIMITATIONS` declines automated requests, loudly, with a 403. A host here is
+ * perfectly happy to answer and simply has nothing in the response: the page is assembled in the
+ * browser, and what arrives is a shell.
+ *
+ * The distinction matters because the two fail in opposite directions. A 403 is inconclusive and
+ * everything downstream knows it. A shell was, until Wave 66, `content-observed` — it normalized
+ * to the empty string, the empty string hashed stably, and five sources on politiet.no sat in the
+ * committed baseline sharing the hash of nothing while reporting `unchanged` every run.
+ *
+ * Wave 66 stops that being silent: an empty region is now `evidence-scope-missing`. This list
+ * stops it being NOISY as well, by saying so once, in the policy, instead of filing the same
+ * alert every week for ever.
+ *
+ * A source may override the host rule by declaring an `evidenceScope` of its own — that is an
+ * author stating, for one page, that the served document does carry the evidence somewhere the
+ * default region rule does not look.
+ */
+export const CLIENT_RENDERED_HOSTS: readonly AccessLimitation[] = [
+  {
+    host: 'politiet.no',
+    behaviour:
+      'Answers HTTP 200 with a streamed React shell: the served <main> holds template placeholders and normalizes to an empty document.',
+    editorialAction:
+      'Re-read in a browser and update verifiedOn by hand. A source here may instead declare an evidenceScope if the evidence is genuinely in the served markup.',
+  },
+];
+
+function clientRendered(hostname: string): AccessLimitation | undefined {
+  return CLIENT_RENDERED_HOSTS.find(
+    (entry) => hostname === entry.host || hostname.endsWith(`.${entry.host}`),
+  );
+}
+
 function modeFor(
   source: SourceRecord,
   url: URL,
@@ -173,6 +210,17 @@ function modeFor(
       limitation:
         'PDF. Checked for availability only, because official PDFs commonly embed a generation timestamp that changes the bytes without changing the document.',
     };
+  }
+  /*
+   * AFTER the availability branch, deliberately. The limitation is about pages assembled in a
+   * browser, not about the host: politiet.no serves a streamed React shell for its HTML and a
+   * perfectly ordinary PDF from the same domain. Checking the host first demoted that PDF to
+   * manual-only, which is the mirror of the defect this list exists to fix — a rule that is
+   * broader than its evidence.
+   */
+  const shell = clientRendered(url.hostname);
+  if (shell && !source.evidenceScope) {
+    return { mode: 'manual-only', limitation: shell.behaviour };
   }
   return { mode: 'content' };
 }

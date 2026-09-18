@@ -106,17 +106,17 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
       nationalForce: {
         state: 'present',
         note: 'The Bundespolizei is the general police force for the whole country, within the federal Ministry of the Interior.',
-        sources: ['at-bmi'],
+        sources: ['at-bmi-bundespolizei', 'at-bmi'],
       },
       federalForce: {
         state: 'different-function',
         note: 'The force is named Bundespolizei, but it is the national police rather than a federal force operating alongside separately governed sub-national ones. The shared word with Germany is misleading.',
-        sources: ['at-bmi'],
+        sources: ['at-bmi-bundespolizei'],
       },
       subNationalForces: {
         state: 'absent',
-        note: 'The nine Landespolizeidirektionen are federal authorities under the interior ministry, not forces belonging to the Länder.',
-        sources: ['at-bmi'],
+        note: 'The nine Landespolizeidirektionen are federal authorities under the interior ministry, not forces belonging to the Länder. The ministry states that the police is attached for executive service to the security authorities it leads, “in erster Linie den neun Landespolizeidirektionen”.',
+        sources: ['at-bmi-bundespolizei'],
       },
       municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
       gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },

@@ -2153,17 +2153,110 @@ export const SOURCES: readonly SourceRecord[] = [
     note: "The Federal Ministry of Justice's prison-system pages, read directly. Supports that imprisonment (Strafvollzug) is a federal function run by the Bundesministerium für Justiz through the prison institutions (Justizanstalten), with the central authority being the Generaldirektion für den Strafvollzug und den Vollzug freiheitsentziehender Maßnahmen. Establishes that prisons are a single national service under the federal justice ministry.",
   },
   {
+    /*
+     * Wave 68. This record used to cite https://www.bmi.gv.at/ — the ministry's front door —
+     * for the whole structure of Austrian policing. It did not support it.
+     *
+     * That page's <main> holds a rotating news feed, a social-media block and an events list.
+     * The bodies this citation named were in the site's dropdown NAVIGATION, outside <main>,
+     * and a navigation menu is not a statement: it is the same class of evidence as a
+     * breadcrumb, which this platform already refuses as proof of legal control. The monitor
+     * was therefore fingerprinting the news, and reported a difference on nearly every run.
+     *
+     * So the one source became five, one per body, each pointing at the ministry's own page for
+     * that body, each of which states its subject in editorial prose and carries the ministry's
+     * own "Letzte Aktualisierung" date. Nothing is inferred from a menu any more.
+     */
     id: 'at-bmi',
     type: 'government',
-    title:
-      'Federal Ministry of the Interior of Austria (Bundesministerium für Inneres) — police and security',
+    title: 'Das Bundesministerium für Inneres — Bundesministerium für Inneres (Austria)',
     publisher: 'Bundesministerium für Inneres (Austria)',
-    url: 'https://www.bmi.gv.at/',
-    verifiedOn: '2026-07-26',
+    url: 'https://www.bmi.gv.at/102/start.html',
+    accessedOn: '2026-09-17',
+    verifiedOn: '2026-09-17',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'AT',
     volatility: 'structural',
-    note: "The Federal Ministry of the Interior's official portal, read directly. Supports that the national police (Bundespolizei), the federal criminal police office (Bundeskriminalamt), the state-protection and intelligence directorate (DSN), the special unit Cobra, and the nine Landespolizeidirektionen all sit within the federal Ministry of the Interior — establishing that Austria has a single national police under the BMI, with the nine territorial directorates being federal authorities rather than separate Land forces.",
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Sicherheitsbehörde', 'Bundespolizei', 'Staatsgrenzen'],
+    },
+    note: "SCOPE: the Federal Ministry of the Interior itself. The ministry's own page about the ministry, read directly. Supports that the BMI is the security authority of third instance (Sicherheitsbehörde III. Instanz), headed by the Federal Minister of the Interior, and that it is responsible for security matters, the state borders and the organisation of the operational service of the Bundespolizei. It does NOT establish which bodies sit within the ministry — the four records below carry that, each from the ministry's own page for that body.",
+  },
+  {
+    id: 'at-bmi-bundespolizei',
+    type: 'government',
+    title: 'Bundespolizei — Bundesministerium für Inneres (Austria)',
+    publisher: 'Bundesministerium für Inneres (Austria)',
+    url: 'https://www.bmi.gv.at/202/start.html',
+    accessedOn: '2026-09-17',
+    verifiedOn: '2026-09-17',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'AT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Bundespolizei', 'neun Landespolizeidirektionen', 'Innenministeriums'],
+    },
+    note: "SCOPE: the Bundespolizei and its relationship to the Landespolizeidirektionen. The ministry's own page for the force, read directly. Supports that the Bundespolizei is an armed, largely uniformed Wachkörper established in 2005 by merging the previously independent Bundesgendarmerie, Bundessicherheitswachekorps and Kriminalbeamtenkorps; and that the police is attached, for the performance of executive service, to the security authorities led by the Interior Ministry — \u201cin erster Linie den neun Landespolizeidirektionen\u201d. That is what establishes that the nine directorates are authorities under the ministry rather than forces belonging to the L\u00e4nder. The page states its own last update as 27 March 2025.",
+  },
+  {
+    id: 'at-bmi-bundeskriminalamt',
+    type: 'government',
+    title: 'Bundeskriminalamt — Bundesministerium für Inneres (Austria)',
+    publisher: 'Bundesministerium für Inneres (Austria)',
+    url: 'https://www.bmi.gv.at/206/start.html',
+    accessedOn: '2026-09-17',
+    verifiedOn: '2026-09-17',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'AT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Bundeskriminalamt', 'Bundesministerium für Inneres', 'Landeskriminalämter'],
+    },
+    note: "SCOPE: the Bundeskriminalamt only. The ministry's own page for the office, read directly. Supports that the BK is subordinate to the Generaldirektion für die öffentliche Sicherheit (Sektion II) within the Federal Ministry of the Interior, that it began operating in 2003, and that it supports every Landeskriminalamt and subordinate police service as the central office in Austria. The staffing figure and the named directors on the page are the office's own and are NOT republished.",
+  },
+  {
+    id: 'at-bmi-dsn',
+    type: 'government',
+    title:
+      'Direktion Staatsschutz und Nachrichtendienst — Bundesministerium für Inneres (Austria)',
+    publisher: 'Bundesministerium für Inneres (Austria)',
+    url: 'https://www.bmi.gv.at/205/start.html',
+    accessedOn: '2026-09-17',
+    verifiedOn: '2026-09-17',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'AT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Direktion Staatsschutz und Nachrichtendienst', 'Inlandsnachrichtendienst'],
+    },
+    note: "SCOPE: the DSN only. The ministry's own page for the directorate, read directly. Supports that the DSN is both the police state-protection authority and the civilian domestic intelligence service of the Republic of Austria, and that the separation of the state-protection and intelligence functions is an essential element of it. Nothing here establishes its powers, its statutory basis or its oversight.",
+  },
+  {
+    id: 'at-bmi-cobra',
+    type: 'government',
+    title:
+      'Einsatzkommando Cobra / Direktion für Spezialeinheiten — Bundesministerium für Inneres (Austria)',
+    publisher: 'Bundesministerium für Inneres (Austria)',
+    url: 'https://www.bmi.gv.at/207/start.html',
+    accessedOn: '2026-09-17',
+    verifiedOn: '2026-09-17',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'AT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Einsatzkommando Cobra', 'Bundesministeriums für Inneres'],
+    },
+    note: "SCOPE: EKO Cobra/DSE only. The ministry's own page for the unit, read directly. Supports that the Einsatzkommando Cobra/Direktion für Spezialeinheiten is an organisational unit within the Federal Ministry of the Interior, formed in a 2013 reorganisation that combined four previously independent special functions of the ministry. The page is largely a history of the unit; nothing here establishes its current powers or its command relationship to the Landespolizeidirektionen.",
   },
   {
     id: 'at-volksanwaltschaft',
@@ -5934,6 +6027,35 @@ export const SOURCES: readonly SourceRecord[] = [
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'nb',
     volatility: 'structural',
+    /*
+     * Wave 68. politiet.no is a streamed React application: the served <main> is a placeholder
+     * that normalizes to nothing, and this source spent its life fingerprinting the empty
+     * string — one of the five entries that shared the hash of nothing in the committed
+     * baseline.
+     *
+     * Unlike the four unit pages on the same host, the evidence for THIS citation is genuinely
+     * in the served markup: the organisation list is the site's own navigation, which arrives
+     * in the response. So the region is the body rather than the marked-and-empty <main>, and
+     * the anchors are unit names the citation actually rests on — if a unit stops being listed,
+     * the anchor fails and an editor is told, instead of `unchanged` being reported for ever.
+     *
+     * Choosing `body` is a statement that the region deliberately includes navigation. That is
+     * acceptable here BECAUSE the cited claim is itself a list of organisational units; it
+     * would not be acceptable for a claim about what a body does.
+     */
+    evidenceScope: {
+      mode: 'body',
+      version: 1,
+      anchors: [
+        'Politidirektoratet',
+        'Kripos',
+        'Økokrim',
+        'Utrykningspolitiet',
+        'Nasjonalt ID-senter',
+        'Oslo politidistrikt',
+        'Politihøgskolen',
+      ],
+    },
     note: 'SCOPE: the organisational units of the Norwegian police. The service’s own organisation page, read directly. Supports that the service comprises Politidirektoratet, twelve named politidistrikter (Agder, Finnmark, Innlandet, Møre og Romsdal, Nordland, Oslo, Sør-Vest, Sør-Øst, Troms, Trøndelag, Vest, Øst) and særorganer including Kripos, Nasjonalt ID-senter, Politiets fellestjenester, Politiets IT-enhet, Politihøgskolen, Utrykningspolitiet and Økokrim. The page lists these units WITHOUT describing what each does, so no function is asserted for any særorgan from this source, and the position of PST is not established by it.',
   },
   {

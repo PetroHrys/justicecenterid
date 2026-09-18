@@ -612,7 +612,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     uncertainty: [
       'polizei.gv.at was not read this wave; the entry rests on the interior ministry’s portal, and no official URL is published from a verified page.',
     ],
-    sources: ['at-bmi'],
+    sources: ['at-bmi-bundespolizei'],
     contentStatus: 'published',
     review: 'fact-checked',
     updatedOn: '2026-09-13',
@@ -643,7 +643,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     uncertainty: [
       'The office’s specific competences are not established by the interior ministry portal, and none are described here.',
     ],
-    sources: ['at-bmi'],
+    sources: ['at-bmi-bundeskriminalamt'],
     contentStatus: 'published',
     review: 'fact-checked',
     updatedOn: '2026-09-13',

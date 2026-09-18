@@ -19,10 +19,16 @@
       "url": "https://www.argentina.gob.ar/policia-aeroportuaria/fuerzas-de-seguridad"
     },
     "at-bmi": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-18",
       "contentType": "text/html",
-      "fingerprint": "a356396e0c841a38e23b1cb9798de6a7a7658bb726843fc748e6a807fa37202b",
+      "fingerprint": "d7210afe9fc1acd66971e944d7a0c0ef1b36928918a1e9688b011bc14decc0dd",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "a356396e0c841a38e23b1cb9798de6a7a7658bb726843fc748e6a807fa37202b",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:19.369Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "2606472018026d9bc5d05a9cd30a9b2b871850551bd8a465daa99cbd5c95bba7",
@@ -31,10 +37,59 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:19.369Z",
+      "observedAt": "2026-09-18T00:01:39.204Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Bundespolizei\u001fSicherheitsbehörde\u001fStaatsgrenzen",
       "sourceId": "at-bmi",
-      "url": "https://www.bmi.gv.at/"
+      "url": "https://www.bmi.gv.at/102/start.html"
+    },
+    "at-bmi-bundeskriminalamt": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "1044f9862e178f73ab40744cb7f4da08efc507205e81cb017ab8a585811b6935",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T00:01:33.787Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Bundeskriminalamt\u001fBundesministerium für Inneres\u001fLandeskriminalämter",
+      "sourceId": "at-bmi-bundeskriminalamt",
+      "url": "https://www.bmi.gv.at/206/start.html"
+    },
+    "at-bmi-bundespolizei": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "ce9f4ed7f8a53c77ce002416b32a821a63e6ead0352367d85bb9c0143fd379b7",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T00:01:33.599Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Bundespolizei\u001fInnenministeriums\u001fneun Landespolizeidirektionen",
+      "sourceId": "at-bmi-bundespolizei",
+      "url": "https://www.bmi.gv.at/202/start.html"
+    },
+    "at-bmi-cobra": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "67a6044f5845b19826d4b5c14ad2074b5e5069847792580c65eefd56f1dfe01e",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T00:01:34.162Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Bundesministeriums für Inneres\u001fEinsatzkommando Cobra",
+      "sourceId": "at-bmi-cobra",
+      "url": "https://www.bmi.gv.at/207/start.html"
+    },
+    "at-bmi-dsn": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "0032505820eddb69f2e3ea92185702ce87c49cbe267adac1cfcd5bcced742292",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T00:01:33.974Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Direktion Staatsschutz und Nachrichtendienst\u001fInlandsnachrichtendienst",
+      "sourceId": "at-bmi-dsn",
+      "url": "https://www.bmi.gv.at/205/start.html"
     },
     "at-sicherheitsakademie": {
       "acceptedOn": "2026-09-17",
@@ -1378,68 +1433,17 @@
       "sourceId": "nl-politieacademie-over-ons",
       "url": "https://www.politieacademie.nl/over-ons"
     },
-    "no-kripos": {
-      "acceptedOn": "2026-09-17",
-      "contentType": "text/html",
-      "finalUrl": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos",
-      "fingerprint": "d33522d1172cf75fa7cfd66afb2d28b89623366bc8d32097171f6e57e6015984",
-      "history": [
-        {
-          "acceptedOn": "2026-09-17",
-          "fingerprint": "8ce2e64f7b76fd5fc878e598621a09594670d4ad55b93fe7a37fa9604c693577",
-          "normalizerVersion": "html-text-1",
-          "observedAt": "2026-09-17T18:03:41.028Z"
-        }
-      ],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:27.227Z",
-      "outcome": "content-observed",
-      "sourceId": "no-kripos",
-      "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos/"
-    },
-    "no-nasjonalt-id-senter": {
-      "acceptedOn": "2026-09-17",
-      "contentType": "text/html",
-      "finalUrl": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/nasjonalt-id-senter",
-      "fingerprint": "d33522d1172cf75fa7cfd66afb2d28b89623366bc8d32097171f6e57e6015984",
-      "history": [
-        {
-          "acceptedOn": "2026-09-17",
-          "fingerprint": "8ce2e64f7b76fd5fc878e598621a09594670d4ad55b93fe7a37fa9604c693577",
-          "normalizerVersion": "html-text-1",
-          "observedAt": "2026-09-17T18:03:41.211Z"
-        }
-      ],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:27.293Z",
-      "outcome": "content-observed",
-      "sourceId": "no-nasjonalt-id-senter",
-      "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/nasjonalt-id-senter/"
-    },
-    "no-okokrim": {
-      "acceptedOn": "2026-09-17",
-      "contentType": "text/html",
-      "finalUrl": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/okokrim",
-      "fingerprint": "d33522d1172cf75fa7cfd66afb2d28b89623366bc8d32097171f6e57e6015984",
-      "history": [
-        {
-          "acceptedOn": "2026-09-17",
-          "fingerprint": "8ce2e64f7b76fd5fc878e598621a09594670d4ad55b93fe7a37fa9604c693577",
-          "normalizerVersion": "html-text-1",
-          "observedAt": "2026-09-17T18:03:41.226Z"
-        }
-      ],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:27.337Z",
-      "outcome": "content-observed",
-      "sourceId": "no-okokrim",
-      "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/okokrim/"
-    },
     "no-politiet-organisasjonen": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-18",
       "contentType": "text/html",
-      "fingerprint": "d33522d1172cf75fa7cfd66afb2d28b89623366bc8d32097171f6e57e6015984",
+      "fingerprint": "d4b7af0ef026080ec5c4b7e05f31725ec7b8ff5dbfee9809197a4df004e9060e",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "d33522d1172cf75fa7cfd66afb2d28b89623366bc8d32097171f6e57e6015984",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:27.266Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "8ce2e64f7b76fd5fc878e598621a09594670d4ad55b93fe7a37fa9604c693577",
@@ -1448,8 +1452,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:27.266Z",
+      "observedAt": "2026-09-18T00:02:41.065Z",
       "outcome": "content-observed",
+      "scopeIdentity": "body/1/Kripos\u001fNasjonalt ID-senter\u001fOslo politidistrikt\u001fPolitidirektoratet\u001fPolitihøgskolen\u001fUtrykningspolitiet\u001fØkokrim",
       "sourceId": "no-politiet-organisasjonen",
       "url": "https://www.politiet.no/om-politiet/organisasjonen"
     },
@@ -1508,25 +1513,6 @@
       "outcome": "content-observed",
       "sourceId": "no-politihogskolen-opptakskrav",
       "url": "https://www.politihogskolen.no/studier/politiutdanning/soknad-og-opptak/opptakskrav/"
-    },
-    "no-utrykningspolitiet": {
-      "acceptedOn": "2026-09-17",
-      "contentType": "text/html",
-      "finalUrl": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/utrykningspolitiet",
-      "fingerprint": "d33522d1172cf75fa7cfd66afb2d28b89623366bc8d32097171f6e57e6015984",
-      "history": [
-        {
-          "acceptedOn": "2026-09-17",
-          "fingerprint": "8ce2e64f7b76fd5fc878e598621a09594670d4ad55b93fe7a37fa9604c693577",
-          "normalizerVersion": "html-text-1",
-          "observedAt": "2026-09-17T18:03:41.429Z"
-        }
-      ],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:27.494Z",
-      "outcome": "content-observed",
-      "sourceId": "no-utrykningspolitiet",
-      "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/utrykningspolitiet/"
     },
     "nz-customs-about": {
       "acceptedOn": "2026-09-17",
@@ -2209,5 +2195,5 @@
     }
   },
   "schema": 1,
-  "updatedOn": "2026-09-17"
+  "updatedOn": "2026-09-18"
 }
