@@ -167,6 +167,36 @@ describe('Wave 67 — a region that is not there is never unchanged', () => {
     ).toBe(false);
   });
 
+  it('the observation records the scope it was made under, and how that went', () => {
+    /*
+     * Found by mutation, and it is the same shape of defect as `acceptObservation` dropping the
+     * identity: every other test in this file builds an observation by hand, so nothing
+     * asserted that the code which actually PRODUCES one fills these in. Deleting either
+     * assignment left the whole suite green while making comparability blind and the lease rule
+     * inert — a scope declared in data and ignored at runtime.
+     */
+    const found = buildObservation(
+      policy({ evidenceScope: { mode: 'document', version: 3, anchors: ['Alpha'] } }),
+      'https://example.gov/a',
+      { status: 200, contentType: 'text/html', body: page('Alpha is here') },
+      AT,
+    );
+    expect(found.outcome).toBe('content-observed');
+    expect(found.scopeOutcome, 'the observation records no scope outcome').toBe('scope-found');
+    expect(found.scopeIdentity, 'the observation records no scope identity').toBe(
+      scopeIdentity({ mode: 'document', version: 3, anchors: ['Alpha'] }),
+    );
+
+    const failed = buildObservation(
+      policy({ evidenceScope: { mode: 'document', version: 3, anchors: ['Alpha'] } }),
+      'https://example.gov/a',
+      { status: 200, contentType: 'text/html', body: page('Omega only') },
+      AT,
+    );
+    expect(failed.scopeOutcome).toBe('anchor-missing');
+    expect(failed.scopeIdentity).toBe(found.scopeIdentity);
+  });
+
   it('the body mode reads what the document mode cannot', () => {
     /* The politiet.no shape: empty marked region, evidence in the surrounding document. */
     const streamed = page(
