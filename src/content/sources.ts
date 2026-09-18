@@ -16,6 +16,7 @@ import type { SourceRecord } from './types';
 export const SOURCES: readonly SourceRecord[] = [
   {
     id: 'udhr',
+    volatility: 'fixed',
     type: 'international-organization',
     title: 'Universal Declaration of Human Rights',
     publisher: 'United Nations',
@@ -27,6 +28,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'iccpr',
+    volatility: 'fixed',
     type: 'international-organization',
     title:
       'International Covenant on Civil and Political Rights (United Nations Treaty Series, vol. 999, No. I-14668)',
@@ -39,6 +41,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'un-rule-of-law',
+    volatility: 'structural',
     type: 'international-organization',
     title: 'What is the Rule of Law',
     publisher: 'United Nations (Rule of Law Unit)',
@@ -49,6 +52,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'un-prosecutors-guidelines',
+    volatility: 'fixed',
     type: 'international-organization',
     title: 'Guidelines on the Role of Prosecutors',
     publisher:
@@ -61,6 +65,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'mandela-rules',
+    volatility: 'fixed',
     type: 'international-organization',
     title:
       'The United Nations Standard Minimum Rules for the Treatment of Prisoners (the Nelson Mandela Rules)',
@@ -73,6 +78,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'rome-statute',
+    volatility: 'fixed',
     type: 'international-organization',
     title: 'Rome Statute of the International Criminal Court, 1998',
     publisher: 'United Nations (Office of Legal Affairs)',
@@ -84,6 +90,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'met-police-act-1829',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Metropolitan Police Act 1829 (1829 c. 44, 10 Geo. 4)',
     publisher: 'The National Archives (legislation.gov.uk)',
@@ -95,6 +102,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'magna-carta-1297',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Magna Carta (1297)',
     publisher: 'The National Archives (legislation.gov.uk)',
@@ -106,6 +114,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'tna-magna-carta',
+    volatility: 'fixed',
     type: 'archive',
     title: 'Magna Carta, 1215 and beyond',
     publisher: 'The National Archives (United Kingdom)',
@@ -116,6 +125,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'loc-magna-carta',
+    volatility: 'fixed',
     type: 'archive',
     title: 'Magna Carta: Muse and Mentor',
     publisher: 'Library of Congress (United States)',
@@ -125,6 +135,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nas-forensic-2009',
+    volatility: 'fixed',
     type: 'academic',
     title: 'Strengthening Forensic Science in the United States: A Path Forward',
     publisher:
@@ -137,6 +148,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nist-forensic-science',
+    volatility: 'structural',
     type: 'government',
     title: 'Forensic science',
     publisher: 'National Institute of Standards and Technology (United States)',
@@ -147,6 +159,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'enfsi',
+    volatility: 'structural',
     type: 'institutional',
     title: 'European Network of Forensic Science Institutes',
     publisher: 'ENFSI',
@@ -157,6 +170,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'unodc-cpcj',
+    volatility: 'structural',
     type: 'international-organization',
     title: 'Crime Prevention and Criminal Justice',
     publisher: 'United Nations Office on Drugs and Crime',
@@ -180,6 +194,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'fr-constitution-1958',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Constitution du 4 octobre 1958 (texte intégral en vigueur)',
     publisher: 'Conseil constitutionnel',
@@ -218,6 +233,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fr-csi-l511-1',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Article L511-1 du Code de la sécurité intérieure',
     publisher: 'République française (Légifrance)',
@@ -230,6 +246,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fr-justice-courts',
+    volatility: 'structural',
     type: 'government',
     title: "L'organisation des cours et tribunaux",
     publisher: 'Ministère de la justice (France)',
@@ -241,6 +258,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fr-justice-parquet',
+    volatility: 'structural',
     type: 'government',
     title: 'Les magistrats du parquet',
     publisher: 'Ministère de la justice (France)',
@@ -259,6 +277,7 @@ export const SOURCES: readonly SourceRecord[] = [
      ------------------------------------------------------------------------ */
   {
     id: 'fr-decret-2013-784-igpn',
+    volatility: 'structural',
     type: 'legislation',
     title:
       "Décret n° 2013-784 du 28 août 2013 relatif aux missions et à l'organisation de l'inspection générale de la police nationale",
@@ -272,6 +291,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fr-arrete-2013-igpn-organisation',
+    volatility: 'structural',
     type: 'legislation',
     title:
       "Arrêté du 28 août 2013 relatif à l'organisation de l'inspection générale de la police nationale",
@@ -285,6 +305,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fr-igpn-signalement',
+    volatility: 'structural',
     type: 'government',
     title:
       "Plateforme administrative de signalement de l'inspection générale de la police nationale (IGPN)",
@@ -297,6 +318,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fr-code-defense-iggn',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Code de la défense, articles D3122-12 à D3122-14 (inspection générale de la gendarmerie nationale)',
@@ -309,6 +331,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fr-arrete-2025-iggn',
+    volatility: 'structural',
     type: 'legislation',
     title:
       "Arrêté du 23 avril 2025 relatif aux attributions et à l'organisation de l'inspection générale de la gendarmerie nationale",
@@ -322,6 +345,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fr-loi-organique-2011-333',
+    volatility: 'structural',
     type: 'legislation',
     title: 'LOI organique n° 2011-333 du 29 mars 2011 relative au Défenseur des droits',
     publisher: 'République française (Légifrance)',
@@ -334,6 +358,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fr-ddd-deontologie-securite',
+    volatility: 'structural',
     type: 'government',
     title: 'Contrôler le respect de la déontologie par les professionnels de la sécurité',
     publisher: 'Défenseur des droits (France)',
@@ -345,6 +370,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fr-loi-2007-1545-cglpl',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'LOI n° 2007-1545 du 30 octobre 2007 instituant un Contrôleur général des lieux de privation de liberté',
@@ -358,6 +384,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fr-cglpl-role',
+    volatility: 'structural',
     type: 'government',
     title: 'Le rôle du Contrôleur général des lieux de privation de liberté',
     publisher: 'Contrôleur général des lieux de privation de liberté (France)',
@@ -396,6 +423,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'de-grundgesetz',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Basic Law for the Federal Republic of Germany (Grundgesetz), English translation',
     publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz (Gesetze im Internet)',
@@ -408,6 +436,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-gvg-141',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Gerichtsverfassungsgesetz (GVG) § 141 (German original text)',
     publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz (Gesetze im Internet)',
@@ -419,6 +448,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-gvg-147',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Gerichtsverfassungsgesetz (GVG) § 147 (German original text)',
     publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz (Gesetze im Internet)',
@@ -430,6 +460,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-160',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 160 — Pflicht zur Sachverhaltsaufklärung (German original text)',
@@ -442,6 +473,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-163',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 163 — Aufgaben der Polizei im Ermittlungsverfahren (German original text)',
@@ -454,6 +486,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-destatis-strafvollzug-2024',
+    volatility: 'structural',
     type: 'government',
     title: 'Statistischer Bericht — Strafvollzug — 2024',
     publisher: 'Statistisches Bundesamt (Destatis)',
@@ -466,6 +499,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'coe-space-i-2024',
+    volatility: 'fixed',
     type: 'international-organization',
     title:
       'Prison Populations — SPACE I 2024 (Council of Europe Annual Penal Statistics), PC-CP (2024) 5',
@@ -491,6 +525,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'us-const-amend-10',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Tenth Amendment to the Constitution of the United States',
     publisher:
@@ -504,6 +539,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-bill-of-rights',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'The Bill of Rights (Amendments I–X to the Constitution of the United States) — transcript',
@@ -517,6 +553,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-18usc-2703-stored-communications',
+    volatility: 'structural',
     type: 'legislation',
     title:
       '18 U.S.C. § 2703 — Required disclosure of customer communications or records (Stored Communications Act)',
@@ -532,6 +569,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-18usc-3127-pen-register',
+    volatility: 'structural',
     type: 'legislation',
     title:
       '18 U.S.C. § 3127 — Definitions for chapter (pen registers and trap and trace devices)',
@@ -547,6 +585,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-courts-comparing',
+    volatility: 'structural',
     type: 'government',
     title: 'Comparing Federal & State Courts',
     publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
@@ -570,6 +609,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-attorneys-28usc541-547',
+    volatility: 'structural',
     type: 'legislation',
     title: '28 U.S. Code §§ 541 and 547 (United States attorneys: appointment and duties)',
     publisher:
@@ -582,6 +622,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-fbi-28usc533',
+    volatility: 'structural',
     type: 'legislation',
     title: '28 U.S. Code § 533 (Investigative and other officials; appointment)',
     publisher:
@@ -594,6 +635,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-bjs-csllea-2018',
+    monitored: true,
     type: 'government',
     title: 'Census of State and Local Law Enforcement Agencies, 2018 — Statistical Tables',
     publisher: 'Bureau of Justice Statistics, U.S. Department of Justice',
@@ -607,6 +649,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-bjs-agency-characteristics',
+    volatility: 'structural',
     type: 'government',
     title: 'Law Enforcement — Agency Characteristics',
     publisher: 'Bureau of Justice Statistics, U.S. Department of Justice',
@@ -618,6 +661,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-bjs-prosecutors',
+    volatility: 'structural',
     type: 'government',
     title: 'Prosecution (National Census of State Court Prosecutors)',
     publisher: 'Bureau of Justice Statistics, U.S. Department of Justice',
@@ -629,6 +673,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-bia-pl280',
+    volatility: 'structural',
     type: 'government',
     title: 'What is Public Law 280 and where does it apply? (Frequently Asked Questions)',
     publisher: 'Bureau of Indian Affairs, U.S. Department of the Interior',
@@ -641,6 +686,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-dc-home-rule',
+    volatility: 'structural',
     type: 'government',
     title: 'D.C. Home Rule',
     publisher: 'Council of the District of Columbia (dccouncil.gov)',
@@ -653,6 +699,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-bjs-prisoners-2023',
+    volatility: 'structural',
     type: 'government',
     title: 'Prisoners in 2023 — Statistical Tables',
     publisher: 'Bureau of Justice Statistics, U.S. Department of Justice',
@@ -681,6 +728,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'ie-dpp',
+    volatility: 'structural',
     type: 'government',
     title: 'About Us — Office of the Director of Public Prosecutions',
     publisher: 'Office of the Director of Public Prosecutions (Ireland)',
@@ -692,6 +740,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-courts-service',
+    volatility: 'structural',
     type: 'government',
     title: 'The Courts System / Understanding the Courts System',
     publisher: 'The Courts Service of Ireland (courts.ie)',
@@ -703,6 +752,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-garda-act-2005',
+    monitored: true,
     type: 'legislation',
     title: 'Garda Síochána Act 2005',
     publisher: 'Houses of the Oireachtas (Irish Statute Book)',
@@ -716,6 +766,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-fiosru',
+    volatility: 'structural',
     type: 'government',
     title: 'Introducing Fiosrú, the Office of the Police Ombudsman',
     publisher: 'Fiosrú — Office of the Police Ombudsman (Ireland)',
@@ -728,6 +779,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-gov-pscsa-2024',
+    volatility: 'structural',
     type: 'government',
     title:
       'Minister for Justice commences the Policing, Security and Community Safety Act 2024',
@@ -741,6 +793,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-citizensinfo-scc',
+    volatility: 'structural',
     type: 'government',
     title: 'Special Criminal Court',
     publisher: 'Citizens Information Board (Ireland), citizensinformation.ie',
@@ -752,6 +805,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-citizensinfo-gfa',
+    volatility: 'structural',
     type: 'government',
     title: 'The Good Friday Agreement and the Constitution (Articles 2 and 3)',
     publisher: 'Citizens Information Board (Ireland), citizensinformation.ie',
@@ -784,6 +838,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'jp-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'The Constitution of Japan (日本国憲法), English translation',
     publisher: 'Ministry of Justice (Japanese Law Translation database)',
@@ -798,6 +853,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'jp-courts-judicial-system',
+    volatility: 'structural',
     type: 'government',
     title: 'Judicial System in Japan / The Judicial System and Courts in Japan',
     publisher: 'Supreme Court of Japan (courts.go.jp)',
@@ -810,6 +866,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'jp-npa-police-of-japan-2020',
+    monitored: true,
     type: 'government',
     title: 'Police of Japan 2020',
     publisher: 'National Police Agency (NPA), Japan',
@@ -825,6 +882,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'jp-moj-prosecutors',
+    volatility: 'structural',
     type: 'government',
     title: "History and Organization of Public Prosecutors' Offices",
     publisher: 'Ministry of Justice of Japan (moj.go.jp)',
@@ -837,6 +895,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'jp-code-criminal-procedure',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Code of Criminal Procedure (刑事訴訟法), English translation',
     publisher: 'Ministry of Justice (Japanese Law Translation database)',
@@ -851,6 +910,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'jp-moj-corrections',
+    volatility: 'structural',
     type: 'government',
     title: 'Penal Institutions (Prisons / Juvenile Prisons / Detention Houses)',
     publisher: 'Ministry of Justice of Japan, Correction Bureau (moj.go.jp)',
@@ -863,6 +923,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'jp-law-translation-policy',
+    volatility: 'structural',
     type: 'government',
     title: 'Japanese Law Translation — database policy on translation status',
     publisher: 'Ministry of Justice (Japanese Law Translation database)',
@@ -894,6 +955,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'br-cf-1988',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Constituição da República Federativa do Brasil de 1988',
     publisher: 'Presidência da República — Casa Civil (Planalto)',
@@ -906,6 +968,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'br-cpp-1941',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Código de Processo Penal — Decreto-Lei nº 3.689, de 3 de outubro de 1941',
     publisher: 'Presidência da República — Casa Civil (Planalto)',
@@ -918,6 +981,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'br-lep-1984',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Lei nº 7.210, de 11 de julho de 1984 (Lei de Execução Penal)',
     publisher: 'Presidência da República — Casa Civil (Planalto)',
@@ -930,6 +994,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'br-pf-competencias',
+    monitored: true,
     type: 'institutional',
     title: 'Competências da Polícia Federal',
     publisher: 'Polícia Federal — gov.br (Ministério da Justiça e Segurança Pública)',
@@ -942,6 +1007,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'br-prf-competencias',
+    monitored: true,
     type: 'institutional',
     title: 'Competências da Polícia Rodoviária Federal',
     publisher: 'Polícia Rodoviária Federal — gov.br',
@@ -954,6 +1020,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'br-mpu-institucional',
+    volatility: 'structural',
     type: 'institutional',
     title: 'Sobre o Ministério Público da União — Institucional',
     publisher: 'Ministério Público da União (MPU)',
@@ -965,6 +1032,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'br-senappen-institucional',
+    volatility: 'structural',
     type: 'institutional',
     title: 'Institucional — Secretaria Nacional de Políticas Penais (SENAPPEN)',
     publisher: 'SENAPPEN — gov.br (Ministério da Justiça e Segurança Pública)',
@@ -976,6 +1044,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'br-sisdepen-2s2024',
+    volatility: 'fixed',
     type: 'government',
     title:
       'Relatório do 2º Semestre de 2024 — Dados Estatísticos do Sistema Penitenciário (SISDEPEN, 17º ciclo)',
@@ -1004,6 +1073,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'ca-constitution-1867',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Constitution Act, 1867 (30 & 31 Victoria, c. 3 (UK))',
     publisher: 'Government of Canada — Justice Laws Website (laws-lois.justice.gc.ca)',
@@ -1017,6 +1087,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'ca-charter-1982',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Canadian Charter of Rights and Freedoms (Constitution Act, 1982, Part I)',
     publisher: 'Government of Canada — Justice Laws Website (laws-lois.justice.gc.ca)',
@@ -1029,6 +1100,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-criminal-code',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Criminal Code (RSC 1985, c. C-46)',
     publisher: 'Government of Canada — Justice Laws Website (laws-lois.justice.gc.ca)',
@@ -1040,6 +1112,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-rcmp-act',
+    monitored: true,
     type: 'legislation',
     title: 'Royal Canadian Mounted Police Act (RSC 1985, c. R-10)',
     publisher: 'Government of Canada — Justice Laws Website (laws-lois.justice.gc.ca)',
@@ -1052,6 +1125,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-rcmp-contract',
+    monitored: true,
     type: 'institutional',
     title: 'Contract policing — About',
     publisher: 'Royal Canadian Mounted Police (rcmp.ca)',
@@ -1064,6 +1138,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-ppsc-about',
+    volatility: 'structural',
     type: 'institutional',
     title: 'About Us — Public Prosecution Service of Canada',
     publisher: 'Public Prosecution Service of Canada (ppsc-sppc.gc.ca)',
@@ -1075,6 +1150,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-dpp-act',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Director of Public Prosecutions Act (SC 2006, c. 9, s. 121)',
     publisher: 'Government of Canada — Justice Laws Website (laws-lois.justice.gc.ca)',
@@ -1086,6 +1162,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-scc-act',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Supreme Court Act (RSC 1985, c. S-26)',
     publisher: 'Government of Canada — Justice Laws Website (laws-lois.justice.gc.ca)',
@@ -1097,6 +1174,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-statcan-corrections',
+    volatility: 'structural',
     type: 'government',
     title:
       'Table 35-10-0154-01 — Average counts of adults in provincial and territorial correctional programs',
@@ -1126,6 +1204,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* ------------------------------------------------------------------------ */
   {
     id: 'au-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Commonwealth of Australia Constitution Act (the Australian Constitution)',
     publisher: 'Parliament of Australia (aph.gov.au) / Federal Register of Legislation',
@@ -1139,6 +1218,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'au-afp-act',
+    monitored: true,
     type: 'legislation',
     title: 'Australian Federal Police Act 1979 (Cth)',
     publisher: 'Federal Register of Legislation (legislation.gov.au)',
@@ -1152,6 +1232,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'au-afp-actpolicing',
+    monitored: true,
     type: 'institutional',
     title: 'ACT Policing',
     publisher: 'Australian Federal Police (afp.gov.au)',
@@ -1164,6 +1245,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'au-hcourt',
+    volatility: 'structural',
     type: 'government',
     title: 'The High Court of Australia — Role of the High Court',
     publisher: 'High Court of Australia (hcourt.gov.au)',
@@ -1175,6 +1257,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'au-cdpp',
+    volatility: 'structural',
     type: 'government',
     title: 'How we differ from state and territory DPPs',
     publisher: 'Commonwealth Director of Public Prosecutions (cdpp.gov.au)',
@@ -1186,6 +1269,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'au-nt-police',
+    monitored: true,
     type: 'institutional',
     title: 'Northern Territory Police Force',
     publisher: 'Northern Territory Police, Fire and Emergency Services (pfes.nt.gov.au)',
@@ -1198,6 +1282,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'au-abs-prisoners',
+    volatility: 'structural',
     type: 'government',
     title: 'Prisoners in Australia, 2025',
     publisher: 'Australian Bureau of Statistics (abs.gov.au)',
@@ -1220,6 +1305,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'es-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Constitución Española de 1978',
     publisher: 'Boletín Oficial del Estado (boe.es), BOE-A-1978-31229',
@@ -1233,6 +1319,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'es-lofcs',
+    monitored: true,
     type: 'legislation',
     title: 'Ley Orgánica 2/1986, de 13 de marzo, de Fuerzas y Cuerpos de Seguridad',
     publisher: 'Boletín Oficial del Estado (boe.es), BOE-A-1986-6859',
@@ -1246,6 +1333,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-lecrim-medidas-tecnologicas',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Ley de Enjuiciamiento Criminal, arts. 588 bis a, 588 bis b y 588 bis e — disposiciones comunes a las medidas de investigación tecnológica',
@@ -1261,6 +1349,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-prison-transfer-cat',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Real Decreto 3482/1983, de 28 de diciembre, sobre traspaso de servicios del Estado a la Generalidad de Cataluña en materia de Administración penitenciaria',
@@ -1274,6 +1363,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-prison-transfer-basque',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Real Decreto 474/2021, de 29 de junio, de traspaso de funciones y servicios de la Administración del Estado a la Comunidad Autónoma del País Vasco en materia de ejecución de la legislación del Estado sobre ejecución penal',
@@ -1299,6 +1389,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'ch-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Federal Constitution of the Swiss Confederation of 18 April 1999 (SR 101)',
     publisher: 'Swiss Confederation — Fedlex (fedlex.admin.ch)',
@@ -1312,6 +1403,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'ch-crimpc',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Swiss Criminal Procedure Code (StPO / CPP / CPP) of 5 October 2007 (SR 312.0)',
     publisher: 'Swiss Confederation — Fedlex (fedlex.admin.ch)',
@@ -1324,6 +1416,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ch-fedpol',
+    monitored: true,
     type: 'institutional',
     title: 'National cooperation — fedpol (Federal Office of Police)',
     publisher: 'Federal Office of Police fedpol (fedpol.admin.ch)',
@@ -1338,6 +1431,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ch-fso-prisons',
+    volatility: 'structural',
     type: 'government',
     title:
       'Number of detainees at highest recorded level — Imprisonment: January 2026 (press release and FHE survey)',
@@ -1351,6 +1445,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ch-bekj',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Federal Act on Platforms for Electronic Communication in the Judiciary (BEKJ) — Justitia 4.0',
@@ -1368,6 +1463,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'nl-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'The Constitution of the Kingdom of the Netherlands 2008 (official English translation)',
@@ -1383,6 +1479,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-om',
+    volatility: 'structural',
     type: 'government',
     title: 'Public Prosecution Service — tasks and organisation',
     publisher: 'Openbaar Ministerie (Netherlands Public Prosecution Service)',
@@ -1394,6 +1491,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-ejustice-professions',
+    volatility: 'structural',
     type: 'international-organization',
     title: 'Types of legal professions — Netherlands (European e-Justice Portal)',
     publisher: 'European Commission (European e-Justice Portal)',
@@ -1405,6 +1503,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-ejustice-courts',
+    volatility: 'structural',
     type: 'international-organization',
     title: 'National ordinary courts — Netherlands (European e-Justice Portal)',
     publisher: 'European Commission (European e-Justice Portal)',
@@ -1416,6 +1515,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-gov-police',
+    monitored: true,
     type: 'government',
     title: 'Organisation of the Dutch police',
     publisher: 'Government of the Netherlands',
@@ -1428,6 +1528,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-dji',
+    volatility: 'structural',
     type: 'government',
     title: 'Custodial Institutions Agency (DJI) — English',
     publisher: 'Dienst Justitiële Inrichtingen (DJI), Ministry of Justice and Security',
@@ -1439,6 +1540,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-rechtspraak',
+    volatility: 'structural',
     type: 'government',
     title: 'The Dutch judicial system and the Council for the Judiciary',
     publisher: 'De Rechtspraak / Raad voor de rechtspraak (Council for the Judiciary)',
@@ -1450,6 +1552,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-gov-ccp-2029',
+    volatility: 'structural',
     type: 'government',
     title: 'New Code of Criminal Procedure enters into force 1 April 2029',
     publisher: 'Government of the Netherlands',
@@ -1466,6 +1569,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'be-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'The Belgian Constitution (official English translation, coordinated text)',
     publisher: 'Belgian House of Representatives (de Kamer / la Chambre)',
@@ -1480,6 +1584,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'be-cassation',
+    volatility: 'structural',
     type: 'court-record',
     title: 'About the Court — Court of Cassation of Belgium',
     publisher: 'Hof van Cassatie / Cour de cassation (Court of Cassation of Belgium)',
@@ -1491,6 +1596,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'be-police-law-1998',
+    monitored: true,
     type: 'legislation',
     title:
       'Law of 7 December 1998 organising an integrated police service, structured on two levels (consolidated, Justel)',
@@ -1508,6 +1614,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'be-ejustice-justice',
+    volatility: 'structural',
     type: 'international-organization',
     title: 'National justice systems — Belgium (European e-Justice Portal)',
     publisher: 'European Commission (European e-Justice Portal)',
@@ -1519,6 +1626,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'be-ejustice-specialised',
+    volatility: 'structural',
     type: 'international-organization',
     title: 'National specialised courts — Belgium (European e-Justice Portal)',
     publisher: 'European Commission (European e-Justice Portal)',
@@ -1534,6 +1642,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'dk-constitution',
+    volatility: 'structural',
     type: 'other',
     title:
       'The Constitutional Act of Denmark (Danmarks Riges Grundlov), 1953 — English translation',
@@ -1549,6 +1658,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'dk-ejustice-justice',
+    volatility: 'structural',
     type: 'international-organization',
     title: 'National justice systems — Denmark (European e-Justice Portal)',
     publisher: 'European Commission (European e-Justice Portal)',
@@ -1560,6 +1670,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'dk-ejustice-professions',
+    volatility: 'structural',
     type: 'international-organization',
     title: 'Types of legal professions — Denmark (European e-Justice Portal)',
     publisher: 'European Commission (European e-Justice Portal)',
@@ -1571,6 +1682,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'dk-anklagemyndigheden',
+    volatility: 'structural',
     type: 'government',
     title: 'About the Prosecution Service / Director of Public Prosecutions',
     publisher: 'Anklagemyndigheden (Danish Prosecution Service)',
@@ -1582,6 +1694,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'dk-politi',
+    monitored: true,
     type: 'government',
     title: 'About the Danish police',
     publisher: 'Rigspolitiet (Danish National Police), politi.dk',
@@ -1595,6 +1708,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'dk-police-complaints',
+    volatility: 'structural',
     type: 'government',
     title: 'About the Police Complaints Authority',
     publisher:
@@ -1607,6 +1721,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'dk-ombudsman',
+    volatility: 'structural',
     type: 'government',
     title: 'The Danish Parliamentary Ombudsman',
     publisher: 'Folketingets Ombudsmand (Danish Parliamentary Ombudsman)',
@@ -1618,6 +1733,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'dk-rigsrevisionen-prisons',
+    volatility: 'fixed',
     type: 'government',
     title:
       'The services provided by the Danish Prison and Probation Service (report 13/2018 to the Public Accounts Committee)',
@@ -1635,6 +1751,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'no-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'The Constitution of the Kingdom of Norway (Kongeriket Norges Grunnlov), 1814 — Chapters D and E',
@@ -1650,6 +1767,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-domstol-courts',
+    volatility: 'structural',
     type: 'government',
     title: 'The ordinary courts of justice',
     publisher: 'Norges Domstoler / Norwegian Courts Administration (domstol.no)',
@@ -1661,6 +1779,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-prosecution',
+    volatility: 'structural',
     type: 'government',
     title: 'The Prosecution Authority in Norway (official overview)',
     publisher:
@@ -1673,6 +1792,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-stortinget-reform',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Changes to the Police Act etc. (the proximity-police reform / nærpolitireformen) — Storting case',
@@ -1688,6 +1808,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-domstoladm',
+    volatility: 'structural',
     type: 'government',
     title: 'The Norwegian Courts Administration',
     publisher: 'Norges Domstoler (domstol.no)',
@@ -1699,6 +1820,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-sivilombudet',
+    volatility: 'structural',
     type: 'government',
     title: 'About us — the Parliamentary Ombud',
     publisher: 'Sivilombudet (Norwegian Parliamentary Ombud)',
@@ -1710,6 +1832,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-spesialenheten',
+    volatility: 'structural',
     type: 'government',
     title: 'The Norwegian Bureau for the Investigation of Police Affairs',
     publisher: 'Spesialenheten for politisaker (Norway)',
@@ -1721,6 +1844,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-wpb-corrections',
+    volatility: 'procedural',
     type: 'academic',
     title: 'Norway — country profile (World Prison Brief)',
     publisher:
@@ -1737,6 +1861,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'se-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'The Instrument of Government (Regeringsformen, SFS 1974:152), 2023 English edition',
     publisher: 'Sveriges riksdag (Parliament of Sweden)',
@@ -1751,6 +1876,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'se-aklagare',
+    volatility: 'structural',
     type: 'government',
     title: 'The role of a prosecutor',
     publisher: 'Åklagarmyndigheten (Swedish Prosecution Authority)',
@@ -1762,6 +1888,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'se-polisen',
+    monitored: true,
     type: 'government',
     title: 'The Swedish Police Authority',
     publisher: 'Polismyndigheten (Swedish Police Authority)',
@@ -1774,6 +1901,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'se-kriminalvarden',
+    volatility: 'structural',
     type: 'government',
     title: 'Swedish Prison and Probation Service',
     publisher: 'Kriminalvården (Swedish Prison and Probation Service)',
@@ -1785,6 +1913,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'se-domstol',
+    volatility: 'structural',
     type: 'court-record',
     title: 'Högsta domstolen (the Supreme Court of Sweden)',
     publisher: 'Sveriges Domstolar (domstol.se)',
@@ -1798,6 +1927,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'se-jo',
+    volatility: 'structural',
     type: 'government',
     title: 'The Parliamentary Ombudsmen (JO)',
     publisher: 'Riksdagens ombudsmän / Justitieombudsmannen (JO), Sweden',
@@ -1813,6 +1943,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'fi-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'The Constitution of Finland (731/1999) — Ministry of Justice English translation',
     publisher: 'Ministry of Justice, Finland (via FAOLEX; original at finlex.fi)',
@@ -1827,6 +1958,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fi-autonomy-act',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Act on the Autonomy of Åland (1144/1991) — Ministry of Justice English translation',
     publisher: 'Ministry of Justice, Finland (via UN Peacemaker mirror; original at finlex.fi)',
@@ -1841,6 +1973,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fi-prosecution',
+    volatility: 'structural',
     type: 'government',
     title: 'The National Prosecution Authority',
     publisher: 'Syyttäjälaitos / National Prosecution Authority (Finland)',
@@ -1852,6 +1985,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fi-prosecution-investigation',
+    volatility: 'structural',
     type: 'government',
     title: 'Pre-trial investigation',
     publisher: 'Syyttäjälaitos / National Prosecution Authority (Finland)',
@@ -1863,6 +1997,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fi-intermin-police',
+    monitored: true,
     type: 'government',
     title: 'Police (and agencies and responsibilities)',
     publisher: 'Ministry of the Interior, Finland (sisäministeriö / inrikesministeriet)',
@@ -1875,6 +2010,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fi-courts',
+    volatility: 'structural',
     type: 'government',
     title: 'Finnish courts and the National Courts Administration',
     publisher: 'Tuomioistuinlaitos / Finnish Courts (tuomioistuimet.fi)',
@@ -1886,6 +2022,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fi-rise',
+    volatility: 'structural',
     type: 'government',
     title: 'Prison and Probation Service of Finland (Rikosseuraamuslaitos)',
     publisher:
@@ -1902,6 +2039,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'it-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Constitution of the Italian Republic (1948) — official English translation',
     publisher: 'Corte costituzionale (Constitutional Court of the Italian Republic)',
@@ -1916,6 +2054,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'it-cassazione',
+    volatility: 'structural',
     type: 'court-record',
     title: 'The functions of the Court (Le funzioni della Corte)',
     publisher: 'Corte Suprema di Cassazione (Supreme Court of Cassation of Italy)',
@@ -1927,6 +2066,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'it-ejustice-professions',
+    volatility: 'structural',
     type: 'international-organization',
     title: 'Types of legal professions — Italy (European e-Justice Portal)',
     publisher: 'European Commission (European e-Justice Portal)',
@@ -1938,6 +2078,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'it-ejustice-courts',
+    volatility: 'structural',
     type: 'international-organization',
     title: 'National ordinary courts — Italy (European e-Justice Portal)',
     publisher: 'European Commission (European e-Justice Portal)',
@@ -1949,6 +2090,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'it-ejustice-specialised',
+    volatility: 'structural',
     type: 'international-organization',
     title: 'National specialised courts — Italy (European e-Justice Portal)',
     publisher: 'European Commission (European e-Justice Portal)',
@@ -1960,6 +2102,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'it-interno-pubblica-sicurezza',
+    monitored: true,
     type: 'government',
     title: 'Dipartimento della Pubblica Sicurezza (Department of Public Security)',
     publisher: "Ministero dell'Interno (Italian Ministry of the Interior)",
@@ -1972,6 +2115,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'it-legge-121-1981',
+    monitored: true,
     type: 'legislation',
     title:
       'Law No. 121 of 1 April 1981 (new organisation of the public-security administration)',
@@ -1989,6 +2133,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'it-giustizia-dap',
+    volatility: 'structural',
     type: 'government',
     title: 'Department of Prison Administration (DAP)',
     publisher: 'Ministero della Giustizia (Italian Ministry of Justice)',
@@ -2000,6 +2145,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'it-gazzetta-nordio-2025',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Constitutional bill on judicial organisation and a disciplinary court (Gazzetta Ufficiale, Serie Generale n. 253, 30 Oct 2025)',
@@ -2019,6 +2165,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'pt-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Constitution of the Portuguese Republic (1976, 7th revision 2005) — official English translation',
@@ -2034,6 +2181,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pt-loic',
+    monitored: true,
     type: 'legislation',
     title: 'Law 49/2008 — Organisation of Criminal Investigation (LOIC), consolidated text',
     publisher: 'Diário da República (via the Polícia Judiciária official site)',
@@ -2049,6 +2197,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pt-cpp',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Code of Criminal Procedure (Código de Processo Penal), consolidated text',
     publisher: 'Portugal — consolidated Código de Processo Penal (official-origin text)',
@@ -2062,6 +2211,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pt-ejustice-justice',
+    volatility: 'structural',
     type: 'international-organization',
     title: 'National justice systems — Portugal (European e-Justice Portal)',
     publisher: 'European Commission (European e-Justice Portal)',
@@ -2073,6 +2223,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pt-dgrsp',
+    volatility: 'structural',
     type: 'government',
     title: 'Directorate-General for Reintegration and Prison Services (DGRSP)',
     publisher:
@@ -2089,6 +2240,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'at-bvg',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Federal Constitutional Law of Austria (Bundes-Verfassungsgesetz, B-VG), consolidated',
@@ -2104,6 +2256,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'at-stag',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Public Prosecution Service Act (Staatsanwaltschaftsgesetz, StAG), consolidated',
     publisher: 'Rechtsinformationssystem des Bundes (RIS), Bundeskanzleramt (Austria)',
@@ -2118,6 +2271,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'at-stpo',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Code of Criminal Procedure (Strafprozessordnung, StPO), consolidated',
     publisher: 'Rechtsinformationssystem des Bundes (RIS), Bundeskanzleramt (Austria)',
@@ -2131,6 +2285,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'at-ogh',
+    volatility: 'structural',
     type: 'government',
     title:
       'Oberster Gerichtshof (Supreme Court of Justice of Austria) — official site (English)',
@@ -2143,6 +2298,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'at-justiz-strafvollzug',
+    volatility: 'structural',
     type: 'government',
     title: 'Strafvollzug (prison system) — Federal Ministry of Justice of Austria',
     publisher: 'Bundesministerium für Justiz (Austria)',
@@ -2168,6 +2324,7 @@ export const SOURCES: readonly SourceRecord[] = [
      * own "Letzte Aktualisierung" date. Nothing is inferred from a menu any more.
      */
     id: 'at-bmi',
+    monitored: true,
     type: 'government',
     title: 'Das Bundesministerium für Inneres — Bundesministerium für Inneres (Austria)',
     publisher: 'Bundesministerium für Inneres (Austria)',
@@ -2186,6 +2343,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'at-bmi-bundespolizei',
+    monitored: true,
     type: 'government',
     title: 'Bundespolizei — Bundesministerium für Inneres (Austria)',
     publisher: 'Bundesministerium für Inneres (Austria)',
@@ -2204,6 +2362,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'at-bmi-bundeskriminalamt',
+    monitored: true,
     type: 'government',
     title: 'Bundeskriminalamt — Bundesministerium für Inneres (Austria)',
     publisher: 'Bundesministerium für Inneres (Austria)',
@@ -2222,6 +2381,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'at-bmi-dsn',
+    monitored: true,
     type: 'government',
     title:
       'Direktion Staatsschutz und Nachrichtendienst — Bundesministerium für Inneres (Austria)',
@@ -2241,6 +2401,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'at-bmi-cobra',
+    monitored: true,
     type: 'government',
     title:
       'Einsatzkommando Cobra / Direktion für Spezialeinheiten — Bundesministerium für Inneres (Austria)',
@@ -2260,6 +2421,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'at-volksanwaltschaft',
+    volatility: 'structural',
     type: 'government',
     title: 'Volksanwaltschaft (Austrian Ombudsman Board) — official site (English)',
     publisher: 'Volksanwaltschaft (Austria)',
@@ -2271,6 +2433,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'at-bundesstaatsanwaltschaft-draft',
+    volatility: 'structural',
     type: 'government',
     title:
       'Consultation draft — Federal Act introducing a Federal Prosecution Service (Bundesstaatsanwaltschaft)',
@@ -2287,6 +2450,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'cz-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Constitution of the Czech Republic (Act No. 1/1993 Coll., as amended) — official English translation',
@@ -2302,6 +2466,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'cz-listina',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Charter of Fundamental Rights and Freedoms (Listina základních práv a svobod, Resolution No. 2/1993 Coll.) — official English translation',
@@ -2317,6 +2482,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'cz-ejustice',
+    volatility: 'structural',
     type: 'international-organization',
     title: 'National justice systems — Czechia (European e-Justice Portal)',
     publisher: 'European Commission (European e-Justice Portal)',
@@ -2328,6 +2494,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'cz-verejnazaloba',
+    volatility: 'structural',
     type: 'government',
     title:
       "Public Prosecution Service of the Czech Republic — Prosecutor General's Office and governing legislation",
@@ -2340,6 +2507,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'cz-police',
+    monitored: true,
     type: 'government',
     title: 'Police of the Czech Republic (Policie České republiky) — official site',
     publisher: 'Policie České republiky (Ministry of the Interior)',
@@ -2354,6 +2522,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'cz-vezenska-sluzba',
+    volatility: 'structural',
     type: 'government',
     title: 'Prison Service of the Czech Republic (Vězeňská služba) — What we do',
     publisher: 'Vězeňská služba České republiky (Ministry of Justice)',
@@ -2365,6 +2534,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'cz-ochrance',
+    volatility: 'structural',
     type: 'government',
     title: 'Public Defender of Rights (Veřejný ochránce práv / Ombudsman)',
     publisher: 'Kancelář veřejného ochránce práv (Czech Republic)',
@@ -2376,6 +2546,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'cz-gibs',
+    volatility: 'structural',
     type: 'government',
     title:
       'General Inspection of Security Forces (Generální inspekce bezpečnostních sborů, GIBS)',
@@ -2388,6 +2559,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'cz-ec-rol-2024',
+    volatility: 'fixed',
     type: 'international-organization',
     title: '2024 Rule of Law Report — Country Chapter on Czechia',
     publisher: 'European Commission (SWD(2024) — Rule of Law Report)',
@@ -2404,6 +2576,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'pl-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Constitution of the Republic of Poland of 2 April 1997 — official English translation',
@@ -2419,6 +2592,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pl-prokuratura',
+    volatility: 'structural',
     type: 'legislation',
     title:
       "Law of 28 January 2016 — Law on the Prosecutor's Office (Prawo o prokuraturze), consolidated",
@@ -2434,6 +2608,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pl-police',
+    monitored: true,
     type: 'legislation',
     title: 'Law of 6 April 1990 on the Police (Ustawa o Policji), consolidated',
     publisher: 'Sejm Rzeczypospolitej Polskiej (ISAP / ELI legal-acts service)',
@@ -2449,6 +2624,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pl-kpk',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Law of 6 June 1997 — Code of Criminal Procedure (Kodeks postępowania karnego), consolidated',
@@ -2464,6 +2640,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pl-sluzba-wiezienna',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Law of 9 April 2010 on the Prison Service (Ustawa o Służbie Więziennej), consolidated',
@@ -2479,6 +2656,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pl-krs-2017',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Law of 8 December 2017 amending the Law on the National Council of the Judiciary, consolidated',
@@ -2494,6 +2672,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pl-cjeu-c204-21',
+    volatility: 'fixed',
     type: 'international-organization',
     title:
       'Court of Justice of the EU — Case C-204/21, Commission v Poland, judgment of 5 June 2023 (FRA case-law reference)',
@@ -2507,6 +2686,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pl-ec-rol-2025',
+    volatility: 'fixed',
     type: 'international-organization',
     title: '2025 Rule of Law Report — Country Chapter on Poland',
     publisher: 'European Commission (SWD(2025) 921 final)',
@@ -2523,6 +2703,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'gr-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Constitution of Greece (1975, as amended through 2008) — English translation',
     publisher: 'Comparative Constitutions Project (Constitute)',
@@ -2537,6 +2718,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'gr-ejustice-courts',
+    volatility: 'structural',
     type: 'international-organization',
     title: 'National ordinary courts — Greece (European e-Justice Portal)',
     publisher: 'European Commission (European e-Justice Portal)',
@@ -2548,6 +2730,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'gr-ejustice-professions',
+    volatility: 'structural',
     type: 'international-organization',
     title: 'Types of legal professions — Greece (European e-Justice Portal)',
     publisher: 'European Commission (European e-Justice Portal)',
@@ -2559,6 +2742,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'gr-state-dept-2022',
+    volatility: 'structural',
     type: 'government',
     title: '2022 Country Reports on Human Rights Practices: Greece',
     publisher: 'U.S. Department of State (foreign-government report on Greece)',
@@ -2575,6 +2759,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'nz-constitution-act',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Constitution Act 1986 (New Zealand)',
     publisher: 'Parliament of New Zealand (via the UN FAO FAOLEX mirror)',
@@ -2589,6 +2774,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-courts',
+    volatility: 'structural',
     type: 'government',
     title: 'Courts of New Zealand — the judiciary and the courts',
     publisher: 'Courts of New Zealand (Te Kōti o Aotearoa)',
@@ -2600,6 +2786,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-moj-courts',
+    volatility: 'structural',
     type: 'government',
     title: 'Ministry of Justice (New Zealand) — the court system: the Supreme Court',
     publisher: 'Ministry of Justice (New Zealand)',
@@ -2611,6 +2798,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-crown-law',
+    volatility: 'structural',
     type: 'government',
     title: 'Crown Law Office (Te Tari Ture o te Karauna) — about us',
     publisher: 'Crown Law Office (New Zealand)',
@@ -2622,6 +2810,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-policing-act',
+    monitored: true,
     type: 'legislation',
     title: 'Policing Act 2008 (New Zealand), s 16',
     publisher: 'Parliament of New Zealand (via a police-human-rights-resources mirror)',
@@ -2637,6 +2826,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-ipca',
+    volatility: 'structural',
     type: 'government',
     title: 'Independent Police Conduct Authority (New Zealand) — about us',
     publisher: 'Independent Police Conduct Authority (New Zealand)',
@@ -2648,6 +2838,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-ellis-v-r',
+    volatility: 'fixed',
     type: 'court-record',
     title: 'Ellis v R [2022] NZSC 114 (Supreme Court of New Zealand)',
     publisher: 'Supreme Court of New Zealand (Te Kōti Mana Nui)',
@@ -2660,6 +2851,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'wpb-new-zealand',
+    volatility: 'procedural',
     type: 'academic',
     title: 'World Prison Brief — New Zealand',
     publisher:
@@ -2676,6 +2868,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'kr-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Constitution of the Republic of Korea (1948, wholly revised 1987) — English translation',
@@ -2691,6 +2884,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'kr-fjc-judiciary',
+    volatility: 'structural',
     type: 'government',
     title: 'Judiciaries Worldwide — Republic of Korea (U.S. Federal Judicial Center)',
     publisher: 'U.S. Federal Judicial Center (foreign-government reference on Korea)',
@@ -2702,6 +2896,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'kr-spo',
+    volatility: 'structural',
     type: 'government',
     title: "Supreme Prosecutors' Office of the Republic of Korea — official site (English)",
     publisher: "Supreme Prosecutors' Office (검찰청, Republic of Korea)",
@@ -2713,6 +2908,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'kr-koreaherald-prosecution-2025',
+    volatility: 'fixed',
     type: 'journalism',
     title:
       'Korea Herald — Cabinet approves bill to dismantle the Prosecution Service by October 2026',
@@ -2726,6 +2922,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'wpb-south-korea',
+    volatility: 'procedural',
     type: 'academic',
     title: 'World Prison Brief — Republic of (South) Korea',
     publisher:
@@ -2742,6 +2939,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'sg-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Constitution of the Republic of Singapore (2020 Revised Edition)',
     publisher: "Singapore Statutes Online — Attorney-General's Chambers",
@@ -2756,6 +2954,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sg-cpc',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Criminal Procedure Code 2010 (Singapore), s 11',
     publisher: "Singapore Statutes Online — Attorney-General's Chambers",
@@ -2770,6 +2969,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sg-agc',
+    volatility: 'structural',
     type: 'government',
     title:
       "Attorney-General's Chambers (Singapore) — the Public Prosecutor: overview of functions",
@@ -2782,6 +2982,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sg-judiciary',
+    volatility: 'structural',
     type: 'government',
     title: 'Supreme Court of Singapore — role and structure',
     publisher: 'Supreme Court of Singapore (the Judiciary)',
@@ -2793,6 +2994,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sg-spf',
+    monitored: true,
     type: 'government',
     title: 'Singapore Police Force — official site',
     publisher: 'Singapore Police Force (Ministry of Home Affairs)',
@@ -2805,6 +3007,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'wpb-singapore',
+    volatility: 'procedural',
     type: 'academic',
     title: 'World Prison Brief — Singapore',
     publisher:
@@ -2821,6 +3024,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'in-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'The Constitution of India (as on 1 May 2024)',
     publisher: 'Government of India, Ministry of Law and Justice (Legislative Department)',
@@ -2835,6 +3039,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'in-pib-criminal-laws',
+    volatility: 'structural',
     type: 'government',
     title:
       'Press Information Bureau (Government of India) — the three new criminal laws (BNS, BNSS, BSA)',
@@ -2848,6 +3053,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'wpb-india',
+    volatility: 'procedural',
     type: 'academic',
     title: 'World Prison Brief — India',
     publisher:
@@ -2864,6 +3070,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'id-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Constitution of the Republic of Indonesia 1945 (UUD 1945, as amended 1999–2002)',
     publisher: 'Mahkamah Konstitusi Republik Indonesia (Constitutional Court of Indonesia)',
@@ -2893,6 +3100,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'id-kejaksaan-law',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Law No. 11 of 2021 amending the Law on the Prosecution Service (Kejaksaan), Pasal 2',
@@ -2908,6 +3116,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'id-setneg-new-codes',
+    volatility: 'structural',
     type: 'government',
     title:
       'State Secretariat (Indonesia) — the new Criminal Code and Criminal Procedure Code in force 2 January 2026',
@@ -2921,6 +3130,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'id-kemenimipas',
+    volatility: 'structural',
     type: 'government',
     title:
       'Ministry of Immigration and Corrections (Kementerian Imigrasi dan Pemasyarakatan), Indonesia',
@@ -2933,6 +3143,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'id-aceh-law',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Law No. 11 of 2006 on the Governing of Aceh, and Qanun Aceh No. 6 of 2014 (Hukum Jinayat)',
@@ -2948,6 +3159,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'wpb-indonesia',
+    volatility: 'procedural',
     type: 'academic',
     title: 'World Prison Brief — Indonesia',
     publisher:
@@ -2964,6 +3176,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'mx-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Political Constitution of the United Mexican States (1917, current text)',
     publisher: 'Suprema Corte de Justicia de la Nación / official constitutional text',
@@ -2978,6 +3191,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'mx-dof-judicial-reform-2024',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Decree reforming the Constitution on the Judicial Power (judicial reform), DOF 15 September 2024',
@@ -2993,6 +3207,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'mx-iachr-2024',
+    volatility: 'fixed',
     type: 'international-organization',
     title:
       'IACHR — press release 213/2024 on the judicial reform in Mexico (12 September 2024)',
@@ -3006,6 +3221,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'mx-oas-eom-2025',
+    volatility: 'fixed',
     type: 'international-organization',
     title:
       "OAS Electoral Observation Mission — preliminary report on Mexico's judicial elections (June 2025)",
@@ -3019,6 +3235,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'wpb-mexico',
+    volatility: 'procedural',
     type: 'academic',
     title: 'World Prison Brief — Mexico',
     publisher:
@@ -3035,6 +3252,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'ar-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Constitution of the Argentine Nation (1853, reformed 1994)',
     publisher:
@@ -3050,6 +3268,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ar-forces',
+    monitored: true,
     type: 'government',
     title: 'Argentina — the federal security forces (Ministry of Security)',
     publisher: 'Government of Argentina (argentina.gob.ar)',
@@ -3062,6 +3281,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ar-cppf',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Federal Code of Criminal Procedure (CPPF) — accusatory system (Law 27.482)',
     publisher: 'Ministerio Público Fiscal / InfoLEG (Argentina)',
@@ -3076,6 +3296,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ar-spf-decreto',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Decree 8/2024 — transfer of the Federal Penitentiary Service to the Ministry of Security',
@@ -3091,6 +3312,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'wpb-argentina',
+    volatility: 'procedural',
     type: 'academic',
     title: 'World Prison Brief — Argentina',
     publisher:
@@ -3107,6 +3329,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'za-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Constitution of the Republic of South Africa, 1996',
     publisher: 'Government of South Africa (gov.za)',
@@ -3121,6 +3344,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'za-ipid',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Independent Police Investigative Directorate Act 1 of 2011 (South Africa)',
     publisher: 'Government of South Africa (gov.za)',
@@ -3133,6 +3357,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'za-npa-idac',
+    volatility: 'structural',
     type: 'government',
     title:
       'National Prosecuting Authority (South Africa) — the Investigating Directorate Against Corruption (IDAC)',
@@ -3146,6 +3371,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'wpb-south-africa',
+    volatility: 'procedural',
     type: 'academic',
     title: 'World Prison Brief — South Africa',
     publisher:
@@ -3162,6 +3388,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'ke-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Constitution of Kenya, 2010',
     publisher: 'National Council for Law Reporting (Kenya Law), for the Republic of Kenya',
@@ -3176,6 +3403,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ke-odpp',
+    volatility: 'structural',
     type: 'government',
     title: 'Office of the Director of Public Prosecutions (Kenya)',
     publisher: 'Office of the Director of Public Prosecutions (Kenya)',
@@ -3187,6 +3415,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'wpb-kenya',
+    volatility: 'procedural',
     type: 'academic',
     title: 'World Prison Brief — Kenya',
     publisher:
@@ -3204,6 +3433,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* -------------------------------------------------------------------------- */
   {
     id: 'ng-constitution',
+    monitored: true,
     type: 'legislation',
     title: 'Constitution of the Federal Republic of Nigeria, 1999 (as amended)',
     publisher: 'National Human Rights Commission of Nigeria (official text host)',
@@ -3219,6 +3449,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ng-hrw-sharia',
+    volatility: 'fixed',
     type: 'institutional',
     title:
       'Human Rights Watch — "Political Shari\'a"? Human Rights and Islamic Law in Northern Nigeria (2004): the extension of Shari\'a to criminal law',
@@ -3232,6 +3463,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ng-naltf',
+    volatility: 'structural',
     type: 'government',
     title:
       'National Assembly Library Trust Fund — "Momentum builds for Nigerian state-police reform" (26 June 2026)',
@@ -3245,6 +3477,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'wpb-nigeria',
+    volatility: 'procedural',
     type: 'academic',
     title: 'World Prison Brief — Nigeria',
     publisher:
@@ -3275,6 +3508,7 @@ export const SOURCES: readonly SourceRecord[] = [
      ------------------------------------------------------------------------ */
   {
     id: 'un-code-of-conduct-1979',
+    volatility: 'fixed',
     type: 'international-organization',
     title:
       'Code of Conduct for Law Enforcement Officials: resolution adopted by the General Assembly (A/RES/34/169, 17 December 1979)',
@@ -3288,6 +3522,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'unodc-e4j-use-of-force',
+    volatility: 'structural',
     type: 'international-organization',
     title:
       'E4J University Module Series — Crime Prevention and Criminal Justice, Module 4, Topic 3: The general principles of use of force in law enforcement',
@@ -3300,6 +3535,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'unodc-e4j-police-accountability',
+    volatility: 'structural',
     type: 'international-organization',
     title:
       'E4J University Module Series — Crime Prevention and Criminal Justice, Module 5 (Police Accountability, Integrity and Oversight), Topic 2: Key mechanisms and actors in police accountability and oversight',
@@ -3312,6 +3548,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-pace-1984',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Police and Criminal Evidence Act 1984 (1984 c. 60)',
     publisher: 'The National Archives (legislation.gov.uk)',
@@ -3328,6 +3565,7 @@ export const SOURCES: readonly SourceRecord[] = [
      ------------------------------------------------------------------------ */
   {
     id: 'tna-police-records',
+    monitored: true,
     type: 'archive',
     title: 'Police — research guide',
     publisher: 'The National Archives (United Kingdom)',
@@ -3345,6 +3583,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'no-pataleinstruksen-kap34',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Påtaleinstruksen (FOR-1985-06-28-1679), kapittel 34 — Saker som etterforskes av Spesialenheten for politisaker',
@@ -3360,6 +3599,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'cz-act-341-2011-consolidated',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Zákon č. 341/2011 Sb., o Generální inspekci bezpečnostních sborů — konsolidované znění',
@@ -3375,6 +3615,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'za-ipid-act-gazette',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Independent Police Investigative Directorate Act 1 of 2011 — Government Gazette No. 34298',
@@ -3389,6 +3630,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ke-ipoa-act-cap86',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Independent Policing Oversight Authority Act (Cap. 86), Laws of Kenya',
     publisher: 'National Council for Law Reporting (Kenya Law)',
@@ -3402,6 +3644,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ke-nps-act-cap84-iau',
+    monitored: true,
     type: 'legislation',
     title:
       'National Police Service Act (Cap. 84), Laws of Kenya — section 87, Internal Affairs Unit',
@@ -3417,6 +3660,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-pscsa-2024-act',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Policing, Security and Community Safety Act 2024 (No. 1 of 2024)',
     publisher: 'Office of the Attorney General (Ireland), Irish Statute Book',
@@ -3430,6 +3674,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-ipca-legislative-functions',
+    volatility: 'structural',
     type: 'government',
     title:
       'Independent Police Conduct Authority (New Zealand) — legislation and accountability',
@@ -3443,6 +3688,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'se-polisen-sarskilda-utredningar',
+    volatility: 'structural',
     type: 'government',
     title: 'Avdelningen för särskilda utredningar (SU) — Polismyndigheten',
     publisher: 'Polismyndigheten (Swedish Police Authority)',
@@ -3456,6 +3702,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'dk-politiklagemyndighed-about',
+    volatility: 'structural',
     type: 'government',
     title: 'Den Uafhængige Politiklagemyndighed — about the Police Complaints Authority',
     publisher: 'Den Uafhængige Politiklagemyndighed (Denmark)',
@@ -3474,6 +3721,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'de-stpo-162-ermittlungsrichter',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Strafprozessordnung (StPO) § 162 — Ermittlungsrichter (German original text)',
     publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz (Gesetze im Internet)',
@@ -3487,6 +3735,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-english-translation',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Code of Criminal Procedure (Strafprozessordnung) — official English translation',
     publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz (Gesetze im Internet)',
@@ -3505,6 +3754,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'cicero-pro-cluentio-146',
+    volatility: 'fixed',
     type: 'book',
     title: 'Cicero, Pro Cluentio LIII (§§ 146–147) — Latin text',
     publisher: 'The Latin Library (text repository)',
@@ -3524,6 +3774,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'de-stpo-152-legalitaetsgrundsatz',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 152 — Anklagebehörde; Legalitätsgrundsatz (German original text)',
@@ -3538,6 +3789,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-170-anklageerhebung',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 170 — Entscheidung über eine Anklageerhebung (German original text)',
@@ -3552,6 +3804,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-153-geringfuegigkeit',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 153 — Absehen von der Verfolgung bei Geringfügigkeit (German original text)',
@@ -3571,6 +3824,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'de-stpo-137-verteidiger',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 137 — Recht des Beschuldigten auf Hinzuziehung eines Verteidigers',
@@ -3585,6 +3839,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-140-notwendige-verteidigung',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Strafprozessordnung (StPO) § 140 — Notwendige Verteidigung',
     publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz (Gesetze im Internet)',
@@ -3598,6 +3853,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-141-pflichtverteidiger',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 141 — Zeitpunkt der Bestellung eines Pflichtverteidigers',
@@ -3612,6 +3868,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-147-akteneinsicht',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 147 — Akteneinsichtsrecht, Besichtigungsrecht; Auskunftsrecht des Beschuldigten',
@@ -3626,6 +3883,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-148-verkehr-verteidiger',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 148 — Kommunikation des Beschuldigten mit dem Verteidiger',
@@ -3640,6 +3898,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fr-service-public-aide-juridictionnelle',
+    volatility: 'structural',
     type: 'government',
     title: 'Aide juridictionnelle — conditions et démarches (service-public.fr)',
     publisher:
@@ -3659,6 +3918,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'de-gg-rechtsstaat-articles',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Grundgesetz für die Bundesrepublik Deutschland — Art. 3, 19, 20 und 103 (German original text)',
@@ -3678,6 +3938,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'uk-sentencing-act-2020-s57',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Sentencing Act 2020 (2020 c. 17), section 57 — Purposes of sentencing: adults',
     publisher: 'The National Archives (legislation.gov.uk)',
@@ -3690,6 +3951,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-criminal-code-718',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Criminal Code (R.S.C., 1985, c. C-46), sections 718, 718.1 and 718.2 — Purpose and Principles of Sentencing',
@@ -3702,6 +3964,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stvollzg-2-vollzugsziel',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Strafvollzugsgesetz (StVollzG) § 2 — Aufgaben des Vollzuges (German original text)',
     publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz (Gesetze im Internet)',
@@ -3715,6 +3978,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stgb-46-strafzumessung',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Strafgesetzbuch (StGB) § 46 — Grundsätze der Strafzumessung (German original text)',
     publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz (Gesetze im Internet)',
@@ -3728,6 +3992,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stgb-56-strafaussetzung',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Strafgesetzbuch (StGB) § 56 — Strafaussetzung (German original text)',
     publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz (Gesetze im Internet)',
@@ -3741,6 +4006,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stgb-57-reststrafe',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafgesetzbuch (StGB) § 57 — Aussetzung des Strafrestes bei zeitiger Freiheitsstrafe (German original text)',
@@ -3760,6 +4026,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'de-gvg-gerichtssprache',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Gerichtsverfassungsgesetz (GVG) §§ 184 and 187 — Gerichtssprache; Dolmetscher und Übersetzer (German original text)',
@@ -3774,6 +4041,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-brao-anwaltschaft',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Bundesrechtsanwaltsordnung (BRAO) §§ 1, 3, 43a and 60 — Stellung, Recht zur Beratung und Vertretung, Grundpflichten, Rechtsanwaltskammer (German original text)',
@@ -3788,6 +4056,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'br-lei-8906-1994-oab',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Lei nº 8.906, de 4 de julho de 1994 — Estatuto da Advocacia e da Ordem dos Advogados do Brasil (OAB)',
@@ -3803,6 +4072,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-395-nebenklage',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 395 — Befugnis zum Anschluss als Nebenkläger (German original text)',
@@ -3817,6 +4087,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-legal-services-act-2007',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Legal Services Act 2007 (2007 c. 29), sections 12 and 13 — reserved legal activities and entitlement to carry them on',
@@ -3835,6 +4106,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'uk-fsr-act-2021',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Forensic Science Regulator Act 2021 (2021 c. 14), sections 1 to 7',
     publisher: 'The National Archives (legislation.gov.uk)',
@@ -3847,6 +4119,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-fsr-about',
+    volatility: 'structural',
     type: 'government',
     title: 'Forensic Science Regulator — About us',
     publisher: 'Forensic Science Regulator (GOV.UK)',
@@ -3858,6 +4131,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-crimpr-2025-part19',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'The Criminal Procedure Rules 2025 (S.I. 2025/909), Part 19 — Expert evidence, rules 19.1, 19.2 and 19.4',
@@ -3871,6 +4145,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-coroners-justice-act-2009',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Coroners and Justice Act 2009 (2009 c. 25), sections 1 and 19',
     publisher: 'The National Archives (legislation.gov.uk)',
@@ -3883,6 +4158,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-87-leichenschau',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 87 — Leichenschau, Leichenöffnung, Ausgrabung der Leiche (German original text)',
@@ -3897,6 +4173,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-94-beschlagnahme',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 94 — Sicherstellung und Beschlagnahme von Gegenständen zu Beweiszwecken (German original text)',
@@ -3911,6 +4188,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-110-durchsicht',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 110 — Durchsicht von Papieren und elektronischen Speichermedien (German original text)',
@@ -3925,6 +4203,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-100a-tkue',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 100a — Telekommunikationsüberwachung (German original text)',
@@ -3939,6 +4218,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-100b-online-durchsuchung',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Strafprozessordnung (StPO) § 100b — Online-Durchsuchung (German original text)',
     publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz (Gesetze im Internet)',
@@ -3952,6 +4232,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-100e-verfahren',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 100e — Verfahren bei Maßnahmen nach den §§ 100a bis 100c (German original text)',
@@ -3966,6 +4247,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-100g-verkehrsdaten',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 100g — Erhebung von Verkehrsdaten (German original text)',
@@ -3980,6 +4262,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-100j-bestandsdaten',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Strafprozessordnung (StPO) § 100j — Bestandsdatenauskunft (German original text)',
     publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz (Gesetze im Internet)',
@@ -3993,6 +4276,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-101-verdeckte-massnahmen',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 101 — Verfahrensregelungen bei verdeckten Maßnahmen (German original text)',
@@ -4007,6 +4291,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-73-78-sachverstaendiger',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) §§ 73 and 78 — Auswahl des Sachverständigen; richterliche Leitung (German original text)',
@@ -4021,6 +4306,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-stpo-81e-dna',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) § 81e — Molekulargenetische Untersuchung (German original text)',
@@ -4035,6 +4321,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-nfi-about',
+    volatility: 'structural',
     type: 'government',
     title: 'About the NFI — Netherlands Forensic Institute',
     publisher: 'Nederlands Forensisch Instituut (Ministerie van Justitie en Veiligheid)',
@@ -4046,6 +4333,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nist-ir-8351-dna-mixtures',
+    volatility: 'fixed',
     type: 'government',
     title:
       'DNA Mixture Interpretation: A NIST Scientific Foundation Review (NISTIR 8351), final report, December 2024',
@@ -4059,6 +4347,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nist-scientific-foundation-reviews',
+    volatility: 'structural',
     type: 'government',
     title: 'Scientific Foundation Reviews — Forensic Science Program',
     publisher: 'National Institute of Standards and Technology (United States)',
@@ -4075,6 +4364,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'de-stgb-40-43-geldstrafe',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafgesetzbuch (StGB) §§ 40 and 43 — Verhängung in Tagessätzen; Ersatzfreiheitsstrafe (German original text)',
@@ -4089,6 +4379,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-sentencing-act-2020-thresholds',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Sentencing Act 2020 (2020 c. 17), sections 125, 204, 230 and 231 — fines, community orders and the custody threshold',
@@ -4102,6 +4393,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-sentencing-act-2020-reports-guidelines',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Sentencing Act 2020 (2020 c. 17), sections 30, 31, 59 and 201 — pre-sentence reports, the guidelines duty and the community order requirements table',
@@ -4115,6 +4407,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-cja-2009-sentencing-council',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Coroners and Justice Act 2009 (2009 c. 25), section 118 — Sentencing Council for England and Wales',
@@ -4128,6 +4421,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-prison-act-1952-s5a',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Prison Act 1952 (1952 c. 52), section 5A — appointment and functions of the Chief Inspector of Prisons',
@@ -4146,6 +4440,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'perseus-aristotle-athenian-constitution',
+    volatility: 'fixed',
     type: 'academic',
     title:
       'Aristotle, Athenian Constitution, chapters 9 and 63 (H. Rackham translation, Loeb Classical Library, 1952)',
@@ -4161,6 +4456,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'avalon-twelve-tables',
+    volatility: 'fixed',
     type: 'academic',
     title: 'The Twelve Tables (Duodecim Tabularum), Table I — Proceedings Preliminary to Trial',
     publisher: 'The Avalon Project, Lillian Goldman Law Library, Yale Law School',
@@ -4174,6 +4470,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-habeas-corpus-act-1679',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Habeas Corpus Act 1679 (31 Cha 2 c. 2) — An Act for the better secureing the Liberty of the Subject and for Prevention of Imprisonments beyond the Seas',
@@ -4187,6 +4484,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-bill-of-rights-1689',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Bill of Rights [1688] (1 Will and Mar Sess 2 c. 2)',
     publisher: 'The National Archives (legislation.gov.uk)',
@@ -4199,6 +4497,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-homeoffice-policing-by-consent',
+    volatility: 'structural',
     type: 'government',
     title: 'Definition of policing by consent',
     publisher: 'Home Office (GOV.UK)',
@@ -4216,6 +4515,7 @@ export const SOURCES: readonly SourceRecord[] = [
 
   {
     id: 'de-stpo-revision',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Strafprozessordnung (StPO) §§ 333, 337, 338 and 352 — Revision: Zulässigkeit, Revisionsgründe, absolute Revisionsgründe, Umfang der Urteilsprüfung (German original text)',
@@ -4230,6 +4530,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-zskg',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Gesetz über den Zivilschutz und die Katastrophenhilfe des Bundes (Zivilschutz- und Katastrophenhilfegesetz, ZSKG) §§ 1, 2, 4, 12, 16 and 18 (German original text)',
@@ -4244,6 +4545,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ch-bzg',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Bundesgesetz vom 20. Dezember 2019 über den Bevölkerungsschutz und den Zivilschutz (Bevölkerungs- und Zivilschutzgesetz, BZG; SR 520.1), Arts. 3, 5, 7, 9, 10, 14–16, 29, 86 and 87',
@@ -4259,6 +4561,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ch-rvog-notrecht',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Regierungs- und Verwaltungsorganisationsgesetz vom 21. März 1997 (RVOG; SR 172.010), Arts. 7c and 7d — Verordnungen und Verfügungen zur Wahrung der Interessen des Landes und zum Schutz der öffentlichen Ordnung',
@@ -4274,6 +4577,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'cz-security-act',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Ústavní zákon č. 110/1998 Sb., o bezpečnosti České republiky, Čl. 2, 3, 5–12 (Czech original text)',
@@ -4289,6 +4593,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'cz-crisis-management-acts',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Zákon č. 239/2000 Sb., o integrovaném záchranném systému, § 4; and zákon č. 240/2000 Sb., krizový zákon, §§ 1, 2, 3 and 6 (consolidated Czech texts)',
@@ -4304,6 +4609,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'cz-usoud-nouzovy-stav',
+    volatility: 'fixed',
     type: 'court-record',
     title:
       'Usnesení Ústavního soudu Pl. ÚS 8/20 ze dne 22. dubna 2020 — Nouzový stav v době pandemie koronaviru',
@@ -4319,6 +4625,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-lo-4-1981',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Ley Orgánica 4/1981, de 1 de junio, de los estados de alarma, excepción y sitio (texto consolidado)',
@@ -4334,6 +4641,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-ley-17-2015',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Ley 17/2015, de 9 de julio, del Sistema Nacional de Protección Civil, Arts. 1, 3, 28–30, 37 and 39 (texto consolidado)',
@@ -4349,6 +4657,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-tc-estados-excepcionales',
+    volatility: 'fixed',
     type: 'court-record',
     title:
       'Tribunal Constitucional (Pleno), Sentencia 83/2016, de 28 de abril de 2016, and Sentencia 148/2021, de 14 de julio de 2021',
@@ -4364,6 +4673,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-national-emergencies-act',
+    volatility: 'structural',
     type: 'legislation',
     title: 'National Emergencies Act, 50 U.S.C. ch. 34 — §§ 1621, 1622 and 1631',
     publisher: 'U.S. Government Publishing Office (govinfo)',
@@ -4378,6 +4688,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-stafford-act',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Robert T. Stafford Disaster Relief and Emergency Assistance Act, 42 U.S.C. §§ 5121, 5122, 5170 and 5191; and 6 U.S.C. § 313 (Federal Emergency Management Agency)',
@@ -4393,6 +4704,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-military-domestic-deployment',
+    volatility: 'structural',
     type: 'legislation',
     title: '18 U.S.C. § 1385 (Posse Comitatus Act) and 10 U.S.C. §§ 251–254 (Insurrection)',
     publisher: 'U.S. Government Publishing Office (govinfo)',
@@ -4407,6 +4719,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-constitution-suspension-clause',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Constitution of the United States, Article I, Section 9, Clause 2 — the Suspension Clause',
@@ -4422,6 +4735,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-emergencies-act',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Emergencies Act (R.S.C., 1985, c. 22 (4th Supp.)) — preamble and ss. 3, 4, 6, 7, 14, 17, 18, 29, 39, 58 and 62',
@@ -4437,6 +4751,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-emergency-management-act',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Emergency Management Act (S.C. 2007, c. 15) — ss. 2, 3, 4 and 6',
     publisher: 'Department of Justice Canada (Justice Laws Website)',
@@ -4451,6 +4766,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'au-defence-act-callout',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Defence Act 1903 (Cth), Part IIIAAA (ss. 30–40, 51ZA–51ZC) and ss. 28 and 123AA — call out of the Defence Force and assistance in a natural disaster or other emergency',
@@ -4466,6 +4782,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'au-national-emergency-declaration-act',
+    volatility: 'structural',
     type: 'legislation',
     title: 'National Emergency Declaration Act 2020 (Cth), ss. 3, 8, 9, 11–15 and 17–18',
     publisher: 'Office of Parliamentary Counsel, Federal Register of Legislation (Australia)',
@@ -4480,6 +4797,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-borrowdale-2020',
+    volatility: 'fixed',
     type: 'court-record',
     title:
       'Borrowdale v Director-General of Health [2020] NZHC 2090 (Thomas, Venning and Ellis JJ)',
@@ -4495,6 +4813,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'jp-disaster-management-basic-act',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Basic Act on Disaster Management (Act No. 223 of 1961), Arts. 11, 62–64, 68, 76, 105–109 — official English translation',
@@ -4510,6 +4829,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'jp-self-defense-forces-act',
+    volatility: 'structural',
     type: 'legislation',
     title:
       '自衛隊法（昭和二十九年法律第百六十五号）第八十三条 — Self-Defense Forces Act, Art. 83 (disaster dispatch), Japanese original text',
@@ -4525,6 +4845,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'br-lei-12608-2012',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Lei nº 12.608, de 10 de abril de 2012 — Política Nacional de Proteção e Defesa Civil (PNPDEC) e Sistema Nacional de Proteção e Defesa Civil (SINPDEC), Arts. 1º, 6º, 7º, 8º, 10 e 11',
@@ -4540,6 +4861,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'za-state-of-emergency-act-1997',
+    volatility: 'structural',
     type: 'legislation',
     title: 'State of Emergency Act 64 of 1997 (South Africa), ss. 1–5',
     publisher: 'Department of Justice and Constitutional Development, South Africa',
@@ -4554,6 +4876,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'za-disaster-management-act-2002',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Disaster Management Act 57 of 2002 (South Africa), ss. 8, 9, 27 and 28',
     publisher: 'Government of South Africa (gov.za), Government Gazette No. 24252',
@@ -4568,6 +4891,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ke-disaster-risk-management-act-2026',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'National Disaster Risk Management Act, Act No. 16 of 2026 (Kenya), ss. 5, 30 and 31',
@@ -4583,6 +4907,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'se-emergency-preparedness-statutes',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Lag (2003:778) om skydd mot olyckor, 1 kap., 3 kap. och 6 kap.; lag (2006:544) om kommuners och regioners åtgärder inför och vid extraordinära händelser i fredstid och höjd beredskap; och lag (2006:343) om Försvarsmaktens stöd till polisen vid terrorismbekämpning',
@@ -4598,6 +4923,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'se-civil-defence-agency',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Förordning (2008:1002) med instruktion för Myndigheten för civilt försvar, 1 §',
     publisher: 'Sveriges riksdag (Svensk författningssamling)',
@@ -4612,6 +4938,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-emergency-statutes',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Lov om sivil beskyttelse og beredskap (sivilbeskyttelsesloven, LOV-2010-06-25-45) §§ 1, 4, 14 og 15; lov om særlige rådgjerder under krig, krigsfare og liknende forhold (beredskapsloven, LOV-1950-12-15-7) §§ 1–3; og politiloven (LOV-1995-08-04-53) § 27',
@@ -4627,6 +4954,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-samfunnssikkerhetsinstruksen',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Instruks for departementenes arbeid med samfunnssikkerhet (samfunnssikkerhetsinstruksen), FOR-2017-09-01-1349',
@@ -4642,6 +4970,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-constitution',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Bunreacht na hÉireann / Constitution of Ireland — Articles 15.5.2, 28.3, 38, 40.4',
     publisher: 'Office of the Attorney General (electronic Irish Statute Book)',
@@ -4656,6 +4985,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-special-criminal-court',
+    volatility: 'structural',
     type: 'government',
     title: 'The Special Criminal Court',
     publisher: 'The Courts Service of Ireland',
@@ -4669,6 +4999,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-emergency-statutes',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Offences Against the State Act 1939 (No. 13 of 1939), s. 35; and Health (Preservation and Protection and other Emergency Measures in the Public Interest) Act 2020 (No. 1 of 2020), ss. 2 and 10',
@@ -4684,6 +5015,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-emergency-management',
+    volatility: 'structural',
     type: 'government',
     title:
       'National Directorate for Fire and Emergency Management, and “Major emergency management: Your questions answered”',
@@ -4698,6 +5030,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fr-cc-etats-exception',
+    volatility: 'fixed',
     type: 'court-record',
     title:
       'Conseil constitutionnel, décisions n° 85-187 DC du 25 janvier 1985, n° 2015-527 QPC du 22 décembre 2015, n° 2020-800 DC du 11 mai 2020 et n° 2022-840 DC du 30 juillet 2022',
@@ -4713,6 +5046,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'eu-civil-protection-mechanism',
+    volatility: 'structural',
     type: 'international-organization',
     title:
       'Decision No 1313/2013/EU on a Union Civil Protection Mechanism (consolidated), Arts. 1, 7, 12 and 15; and Treaty on the Functioning of the European Union, Arts. 6(f), 196 and 222',
@@ -4728,6 +5062,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'echr-convention',
+    volatility: 'fixed',
     type: 'international-organization',
     title:
       'Convention for the Protection of Human Rights and Fundamental Freedoms (European Convention on Human Rights), Arts. 4(3)(c), 15, 19, 32 and 34',
@@ -4744,6 +5079,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'coe-cybercrime-second-protocol',
+    volatility: 'fixed',
     type: 'international-organization',
     title:
       'Second Additional Protocol to the Convention on Cybercrime on enhanced co-operation and disclosure of electronic evidence (Council of Europe, CETS No. 224, Strasbourg, 12 May 2022), Articles 6-9',
@@ -4760,6 +5096,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'eu-reg-2023-1543-e-evidence',
+    volatility: 'structural',
     type: 'international-organization',
     title:
       'Regulation (EU) 2023/1543 on European Production Orders and European Preservation Orders for electronic evidence in criminal proceedings, Articles 3, 4, 8, 13, 17, 18 and 34',
@@ -4775,6 +5112,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'eu-dir-2023-1544-legal-representatives',
+    volatility: 'structural',
     type: 'international-organization',
     title:
       'Directive (EU) 2023/1544 laying down harmonised rules on the designation of designated establishments and the appointment of legal representatives for the purpose of gathering electronic evidence in criminal proceedings, Articles 3 and 7',
@@ -4790,6 +5128,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'eu-dir-2014-41-eio',
+    volatility: 'structural',
     type: 'international-organization',
     title:
       'Directive 2014/41/EU regarding the European Investigation Order in criminal matters, Article 1',
@@ -4805,6 +5144,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-18usc-2713-cloud-act',
+    volatility: 'structural',
     type: 'legislation',
     title:
       '18 U.S.C. \u00a7 2713 - Required preservation and disclosure of communications and records (added by the CLOUD Act, Pub. L. 115-141, div. V, \u00a7 103(a)(1))',
@@ -4821,6 +5161,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'coe-cybercrime-convention',
+    volatility: 'fixed',
     type: 'international-organization',
     title:
       'Convention on Cybercrime (Council of Europe, ETS No. 185, Budapest, 23 November 2001), Articles 14–21 and Chapter III (Articles 23–35)',
@@ -4837,6 +5178,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'un-hrc-general-comment-29',
+    volatility: 'fixed',
     type: 'international-organization',
     title:
       'Human Rights Committee, General Comment No. 29: States of Emergency (Article 4), CCPR/C/21/Rev.1/Add.11 (31 August 2001)',
@@ -4866,6 +5208,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'ew-joining-police-entry-routes',
+    monitored: true,
     type: 'government',
     title: 'Join the Police — entry routes into policing (England and Wales)',
     publisher: 'Join the Police (national police recruitment service, England and Wales)',
@@ -4880,6 +5223,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-garda-trainee-booklet-2024',
+    monitored: true,
     type: 'government',
     title: 'Candidate Information Booklet — Garda Trainee 2024',
     publisher: 'An Garda Síochána and the Public Appointments Service (Ireland)',
@@ -4896,6 +5240,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-garda-educational-requirements',
+    monitored: true,
     type: 'government',
     title: 'Careers FAQ — What are the educational requirements?',
     publisher: 'An Garda Síochána (Ireland)',
@@ -4910,6 +5255,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-berlin-polizei-ausbildung',
+    monitored: true,
     type: 'government',
     title: 'Ausbildung — Polizistin/Polizist werden (mittlerer Dienst)',
     publisher: 'Polizei Berlin (Germany)',
@@ -4924,6 +5270,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-berlin-polizei-studium',
+    monitored: true,
     type: 'government',
     title: 'Studium — Polizistin/Polizist werden (gehobener Dienst)',
     publisher: 'Polizei Berlin (Germany)',
@@ -4938,6 +5285,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-politieacademie-basisopleidingen',
+    monitored: true,
     type: 'government',
     title: 'Basispolitieopleidingen',
     publisher: 'Politieacademie (Netherlands)',
@@ -4952,6 +5300,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-politie-opleidingsoverzicht',
+    monitored: true,
     type: 'government',
     title: 'Overzicht politieopleidingen',
     publisher: 'Nationale Politie (Netherlands)',
@@ -4966,6 +5315,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-bjs-training-academies-2022',
+    monitored: true,
     type: 'government',
     title:
       "State and Local Law Enforcement Training Academies' Training Topics and Instructors, 2022 — Statistical Tables (NCJ 310041)",
@@ -4982,6 +5332,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-politie-meldkamer',
+    volatility: 'structural',
     type: 'government',
     title: 'Werken op de meldkamer — operationeel centrum',
     publisher: 'Nationale Politie (Netherlands)',
@@ -5007,6 +5358,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'ie-garda-eligibility-regulations',
+    monitored: true,
     type: 'government',
     title: 'Garda Trainee Information Booklet — Conditions for Entry and eligibility criteria',
     publisher: 'An Garda Síochána and the Public Appointments Service (Ireland)',
@@ -5024,6 +5376,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-police-eligibility-criteria',
+    monitored: true,
     type: 'government',
     title: 'Join the Police — eligibility and common questions (England and Wales)',
     publisher: 'Join the Police (national police recruitment service, England and Wales)',
@@ -5038,6 +5391,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-police-eligibility',
+    monitored: true,
     type: 'government',
     title: 'New Cops — What do I need? (eligibility to become a constable)',
     publisher: 'New Zealand Police',
@@ -5052,6 +5406,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-politie-toelatingseisen',
+    monitored: true,
     type: 'government',
     title: 'Toelatingseisen voor de politieopleiding',
     publisher: 'Nationale Politie (Netherlands)',
@@ -5066,6 +5421,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-bayern-polizei-ausbildung',
+    monitored: true,
     type: 'government',
     title: 'Deine Ausbildung — Bayerische Polizei (2. Qualifikationsebene)',
     publisher: 'Bayerische Polizei (Germany)',
@@ -5090,6 +5446,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'cz-police-recruitment-requirements',
+    monitored: true,
     type: 'government',
     title: 'Nábor Policie ČR — Požadujeme (requirements for service)',
     publisher: 'Policie České republiky',
@@ -5104,6 +5461,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-politihogskolen-opptakskrav',
+    monitored: true,
     type: 'government',
     title: 'Opptakskrav — Bachelor politiutdanning',
     publisher: 'Politihøgskolen (Norwegian Police University College)',
@@ -5131,6 +5489,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'ie-garda-uniform-dress-code-policy',
+    volatility: 'structural',
     type: 'government',
     title: 'Uniform and Dress Code within An Garda Síochána — Policy Document, Version 1.2',
     publisher: 'An Garda Síochána (Ireland)',
@@ -5144,6 +5503,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-politie-uniform-purpose',
+    volatility: 'structural',
     type: 'government',
     title: 'Waarom draagt een politieagent een uniform?',
     publisher: 'Nationale Politie (Netherlands)',
@@ -5156,6 +5516,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-politie-legitimatiebewijs',
+    volatility: 'structural',
     type: 'government',
     title: 'Wat is het politielegitimatiebewijs?',
     publisher: 'Nationale Politie (Netherlands)',
@@ -5168,6 +5529,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-nij-body-armor-standards',
+    volatility: 'structural',
     type: 'government',
     title: 'Body Armor — Performance Standards and Compliance Testing',
     publisher: 'National Institute of Justice, U.S. Department of Justice',
@@ -5180,6 +5542,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-bjs-local-police-technology-2020',
+    volatility: 'fixed',
     type: 'government',
     title:
       'Local Police Departments, Procedures, Policies, and Technology, 2020 — Statistical Tables (NCJ 307405)',
@@ -5202,6 +5565,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'nz-police-structure',
+    monitored: true,
     type: 'government',
     title: 'Structure — New Zealand Police',
     publisher: 'New Zealand Police',
@@ -5215,6 +5579,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-police-teams-units',
+    volatility: 'structural',
     type: 'government',
     title: 'Police teams and units — New Zealand Police',
     publisher: 'New Zealand Police',
@@ -5227,6 +5592,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-politie-huisstijl-protection',
+    volatility: 'structural',
     type: 'government',
     title: 'Waarom is de politiehuisstijl wettelijk beschermd?',
     publisher: 'Nationale Politie (Netherlands)',
@@ -5239,6 +5605,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-politie-voertuigen',
+    volatility: 'structural',
     type: 'government',
     title: 'Politievoertuigen uitgelicht',
     publisher: 'Nationale Politie (Netherlands)',
@@ -5266,6 +5633,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'fr-enm-concours-professionnel',
+    volatility: 'structural',
     type: 'government',
     title: 'Concours professionnel — reconversion vers la magistrature',
     publisher: 'École nationale de la magistrature (ENM)',
@@ -5278,6 +5646,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fr-lajusticerecrute-magistrat',
+    volatility: 'structural',
     type: 'government',
     title: 'Magistrat / magistrate — fiche métier',
     publisher: 'Ministère de la Justice (La Justice recrute)',
@@ -5290,6 +5659,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fr-ordonnance-58-1270-statut-magistrature',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Ordonnance n° 58-1270 du 22 décembre 1958 portant loi organique relative au statut de la magistrature, article 1',
@@ -5303,6 +5673,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-jac-check-eligible',
+    volatility: 'structural',
     type: 'government',
     title: 'Check you’re eligible — legal roles',
     publisher: 'Judicial Appointments Commission',
@@ -5315,6 +5686,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-jac-selection-process',
+    volatility: 'structural',
     type: 'government',
     title: 'Selection process',
     publisher: 'Judicial Appointments Commission',
@@ -5327,6 +5699,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-sra-sqe-qualifying',
+    volatility: 'structural',
     type: 'government',
     title: 'Become a solicitor — the SQE route',
     publisher: 'Solicitors Regulation Authority',
@@ -5339,6 +5712,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-bsb-becoming-a-barrister',
+    volatility: 'structural',
     type: 'government',
     title: 'Becoming a barrister — an overview of the three components',
     publisher: 'Bar Standards Board',
@@ -5351,6 +5725,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-hmpps-prison-officer-apply',
+    volatility: 'structural',
     type: 'government',
     title: 'Prison officer — how to apply',
     publisher: 'HM Prison and Probation Service (Prison and Probation Jobs)',
@@ -5363,6 +5738,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-cps-prosecutor-role',
+    volatility: 'structural',
     type: 'government',
     title: 'Apply to become a Crown Prosecutor or Senior Crown Prosecutor',
     publisher: 'Crown Prosecution Service',
@@ -5375,6 +5751,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-cps-legal-trainee-scheme',
+    volatility: 'structural',
     type: 'government',
     title: 'Apply to become a legal trainee',
     publisher: 'Crown Prosecution Service',
@@ -5408,6 +5785,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'uk-fsr-code-of-practice-v2',
+    volatility: 'structural',
     type: 'government',
     title: 'Forensic science activities: statutory code of practice — version 2',
     publisher: 'Forensic Science Regulator (GOV.UK)',
@@ -5420,6 +5798,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-police-comms-roles',
+    volatility: 'structural',
     type: 'government',
     title: 'Non-sworn careers — role information for Police Communicators',
     publisher: 'New Zealand Police',
@@ -5432,6 +5811,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-police-communications-centres',
+    volatility: 'structural',
     type: 'government',
     title: 'Communications Centres',
     publisher: 'New Zealand Police',
@@ -5463,6 +5843,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'de-gvg-schoeffengericht',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Gerichtsverfassungsgesetz (GVG), §§ 28, 29 and 30 — Schöffengerichte and the office of the Schöffe',
@@ -5478,6 +5859,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-juries-act-1974-s1',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Juries Act 1974, section 1 — qualification for jury service',
     publisher: 'The National Archives (legislation.gov.uk)',
@@ -5491,6 +5873,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'jp-saiban-in-act',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Act on Criminal Trials with the Participation of Saiban-in — articles 2 and 6',
     publisher: 'Ministry of Justice, Japan (Japanese Law Translation)',
@@ -5516,6 +5899,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'at-justiz-rechtsprechungsgrundsaetze',
+    volatility: 'structural',
     type: 'government',
     title:
       'Was sind die verfassungsrechtlichen und allgemeinen Grundsätze der Rechtsprechung? — Laiengerichtsbarkeit',
@@ -5531,6 +5915,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'at-oesterreich-laienrichter',
+    volatility: 'structural',
     type: 'government',
     title: 'Allgemeines zu Laienrichtern',
     publisher: 'Bundesministerium für Justiz, via oesterreich.gv.at',
@@ -5545,6 +5930,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-juries-act-1974-s17',
+    volatility: 'structural',
     type: 'legislation',
     title: 'Juries Act 1974, section 17 — majority verdicts',
     publisher: 'The National Archives (legislation.gov.uk)',
@@ -5571,6 +5957,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'uk-btp-what-makes-us-different',
+    monitored: true,
     type: 'government',
     title: 'What makes us different — British Transport Police',
     publisher: 'British Transport Police',
@@ -5584,6 +5971,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-police-dog-section',
+    volatility: 'structural',
     type: 'government',
     title: 'Police Dog Section',
     publisher: 'New Zealand Police',
@@ -5596,6 +5984,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-politie-wijkagent',
+    volatility: 'structural',
     type: 'government',
     title: 'Dit doet een wijkagent',
     publisher: 'Nationale Politie (Netherlands)',
@@ -5610,6 +5999,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-police-maritime-units',
+    volatility: 'structural',
     type: 'government',
     title: 'Maritime Units',
     publisher: 'New Zealand Police',
@@ -5622,6 +6012,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-police-search-and-rescue',
+    volatility: 'structural',
     type: 'government',
     title: 'Search and Rescue',
     publisher: 'New Zealand Police',
@@ -5650,6 +6041,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'nl-politie-vrijstelling-verkeersregels',
+    volatility: 'structural',
     type: 'government',
     title: 'Politie heeft vrijstelling van verkeersregels',
     publisher: 'Nationale Politie (Netherlands)',
@@ -5664,6 +6056,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-politie-zwaailicht-sirene',
+    volatility: 'structural',
     type: 'government',
     title: 'Mag de politie te hard rijden met zwaailichten en sirene?',
     publisher: 'Nationale Politie (Netherlands)',
@@ -5678,6 +6071,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-rtra-1984-s87',
+    volatility: 'structural',
     type: 'legislation',
     title:
       'Road Traffic Regulation Act 1984, section 87 — exemption of certain vehicles from speed limits',
@@ -5711,6 +6105,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'nz-police-insignia',
+    volatility: 'structural',
     type: 'government',
     title: 'Police insignia',
     publisher: 'New Zealand Police',
@@ -5723,6 +6118,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-garda-new-operational-uniform-2022',
+    volatility: 'structural',
     type: 'government',
     title:
       'An Garda Síochána announces commencement of new Operational Uniform, 15 August 2022',
@@ -5737,6 +6133,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-garda-uniform-overview',
+    volatility: 'structural',
     type: 'government',
     title: 'Garda Uniform — organisational overview',
     publisher: 'An Garda Síochána',
@@ -5749,6 +6146,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-police-women-in-uniform',
+    volatility: 'structural',
     type: 'government',
     title: 'Women in Uniform — what we wore',
     publisher: 'New Zealand Police',
@@ -5779,6 +6177,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'nl-politieacademie-organisatiestructuur',
+    monitored: true,
     type: 'government',
     title: 'Organisatiestructuur van de Politieacademie',
     publisher: 'Politieacademie (Netherlands)',
@@ -5794,6 +6193,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-politihogskolen-om-oss',
+    monitored: true,
     type: 'government',
     title: 'Om oss - Politihøgskolen',
     publisher: 'Politihøgskolen (Norwegian Police University College)',
@@ -5818,6 +6218,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'ie-garda-about-us',
+    monitored: true,
     type: 'institutional',
     title: 'About us — An Garda Síochána',
     publisher: 'An Garda Síochána',
@@ -5831,6 +6232,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-police-scotland-about',
+    monitored: true,
     type: 'institutional',
     title: 'About us — Police Scotland',
     publisher: 'Police Scotland (Poileas Alba)',
@@ -5844,6 +6246,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-bundespolizei-home',
+    monitored: true,
     type: 'institutional',
     title: 'Bundespolizei — official site',
     publisher: 'Bundespolizei (Bundesministerium des Innern)',
@@ -5859,6 +6262,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-bka-home',
+    monitored: true,
     type: 'institutional',
     title: 'Bundeskriminalamt (BKA) — official site',
     publisher: 'Bundeskriminalamt',
@@ -5874,6 +6278,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-polizei-berlin-dienststellen',
+    monitored: true,
     type: 'institutional',
     title: 'Dienststellen — Polizei Berlin',
     publisher: 'Polizei Berlin (Land Berlin)',
@@ -5889,6 +6294,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-policia-nacional-home',
+    monitored: true,
     type: 'institutional',
     title: 'Policía Nacional — portal oficial',
     publisher: 'Dirección General de la Policía (Ministerio del Interior, Spain)',
@@ -5904,6 +6310,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-guardia-civil-naturaleza-militar',
+    monitored: true,
     type: 'institutional',
     title: 'Naturaleza militar — Guardia Civil',
     publisher: 'Dirección General de la Guardia Civil (Spain)',
@@ -5919,6 +6326,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'it-carabinieri-compiti-funzioni-dipendenze',
+    monitored: true,
     type: 'institutional',
     title: 'Compiti, funzioni e dipendenze — Arma dei Carabinieri',
     publisher: 'Arma dei Carabinieri',
@@ -5934,6 +6342,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'it-poliziadistato-organizzazione',
+    monitored: true,
     type: 'institutional',
     title: 'Organizzazione — Polizia di Stato',
     publisher: 'Polizia di Stato (Dipartimento della Pubblica Sicurezza)',
@@ -5949,6 +6358,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pt-gnr-missao',
+    monitored: true,
     type: 'institutional',
     title: 'Missão — Guarda Nacional Republicana',
     publisher: 'Guarda Nacional Republicana (Portugal)',
@@ -5964,6 +6374,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-nca-who-we-are',
+    monitored: true,
     type: 'institutional',
     title: 'Who we are — National Crime Agency',
     publisher: 'National Crime Agency (United Kingdom)',
@@ -5977,6 +6388,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-nypd-about',
+    monitored: true,
     type: 'institutional',
     title: 'About NYPD — New York City Police Department',
     publisher: 'City of New York (nyc.gov)',
@@ -5990,6 +6402,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-chp-about',
+    monitored: true,
     type: 'institutional',
     title: 'About us — California Highway Patrol',
     publisher: 'California Highway Patrol (State of California)',
@@ -6003,6 +6416,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'au-victoria-police-about',
+    monitored: true,
     type: 'institutional',
     title: 'About Victoria Police',
     publisher: 'Victoria Police (State of Victoria, Australia)',
@@ -6016,6 +6430,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-politiet-organisasjonen',
+    monitored: true,
     type: 'institutional',
     title: 'Organisasjonen — Politiet',
     publisher: 'Politiet (Norwegian Police Service)',
@@ -6060,6 +6475,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-ertzaintza-home',
+    monitored: true,
     type: 'institutional',
     title: 'Ertzaintza — official site (Eusko Jaurlaritza)',
     publisher: 'Ertzaintza, Segurtasun Saila, Eusko Jaurlaritza (Basque Government)',
@@ -6075,6 +6491,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-marechaussee-defensie',
+    monitored: true,
     type: 'government',
     title: 'Koninklijke Marechaussee — Ministerie van Defensie',
     publisher: 'Ministerie van Defensie (Netherlands)',
@@ -6090,6 +6507,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'za-gov-police-portfolio',
+    monitored: true,
     type: 'government',
     title: 'Police, Defence and Intelligence — South African Government',
     publisher: 'Government of South Africa (gov.za)',
@@ -6103,6 +6521,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-police-about-us',
+    monitored: true,
     type: 'institutional',
     title: 'About us — New Zealand Police',
     publisher: 'New Zealand Police',
@@ -6119,6 +6538,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* ------------------------------------------------------------------ */
   {
     id: 'ie-garda-organisational-structure',
+    monitored: true,
     type: 'institutional',
     title: 'Organisational structure — An Garda Síochána',
     publisher: 'An Garda Síochána',
@@ -6132,6 +6552,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-police-whats-in-a-rank',
+    monitored: true,
     type: 'institutional',
     title: 'What’s in a rank? — Ten One, New Zealand Police',
     publisher: 'New Zealand Police',
@@ -6145,6 +6566,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-police-insignia-history',
+    monitored: true,
     type: 'institutional',
     title: 'Police insignia — New Zealand Police',
     publisher: 'New Zealand Police',
@@ -6158,6 +6580,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-police-scotland-pay-grading',
+    monitored: true,
     type: 'institutional',
     title: 'Pay and grading structure — Police Scotland',
     publisher: 'Police Scotland',
@@ -6171,6 +6594,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-lo-9-2015-regimen-personal',
+    monitored: true,
     type: 'legislation',
     title:
       'Ley Orgánica 9/2015, de 28 de julio, de Régimen de Personal de la Policía Nacional (consolidada)',
@@ -6188,6 +6612,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sg-police-career-roadmap',
+    monitored: true,
     type: 'institutional',
     title: 'Career Roadmap — Singapore Police Force',
     publisher: 'Singapore Police Force',
@@ -6201,6 +6626,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-politiet-ressursanalyse-2024',
+    monitored: true,
     type: 'government',
     title: 'Ressursanalyse for 2024 — kostnader og bemanning i politiet',
     publisher: 'Politidirektoratet (Norway)',
@@ -6220,6 +6646,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* ------------------------------------------------------------------ */
   {
     id: 'cz-muzeum-policie-historie',
+    monitored: true,
     type: 'museum',
     title: 'Historie — Muzeum Policie České republiky',
     publisher: 'Muzeum Policie České republiky',
@@ -6235,6 +6662,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-garda-museum-dublin-castle',
+    monitored: true,
     type: 'museum',
     title: 'The Garda Museum at Dublin Castle',
     publisher: 'An Garda Síochána',
@@ -6248,6 +6676,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-police-museum-about',
+    monitored: true,
     type: 'museum',
     title: 'About the Museum — New Zealand Police Museum',
     publisher: 'New Zealand Police',
@@ -6261,6 +6690,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-nleomf-museum-collections',
+    monitored: true,
     type: 'museum',
     title: 'Collections — National Law Enforcement Museum',
     publisher: 'National Law Enforcement Officers Memorial Fund',
@@ -6274,6 +6704,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-polizeihistorische-sammlung-berlin',
+    monitored: true,
     type: 'museum',
     title: 'Polizeihistorische Sammlung — Polizei Berlin',
     publisher: 'Polizei Berlin (Land Berlin)',
@@ -6289,6 +6720,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'au-victoria-police-museum',
+    monitored: true,
     type: 'museum',
     title: 'Victoria Police Museum',
     publisher: 'Victoria Police (State of Victoria, Australia)',
@@ -6302,6 +6734,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-rcmp-heritage-centre-national-museum',
+    monitored: true,
     type: 'government',
     title:
       'Government of Canada reaffirms commitment to a national RCMP Museum (news release, 8 March 2025)',
@@ -6317,6 +6750,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'dk-politimuseet-historie',
+    monitored: true,
     type: 'museum',
     title: 'Politimuseets historie — Politimuseet',
     publisher: 'Politimuseet (Rigspolitiet)',
@@ -6332,6 +6766,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-museo-guardia-civil',
+    monitored: true,
     type: 'museum',
     title: 'Museo — Guardia Civil',
     publisher: 'Dirección General de la Guardia Civil (Spain)',
@@ -6347,6 +6782,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-centro-fotografia-historica-guardia-civil',
+    monitored: true,
     type: 'archive',
     title: 'Centro de Fotografía Histórica de la Guardia Civil',
     publisher: 'Dirección General de la Guardia Civil (Spain)',
@@ -6362,6 +6798,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'se-polismuseet-om',
+    monitored: true,
     type: 'museum',
     title: 'Om Polismuseet',
     publisher: 'Polismuseet (Polismyndigheten)',
@@ -6377,6 +6814,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'se-polismuseet-samlingar',
+    monitored: true,
     type: 'museum',
     title: 'Polismuseets samlingar',
     publisher: 'Polismuseet (Polismyndigheten)',
@@ -6392,6 +6830,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fi-poliisimuseo-in-brief',
+    monitored: true,
     type: 'museum',
     title: 'The museum in brief — Police Museum, Finland',
     publisher: 'Poliisimuseo (Police University College of Finland)',
@@ -6405,6 +6844,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-politie-geschiedenis',
+    volatility: 'structural',
     type: 'institutional',
     title: 'Geschiedenis Nederlandse politie',
     publisher: 'Politie (Netherlands)',
@@ -6422,6 +6862,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* ------------------------------------------------------------------ */
   {
     id: 'uk-scotland-police-recruitment-portal',
+    monitored: true,
     type: 'institutional',
     title: 'Police officer recruitment — Police Scotland',
     publisher: 'Police Scotland',
@@ -6436,6 +6877,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-ni-policing-board-psni-recruitment',
+    monitored: true,
     type: 'government',
     title: 'PSNI Recruitment — Northern Ireland Policing Board',
     publisher: 'Northern Ireland Policing Board',
@@ -6458,6 +6900,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'es-mossos-desquadra',
+    monitored: true,
     type: 'institutional',
     title: 'Els Mossos d’Esquadra — Policia de la Generalitat',
     publisher: 'Generalitat de Catalunya',
@@ -6474,6 +6917,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'hu-rendorseg-feladata',
+    monitored: true,
     type: 'government',
     title: 'A Rendőrség feladata — A Rendőrség hivatalos honlapja',
     publisher: 'Országos Rendőr-főkapitányság (Hungary)',
@@ -6490,6 +6934,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'hu-rendorseg-szervezete',
+    monitored: true,
     type: 'government',
     title: 'A Rendőrség szervezete — A Rendőrség hivatalos honlapja',
     publisher: 'Országos Rendőr-főkapitányság (Hungary)',
@@ -6506,6 +6951,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-kripos',
+    monitored: true,
     type: 'institutional',
     title: 'Kripos — Politiet',
     publisher: 'Politiet (Norwegian Police Service)',
@@ -6522,6 +6968,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-okokrim',
+    monitored: true,
     type: 'institutional',
     title: 'Økokrim — Politiet',
     publisher: 'Politiet (Norwegian Police Service)',
@@ -6538,6 +6985,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-utrykningspolitiet',
+    monitored: true,
     type: 'institutional',
     title: 'Utrykningspolitiet — Politiet',
     publisher: 'Politiet (Norwegian Police Service)',
@@ -6554,6 +7002,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'no-nasjonalt-id-senter',
+    monitored: true,
     type: 'institutional',
     title: 'Nasjonalt ID-senter — Politiet',
     publisher: 'Politiet (Norwegian Police Service)',
@@ -6570,6 +7019,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-ny-state-police',
+    monitored: true,
     type: 'institutional',
     title: 'About the New York State Police',
     publisher: 'New York State Police',
@@ -6584,6 +7034,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ee-politsei-piirivalveamet',
+    monitored: true,
     type: 'institutional',
     title: 'The story and values — Police and Border Guard Board',
     publisher: 'Politsei- ja Piirivalveamet (Estonia)',
@@ -6598,6 +7049,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'hr-ravnateljstvo-policije',
+    monitored: true,
     type: 'institutional',
     title: 'Ravnateljstvo policije — official site',
     publisher: 'Ravnateljstvo policije, Ministarstvo unutarnjih poslova (Croatia)',
@@ -6614,6 +7066,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pt-policia-judiciaria-missao',
+    monitored: true,
     type: 'institutional',
     title: 'Missão — Polícia Judiciária',
     publisher: 'Polícia Judiciária (Portugal)',
@@ -6633,6 +7086,7 @@ export const SOURCES: readonly SourceRecord[] = [
   /* ------------------------------------------------------------------ */
   {
     id: 'fi-polamk-in-brief',
+    monitored: true,
     type: 'institutional',
     title: 'The Police University College in brief — Poliisiammattikorkeakoulu',
     publisher: 'Poliisiammattikorkeakoulu (Police University College, Finland)',
@@ -6647,6 +7101,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fi-polamk-bachelor',
+    monitored: true,
     type: 'institutional',
     title: 'Bachelor of Police Services — Poliisiammattikorkeakoulu',
     publisher: 'Poliisiammattikorkeakoulu (Police University College, Finland)',
@@ -6672,6 +7127,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'us-cbp-about',
+    monitored: true,
     type: 'institutional',
     title: 'About CBP — U.S. Customs and Border Protection',
     publisher: 'U.S. Customs and Border Protection',
@@ -6686,6 +7142,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-secret-service-about',
+    monitored: true,
     type: 'institutional',
     title: 'About Us — United States Secret Service',
     publisher: 'United States Secret Service',
@@ -6700,6 +7157,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-capitol-police-mission',
+    monitored: true,
     type: 'institutional',
     title: 'Our Mission — United States Capitol Police',
     publisher: 'United States Capitol Police',
@@ -6714,6 +7172,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-postal-inspection-about',
+    monitored: true,
     type: 'institutional',
     title: 'About — United States Postal Inspection Service',
     publisher: 'United States Postal Inspection Service',
@@ -6728,6 +7187,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-park-police-about',
+    monitored: true,
     type: 'institutional',
     title: 'United States Park Police — National Park Service',
     publisher: 'National Park Service',
@@ -6742,6 +7202,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-cnc-about',
+    monitored: true,
     type: 'institutional',
     title: 'About us — Civil Nuclear Constabulary',
     publisher: 'Civil Nuclear Constabulary',
@@ -6756,6 +7217,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-opp-who-we-are',
+    monitored: true,
     type: 'institutional',
     title: 'Who we are — Ontario Provincial Police',
     publisher: 'Ontario Provincial Police',
@@ -6770,6 +7232,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-cbsa-about',
+    monitored: true,
     type: 'government',
     title: 'Canada Border Services Agency — Canada.ca',
     publisher: 'Government of Canada',
@@ -6784,6 +7247,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'au-tasmania-police-about',
+    monitored: true,
     type: 'institutional',
     title: 'About Us — Tasmania Police',
     publisher: 'Tasmania Police',
@@ -6798,6 +7262,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pg-rpngc-about',
+    monitored: true,
     type: 'institutional',
     title: 'About Us — Royal Papua New Guinea Constabulary',
     publisher: 'Royal Papua New Guinea Constabulary',
@@ -6812,6 +7277,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'lu-police-about',
+    monitored: true,
     type: 'institutional',
     title: 'Votre Police — Police Grand-Ducale',
     publisher: 'Police Grand-Ducale',
@@ -6826,6 +7292,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'lv-valsts-policija-mission',
+    monitored: true,
     type: 'institutional',
     title: 'Misija, vīzija, vērtības — Valsts policija',
     publisher: 'Valsts policija',
@@ -6840,6 +7307,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'li-landespolizei-organisation',
+    monitored: true,
     type: 'institutional',
     title: 'Organisation — Landespolizei Liechtenstein',
     publisher: 'Landespolizei Fürstentum Liechtenstein',
@@ -6854,6 +7322,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'gi-royal-gibraltar-police-organisation',
+    monitored: true,
     type: 'institutional',
     title: 'Our Organisation — Royal Gibraltar Police',
     publisher: 'Royal Gibraltar Police',
@@ -6868,6 +7337,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-fiod-what',
+    monitored: true,
     type: 'institutional',
     title: 'Wat doet de FIOD? — FIOD',
     publisher: 'Fiscale Inlichtingen- en Opsporingsdienst',
@@ -6882,6 +7352,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-bayerische-polizei-about',
+    monitored: true,
     type: 'institutional',
     title: 'Wir über uns — Bayerische Polizei',
     publisher: 'Bayerische Polizei',
@@ -6896,6 +7367,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'id-bnn-profil',
+    monitored: true,
     type: 'institutional',
     title: 'Profil — Badan Narkotika Nasional',
     publisher: 'Badan Narkotika Nasional',
@@ -6910,6 +7382,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ug-police-history',
+    monitored: true,
     type: 'institutional',
     title: 'History of the Uganda Police Force — Uganda Police Force',
     publisher: 'Uganda Police Force',
@@ -6924,6 +7397,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'zm-police-about',
+    monitored: true,
     type: 'institutional',
     title: 'About the Zambia Police Service — Zambia Police Service',
     publisher: 'Zambia Police Service',
@@ -6938,6 +7412,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'bt-royal-bhutan-police-home',
+    monitored: true,
     type: 'institutional',
     title: 'Royal Bhutan Police',
     publisher: 'Royal Bhutan Police',
@@ -6952,6 +7427,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'jm-jcf-home',
+    monitored: true,
     type: 'institutional',
     title: 'Jamaica Constabulary Force',
     publisher: 'Jamaica Constabulary Force',
@@ -6966,6 +7442,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-customs-about',
+    monitored: true,
     type: 'institutional',
     title: 'About us — New Zealand Customs Service',
     publisher: 'New Zealand Customs Service',
@@ -6980,6 +7457,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'be-comite-p-home',
+    monitored: true,
     type: 'institutional',
     title: 'Comité permanent de contrôle des services de police',
     publisher: 'Comité permanent de contrôle des services de police',
@@ -6994,6 +7472,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ro-politia-de-frontiera-atributii',
+    monitored: true,
     type: 'institutional',
     title: 'Atribuții — Poliția de Frontieră Română',
     publisher: 'Poliția de Frontieră Română',
@@ -7008,6 +7487,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'tt-ttps-about',
+    monitored: true,
     type: 'institutional',
     title: 'About — Trinidad and Tobago Police Service',
     publisher: 'Trinidad and Tobago Police Service',
@@ -7031,6 +7511,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'no-politihogskolen-om-oss-2026',
+    monitored: true,
     type: 'government',
     title: 'Om oss — Politihøgskolen',
     publisher: 'Politihøgskolen',
@@ -7045,6 +7526,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-dhpol-die-hochschule',
+    monitored: true,
     type: 'government',
     title: 'Die Hochschule — Deutsche Hochschule der Polizei',
     publisher: 'Deutsche Hochschule der Polizei',
@@ -7059,6 +7541,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'lv-policijas-koledza-par-mums',
+    monitored: true,
     type: 'government',
     title: 'Par mums — Valsts policijas koledža',
     publisher: 'Valsts policijas koledža',
@@ -7073,6 +7556,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ch-institut-suisse-police-organisation',
+    monitored: true,
     type: 'institutional',
     title: 'Organisation — Institut Suisse de Police',
     publisher: 'Institut Suisse de Police',
@@ -7087,6 +7571,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'eu-cepol-mission',
+    monitored: true,
     type: 'international-organization',
     title: 'Mission, vision and values — CEPOL',
     publisher: 'CEPOL — European Union Agency for Law Enforcement Training',
@@ -7101,6 +7586,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'at-sicherheitsakademie',
+    monitored: true,
     type: 'government',
     title: 'Sicherheitsakademie — Bundesministerium für Inneres',
     publisher: 'Bundesministerium für Inneres (Austria)',
@@ -7115,6 +7601,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fi-poliisi-tasks-and-activities',
+    monitored: true,
     type: 'government',
     title: 'Tasks and activities — Police of Finland',
     publisher: 'Poliisi (Finland)',
@@ -7129,6 +7616,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'fi-polamk-site',
+    monitored: true,
     type: 'institutional',
     title: 'Police University College — Polamk',
     publisher: 'Poliisiammattikorkeakoulu (Police University College)',
@@ -7143,6 +7631,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sg-home-team-academy-about',
+    monitored: true,
     type: 'government',
     title: 'About Home Team Academy',
     publisher: 'Home Team Academy (Singapore)',
@@ -7157,6 +7646,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-fletc-about',
+    monitored: true,
     type: 'government',
     title: 'About — Federal Law Enforcement Training Centers',
     publisher: 'Federal Law Enforcement Training Centers',
@@ -7171,6 +7661,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-fletc-history',
+    monitored: true,
     type: 'government',
     title: 'FLETC History — Federal Law Enforcement Training Centers',
     publisher: 'Federal Law Enforcement Training Centers',
@@ -7185,6 +7676,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'br-anp-institucional',
+    monitored: true,
     type: 'government',
     title: 'Academia Nacional de Polícia — Institucional',
     publisher: 'Polícia Federal (Brazil)',
@@ -7199,6 +7691,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'dk-politiskolen',
+    monitored: true,
     type: 'government',
     title: 'Politiskolen — Politi',
     publisher: 'Dansk Politi',
@@ -7213,6 +7706,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nl-politieacademie-over-ons',
+    monitored: true,
     type: 'institutional',
     title: 'Over ons — Politieacademie',
     publisher: 'Politieacademie (Netherlands)',
@@ -7245,6 +7739,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'nl-nfi-over',
+    monitored: true,
     type: 'institutional',
     title: 'Over het NFI — Nederlands Forensisch Instituut',
     publisher: 'Nederlands Forensisch Instituut',
@@ -7266,6 +7761,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-fsi-about',
+    monitored: true,
     type: 'institutional',
     title: 'Forensic Science Ireland — Welcome',
     publisher: 'Forensic Science Ireland',
@@ -7284,6 +7780,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pt-inmlcf-sobre',
+    monitored: true,
     type: 'institutional',
     title: 'Instituto Nacional de Medicina Legal e Ciências Forenses',
     publisher: 'Instituto Nacional de Medicina Legal e Ciências Forenses (Portugal)',
@@ -7302,6 +7799,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sg-hsa-about',
+    monitored: true,
     type: 'institutional',
     title: 'About us — Health Sciences Authority',
     publisher: 'Health Sciences Authority (Singapore)',
@@ -7323,6 +7821,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-phf-forensic',
+    monitored: true,
     type: 'institutional',
     title: 'Forensic science — PHF Science (Institute of Environmental Science and Research)',
     publisher: 'PHF Science / Institute of Environmental Science and Research (New Zealand)',
@@ -7346,6 +7845,7 @@ export const SOURCES: readonly SourceRecord[] = [
      * only source in the batch that states an accreditation standard.
      */
     id: 'de-bka-kriminaltechnik',
+    monitored: true,
     type: 'institutional',
     title: 'Kriminaltechnik — Bundeskriminalamt',
     publisher: 'Bundeskriminalamt (Germany)',
@@ -7373,6 +7873,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'sc-pfra-2012-s6',
+    monitored: true,
     type: 'legislation',
     title:
       'Police and Fire Reform (Scotland) Act 2012, section 6 (The Police Service of Scotland) — legislation.gov.uk',
@@ -7395,6 +7896,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sc-pfra-2012-s1',
+    monitored: true,
     type: 'legislation',
     title:
       'Police and Fire Reform (Scotland) Act 2012, section 1 (The Scottish Police Authority) — legislation.gov.uk',
@@ -7414,6 +7916,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sc-copfs-about',
+    monitored: true,
     type: 'government',
     title: 'About COPFS — Crown Office and Procurator Fiscal Service',
     publisher: 'Crown Office and Procurator Fiscal Service (Scotland)',
@@ -7435,6 +7938,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sc-scts-courts',
+    monitored: true,
     type: 'government',
     title: 'Courts and tribunals — Scottish Courts and Tribunals Service',
     publisher: 'Scottish Courts and Tribunals Service',
@@ -7453,6 +7957,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sc-sps-about',
+    monitored: true,
     type: 'government',
     title: 'About us — Scottish Prison Service',
     publisher: 'Scottish Prison Service',
@@ -7471,6 +7976,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sc-pirc-about',
+    monitored: true,
     type: 'government',
     title: 'About PIRC — Police Investigations and Review Commissioner',
     publisher: 'Police Investigations and Review Commissioner (Scotland)',
@@ -7489,6 +7995,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ni-police-act-2000-s32',
+    monitored: true,
     type: 'legislation',
     title:
       'Police (Northern Ireland) Act 2000, section 32 (General functions of the police) — legislation.gov.uk',
@@ -7508,6 +8015,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ni-pps-about',
+    monitored: true,
     type: 'government',
     title: 'About the PPS — Public Prosecution Service for Northern Ireland',
     publisher: 'Public Prosecution Service for Northern Ireland',
@@ -7529,6 +8037,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ni-courts-tribunals',
+    monitored: true,
     type: 'government',
     title: 'Courts and Tribunals — Department of Justice (Northern Ireland)',
     publisher: 'Department of Justice (Northern Ireland)',
@@ -7547,6 +8056,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ni-prisons-doj',
+    monitored: true,
     type: 'government',
     title: 'Prisons — Department of Justice (Northern Ireland)',
     publisher: 'Department of Justice (Northern Ireland)',
@@ -7574,6 +8084,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'ew-police-act-1996-s1',
+    monitored: true,
     type: 'legislation',
     title: 'Police Act 1996, section 1 (Police areas) — legislation.gov.uk',
     publisher: 'The National Archives (United Kingdom)',
@@ -7592,6 +8103,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-pcc-act-2011-s1',
+    monitored: true,
     type: 'legislation',
     title:
       'Police Reform and Social Responsibility Act 2011, section 1 (Police and crime commissioners) — legislation.gov.uk',
@@ -7611,6 +8123,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-posa-1985-s3',
+    monitored: true,
     type: 'legislation',
     title:
       'Prosecution of Offences Act 1985, section 3 (Functions of the Director) — legislation.gov.uk',
@@ -7630,6 +8143,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-pace-1984-s24',
+    monitored: true,
     type: 'legislation',
     title:
       'Police and Criminal Evidence Act 1984, section 24 (Arrest without warrant: constables) — legislation.gov.uk',
@@ -7649,6 +8163,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-cra-2005-s3',
+    monitored: true,
     type: 'legislation',
     title:
       'Constitutional Reform Act 2005, section 3 (Guarantee of continued judicial independence) — legislation.gov.uk',
@@ -7668,6 +8183,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-cps-about',
+    monitored: true,
     type: 'government',
     title: 'About CPS — Crown Prosecution Service',
     publisher: 'Crown Prosecution Service (England and Wales)',
@@ -7686,6 +8202,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-hmpps-about',
+    monitored: true,
     type: 'government',
     title: 'About us — HM Prison and Probation Service',
     publisher: 'HM Prison and Probation Service (England and Wales)',
@@ -7707,6 +8224,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-iopc-about',
+    monitored: true,
     type: 'government',
     title: 'About us — Independent Office for Police Conduct',
     publisher: 'Independent Office for Police Conduct (England and Wales)',
@@ -7728,6 +8246,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-judiciary-jurisdictions',
+    monitored: true,
     type: 'government',
     title: 'Jurisdictions — Courts and Tribunals Judiciary',
     publisher: 'Courts and Tribunals Judiciary (England and Wales)',
@@ -7749,6 +8268,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-home-office-about',
+    monitored: true,
     type: 'government',
     title: 'About us — Home Office',
     publisher: 'Home Office (United Kingdom)',
@@ -7779,6 +8299,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'uk-rtsa-2003-s31',
+    monitored: true,
     type: 'legislation',
     title:
       'Railways and Transport Safety Act 2003, section 31 (Jurisdiction) — legislation.gov.uk',
@@ -7802,6 +8323,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-energy-act-2004-s56',
+    monitored: true,
     type: 'legislation',
     title: 'Energy Act 2004, section 56 (Jurisdiction of Constabulary) — legislation.gov.uk',
     publisher: 'The National Archives (United Kingdom)',
@@ -7824,6 +8346,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-cca-2013-s1',
+    monitored: true,
     type: 'legislation',
     title:
       'Crime and Courts Act 2013, section 1 (The National Crime Agency) — legislation.gov.uk',
@@ -7847,6 +8370,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-cca-2013-s5',
+    monitored: true,
     type: 'legislation',
     title:
       'Crime and Courts Act 2013, section 5 (Relationships between NCA and other agencies) — legislation.gov.uk',
@@ -7870,6 +8394,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'uk-cca-2013-s10',
+    monitored: true,
     type: 'legislation',
     title:
       'Crime and Courts Act 2013, section 10 (Operational powers of other NCA officers) — legislation.gov.uk',
@@ -7893,6 +8418,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'bw-police-gov',
+    monitored: true,
     type: 'government',
     title: 'Botswana Police Service — Government of Botswana',
     publisher: 'Government of Botswana',
@@ -7936,6 +8462,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'de-gg-art-17-petitionsrecht',
+    monitored: true,
     type: 'legislation',
     title: 'Grundgesetz für die Bundesrepublik Deutschland, Artikel 17 (Petitionsrecht)',
     publisher: 'Bundesministerium der Justiz — Gesetze im Internet',
@@ -7957,6 +8484,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-gg-art-45c-petitionsausschuss',
+    monitored: true,
     type: 'legislation',
     title: 'Grundgesetz für die Bundesrepublik Deutschland, Artikel 45c (Petitionsausschuss)',
     publisher: 'Bundesministerium der Justiz — Gesetze im Internet',
@@ -7975,6 +8503,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-bdsg-9-zustaendigkeit',
+    monitored: true,
     type: 'legislation',
     title: 'Bundesdatenschutzgesetz (BDSG), § 9 — Zuständigkeit',
     publisher: 'Bundesministerium der Justiz — Gesetze im Internet',
@@ -7996,6 +8525,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-bdsg-10-unabhaengigkeit',
+    monitored: true,
     type: 'legislation',
     title: 'Bundesdatenschutzgesetz (BDSG), § 10 — Unabhängigkeit',
     publisher: 'Bundesministerium der Justiz — Gesetze im Internet',
@@ -8014,6 +8544,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-doj-oig-about',
+    monitored: true,
     type: 'government',
     title: 'About the Office — Office of the Inspector General, U.S. Department of Justice',
     publisher: 'U.S. Department of Justice, Office of the Inspector General',
@@ -8035,6 +8566,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-doj-crt-special-litigation',
+    monitored: true,
     type: 'government',
     title: 'Special Litigation Section — Civil Rights Division, U.S. Department of Justice',
     publisher: 'U.S. Department of Justice, Civil Rights Division',
@@ -8053,6 +8585,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'br-cnmp-sobre',
+    monitored: true,
     type: 'government',
     title: 'Sobre o CNMP — Conselho Nacional do Ministério Público',
     publisher: 'Conselho Nacional do Ministério Público (Brasil)',
@@ -8074,6 +8607,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-rcmp-act-part-vi-crcc',
+    monitored: true,
     type: 'legislation',
     title:
       'Royal Canadian Mounted Police Act (R.S.C., 1985, c. R-10), Part VI — Civilian Review and Complaints Commission, sections 45.29 to 45.37',
@@ -8096,6 +8630,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-lo-3-1981-defensor',
+    monitored: true,
     type: 'legislation',
     title: 'Ley Orgánica 3/1981, de 6 de abril, del Defensor del Pueblo (texto consolidado)',
     publisher: 'Agencia Estatal Boletín Oficial del Estado (BOE)',
@@ -8118,6 +8653,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-defensor-que-es',
+    monitored: true,
     type: 'government',
     title: '¿Qué es el Defensor? — Defensor del Pueblo',
     publisher: 'Defensor del Pueblo (España)',
@@ -8139,6 +8675,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ch-stbog-23-aufsichtsbehoerde',
+    monitored: true,
     type: 'legislation',
     title:
       'Bundesgesetz über die Organisation der Strafbehörden des Bundes (Strafbehördenorganisationsgesetz, StBOG; SR 173.71), Art. 23 — Wahl und Zusammensetzung der Aufsichtsbehörde',
@@ -8161,6 +8698,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ch-stbog-29-weisungen',
+    monitored: true,
     type: 'legislation',
     title:
       'Bundesgesetz über die Organisation der Strafbehörden des Bundes (Strafbehördenorganisationsgesetz, StBOG; SR 173.71), Art. 29 — Aufsicht und Weisungsbefugnisse',

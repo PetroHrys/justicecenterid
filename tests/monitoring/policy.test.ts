@@ -142,10 +142,51 @@ describe('budgets are declared, not improvised', () => {
 });
 
 describe('the monitored set is the set somebody has committed to re-reading', () => {
-  it('is exactly the classified sources', () => {
+  /*
+   * SUPERSEDED, and by the principle stated three tests below this one.
+   *
+   * This used to assert that the monitored set was exactly the CLASSIFIED set, and it passed for
+   * as long as those coincided — which they did only because one wave introduced both, so a
+   * source was classified when it was watched.
+   *
+   * Classifying the rest of the corpus for the re-verification programme broke the coincidence.
+   * Enrolment costs a recurring fetch, an accepted baseline and a place in the fail-closed
+   * publication check; classification costs nothing and should apply to everything. Keyed
+   * together, a bookkeeping edit enrolled 337 sources in a network programme as a side effect.
+   *
+   * The comment below already had the right words for it: "eligibility says a source COULD be
+   * observed, membership says someone decided it should be." Classification is a third thing
+   * again, and it was standing in for membership. Membership is now stated on the record, and
+   * the set it names is unchanged — the sources that already held an accepted baseline.
+   */
+  it('is exactly the sources enrolled on their own record', () => {
     const monitored = monitoredSources(SOURCES);
-    expect(monitored.length).toBe(SOURCES.filter((s) => s.volatility).length);
-    expect(monitored.every((s) => s.volatility)).toBe(true);
+    expect(monitored.length).toBe(SOURCES.filter((s) => s.monitored === true).length);
+    expect(monitored.every((s) => s.monitored === true)).toBe(true);
+  });
+
+  it('is much smaller than the classified corpus, which is the point', () => {
+    /*
+     * A direction, not a number. If enrolment ever silently equals classification again, the two
+     * decisions have been re-coupled and the cheap one is driving the expensive one.
+     */
+    const monitored = monitoredSources(SOURCES).length;
+    const classified = SOURCES.filter((s) => s.volatility).length;
+    expect(classified, 'the corpus is no longer fully classified').toBe(SOURCES.length);
+    expect(
+      monitored,
+      'every classified source is enrolled in monitoring, so the two decisions are coupled again',
+    ).toBeLessThan(classified);
+  });
+
+  it('every enrolled source is also classified', () => {
+    /*
+     * The one direction that must hold. Watching a source for change without having decided how
+     * fast its facts change is watching without a reason to expect anything.
+     */
+    for (const source of monitoredSources(SOURCES)) {
+      expect(source.volatility, `${source.id} is monitored but unclassified`).toBeDefined();
+    }
   });
 
   it('plans exactly the monitored corpus, and nothing else', () => {

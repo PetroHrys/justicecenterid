@@ -624,8 +624,30 @@ export interface RestrictedClaim {
  *     Changes when a policy changes — years, not decades.
  *   - `campaign`: anything anchored to a named competition or intake. An age window closing
  *     "at midnight on Thursday, 8th of February 2024" is not a rule about Irish policing.
+ *
+ * `fixed` was added later, and the reason is worth keeping. The three above are all windows: a
+ * number of days after which somebody should read the source again. But a large part of this
+ * corpus establishes facts that cannot change, because the source IS a dated instance — a
+ * judgment of a named court on a named day, a statistical report for a stated period, a treaty as
+ * adopted, a classical text. Article 9 of the Twelve Tables will not be amended. Scheduling it for
+ * re-verification in 1095 days is a fake appointment, and leaving it unclassified hides it from
+ * the programme entirely, which is worse.
+ *
+ *   - `fixed`: the facts this source establishes do not change, because the source is a published
+ *     instance rather than a maintained page. No age-based schedule applies. This is NOT a claim
+ *     that the URL will keep working — a `fixed` source whose health stops being `healthy` is
+ *     overdue like any other, because a link that no longer serves the cited document cannot
+ *     support a claim whatever the document's permanence.
+ *
+ * The rule for assigning it is deliberately conservative, because the two errors are not
+ * symmetric: calling a maintained page `fixed` removes it from the queue for ever and a real
+ * change goes unnoticed, while calling a fixed publication `structural` costs somebody a re-read
+ * that finds nothing. So anything arguable is `structural`. A consolidated statute is
+ * `structural` even where it has not been amended in decades, because the page is maintained to
+ * reflect amendment; a gazette or an as-enacted PDF of the same Act is a harder call and is also
+ * `structural` here, for the same reason.
  */
-export const SOURCE_VOLATILITIES = ['structural', 'procedural', 'campaign'] as const;
+export const SOURCE_VOLATILITIES = ['structural', 'procedural', 'campaign', 'fixed'] as const;
 export type SourceVolatility = (typeof SOURCE_VOLATILITIES)[number];
 
 /**
@@ -728,13 +750,40 @@ export interface SourceRecord {
    */
   authoritativeLanguage?: string;
   /**
-   * How fast what this source establishes changes (Wave 41).
+   * How fast what this source establishes changes.
    *
-   * Set on every source a recruitment module cites, and required there by test. Optional
-   * elsewhere, because most of the corpus rests on constitutions and statutes whose
-   * volatility is not an interesting question.
+   * It began as a recruitment-only field, optional elsewhere on the reasoning that "most of the
+   * corpus rests on constitutions and statutes whose volatility is not an interesting question".
+   * That reasoning was wrong in a way that took a long time to surface: the re-verification
+   * programme schedules from this field, so a source without it has no schedule, and 349 of 544
+   * sources were in that position while the freshness audit reported a clean queue.
+   *
+   * Every source now carries it, and the audit fails if one does not. It stays optional in the
+   * TYPE only because a required field would make every scaffold and fixture carry a guess; the
+   * requirement is a test, which can explain itself.
    */
   volatility?: SourceVolatility;
+  /**
+   * Whether this source is enrolled in the content-monitoring programme.
+   *
+   * ---------------------------------------------------------------------------
+   * WHY THIS FIELD EXISTS AT ALL
+   * ---------------------------------------------------------------------------
+   * It did not, and `monitoredSources()` keyed enrolment on `volatility` being set. That worked
+   * for as long as the two coincided, and they coincided only because the same wave introduced
+   * both: a source was classified when it was watched.
+   *
+   * Classifying the rest of the corpus broke the coincidence and showed what the coupling had
+   * been hiding. Enrolling a source in monitoring costs a recurring HTTPS fetch, an accepted
+   * baseline, and a place in the fail-closed publication check; classifying one for freshness
+   * costs nothing and should apply to everything. Keying the expensive decision off the free one
+   * meant a bookkeeping edit could enrol 337 sources in a network programme as a side effect.
+   *
+   * So enrolment is stated. Absence means not enrolled, and the monitoring plan audit prints the
+   * unenrolled count rather than leaving it to be inferred — the same discipline the freshness
+   * audit had to learn.
+   */
+  monitored?: true;
   /**
    * Whether the URL still serves the document, as last checked (Wave 41).
    *
