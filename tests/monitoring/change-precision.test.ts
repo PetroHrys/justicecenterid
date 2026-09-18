@@ -276,5 +276,23 @@ describe('Wave 70 — the report is bounded and stores no page text', () => {
     expect(diagnostics, 'the diagnostics grew a field holding page text').not.toMatch(
       /excerpt|snippet|sample|extracted/i,
     );
+
+    /*
+     * The declaration is not enough. Vitest transpiles without typechecking, so a field added
+     * to a RETURNED object slips past a guard that reads only the interface — which is how a
+     * mutation putting `extracted: text.slice(0, 400)` into the diagnostics passed. The
+     * extracted text may reach exactly one field, and this is that rule.
+     */
+    const assignments = [...normalize.matchAll(/(\w+):\s*text\b/g)].map((match) => match[1]!);
+    expect(assignments.length, 'nothing was scanned, so this proves nothing').toBeGreaterThan(
+      0,
+    );
+    for (const field of assignments) {
+      /* `textLength: text.length` is a count, not the text. Anything else IS the text. */
+      expect(
+        field === 'text' || /Length$/.test(field),
+        `the extracted text reached a field called ${field}`,
+      ).toBe(true);
+    }
   });
 });
