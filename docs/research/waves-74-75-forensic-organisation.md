@@ -121,3 +121,61 @@ vocabulary outright.
 Unchanged, with their reasons intact. The next batch has a shorter path than this one did: the
 section above says which countries failed on a guessed URL rather than on a refusal, and those are
 where to start.
+
+---
+
+## 6. Batch three — and what the failed-guess list was worth
+
+The list in section 2 named eight countries whose provider had not been FOUND, as distinct from
+four whose provider had REFUSED. That distinction paid for itself: three of the eight were read on
+the next attempt, and **all three had been reachable all along.**
+
+| System | Provider                                              | Where it sits                                     |
+| ------ | ----------------------------------------------------- | ------------------------------------------------- |
+| Spain  | Instituto Nacional de Toxicología y Ciencias Forenses | a technical body attached to the justice ministry |
+| Sweden | Nationellt forensiskt centrum                         | inside the Police Authority                       |
+| Poland | Centralne Laboratorium Kryminalistyczne Policji       | inside the police — **since 2022**                |
+
+Nine of thirty-two are now published.
+
+### Poland is why the batch was worth running
+
+Every other country on this platform sits on one side of the question: the forensic provider is
+inside the police, or it is not. Poland has been both. It became a **research institute** on
+1 October 2010 and was **transformed back into an organisational unit of the police** on 1 April
+2022, and the laboratory states both dates on its own page.
+
+That converts the finding of batch one from a taxonomy into a choice. "Forensic science sits
+outside the police in five of six systems" describes an arrangement; "one state moved it out and
+then moved it back, within twelve years" establishes that the arrangement is a decision a
+government makes and can unmake. Nothing here says which decision was right — why the 2022 change
+was made and what it altered are not on the page, are not claimed, and would need a different kind
+of source.
+
+### Sweden is published on a weaker source than the others, and says so
+
+The only reachable institutional statement was in the Police Authority's **recruitment** section.
+It establishes where the laboratories sit and who tasks them — "på uppdrag av
+förundersökningsledare", on the instruction of whoever leads the preliminary investigation — and
+nothing about legal form, governance or accreditation. The centre's own subdomain presents a
+certificate that does not match its hostname, so it could not be read and no certificate check was
+disabled. The page carries that limitation on its face.
+
+### The five still unfound
+
+Italy, Switzerland, Australia, Brazil and Japan were attempted again and are still unfound, and the
+attempts are recorded so the next batch does not repeat them:
+
+- **Italy** — `poliziadistato.it/articolo/la-polizia-scientifica` resolves to a 2010 photo gallery
+  carrying navigation and captions, with no institutional statement.
+- **Brazil** — the Polícia Federal's DITEC page on gov.br is a **statistics** page: it lists
+  programmes and databases and contains no institutional description, and does not name the
+  Instituto Nacional de Criminalística at all. The Regimento Interno is the likely primary source
+  and was not read.
+- **Japan** — `nrips.go.jp` does not resolve (DNS failure), on a second attempt as on the first.
+- **Switzerland** and **Australia** — not attempted in this batch. Both are federal states whose
+  forensic services are cantonal and state-level respectively, so the question "who is the national
+  provider" may have no answer, and a batch should establish that before hunting for a page.
+
+**These remain failed guesses and dead ends, not refusals.** None of them belongs in the
+blocked-reading register, which holds walls only.

@@ -443,17 +443,49 @@ export const SWEDEN: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Sweden',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      title: 'Forensic science in Sweden',
+      summary:
+        'The laboratories are inside the Police Authority, and the work is done on the instruction of whoever is leading the preliminary investigation.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'The organisation of forensic science in Sweden (the National Forensic Centre within the Police Authority, and the National Board of Forensic Medicine) has not been read to the standard required, and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
+      sources: ['se-nfc-jobba'],
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Nationellt forensiskt centrum runs the laboratories: on the Police Authority’s own account it “driver Polismyndighetens samtliga forensiska labb” and exists “i flera städer”. Forensic examinations of traces and material from criminal investigations are carried out there “på uppdrag av förundersökningsledare” — on the instruction of the person leading the preliminary investigation.',
+          claim: 'fact',
+          sources: ['se-nfc-jobba'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The tasking rule is the fact that places this system. Swedish preliminary investigations are led either by the police or by a prosecutor depending on the case, so the forensic laboratories take their work from inside the investigative chain rather than from a body outside it. That is the opposite arrangement to the one in several systems on this platform, where the institute serves the court, the prosecution and the police alike and is constituted apart from all three.',
+          claim: 'analysis',
+          sources: ['se-nfc-jobba'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'Digital forensics is not confined to the laboratories. The page records that a large part of forensic evidence now concerns digital traces, and that this work is carried out at the centre, in the police regions and at the national operative department.',
+          claim: 'fact',
+          sources: ['se-nfc-jobba'],
+        },
+        {
+          kind: 'callout',
+          variant: 'uncertainty',
+          title: 'This page rests on a recruitment page, and says so',
+          text: 'The page read is part of the Police Authority’s recruitment section rather than an institutional description, and the centre’s own subdomain could not be read because it presents a certificate that does not match its hostname. No certificate check was disabled. So this page establishes where the laboratories sit and who tasks them, and nothing about the centre’s legal form, its governance, or its accreditation.',
+        },
+      ],
+      uncertainty: [
+        'The centre’s legal form and governance were not established. The page read is a recruitment page; the centre’s own site could not be read because its certificate does not match its hostname, and no certificate check was disabled.',
+        'Accreditation and quality standards were not researched and are not described.',
+        'How a defence obtains an independent forensic examination in Sweden was not researched.',
+        'The division of forensic work between the centre, the police regions and the national operative department is stated as the page states it, and the boundaries between them were not established.',
+      ],
     },
     {
       moduleId: 'border-and-customs',

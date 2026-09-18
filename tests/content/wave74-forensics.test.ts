@@ -46,7 +46,21 @@ const BATCH_ONE = ['netherlands', 'ireland', 'portugal', 'singapore', 'new-zeala
  */
 const BATCH_TWO = ['germany'];
 
-const PUBLISHED_FORENSICS = [...BATCH_ONE, ...BATCH_TWO];
+/*
+ * Batch three. Three of the eight countries the discovery record listed as failed GUESSES — as
+ * distinct from the four that refused — were read on the next attempt, and all three had been
+ * reachable all along. That is what the distinction was for.
+ *
+ * They are listed separately because the batches are not interchangeable and the shape of the
+ * finding depends on keeping them apart. Batch one showed five systems placing forensic science
+ * outside the police; batch two published Germany as the counter-case. Batch three sits on both
+ * sides — Spain outside, Sweden inside, and Poland having been outside and moved back on
+ * 1 April 2022. Poland is the only dated MOVEMENT between the two models anywhere in this corpus,
+ * and it converts the batch-one finding from a taxonomy into a choice a state makes and can unmake.
+ */
+const BATCH_THREE = ['spain', 'sweden', 'poland'];
+
+const PUBLISHED_FORENSICS = [...BATCH_ONE, ...BATCH_TWO, ...BATCH_THREE];
 
 const forensics = (slug: string) =>
   COUNTRY_DOSSIERS.find((d) => d.slug === slug)!.modules.find(
@@ -219,6 +233,23 @@ describe('Wave 75 — the discovery record', () => {
     expect(text, 'the two-names finding is gone').toMatch(/PHF Science/);
   });
 
+  it('keeps the batch-three dead ends out of the refusal list', () => {
+    /*
+     * The distinction that made batch three cheap, restated for the countries batch three did not
+     * reach. Italy, Brazil and Japan were attempted again and are still unfound; Switzerland and
+     * Australia were not attempted, because both are federal states whose forensic services sit at
+     * cantonal and state level, so "who is the national provider" may have no answer. None of that
+     * is a refusal, and none of it belongs in the blocked-reading register, which holds walls only.
+     */
+    const text = prose();
+    expect(text, 'the batch-three dead ends were reclassified as refusals').toMatch(
+      /These remain failed guesses and dead ends, not refusals/,
+    );
+    expect(text, 'the record stopped keeping them out of the blocked register').toMatch(
+      /blocked-reading register, which holds walls only/,
+    );
+  });
+
   it('states that Germany is the counter-case and why that matters', () => {
     /*
      * Without Germany, "forensic science sits outside the police" reads as a general truth. With
@@ -230,7 +261,109 @@ describe('Wave 75 — the discovery record', () => {
   });
 });
 
-describe('Wave 74 — the twenty-seven still deferred', () => {
+describe('Wave 83 — batch three, and the movement it found', () => {
+  it('Poland records both dates, and neither is asserted as an improvement', () => {
+    /*
+     * The fact the batch exists for, and the claim it must not make. That a state moved its
+     * forensic laboratory out of the police and back again is establishable from the laboratory's
+     * own page. Why, and to what effect, is not on that page — and an institutional design's
+     * effect on the evidence it produces is exactly the kind of claim this section forbids.
+     */
+    const prose = forensics('poland')
+      .blocks.map((b) => ('text' in b ? (b as { text: string }).text : ''))
+      .join(' ');
+    /*
+     * Both halves of each date are required, not either. A mutation proof changed "1 kwietnia
+     * 2022" to 2020 and the guard held, because the Polish phrase beside it still matched — and
+     * the date is the entire point of the page. An alternation is the wrong shape for a fact whose
+     * two parts must agree.
+     */
+    expect(prose, 'the 2010 move to a research institute lost its date').toMatch(
+      /1 October 2010/,
+    );
+    expect(prose, 'the 2010 move to a research institute lost its wording').toMatch(
+      /instytutem badawczym/,
+    );
+    expect(prose, 'the 2022 move back into the police lost its date').toMatch(
+      /1 kwietnia 2022/,
+    );
+    expect(prose, 'the 2022 move back into the police lost its wording').toMatch(
+      /jednostkę organizacyjną Policji/,
+    );
+    /*
+     * The patterns match the ASSERTION, not the word. The first version forbade `improvement`
+     * outright and failed on the page's own refusal — "whether anyone regards it as an
+     * improvement" — which is the sentence doing the work. A guard that cannot tell a claim from
+     * its denial will be satisfied by deleting the denial.
+     */
+    for (const forbidden of [
+      /\b(?:was|is|were|proved) an improvement\b/i,
+      /\bimproved the (?:quality|independence|reliability)\b/i,
+      /\bbetter (?:arrangement|model|of the two)\b/i,
+      /\ba step (?:backwards?|back)\b/i,
+      /\bshould (?:have remained|remain|be) (?:outside|inside|independent)\b/i,
+    ]) {
+      expect(forbidden.test(prose), `the Poland page grades the change: ${forbidden}`).toBe(
+        false,
+      );
+    }
+    expect(prose, 'the page stopped refusing to grade the change').toMatch(
+      /whether anyone regards it as an improvement/i,
+    );
+  });
+
+  it('Sweden says its source is a recruitment page', () => {
+    /*
+     * The only reachable institutional statement was in the Police Authority's recruitment
+     * section, and the centre's own subdomain presents a certificate that does not match its
+     * hostname. A page published on a weaker source than its neighbours has to say which.
+     */
+    /*
+     * Both surfaces, because a mutation proof falsified the callout on the page while the
+     * uncertainty list still said the right thing, and the guard held. A limitation stated in one
+     * place and contradicted in another is worse than one stated nowhere: the reader who reads the
+     * page believes the contradiction.
+     */
+    /* Not `module`: @next/next/no-assign-module-variable, which this repository has now tripped four times. */
+    const swedenForensics = forensics('sweden');
+    const uncertainty = (swedenForensics as { uncertainty?: string[] }).uncertainty ?? [];
+    const onPage = swedenForensics.blocks
+      .map((b) => ('text' in b ? (b as { text: string }).text : ''))
+      .join(' ');
+    expect(uncertainty.join(' '), 'the recruitment-page limitation is gone').toMatch(
+      /recruitment page/i,
+    );
+    expect(uncertainty.join(' '), 'the certificate limitation is gone').toMatch(
+      /certificate does not match/i,
+    );
+    expect(onPage, 'the page itself stopped saying its source is a recruitment page').toMatch(
+      /recruitment section/i,
+    );
+    expect(onPage, 'the page itself stopped recording the certificate wall').toMatch(
+      /certificate that does not match/i,
+    );
+  });
+
+  it('Spain states who may task the institute, and does not infer the rest', () => {
+    /*
+     * The institute's client list names judges, prosecutors, forensic physicians and governmental
+     * authorities, and does not name the police. That is a fact about the page. Reading it as
+     * "the Spanish police have no forensic capability" would be an inference the page cannot
+     * carry, and the module says so in terms.
+     */
+    const prose = forensics('spain')
+      .blocks.map((b) => ('text' in b ? (b as { text: string }).text : ''))
+      .join(' ');
+    expect(prose, 'the institute’s attachment to the justice ministry is gone').toMatch(
+      /órgano técnico adscrito al Ministerio de Justicia/,
+    );
+    expect(prose, 'the page stopped refusing the inference about police capability').toMatch(
+      /not evidence that Spanish police forces have no forensic capability/i,
+    );
+  });
+});
+
+describe('Wave 74 — the still deferred', () => {
   it('every unpublished forensics module still says why', () => {
     for (const dossier of COUNTRY_DOSSIERS) {
       const forensicsModule = dossier.modules.find((m) => m.moduleId === 'forensics');

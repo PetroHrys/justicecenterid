@@ -8893,6 +8893,82 @@ export const SOURCES: readonly SourceRecord[] = [
     },
     note: 'SCOPE: the duties to refer matters to the Ombudsman where nobody has complained. The official consolidated text, read directly. Supports s. 55(2), that "The Chief Constable shall refer to the Ombudsman any matter which appears to the Chief Constable to indicate that conduct of a member of the police force may have resulted in the death of some other person" — a mandatory referral, owed by the head of the force, triggered by a death rather than by a complaint. Supports s. 55(4A), that the Director shall refer any matter appearing to indicate that a police officer may have committed a criminal offence, or may in the course of a criminal investigation have behaved in a manner justifying disciplinary proceedings, where that matter is not the subject of a complaint. Supports s. 55(1), that the Board, the Department of Justice or the Secretary of State may refer a matter where it appears an officer may have committed an offence or behaved in such a manner and the public interest requires investigation. This is the provision that makes the office something other than a complaints desk, and it is why the oversight page could be written from statute when the office’s own site could not be read. The section is shown as extending to Northern Ireland (N.I.).',
   },
+  /* ==================================================================== */
+  /* Wave 83 — forensic organisation, batch three                        */
+  /* ==================================================================== */
+  /*
+   * The earlier discovery record listed eight countries whose forensic provider had not been
+   * FOUND, as distinct from four whose provider had refused. Three of the eight are read here.
+   *
+   * The batch changes the shape of the finding rather than adding to it. Batch one established
+   * that five systems place forensic science outside the police and batch two published Germany
+   * as the counter-case. These three sit on both sides — Spain outside, Sweden inside, Poland
+   * having been outside and moved back — and it is Poland that is worth the wave, because it is
+   * the only DATED MOVEMENT between the two models anywhere in this corpus.
+   */
+  {
+    id: 'es-intcf-que-es',
+    type: 'government',
+    title: '¿Qué es el INTCF? — Instituto Nacional de Toxicología y Ciencias Forenses',
+    publisher: 'Ministerio de Justicia (España)',
+    url: 'https://www.mjusticia.gob.es/es/institucional/organismos/instituto-nacional/intcf',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'ES',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'órgano técnico adscrito al Ministerio de Justicia',
+        'auxiliar a la Administración de Justicia',
+      ],
+    },
+    note: 'SCOPE: the Instituto Nacional de Toxicología y Ciencias Forenses only, on the ministry’s own page for it. Read directly. Supports that the INTCF “es un órgano técnico adscrito al Ministerio de Justicia”, whose mission is “auxiliar a la Administración de Justicia y contribuir a la unidad de criterio científico y a la calidad de la pericia analítica”. Supports that its functions include emitting “los Informes y dictámenes que soliciten las Autoridades Judiciales y el Ministerio Fiscal”, and carrying out “los Análisis e investigaciones toxicológicas que sean ordenados por las Autoridades Judiciales, las Gubernativas, el Ministerio Fiscal y los Médicos Forenses”. The list of who may task it is the institutional fact worth stating: judicial authorities, the prosecution service and forensic physicians, with governmental authorities alongside them — and the police not named among them on this page. On quality, the page records that sections for quality assurance were introduced in its three departments in 1990; it states no accreditation to any external standard, and none is claimed here. This record establishes nothing about the forensic capabilities of the Policía Nacional, the Guardia Civil or any autonomous-community force.',
+  },
+  {
+    id: 'se-nfc-jobba',
+    type: 'government',
+    title: 'Nationellt forensiskt centrum — Polismyndigheten',
+    publisher: 'Polismyndigheten (Sverige)',
+    url: 'https://polisen.se/jobb-och-utbildning/jobba-hos-polisen/nationellt-forensiskt-centrum/',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'SE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['forensiska undersökningar', 'forensiska labb'],
+    },
+    note: 'SCOPE: Nationellt forensiskt centrum, and only what the Police Authority’s own page says about it. Read directly. Supports that at NFC “utför vi forensiska undersökningar av spår och material från brottsutredningar på uppdrag av förundersökningsledare” — forensic examinations carried out on the instruction of the person leading the preliminary investigation; and that NFC “driver Polismyndighetens samtliga forensiska labb” and exists “i flera städer”. Supports that a large part of forensic evidence now concerns digital traces, and that this work is done at NFC, in the regions and at the national operative department. LIMITATION, and the reason this record is cited narrowly: the page read is part of the authority’s recruitment section rather than an institutional description, so it establishes where the laboratories sit and who tasks them, and nothing about NFC’s legal form, governance or accreditation. The institute’s own subdomain could not be read — it presents a certificate that does not match its hostname — and no certificate check was disabled.',
+  },
+  {
+    id: 'pl-clkp-historia',
+    type: 'government',
+    title: 'Historia laboratorium — Centralne Laboratorium Kryminalistyczne Policji',
+    publisher: 'Centralne Laboratorium Kryminalistyczne Policji (Polska)',
+    url: 'https://clkp.policja.pl/clk/clkp/historia',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'PL',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'stała się instytutem badawczym',
+        'przekształcony w jednostkę organizacyjną Policji',
+      ],
+    },
+    note: 'SCOPE: the institutional form of the Centralne Laboratorium Kryminalistyczne Policji, and how it has changed. The laboratory’s own page, read directly. Supports that “z dniem 1 października 2010 roku stała się instytutem badawczym pod nazwą Centralne Laboratorium Kryminalistyczne Policji” — from 1 October 2010 it became a RESEARCH INSTITUTE; and that “Od 1 kwietnia 2022 r. Instytut Badawczy CLKP został przekształcony w jednostkę organizacyjną Policji” — from 1 April 2022 the research institute was transformed into an ORGANISATIONAL UNIT OF THE POLICE. Supports that it “posiada kompetencje w zakresie nauk kryminalistycznych oraz metod i technik badawczych stosowanych w procesie identyfikacji i zapobiegania przestępczości”. This is the only dated movement between the two institutional models anywhere in this corpus, and it runs from the arrangement other countries here treat as the independent one toward the arrangement they treat as the police one. The record establishes the change and its dates. It establishes NOTHING about why the change was made, what effect it had, or whether anybody regards it as an improvement, and no such claim is made from it.',
+  },
 ];
 
 const SOURCE_INDEX = new Map(SOURCES.map((source) => [source.id, source]));
