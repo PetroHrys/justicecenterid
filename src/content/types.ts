@@ -726,6 +726,40 @@ export interface SourceRecord {
    * confirmed to say what the citation claims.
    */
   verificationMethod?: 'content-confirmed' | 'status-probe' | 'offline';
+  /**
+   * WHICH ROUTE performed the read that `verificationMethod` records.
+   *
+   * ---------------------------------------------------------------------------
+   * THE GAP THIS CLOSES, WHICH THE COMMENT ABOVE HAD ALREADY DESCRIBED
+   * ---------------------------------------------------------------------------
+   * The paragraph above names the situation exactly: legifrance.gouv.fr and
+   * interieur.gouv.fr "return HTTP 403 to an automated request while serving the document
+   * normally to a browser". The platform's standing response is to stop asking and record the
+   * limitation, and the prescribed editorial action for those hosts is, in the monitoring
+   * policy's own words, "Re-read in a browser and update verifiedOn by hand".
+   *
+   * So a `content-confirmed` record on such a host can only have come from a person reading it.
+   * And nothing anywhere said so. EIGHTEEN sources sit on hosts this repository documents as
+   * refusing automated requests — eleven French legal texts carrying the whole of the French
+   * oversight page, three Indonesian statutes, the Australian Constitution among them — and every
+   * one of them claimed to have been read directly, on a host the same repository says cannot be
+   * read directly by the means it uses. The claims are very probably true. They were also
+   * unauditable, because the one fact that decides whether they are possible was not recorded.
+   *
+   * ---------------------------------------------------------------------------
+   * WHY `unrecorded` IS A VALUE AND NOT AN ABSENCE
+   * ---------------------------------------------------------------------------
+   * The route cannot be reconstructed for records written before this field existed, and
+   * guessing it would be worse than not knowing. So `unrecorded` is stated rather than implied:
+   * it is counted by the access audit and bounded by a test, so it can shrink and cannot grow.
+   * A previous wave learned what an unstated absence costs when 349 sources turned out to be
+   * invisible to the freshness programme because nothing ever counted them.
+   *
+   * The combination that must never appear is `automated` together with `content-confirmed` on a
+   * host documented as refusing automation. That record would not be incomplete; it would be
+   * false, and a test refuses it.
+   */
+  retrievalRoute?: 'automated' | 'person-in-browser' | 'unrecorded';
   /** ISO 3166-1 alpha-2, or 'INT' for international instruments. */
   jurisdiction?: string;
   /**

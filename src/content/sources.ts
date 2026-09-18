@@ -7739,6 +7739,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'nl-nfi-over',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'institutional',
     title: 'Over het NFI — Nederlands Forensisch Instituut',
@@ -7761,6 +7762,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ie-fsi-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'institutional',
     title: 'Forensic Science Ireland — Welcome',
@@ -7780,6 +7782,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'pt-inmlcf-sobre',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'institutional',
     title: 'Instituto Nacional de Medicina Legal e Ciências Forenses',
@@ -7799,6 +7802,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sg-hsa-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'institutional',
     title: 'About us — Health Sciences Authority',
@@ -7821,6 +7825,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'nz-phf-forensic',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'institutional',
     title: 'Forensic science — PHF Science (Institute of Environmental Science and Research)',
@@ -7845,6 +7850,7 @@ export const SOURCES: readonly SourceRecord[] = [
      * only source in the batch that states an accreditation standard.
      */
     id: 'de-bka-kriminaltechnik',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'institutional',
     title: 'Kriminaltechnik — Bundeskriminalamt',
@@ -7873,6 +7879,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'sc-pfra-2012-s6',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -7896,6 +7903,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sc-pfra-2012-s1',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -7916,6 +7924,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sc-copfs-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About COPFS — Crown Office and Procurator Fiscal Service',
@@ -7938,6 +7947,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sc-scts-courts',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'Courts and tribunals — Scottish Courts and Tribunals Service',
@@ -7957,6 +7967,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sc-sps-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About us — Scottish Prison Service',
@@ -7976,6 +7987,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'sc-pirc-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About PIRC — Police Investigations and Review Commissioner',
@@ -7995,6 +8007,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ni-police-act-2000-s32',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -8015,6 +8028,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ni-pps-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About the PPS — Public Prosecution Service for Northern Ireland',
@@ -8037,6 +8051,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ni-courts-tribunals',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'Courts and Tribunals — Department of Justice (Northern Ireland)',
@@ -8056,6 +8071,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ni-prisons-doj',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'Prisons — Department of Justice (Northern Ireland)',
@@ -8084,6 +8100,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'ew-police-act-1996-s1',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title: 'Police Act 1996, section 1 (Police areas) — legislation.gov.uk',
@@ -8103,6 +8120,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-pcc-act-2011-s1',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -8123,6 +8141,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-posa-1985-s3',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -8143,6 +8162,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-pace-1984-s24',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -8163,6 +8183,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-cra-2005-s3',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -8183,6 +8204,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-cps-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About CPS — Crown Prosecution Service',
@@ -8202,6 +8224,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-hmpps-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About us — HM Prison and Probation Service',
@@ -8224,6 +8247,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-iopc-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About us — Independent Office for Police Conduct',
@@ -8246,6 +8270,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-judiciary-jurisdictions',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'Jurisdictions — Courts and Tribunals Judiciary',
@@ -8268,6 +8293,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ew-home-office-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About us — Home Office',
@@ -8462,6 +8488,7 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'de-gg-art-17-petitionsrecht',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title: 'Grundgesetz für die Bundesrepublik Deutschland, Artikel 17 (Petitionsrecht)',
@@ -8484,6 +8511,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-gg-art-45c-petitionsausschuss',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title: 'Grundgesetz für die Bundesrepublik Deutschland, Artikel 45c (Petitionsausschuss)',
@@ -8503,6 +8531,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-bdsg-9-zustaendigkeit',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title: 'Bundesdatenschutzgesetz (BDSG), § 9 — Zuständigkeit',
@@ -8525,6 +8554,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'de-bdsg-10-unabhaengigkeit',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title: 'Bundesdatenschutzgesetz (BDSG), § 10 — Unabhängigkeit',
@@ -8544,6 +8574,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-doj-oig-about',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'About the Office — Office of the Inspector General, U.S. Department of Justice',
@@ -8566,6 +8597,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'us-doj-crt-special-litigation',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'Special Litigation Section — Civil Rights Division, U.S. Department of Justice',
@@ -8585,6 +8617,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'br-cnmp-sobre',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: 'Sobre o CNMP — Conselho Nacional do Ministério Público',
@@ -8607,6 +8640,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ca-rcmp-act-part-vi-crcc',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -8630,6 +8664,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-lo-3-1981-defensor',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title: 'Ley Orgánica 3/1981, de 6 de abril, del Defensor del Pueblo (texto consolidado)',
@@ -8653,6 +8688,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'es-defensor-que-es',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'government',
     title: '¿Qué es el Defensor? — Defensor del Pueblo',
@@ -8675,6 +8711,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ch-stbog-23-aufsichtsbehoerde',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
@@ -8698,6 +8735,7 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'ch-stbog-29-weisungen',
+    retrievalRoute: 'automated',
     monitored: true,
     type: 'legislation',
     title:
