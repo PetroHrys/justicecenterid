@@ -234,6 +234,18 @@ describe('Wave 68 — the migration record survives', () => {
     expect(text, 'the ordering measurement behind the final answer is gone').toMatch(
       /two distinct fingerprints of identical length/,
     );
+    /*
+     * Both halves of the correction, because either one alone is misleading. "The prose is
+     * served" without the ordering finding invites somebody to re-enable comparison; the
+     * ordering finding without "the prose is served" reads as a restatement of Wave 68's
+     * original, false, reason.
+     */
+    expect(text, 'the record no longer says the prose IS served').toMatch(
+      /serves its own prose/,
+    );
+    expect(text, 'the record no longer says why it cannot be compared').toMatch(
+      /not ordered deterministically/,
+    );
     expect(text, 'the record no longer says what the mistake actually was').toMatch(
       /generalised .{0,80}without fetching/,
     );
