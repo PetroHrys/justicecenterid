@@ -129,10 +129,17 @@ describe('Wave 71 — the four recovered Norwegian sources', () => {
         longest.length,
         `${id} anchors only on short strings, which navigation would satisfy`,
       ).toBeGreaterThan(30);
+      /*
+       * The explanation has to be ABOUT the region choice. A bare /body/i match is satisfied by
+       * ordinary prose — one of these notes calls its subject "the police's specialist body for
+       * developing methods" — so the note must name what it is NOT using as well, which is the
+       * only way to explain the choice at all.
+       */
+      const note = source.note ?? '';
       expect(
-        source.note ?? '',
-        `${id} does not explain why it is observed on the body`,
-      ).toMatch(/body/i);
+        /body/i.test(note) && note.includes('<main>'),
+        `${id} does not explain why it reads the body rather than the marked main region`,
+      ).toBe(true);
     }
   });
 
