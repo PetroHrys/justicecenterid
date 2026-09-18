@@ -1,4 +1,8 @@
 import type { Observation } from './types';
+import { scopeIdentity } from './surface';
+
+/** What an observation made under no declared scope reports. */
+const DEFAULT_SCOPE_IDENTITY = scopeIdentity(undefined);
 
 /**
  * The observation store: what is kept, for how long, and what "comparable" means.
@@ -68,6 +72,14 @@ export interface BaselineEntry {
   normalizerVersion?: string;
   /** The outcome of the observation that was accepted. */
   outcome: Observation['outcome'];
+  /**
+   * The evidence scope the accepted fingerprint is a digest of (Wave 66).
+   *
+   * Optional because entries accepted before scopes existed do not carry one, and rewriting
+   * them would be a mass rebaseline — the thing this system refuses to do. An absent value is
+   * treated as the default scope, which is what those entries were in fact observed under.
+   */
+  scopeIdentity?: string;
   observedAt: string;
   acceptedOn: string;
   /** Most recent first, bounded by HISTORY_LIMIT. */
@@ -97,6 +109,14 @@ export const COMPARABILITY_REASONS = [
   'normalizer-version-differs',
   'content-type-differs',
   'source-differs',
+  /**
+   * The two observations are digests of different regions of the document (Wave 66).
+   *
+   * A scope change is not a content change, and reporting it as one would file a review for
+   * every affected source the moment an author corrected a scope. It is the same protection
+   * the normalizer version already gives, for the same reason.
+   */
+  'scope-differs',
 ] as const;
 export type ComparabilityReason = (typeof COMPARABILITY_REASONS)[number];
 
@@ -124,6 +144,16 @@ export function comparability(
     return 'normalizer-version-differs';
   }
   if (baseline.contentType !== observation.contentType) return 'content-type-differs';
+  /*
+   * Scope identity last, because the cheaper checks above exclude most incomparable pairs. An
+   * entry with no recorded scope was observed under the default one, which is exactly what
+   * `scopeIdentity(undefined)` returns — so pre-Wave-66 baselines stay comparable with
+   * post-Wave-66 observations of unscoped sources, and only a real change of region breaks the
+   * comparison.
+   */
+  const baselineScope = baseline.scopeIdentity ?? DEFAULT_SCOPE_IDENTITY;
+  const observationScope = observation.scopeIdentity ?? DEFAULT_SCOPE_IDENTITY;
+  if (baselineScope !== observationScope) return 'scope-differs';
   return 'comparable';
 }
 
@@ -173,6 +203,20 @@ export const CHANGE_CLASSES = [
    * still answers. It says nothing about whether its content changed, because nobody looked.
    */
   'availability-confirmed',
+  /**
+   * The document answered and the evidence region was not in it (Wave 66).
+   *
+   * Its own class, because every neighbouring one would be a lie. It is not `unchanged` — that
+   * is the failure this whole wave exists to end. It is not `content-differs` — nothing was
+   * compared, and a technical extraction failure is not a factual change, so revoking on it
+   * would take pages down for a selector. It is not `inconclusive` — the request succeeded,
+   * and filing it there puts it in the pile nobody reads.
+   *
+   * What it does instead is refuse to renew: `mayAutoRenew` requires a resolved scope, so a
+   * source whose evidence has vanished stops having its lease extended and degrades on the
+   * ordinary expiry path, loudly and in front of an editor, without a robot deciding anything.
+   */
+  'evidence-scope-missing',
   /** The observation established nothing about the document. */
   'inconclusive',
 ] as const;
@@ -218,6 +262,20 @@ export function classifyChange(
     sourceId: observation.sourceId,
     comparability: reason,
   };
+
+  /*
+   * Before the inconclusive branch, because this outcome is NOT inconclusive: the request
+   * succeeded and the finding is about the document. Putting it after would file a vanished
+   * evidence region as a fact about our own access.
+   */
+  if (observation.outcome === 'evidence-scope-missing') {
+    return {
+      ...base,
+      class: 'evidence-scope-missing',
+      reason:
+        'the document answered, but the region that supports the citation was not found in it; nothing is claimed about whether the fact changed, and no lease may be renewed on this',
+    };
+  }
 
   if (!CONCLUSIVE.has(observation.outcome)) {
     return {
@@ -318,7 +376,14 @@ export function needsReview(change: ChangeClass): boolean {
   return (
     change === 'content-differs' ||
     change === 'content-and-destination-differ' ||
-    change === 'destination-changed'
+    change === 'destination-changed' ||
+    /*
+     * Wave 66. A region that could not be found does not revoke — a technical extraction
+     * failure is not a factual change — so the review queue is the ONLY place it surfaces. Leave
+     * it out and a vanished evidence region becomes exactly the silent state this wave exists
+     * to abolish, just with a different name on it.
+     */
+    change === 'evidence-scope-missing'
   );
 }
 
@@ -363,7 +428,9 @@ export function acceptObservation(
     previous.contentType === observation.contentType &&
     previous.normalizerVersion === observation.normalizerVersion &&
     previous.finalUrl === observation.finalUrl &&
-    previous.url === observation.requestedUrl
+    previous.url === observation.requestedUrl &&
+    (previous.scopeIdentity ?? DEFAULT_SCOPE_IDENTITY) ===
+      (observation.scopeIdentity ?? DEFAULT_SCOPE_IDENTITY)
   ) {
     return baseline;
   }
@@ -398,6 +465,14 @@ export function acceptObservation(
   if (observation.contentType) entry.contentType = observation.contentType;
   if (observation.fingerprint) entry.fingerprint = observation.fingerprint;
   if (observation.normalizerVersion) entry.normalizerVersion = observation.normalizerVersion;
+  /*
+   * Only when it is not the default. Writing "document/1/" onto all 142 pre-Wave-66 entries
+   * would be a mass rebaseline dressed up as a field addition, and an absent value already
+   * means the default everywhere it is read.
+   */
+  if (observation.scopeIdentity && observation.scopeIdentity !== DEFAULT_SCOPE_IDENTITY) {
+    entry.scopeIdentity = observation.scopeIdentity;
+  }
 
   return {
     schema: BASELINE_SCHEMA_VERSION,

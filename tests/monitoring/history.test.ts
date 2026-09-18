@@ -127,6 +127,7 @@ describe('comparability decides whether a comparison is even allowed', () => {
       comparability(accepted({ fingerprint: undefined }), observed()),
       comparability(accepted(), observed({ outcome: 'timeout', fingerprint: undefined })),
       comparability(accepted(), observed({ sourceId: 'other' })),
+      comparability(accepted(), observed({ scopeIdentity: 'body/1/' })),
     ]);
     for (const reason of COMPARABILITY_REASONS) {
       expect(reached, `${reason} is declared but unreachable`).toContain(reason);

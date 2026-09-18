@@ -112,9 +112,18 @@ describe('normalization refuses to hide a real change', () => {
   });
 
   it('does NOT ignore a visible hyphen, which can change a word', () => {
+    /*
+     * Both directions. Comparing only against the SPACED form proves the hyphen is not turned
+     * into a space; it does not prove the hyphen is still there, and a rule that deleted it
+     * outright passed this test until a mutation said so.
+     */
     expect(fp(page('<p>2-jährige Ausbildung</p>'))).not.toBe(
       fp(page('<p>2 jährige Ausbildung</p>')),
     );
+    expect(
+      fp(page('<p>2-jährige Ausbildung</p>')),
+      'the visible hyphen was deleted rather than kept',
+    ).not.toBe(fp(page('<p>2jährige Ausbildung</p>')));
   });
 
   it('a changed age limit changes the fingerprint', () => {

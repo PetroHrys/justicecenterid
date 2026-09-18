@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ALL_GUIDES } from '@/content/guides';
 import { SOURCES } from '@/content/sources';
@@ -116,6 +118,50 @@ const STRINGS: Found[] = (() => {
 
 const offenders = (re: RegExp): string[] =>
   STRINGS.filter((s) => re.test(s.text)).map((s) => `${s.where}: ${s.text.slice(0, 120)}`);
+
+describe('the source files are character-clean too', () => {
+  it('no source file carries a raw control character', () => {
+    /*
+     * Wave 70. A raw U+001F found its way into src/monitoring/surface.ts as the separator in a
+     * join, and it WORKED — which is the problem. An invisible control byte in source is
+     * unreadable in a diff, unsearchable, and survives review by being impossible to see. The
+     * escape `\u001F` says exactly the same thing to the compiler and something to the next
+     * person as well.
+     *
+     * Tab, newline and carriage return are excluded: those are whitespace, not smuggled data.
+     */
+    /*
+     * Walked rather than globbed. `fs.globSync` exists at runtime on this Node but is not in the
+     * type definitions, so vitest — which transpiles without typechecking — was happy and `tsc`
+     * was not. A twelve-line walk works on every Node this project supports and needs no types
+     * anybody has to keep in step.
+     */
+    const walk = (dir: string, extensions: string[]): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        if (entry.name === 'node_modules' || entry.name.startsWith('.')) return [];
+        const path = join(dir, entry.name);
+        if (entry.isDirectory()) return walk(path, extensions);
+        return extensions.some((extension) => path.endsWith(extension)) ? [path] : [];
+      });
+    const files = [
+      ...walk('src', ['.ts', '.tsx']),
+      ...walk('scripts', ['.mjs']),
+      ...walk('tests', ['.ts']),
+    ];
+    expect(files.length, 'nothing was scanned, so this proves nothing').toBeGreaterThan(50);
+    for (const file of files) {
+      const text = readFileSync(file, 'utf8');
+      const index = [...text].findIndex((character) => {
+        const code = character.codePointAt(0)!;
+        return code < 0x09 || (code > 0x0d && code < 0x20) || code === 0x7f;
+      });
+      expect(
+        index,
+        `${file} carries a raw control character at offset ${index}; write it as an escape`,
+      ).toBe(-1);
+    }
+  });
+});
 
 describe('the corpus is character-clean', () => {
   /*

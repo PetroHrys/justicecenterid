@@ -394,6 +394,32 @@ const report = {
   queue: { asOf, counts: queueCounts, entries: queue },
   changes,
   observations,
+  /*
+   * Wave 70. One row per observation, joining what was looked at to what was concluded, so a
+   * reader does not have to correlate three arrays by source id to answer the only question
+   * that matters: was this a fact about the document, or about the way we looked at it?
+   *
+   * Bounded by construction — every field is an identifier, an enum value, a short reason or a
+   * boolean. No extracted text, and no page of anybody else's is reconstructible from it.
+   */
+  surfaces: observations.map((observation) => {
+    const entry = observable.find((e) => e.source.id === observation.sourceId);
+    const change = changeLookup.get(observation.sourceId);
+    const target = entry?.policy.target;
+    return {
+      sourceId: observation.sourceId,
+      mode: entry?.policy.mode ?? 'unknown',
+      targetRelation: target?.relation ?? 'same-document',
+      observationUrl: observation.requestedUrl,
+      scopeIdentity: observation.scopeIdentity ?? null,
+      scopeOutcome: observation.scopeOutcome ?? null,
+      outcome: observation.outcome,
+      comparability: change?.comparability ?? null,
+      changeClass: change?.class ?? null,
+      reason: change?.reason ? String(change.reason).slice(0, 240) : null,
+      editorialReview: change ? needsReview(change.class) : false,
+    };
+  }),
 };
 
 /* -------------------------------------------------------------------------- */

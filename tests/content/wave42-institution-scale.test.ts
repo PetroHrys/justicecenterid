@@ -45,7 +45,13 @@ const ALL_ENTITY_SOURCES = [
  * so the "no future verification date" assertion below started reporting a real repair as a
  * data defect. The rule is unchanged; the snapshot moves with the corpus.
  */
-const AS_OF = { programme: '2026-09-17', twoYears: '2028-09-17' } as const;
+/*
+ * The instant the corpus is assessed at. Moved with the programme, deliberately, in the same
+ * edit as `LAST_WORKING_DATE` in wave41-recruitment-freshness.test.ts — the two are the same
+ * fact seen from two places, and letting them drift apart is how a source verified today starts
+ * reading as "verified in the future".
+ */
+const AS_OF = { programme: '2026-09-18', twoYears: '2028-09-18' } as const;
 
 describe('Wave 42 — the entity graph is maintainable', () => {
   it('every source behind every entity is classified for volatility', () => {

@@ -612,7 +612,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     uncertainty: [
       'polizei.gv.at was not read this wave; the entry rests on the interior ministry’s portal, and no official URL is published from a verified page.',
     ],
-    sources: ['at-bmi'],
+    sources: ['at-bmi-bundespolizei'],
     contentStatus: 'published',
     review: 'fact-checked',
     updatedOn: '2026-09-13',
@@ -643,7 +643,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     uncertainty: [
       'The office’s specific competences are not established by the interior ministry portal, and none are described here.',
     ],
-    sources: ['at-bmi'],
+    sources: ['at-bmi-bundeskriminalamt'],
     contentStatus: 'published',
     review: 'fact-checked',
     updatedOn: '2026-09-13',
@@ -1051,6 +1051,33 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     level: 'special-jurisdiction',
     family: 'transport-police',
     status: 'active',
+    systemScope: {
+      kind: 'estate',
+      bodyType: 'police-force',
+      systems: ['england-and-wales', 'scotland'],
+      definedBy:
+        'The railway: track, network, stations, light maintenance depots, other land used for railway purposes, and other land in which a person providing railway services holds a freehold or leasehold interest.',
+      statutoryBasis: 'Railways and Transport Safety Act 2003, section 31 (Jurisdiction)',
+      statutoryExtent: 'England, Wales and Scotland (E+W+S)',
+      systemNotes: [
+        {
+          system: 'all',
+          note: 'Section 31(1)(g) gives a constable of the force the powers and privileges of a constable “throughout Great Britain for a purpose connected to a railway or to anything occurring on or in relation to a railway”. The Great Britain reach is FOR RAILWAY PURPOSES; it does not make the force territorial anywhere.',
+          sources: ['uk-rtsa-2003-s31'],
+        },
+        {
+          system: 'scotland',
+          note: 'Scotland is one of the three jurisdictions the section extends to, alongside England and Wales. The force is not a Scottish body, and it is not confined to Scotland.',
+          sources: ['uk-rtsa-2003-s31'],
+        },
+        {
+          system: 'northern-ireland',
+          note: 'NOT ESTABLISHED, and deliberately not claimed: section 31 is shown as extending to England, Wales and Scotland only. Nothing read this wave establishes any Northern Ireland jurisdiction, and the railway there is policed under arrangements this platform has not researched.',
+          sources: ['uk-rtsa-2003-s31'],
+        },
+      ],
+      sources: ['uk-rtsa-2003-s31', 'uk-btp-what-makes-us-different'],
+    },
     summary:
       'A police force defined by an estate rather than a territory: the railway across England, Wales and Scotland, under the Department for Transport rather than the Home Office.',
     whatItIs:
@@ -1066,7 +1093,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     uncertainty: [
       'Nothing is established here about BTP’s powers, its relationship to territorial forces in any particular incident, or its staffing.',
     ],
-    sources: ['uk-btp-what-makes-us-different'],
+    sources: ['uk-btp-what-makes-us-different', 'uk-rtsa-2003-s31'],
     contentStatus: 'published',
     review: 'fact-checked',
     updatedOn: '2026-09-13',
@@ -1081,6 +1108,38 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     level: 'national',
     family: 'specialist-national-service',
     status: 'active',
+    systemScope: {
+      kind: 'subject-matter',
+      bodyType: 'crime-agency',
+      systems: ['england-and-wales', 'scotland', 'northern-ireland'],
+      definedBy:
+        'Organised crime and serious crime, as a subject matter. The Agency has a crime-reduction function and a criminal intelligence function; it has no territorial policing role and is not a police force.',
+      statutoryBasis: 'Crime and Courts Act 2013, sections 1, 5 and 10',
+      statutoryExtent: 'The United Kingdom (U.K.)',
+      systemNotes: [
+        {
+          system: 'all',
+          note: 'Police powers are not held by the Agency as a force. Section 10 lets the Director General DESIGNATE an individual NCA officer as having the powers and privileges of a constable, or those of a Revenue and Customs officer, general customs official or immigration officer, and only where satisfied the officer is capable, adequately trained and otherwise suitable.',
+          sources: ['uk-cca-2013-s10'],
+        },
+        {
+          system: 'england-and-wales',
+          note: 'The one system in which the Director General may DIRECT rather than request: section 5 allows a direction to the chief officer of an England and Wales police force, to the Chief Constable of the British Transport Police, and to the Director of the Serious Fraud Office.',
+          sources: ['uk-cca-2013-s5'],
+        },
+        {
+          system: 'scotland',
+          note: 'A United Kingdom remit is not a uniform set of powers. Section 1 expressly excludes from the crime-reduction function “the function of the NCA itself instituting criminal proceedings in Scotland”, and the direction power in section 5 does not reach Police Scotland — only a request may be made.',
+          sources: ['uk-cca-2013-s1', 'uk-cca-2013-s5'],
+        },
+        {
+          system: 'northern-ireland',
+          note: 'The Agency operates here, and not on the same terms: the direction power in section 5 does not reach the Police Service of Northern Ireland, and the annual plan requires the consent of the Department of Justice in Northern Ireland as it relates to activities there. The detail of those arrangements was NOT researched beyond the sections read.',
+          sources: ['uk-cca-2013-s5'],
+        },
+      ],
+      sources: ['uk-cca-2013-s1', 'uk-cca-2013-s5', 'uk-cca-2013-s10', 'uk-nca-who-we-are'],
+    },
     summary:
       'A United Kingdom law-enforcement agency against serious and organised crime. It is not a territorial police force, and does not present itself as one.',
     whatItIs:
@@ -1097,7 +1156,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     uncertainty: [
       'The Agency’s statutory basis is not stated on the page read and is not asserted here.',
     ],
-    sources: ['uk-nca-who-we-are'],
+    sources: ['uk-nca-who-we-are', 'uk-cca-2013-s1', 'uk-cca-2013-s5', 'uk-cca-2013-s10'],
     contentStatus: 'published',
     review: 'fact-checked',
     updatedOn: '2026-09-13',
@@ -2313,6 +2372,28 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     level: 'special-jurisdiction',
     family: 'specialist-national-service',
     status: 'active',
+    systemScope: {
+      kind: 'site',
+      bodyType: 'specialist-constabulary',
+      systems: ['england-and-wales', 'scotland'],
+      definedBy:
+        'Relevant nuclear sites and the nuclear material they hold: every place comprised in such a site, everywhere within 5 kilometres of one, trans-shipment sites, and any other place where it is expedient to be in order to safeguard nuclear material in transit.',
+      statutoryBasis: 'Energy Act 2004, section 56 (Jurisdiction of Constabulary)',
+      statutoryExtent: 'England, Wales and Scotland (E+W+S)',
+      systemNotes: [
+        {
+          system: 'all',
+          note: 'The jurisdiction is drawn around sites and material rather than around a place. Section 56 gives a member the powers and privileges of a constable at a relevant nuclear site and “everywhere within 5 kilometres of such a place”, at trans-shipment sites, and wherever it appears expedient in order to safeguard nuclear material in transit — including in order to pursue or detain someone reasonably believed to have interfered with material the Constabulary is safeguarding.',
+          sources: ['uk-energy-act-2004-s56'],
+        },
+        {
+          system: 'northern-ireland',
+          note: 'NOT ESTABLISHED. Section 56 is shown as extending to England, Wales and Scotland only, and the constabulary’s own page does not state a Northern Ireland role. Nothing here claims one.',
+          sources: ['uk-energy-act-2004-s56', 'uk-cnc-about'],
+        },
+      ],
+      sources: ['uk-energy-act-2004-s56', 'uk-cnc-about'],
+    },
     summary:
       'An armed United Kingdom police force whose jurisdiction is an estate rather than a place: civil nuclear sites, nuclear material in transit, and other critical national infrastructure.',
     whatItIs:
@@ -2333,7 +2414,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     uncertainty: [
       'The Energy Act 2004, under which the force is constituted, was not fetched. The constabulary’s relationship to Northern Ireland is not stated on the page read and is not published.',
     ],
-    sources: ['uk-cnc-about'],
+    sources: ['uk-cnc-about', 'uk-energy-act-2004-s56'],
     contentStatus: 'published',
     review: 'fact-checked',
     updatedOn: '2026-09-17',

@@ -1,0 +1,11 @@
+{
+  "sourceId": "no-politiet-organisasjonen",
+  "note": "Synthetic. Reproduces the STREAMED-EMPTY-MAIN pattern only: a publisher marks a <main>, streams its contents in with JavaScript, and the server response carries placeholders. No official text is copied. Before Wave 66 this normalized to the empty string and was fingerprinted like any other document, which is how five sources came to share the hash of nothing.",
+  "transport": {
+    "status": 200,
+    "contentType": "text/html",
+    "finalUrl": "https://www.politiet.no/om-politiet/organisasjonen",
+    "redirects": 0,
+    "body": "<html><head><title>Organisasjonen</title></head><body><nav><a href=\"/a\">Menu item</a></nav><main id=\"main-content\"><!--$?--><template id=\"B:0\"></template></main><footer>Footer</footer></body></html>"
+  }
+}

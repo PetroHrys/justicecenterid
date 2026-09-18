@@ -17,6 +17,13 @@ import {
 } from '@/content/heritage-institutions';
 import { PUBLISHED_COMPARISONS, comparisonPath } from '@/content/comparisons';
 import { getPolicingStructure } from '@/content/policing-structures';
+import { unionName } from '@/content/types';
+import type {
+  JurisdictionKind,
+  LegalSystem,
+  PoliceBodyType,
+  SystemScope,
+} from '@/content/types';
 import {
   ROUTED_TRAINING_INSTITUTIONS,
   trainingInstitutionPath,
@@ -316,6 +323,8 @@ export function PoliceInstitutionPage({ institution }: { institution: PoliceInst
         </div>
       </section>
 
+      {institution.systemScope ? <CrossSystemScope scope={institution.systemScope} /> : null}
+
       <section aria-labelledby="responsibilities" className="mt-10">
         <SectionHeading id="responsibilities">Broad responsibilities</SectionHeading>
         <ul className="max-w-measure list-disc space-y-2 pl-6 text-ink-muted">
@@ -355,5 +364,63 @@ export function PoliceInstitutionPage({ institution }: { institution: PoliceInst
 
       <SourceList ids={institution.sources} />
     </ContentPage>
+  );
+}
+
+/**
+ * A body whose jurisdiction is not a place, or is not one legal system.
+ *
+ * Rendered only where the record declares it. The section exists because the ordinary shape of
+ * this page — one country, one territory, one row in the comparison — is actively misleading for
+ * three United Kingdom bodies, and a reader who is not told so will read "United Kingdom" as
+ * "everywhere, on the same terms". It is not.
+ */
+function CrossSystemScope({ scope }: { scope: SystemScope }) {
+  const KIND: Record<JurisdictionKind, string> = {
+    territorial: 'a territory',
+    estate: 'an estate',
+    site: 'sites and the material held at them',
+    'subject-matter': 'a subject matter',
+  };
+  const BODY: Record<PoliceBodyType, string> = {
+    'police-force': 'a police force',
+    'specialist-constabulary': 'a specialist constabulary',
+    'crime-agency': 'a crime agency, not a police force',
+  };
+  const SYSTEM: Record<LegalSystem, string> = {
+    'england-and-wales': 'England and Wales',
+    scotland: 'Scotland',
+    'northern-ireland': 'Northern Ireland',
+  };
+
+  return (
+    <section aria-labelledby="cross-system" className="mt-10">
+      <SectionHeading id="cross-system">Jurisdiction across legal systems</SectionHeading>
+      <div className="max-w-measure text-ink-muted">
+        <p>
+          This body is {BODY[scope.bodyType]}, and its jurisdiction is defined by{' '}
+          {KIND[scope.kind]} rather than by a territory. It operates in{' '}
+          {unionName(scope.systems)}, which for this purpose means{' '}
+          {scope.systems.map((system) => SYSTEM[system]).join(', ')}.
+        </p>
+        <p className="mt-3">{scope.definedBy}</p>
+        <p className="mt-3">
+          <span className="font-semibold text-ink">Statutory basis:</span>{' '}
+          {scope.statutoryBasis}.{' '}
+          <span className="font-semibold text-ink">Extent of that provision:</span>{' '}
+          {scope.statutoryExtent}.
+        </p>
+      </div>
+      <dl className="mt-6 max-w-measure space-y-5">
+        {scope.systemNotes.map((entry) => (
+          <div key={`${entry.system}-${entry.note.slice(0, 24)}`}>
+            <dt className="font-semibold text-ink">
+              {entry.system === 'all' ? 'In every system listed' : SYSTEM[entry.system]}
+            </dt>
+            <dd className="mt-1 text-ink-muted">{entry.note}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }

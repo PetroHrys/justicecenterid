@@ -2153,17 +2153,110 @@ export const SOURCES: readonly SourceRecord[] = [
     note: "The Federal Ministry of Justice's prison-system pages, read directly. Supports that imprisonment (Strafvollzug) is a federal function run by the Bundesministerium für Justiz through the prison institutions (Justizanstalten), with the central authority being the Generaldirektion für den Strafvollzug und den Vollzug freiheitsentziehender Maßnahmen. Establishes that prisons are a single national service under the federal justice ministry.",
   },
   {
+    /*
+     * Wave 68. This record used to cite https://www.bmi.gv.at/ — the ministry's front door —
+     * for the whole structure of Austrian policing. It did not support it.
+     *
+     * That page's <main> holds a rotating news feed, a social-media block and an events list.
+     * The bodies this citation named were in the site's dropdown NAVIGATION, outside <main>,
+     * and a navigation menu is not a statement: it is the same class of evidence as a
+     * breadcrumb, which this platform already refuses as proof of legal control. The monitor
+     * was therefore fingerprinting the news, and reported a difference on nearly every run.
+     *
+     * So the one source became five, one per body, each pointing at the ministry's own page for
+     * that body, each of which states its subject in editorial prose and carries the ministry's
+     * own "Letzte Aktualisierung" date. Nothing is inferred from a menu any more.
+     */
     id: 'at-bmi',
     type: 'government',
-    title:
-      'Federal Ministry of the Interior of Austria (Bundesministerium für Inneres) — police and security',
+    title: 'Das Bundesministerium für Inneres — Bundesministerium für Inneres (Austria)',
     publisher: 'Bundesministerium für Inneres (Austria)',
-    url: 'https://www.bmi.gv.at/',
-    verifiedOn: '2026-07-26',
+    url: 'https://www.bmi.gv.at/102/start.html',
+    accessedOn: '2026-09-17',
+    verifiedOn: '2026-09-17',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'AT',
     volatility: 'structural',
-    note: "The Federal Ministry of the Interior's official portal, read directly. Supports that the national police (Bundespolizei), the federal criminal police office (Bundeskriminalamt), the state-protection and intelligence directorate (DSN), the special unit Cobra, and the nine Landespolizeidirektionen all sit within the federal Ministry of the Interior — establishing that Austria has a single national police under the BMI, with the nine territorial directorates being federal authorities rather than separate Land forces.",
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Sicherheitsbehörde', 'Bundespolizei', 'Staatsgrenzen'],
+    },
+    note: "SCOPE: the Federal Ministry of the Interior itself. The ministry's own page about the ministry, read directly. Supports that the BMI is the security authority of third instance (Sicherheitsbehörde III. Instanz), headed by the Federal Minister of the Interior, and that it is responsible for security matters, the state borders and the organisation of the operational service of the Bundespolizei. It does NOT establish which bodies sit within the ministry — the four records below carry that, each from the ministry's own page for that body.",
+  },
+  {
+    id: 'at-bmi-bundespolizei',
+    type: 'government',
+    title: 'Bundespolizei — Bundesministerium für Inneres (Austria)',
+    publisher: 'Bundesministerium für Inneres (Austria)',
+    url: 'https://www.bmi.gv.at/202/start.html',
+    accessedOn: '2026-09-17',
+    verifiedOn: '2026-09-17',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'AT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Bundespolizei', 'neun Landespolizeidirektionen', 'Innenministeriums'],
+    },
+    note: "SCOPE: the Bundespolizei and its relationship to the Landespolizeidirektionen. The ministry's own page for the force, read directly. Supports that the Bundespolizei is an armed, largely uniformed Wachkörper established in 2005 by merging the previously independent Bundesgendarmerie, Bundessicherheitswachekorps and Kriminalbeamtenkorps; and that the police is attached, for the performance of executive service, to the security authorities led by the Interior Ministry — \u201cin erster Linie den neun Landespolizeidirektionen\u201d. That is what establishes that the nine directorates are authorities under the ministry rather than forces belonging to the L\u00e4nder. The page states its own last update as 27 March 2025.",
+  },
+  {
+    id: 'at-bmi-bundeskriminalamt',
+    type: 'government',
+    title: 'Bundeskriminalamt — Bundesministerium für Inneres (Austria)',
+    publisher: 'Bundesministerium für Inneres (Austria)',
+    url: 'https://www.bmi.gv.at/206/start.html',
+    accessedOn: '2026-09-17',
+    verifiedOn: '2026-09-17',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'AT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Bundeskriminalamt', 'Bundesministerium für Inneres', 'Landeskriminalämter'],
+    },
+    note: "SCOPE: the Bundeskriminalamt only. The ministry's own page for the office, read directly. Supports that the BK is subordinate to the Generaldirektion für die öffentliche Sicherheit (Sektion II) within the Federal Ministry of the Interior, that it began operating in 2003, and that it supports every Landeskriminalamt and subordinate police service as the central office in Austria. The staffing figure and the named directors on the page are the office's own and are NOT republished.",
+  },
+  {
+    id: 'at-bmi-dsn',
+    type: 'government',
+    title:
+      'Direktion Staatsschutz und Nachrichtendienst — Bundesministerium für Inneres (Austria)',
+    publisher: 'Bundesministerium für Inneres (Austria)',
+    url: 'https://www.bmi.gv.at/205/start.html',
+    accessedOn: '2026-09-17',
+    verifiedOn: '2026-09-17',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'AT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Direktion Staatsschutz und Nachrichtendienst', 'Inlandsnachrichtendienst'],
+    },
+    note: "SCOPE: the DSN only. The ministry's own page for the directorate, read directly. Supports that the DSN is both the police state-protection authority and the civilian domestic intelligence service of the Republic of Austria, and that the separation of the state-protection and intelligence functions is an essential element of it. Nothing here establishes its powers, its statutory basis or its oversight.",
+  },
+  {
+    id: 'at-bmi-cobra',
+    type: 'government',
+    title:
+      'Einsatzkommando Cobra / Direktion für Spezialeinheiten — Bundesministerium für Inneres (Austria)',
+    publisher: 'Bundesministerium für Inneres (Austria)',
+    url: 'https://www.bmi.gv.at/207/start.html',
+    accessedOn: '2026-09-17',
+    verifiedOn: '2026-09-17',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'AT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Einsatzkommando Cobra', 'Bundesministeriums für Inneres'],
+    },
+    note: "SCOPE: EKO Cobra/DSE only. The ministry's own page for the unit, read directly. Supports that the Einsatzkommando Cobra/Direktion für Spezialeinheiten is an organisational unit within the Federal Ministry of the Interior, formed in a 2013 reorganisation that combined four previously independent special functions of the ministry. The page is largely a history of the unit; nothing here establishes its current powers or its command relationship to the Landespolizeidirektionen.",
   },
   {
     id: 'at-volksanwaltschaft',
@@ -5934,7 +6027,36 @@ export const SOURCES: readonly SourceRecord[] = [
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'nb',
     volatility: 'structural',
-    note: 'SCOPE: the organisational units of the Norwegian police. The service’s own organisation page, read directly. Supports that the service comprises Politidirektoratet, twelve named politidistrikter (Agder, Finnmark, Innlandet, Møre og Romsdal, Nordland, Oslo, Sør-Vest, Sør-Øst, Troms, Trøndelag, Vest, Øst) and særorganer including Kripos, Nasjonalt ID-senter, Politiets fellestjenester, Politiets IT-enhet, Politihøgskolen, Utrykningspolitiet and Økokrim. The page lists these units WITHOUT describing what each does, so no function is asserted for any særorgan from this source, and the position of PST is not established by it.',
+    /*
+     * Wave 68. politiet.no is a streamed React application: the served <main> is a placeholder
+     * that normalizes to nothing, and this source spent its life fingerprinting the empty
+     * string — one of the five entries that shared the hash of nothing in the committed
+     * baseline.
+     *
+     * Unlike the four unit pages on the same host, the evidence for THIS citation is genuinely
+     * in the served markup: the organisation list is the site's own navigation, which arrives
+     * in the response. So the region is the body rather than the marked-and-empty <main>, and
+     * the anchors are unit names the citation actually rests on — if a unit stops being listed,
+     * the anchor fails and an editor is told, instead of `unchanged` being reported for ever.
+     *
+     * Choosing `body` is a statement that the region deliberately includes navigation. That is
+     * acceptable here BECAUSE the cited claim is itself a list of organisational units; it
+     * would not be acceptable for a claim about what a body does.
+     */
+    evidenceScope: {
+      mode: 'body',
+      version: 1,
+      anchors: [
+        'Politidirektoratet',
+        'Kripos',
+        'Økokrim',
+        'Utrykningspolitiet',
+        'Nasjonalt ID-senter',
+        'Oslo politidistrikt',
+        'Politihøgskolen',
+      ],
+    },
+    note: 'SCOPE: the organisational units of the Norwegian police. The service’s own organisation page, read directly. Supports that the service comprises Politidirektoratet, twelve named politidistrikter (Agder, Finnmark, Innlandet, Møre og Romsdal, Nordland, Oslo, Sør-Vest, Sør-Øst, Troms, Trøndelag, Vest, Øst) and særorganer including Kripos, Nasjonalt ID-senter, Politiets fellestjenester, Politiets IT-enhet, Politihøgskolen, Utrykningspolitiet and Økokrim. The page lists these units WITHOUT describing what each does, so no function is asserted for any særorgan from this source, and the position of PST is not established by it. OBSERVED ON THE BODY rather than on the marked main region: politiet.no assembles its pages in the browser and serves an empty <main>, while the organisation list itself — which is this citation’s whole claim — arrives in the response as the site’s own navigation. The body region therefore includes navigation and chrome by design, which is acceptable here precisely because the cited claim IS a list of unit names.',
   },
   {
     id: 'es-ertzaintza-home',
@@ -7112,6 +7234,127 @@ export const SOURCES: readonly SourceRecord[] = [
    * that returned HTTP 403 in Wave 57: retrying a known refusal is hammering it, and a bot wall
    * is not a transient failure.
    */
+  /* ==================================================================== */
+  /* Wave 69 — the United Kingdom's cross-system bodies, on primary law    */
+  /* ==================================================================== */
+  /*
+   * Read on legislation.gov.uk, which is the official consolidated text published by The
+   * National Archives. Each record cites ONE section, because the point of citing a statute is
+   * the provision rather than the Act: three of the four claims this wave makes about these
+   * bodies turn on the EXTENT of a single section, and an Act-level citation cannot carry that.
+   *
+   * Each carries anchors drawn from the operative words themselves, so a monitoring run proves
+   * it is still reading the provision rather than the site around it.
+   */
+  {
+    id: 'uk-rtsa-2003-s31',
+    type: 'legislation',
+    title:
+      'Railways and Transport Safety Act 2003, section 31 (Jurisdiction) — legislation.gov.uk',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/2003/20/section/31',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'throughout Great Britain for a purpose connected to a railway',
+        'in a light maintenance depot',
+      ],
+    },
+    note: 'SCOPE: the jurisdiction of British Transport Police constables. The official consolidated text, read directly. Supports that a constable of the Police Force has the powers and privileges of a constable on track, on network, in a station, in a light maintenance depot, on other land used for railway purposes, on other land in which a railway-service provider holds a freehold or leasehold interest, and \u201cthroughout Great Britain for a purpose connected to a railway or to anything occurring on or in relation to a railway\u201d. The section is shown as extending to England, Wales and Scotland (E+W+S). It establishes an estate-based jurisdiction with a Great Britain reach FOR RAILWAY PURPOSES; it does not make the force territorial, and it says nothing about Northern Ireland.',
+  },
+  {
+    id: 'uk-energy-act-2004-s56',
+    type: 'legislation',
+    title: 'Energy Act 2004, section 56 (Jurisdiction of Constabulary) — legislation.gov.uk',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/2004/20/section/56',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'everywhere within 5 kilometres of such a place',
+        'to safeguard nuclear material which is in transit',
+      ],
+    },
+    note: 'SCOPE: the jurisdiction of Civil Nuclear Constabulary members. The official consolidated text, read directly. Supports that a member of the Constabulary has the powers and privileges of a constable at every place comprised in a relevant nuclear site and \u201ceverywhere within 5 kilometres of such a place\u201d; at every trans-shipment site where it appears expedient in order to safeguard nuclear material; at every other place where it appears expedient in order to safeguard nuclear material in transit; and at every place where it appears expedient in order to pursue or detain a person reasonably believed to have unlawfully removed or interfered with nuclear material being safeguarded by the Constabulary. The section is shown as extending to England, Wales and Scotland (E+W+S). It establishes a site-and-material jurisdiction, not a territorial one.',
+  },
+  {
+    id: 'uk-cca-2013-s1',
+    type: 'legislation',
+    title:
+      'Crime and Courts Act 2013, section 1 (The National Crime Agency) — legislation.gov.uk',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/2013/22/section/1',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'the function of the NCA itself instituting criminal proceedings in Scotland',
+        'crime-reduction function',
+      ],
+    },
+    note: "SCOPE: the National Crime Agency's constitution and functions. The official consolidated text, read directly. Supports that the NCA has a crime-reduction function and a criminal intelligence function directed at organised crime and serious crime, and that the crime-reduction function expressly does NOT include the NCA itself prosecuting offences or instituting criminal proceedings in Scotland. The section is shown as extending to the whole United Kingdom (U.K.). It establishes a subject-matter remit; it confers no territorial policing role.",
+  },
+  {
+    id: 'uk-cca-2013-s5',
+    type: 'legislation',
+    title:
+      'Crime and Courts Act 2013, section 5 (Relationships between NCA and other agencies) — legislation.gov.uk',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/2013/22/section/5',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'the chief officer of an England and Wales police force',
+        'the Chief Constable of the British Transport Police',
+      ],
+    },
+    note: 'SCOPE: what the NCA may REQUEST and what it may DIRECT. The official consolidated text, read directly. Supports that the Director General may request a task of the chief officer of a UK police force or a UK law enforcement agency, but may DIRECT only the chief officer of an England and Wales police force, the Chief Constable of the British Transport Police and the Director of the Serious Fraud Office. That asymmetry is the evidence that a United Kingdom remit is not a uniform set of powers across the three legal systems. The section is shown as extending to the whole United Kingdom (U.K.).',
+  },
+  {
+    id: 'uk-cca-2013-s10',
+    type: 'legislation',
+    title:
+      'Crime and Courts Act 2013, section 10 (Operational powers of other NCA officers) — legislation.gov.uk',
+    publisher: 'The National Archives (United Kingdom)',
+    url: 'https://www.legislation.gov.uk/ukpga/2013/22/section/10',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'GB',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'the powers and privileges of a constable',
+        'has received adequate training in respect of the exercise of those powers',
+      ],
+    },
+    note: 'SCOPE: how an NCA officer comes to hold police powers. The official consolidated text, read directly. Supports that the Director General MAY DESIGNATE an NCA officer as a person having one or more of the powers and privileges of a constable, the powers of an officer of Revenue and Customs, the powers of a general customs official, or the powers of an immigration officer, and only where satisfied the officer is capable, adequately trained and otherwise suitable. Police powers are therefore conferred by designation on individuals rather than held by the Agency as a force. The section is shown as extending to the whole United Kingdom (U.K.).',
+  },
   {
     id: 'bw-police-gov',
     type: 'government',

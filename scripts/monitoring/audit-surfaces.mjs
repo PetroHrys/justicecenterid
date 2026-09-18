@@ -1,0 +1,190 @@
+/**
+ * The observation-surface audit.
+ *
+ * ---------------------------------------------------------------------------
+ * WHAT IT IS FOR
+ * ---------------------------------------------------------------------------
+ * A declared evidence scope is a promise about what the monitor is looking at. Every way that
+ * promise can be false is a way the monitor lies — quietly, because a scope that is wrong still
+ * produces a fingerprint, and a fingerprint still compares.
+ *
+ * The defect that forced this file was of exactly that shape: `acceptObservation` did not
+ * persist scope identity, so the first four migrated sources were written to the baseline with
+ * a scope declared in data and ignored at runtime. Everything looked right. Nothing was.
+ *
+ * No network. This runs in the deterministic gate.
+ */
+import { register } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { existsSync, readFileSync } from 'node:fs';
+
+register('./scripts/ts-resolve-hook.mjs', pathToFileURL('./'));
+
+const { SOURCES } = await import(pathToFileURL('./src/content/sources.ts').href);
+const { policyFor, monitoredSources, CLIENT_RENDERED_HOSTS } = await import(
+  pathToFileURL('./src/monitoring/policy.ts').href
+);
+const { SCOPE_MODES, resolveTarget, scopeIdentity } = await import(
+  pathToFileURL('./src/monitoring/surface.ts').href
+);
+const { DEPENDANTS_BY_SOURCE } = await import(
+  pathToFileURL('./src/publication/dependencies.ts').href
+);
+
+const problems = [];
+const notes = [];
+const fail = (id, message) => problems.push(`${id}: ${message}`);
+
+const BASELINE = 'data/monitoring/baseline.json';
+const baseline = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, 'utf8')).entries : {};
+
+const byId = new Map(SOURCES.map((s) => [s.id, s]));
+const monitored = new Set(monitoredSources().map((s) => s.id));
+
+let scoped = 0;
+let anchored = 0;
+let alternateTargets = 0;
+
+for (const source of SOURCES) {
+  const { id, evidenceScope: scope, observationUrl, observationUrlReason } = source;
+
+  /* ---------------------------------------------------------------- */
+  /* A scope that names nothing, or a mode this build cannot honour    */
+  /* ---------------------------------------------------------------- */
+  if (scope) {
+    scoped += 1;
+    if (!SCOPE_MODES.includes(scope.mode)) {
+      fail(id, `declares an unknown scope mode "${scope.mode}"`);
+    }
+    if (!Number.isInteger(scope.version) || scope.version < 1) {
+      fail(id, 'declares a scope with no usable version');
+    }
+    if (scope.anchors) {
+      anchored += 1;
+      if (scope.anchors.length === 0) {
+        fail(id, 'declares an empty anchor list, which asserts nothing');
+      }
+      const seen = new Set();
+      for (const anchor of scope.anchors) {
+        if (typeof anchor !== 'string' || anchor.trim().length === 0) {
+          fail(id, 'declares a blank anchor');
+          continue;
+        }
+        if (anchor.length > 200) fail(id, 'declares an anchor longer than the bound');
+        if (seen.has(anchor)) fail(id, `declares the anchor "${anchor}" twice`);
+        seen.add(anchor);
+      }
+    }
+    /*
+     * A scope on a source nothing observes is configuration nobody will ever read again, and it
+     * will be trusted by the next person who greps for one.
+     */
+    const policy = policyFor(source);
+    if (policy.mode === 'availability') {
+      fail(id, 'declares an evidence scope but is observed for availability only');
+    }
+    if (!monitored.has(id)) {
+      fail(id, 'declares an evidence scope but is in no monitoring programme');
+    }
+    /* `body` includes navigation and chrome by construction, so it has to be argued for. */
+    if (scope.mode === 'body' && !/\bbody\b/i.test(source.note ?? '')) {
+      fail(id, 'uses the body scope without explaining why in its note');
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Alternate observation targets                                     */
+  /* ---------------------------------------------------------------- */
+  if (observationUrl) {
+    alternateTargets += 1;
+    const verdict = resolveTarget(source);
+    if (!verdict.target)
+      fail(id, `declares an observation target that is refused: ${verdict.rejected}`);
+    if (!observationUrlReason)
+      fail(id, 'declares an observation target with no documented relationship');
+    if (observationUrl === source.url)
+      fail(id, 'declares an observation target identical to its citation');
+  }
+  if (observationUrlReason && !observationUrl) {
+    fail(id, 'explains an observation target it does not declare');
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* The scope is honoured at runtime, not merely declared                      */
+/* -------------------------------------------------------------------------- */
+for (const [id, entry] of Object.entries(baseline)) {
+  const source = byId.get(id);
+  if (!source) {
+    fail(id, 'has an accepted baseline but no source record');
+    continue;
+  }
+  const declared = scopeIdentity(source.evidenceScope);
+  const stored = entry.scopeIdentity ?? scopeIdentity(undefined);
+  if (declared !== stored) {
+    /*
+     * Not necessarily a defect — a scope may have been changed and not yet re-accepted, which is
+     * exactly the `not-comparable` state the model is designed to produce. It IS a finding,
+     * because the alternative reading is a scope that runtime never saw.
+     */
+    notes.push(
+      `${id}: declared scope "${declared}" differs from the accepted baseline's "${stored}" — re-accept after review`,
+    );
+  }
+  /* The defect this file was written for: a fingerprint of nothing. */
+  if (
+    entry.fingerprint === 'd33522d1172cf75fa7cfd66afb2d28b89623366bc8d32097171f6e57e6015984'
+  ) {
+    fail(id, 'holds the fingerprint of an empty document, which is not evidence of anything');
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Duplicate fingerprints across different sources                            */
+/* -------------------------------------------------------------------------- */
+const byFingerprint = new Map();
+for (const [id, entry] of Object.entries(baseline)) {
+  if (!entry.fingerprint) continue;
+  const list = byFingerprint.get(entry.fingerprint) ?? [];
+  list.push(id);
+  byFingerprint.set(entry.fingerprint, list);
+}
+for (const [digest, ids] of byFingerprint) {
+  if (ids.length < 2) continue;
+  const urls = new Set(ids.map((id) => byId.get(id)?.url));
+  /* Two records citing the SAME url legitimately share a digest. Different urls do not. */
+  if (urls.size > 1) {
+    fail(
+      ids.join(', '),
+      `share one fingerprint (${digest.slice(0, 12)}…) across different URLs, which means at least one is not fingerprinting its own document`,
+    );
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Report                                                                     */
+/* -------------------------------------------------------------------------- */
+const withDependants = SOURCES.filter((s) => (DEPENDANTS_BY_SOURCE.get(s.id) ?? []).length > 0);
+
+console.log('Observation-surface audit');
+console.log(`  sources:                 ${SOURCES.length}`);
+console.log(`  in a monitoring programme: ${monitored.size}`);
+console.log(`  declaring an evidence scope: ${scoped}`);
+console.log(`  of those, with anchors:  ${anchored}`);
+console.log(`  alternate observation targets: ${alternateTargets}`);
+console.log(`  client-rendered hosts recorded: ${CLIENT_RENDERED_HOSTS.length}`);
+console.log(`  sources carrying publication dependants: ${withDependants.length}`);
+console.log(`  accepted baseline entries: ${Object.keys(baseline).length}`);
+
+if (notes.length > 0) {
+  console.log('\nFindings (not failures):');
+  for (const note of notes) console.log(`  · ${note}`);
+}
+
+if (problems.length > 0) {
+  console.error('\n✖ Observation-surface problems:');
+  for (const problem of problems) console.error(`  - ${problem}`);
+  process.exit(1);
+}
+
+console.log('\n✔ Every declared surface is usable, justified, and honoured at runtime.');
