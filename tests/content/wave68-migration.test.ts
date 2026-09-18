@@ -122,11 +122,20 @@ describe('Wave 68 — politiet.no is split by evidence, not uniformly', () => {
     }
   });
 
-  it('the four unit pages are manual-only, because their evidence is never served', () => {
+  it('every unit page is observed on its own served prose', () => {
     /*
-     * Each cites a quoted Norwegian sentence from a page whose text is streamed in a browser.
-     * No scope can cover a claim that is not in the document, and a manual-only source is
-     * better than a narrow monitor that silently misses a material change.
+     * WAVE 71 CORRECTS WAVE 68, and the correction is worth more than the decision it replaces.
+     *
+     * Wave 68 made these four manual-only on the stated ground that politiet.no "never serves"
+     * their text. That was false. It was reached by fetching ONE page — the organisation index,
+     * whose served body really is only navigation — and generalising its shape to four pages
+     * nobody fetched. Each of them serves its own prose perfectly well, in custom elements
+     * (`<sds-text>`) outside the streamed and empty `<main>`.
+     *
+     * The lesson is the one this programme keeps relearning: measure the thing, do not infer it
+     * from a neighbour. So the guard now asserts what is true, and the anchors are the quoted
+     * sentences each citation actually rests on — which is a stronger position than manual-only
+     * ever was, because a vanished sentence now fails loudly instead of waiting for a person.
      */
     for (const id of [
       'no-kripos',
@@ -136,10 +145,12 @@ describe('Wave 68 — politiet.no is split by evidence, not uniformly', () => {
     ]) {
       const source = getSource(id)!;
       expect(source, `${id} is gone`).toBeDefined();
+      expect(policyFor(source).mode, `${id} stopped being observed`).toBe('content');
+      expect(source.evidenceScope?.mode, `${id} lost its body scope`).toBe('body');
       expect(
-        policyFor(source).mode,
-        `${id} was pointed back at a page that serves no text`,
-      ).toBe('manual-only');
+        (source.evidenceScope?.anchors ?? []).length,
+        `${id} is observed with nothing proving the region is the right one`,
+      ).toBeGreaterThan(0);
     }
   });
 
@@ -215,16 +226,27 @@ describe('Wave 68 — the migration record survives', () => {
     );
   });
 
-  it('keeps the four manual-only decisions, which are the easiest to quietly reverse', () => {
+  it('records that Wave 68 got politiet.no wrong, and what was wrong about it', () => {
+    /*
+     * A reversed decision is the easiest thing in a corpus to quietly tidy away, and tidying
+     * this one away would delete the most useful sentence in the record: that a shape was
+     * generalised from one page to four without fetching them.
+     */
     const text = prose();
+    expect(text, 'the correction to the politiet.no decision is gone').toMatch(
+      /Wave 71 corrected this/,
+    );
+    expect(text, 'the record no longer says what the mistake actually was').toMatch(
+      /generalised .{0,80}without fetching/,
+    );
     for (const id of [
       'no-kripos',
       'no-okokrim',
       'no-utrykningspolitiet',
       'no-nasjonalt-id-senter',
     ]) {
-      expect(text, `the manual-only decision for ${id} is gone`).toMatch(
-        new RegExp(`\\\`${id}\\\`\\s*\\|\\s*manual-only`),
+      expect(text, `${id} is no longer in the politiet.no table`).toMatch(
+        new RegExp(`\\\`${id}\\\``),
       );
     }
   });

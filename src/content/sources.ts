@@ -6518,7 +6518,24 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'nb',
     volatility: 'structural',
     health: 'healthy',
-    note: 'SCOPE: Kripos only. The service’s own page, read directly. Supports that Kripos is "den nasjonale enhet for bekjempelse av organisert og annen alvorlig kriminalitet"; that it was established in 1959; that it gained prosecutorial authority in 2005; and that it sits under the Police Directorate. The staffing figure on the page is the unit’s own and is NOT republished.',
+    /*
+     * Wave 71 corrects Wave 68. This source was made manual-only on the stated ground that
+     * politiet.no never serves its text. That was WRONG, and it was wrong because the shape of
+     * one page — the organisation index, whose served body is navigation — was generalised to
+     * four pages nobody fetched. Each unit page DOES serve its own prose, in custom elements
+     * (`<sds-text>`) outside the streamed, empty `<main>`. So the region is the body, and the
+     * anchors are the sentence this citation actually quotes.
+     */
+    evidenceScope: {
+      mode: 'body',
+      version: 1,
+      anchors: [
+        'den nasjonale enhet for bekjempelse av organisert og annen alvorlig kriminalitet',
+        'Kripos',
+        '1959',
+      ],
+    },
+    note: 'SCOPE: Kripos only. The service’s own page, read directly. Supports that Kripos is "den nasjonale enhet for bekjempelse av organisert og annen alvorlig kriminalitet"; that it was established in 1959; that it gained prosecutorial authority in 2005; and that it sits under the Police Directorate. The staffing figure on the page is the unit’s own and is NOT republished. OBSERVED ON THE BODY, not the streamed and empty <main>: this page renders its prose in custom elements outside that region. The anchors are the quoted sentence, the unit name and the year, so a run that no longer finds them fails rather than comparing navigation.',
   },
   {
     id: 'no-okokrim',
@@ -6534,7 +6551,15 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'nb',
     volatility: 'structural',
     health: 'healthy',
-    note: 'SCOPE: Økokrim only. The service’s own page, read directly. Supports that Økokrim is "den sentrale enhet for etterforsking og påtale av økonomisk kriminalitet og miljøkriminalitet" — a single body that is both an investigating unit and a prosecuting authority — and that it takes the most significant and precedent-setting cases in those fields itself.',
+    evidenceScope: {
+      mode: 'body',
+      version: 1,
+      anchors: [
+        'den sentrale enhet for etterforsking og påtale av økonomisk kriminalitet og miljøkriminalitet',
+        'Økokrim',
+      ],
+    },
+    note: 'SCOPE: Økokrim only. The service’s own page, read directly. Supports that Økokrim is "den sentrale enhet for etterforsking og påtale av økonomisk kriminalitet og miljøkriminalitet" — a single body that is both an investigating unit and a prosecuting authority — and that it takes the most significant and precedent-setting cases in those fields itself. OBSERVED ON THE BODY, not the streamed and empty <main>: this page renders its prose in custom elements outside that region. The anchor is the quoted sentence itself, so the monitor fails rather than comparing navigation if it goes.',
   },
   {
     id: 'no-utrykningspolitiet',
@@ -6550,7 +6575,12 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'nb',
     volatility: 'structural',
     health: 'healthy',
-    note: 'SCOPE: Utrykningspolitiet only. The service’s own page, read directly. Supports that "Utrykningspolitiet (UP) har hovedansvaret for politiets trafikktjeneste" — it holds the main responsibility for the police traffic service — covering "trafikksikkerhetsinnsats, kriminalitetsbekjempelse på vei samt bistand og beredskap", and that it is the police’s specialist body for developing methods and equipment used in traffic-safety work. Nothing about enforcement method or deployment is supported or claimed.',
+    evidenceScope: {
+      mode: 'body',
+      version: 1,
+      anchors: ['hovedansvaret for politiets trafikktjeneste', 'Utrykningspolitiet'],
+    },
+    note: 'SCOPE: Utrykningspolitiet only. The service’s own page, read directly. Supports that "Utrykningspolitiet (UP) har hovedansvaret for politiets trafikktjeneste" — it holds the main responsibility for the police traffic service — covering "trafikksikkerhetsinnsats, kriminalitetsbekjempelse på vei samt bistand og beredskap", and that it is the police’s specialist body for developing methods and equipment used in traffic-safety work. Nothing about enforcement method or deployment is supported or claimed. OBSERVED ON THE BODY, not the streamed and empty <main>: this page renders its prose in custom elements outside that region. The anchor is the quoted responsibility itself.',
   },
   {
     id: 'no-nasjonalt-id-senter',
@@ -6566,7 +6596,15 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'nb',
     volatility: 'structural',
     health: 'healthy',
-    note: 'SCOPE: Nasjonalt ID-senter only. The service’s own page, read directly. Supports that it is "et ekspertorgan som arbeider med utlendingers identitet og ID-dokumenter", and that its purpose is to "bidra til å høyne kvaliteten, kompetansen, informasjonsutvekslingen og metodeutviklingen innenfor identitetsarbeidet". It is an expert body rather than an operational police unit, and nothing here supports treating it as one.',
+    evidenceScope: {
+      mode: 'body',
+      version: 1,
+      anchors: [
+        'ekspertorgan som arbeider med utlendingers identitet og ID-dokumenter',
+        'Nasjonalt ID-senter',
+      ],
+    },
+    note: 'SCOPE: Nasjonalt ID-senter only. The service’s own page, read directly. Supports that it is "et ekspertorgan som arbeider med utlendingers identitet og ID-dokumenter", and that its purpose is to "bidra til å høyne kvaliteten, kompetansen, informasjonsutvekslingen og metodeutviklingen innenfor identitetsarbeidet". It is an expert body rather than an operational police unit, and nothing here supports treating it as one. OBSERVED ON THE BODY, not the streamed and empty <main>: this page renders its prose in custom elements outside that region. The anchor is the quoted description itself.',
   },
   {
     id: 'us-ny-state-police',
@@ -7264,9 +7302,10 @@ export const SOURCES: readonly SourceRecord[] = [
       anchors: [
         'throughout Great Britain for a purpose connected to a railway',
         'in a light maintenance depot',
+        'E+W+S',
       ],
     },
-    note: 'SCOPE: the jurisdiction of British Transport Police constables. The official consolidated text, read directly. Supports that a constable of the Police Force has the powers and privileges of a constable on track, on network, in a station, in a light maintenance depot, on other land used for railway purposes, on other land in which a railway-service provider holds a freehold or leasehold interest, and \u201cthroughout Great Britain for a purpose connected to a railway or to anything occurring on or in relation to a railway\u201d. The section is shown as extending to England, Wales and Scotland (E+W+S). It establishes an estate-based jurisdiction with a Great Britain reach FOR RAILWAY PURPOSES; it does not make the force territorial, and it says nothing about Northern Ireland.',
+    note: 'SCOPE: the jurisdiction of British Transport Police constables. The official consolidated text, read directly. Supports that a constable of the Police Force has the powers and privileges of a constable on track, on network, in a station, in a light maintenance depot, on other land used for railway purposes, on other land in which a railway-service provider holds a freehold or leasehold interest, and \u201cthroughout Great Britain for a purpose connected to a railway or to anything occurring on or in relation to a railway\u201d. The section is shown as extending to England, Wales and Scotland (E+W+S). It establishes an estate-based jurisdiction with a Great Britain reach FOR RAILWAY PURPOSES; it does not make the force territorial, and it says nothing about Northern Ireland. The extent marker itself is an ANCHOR: this platform asserts that extent as evidence, so a run that no longer finds “E+W+S” beside the section heading fails rather than comparing a page whose extent may have changed.',
   },
   {
     id: 'uk-energy-act-2004-s56',
@@ -7285,9 +7324,10 @@ export const SOURCES: readonly SourceRecord[] = [
       anchors: [
         'everywhere within 5 kilometres of such a place',
         'to safeguard nuclear material which is in transit',
+        'E+W+S',
       ],
     },
-    note: 'SCOPE: the jurisdiction of Civil Nuclear Constabulary members. The official consolidated text, read directly. Supports that a member of the Constabulary has the powers and privileges of a constable at every place comprised in a relevant nuclear site and \u201ceverywhere within 5 kilometres of such a place\u201d; at every trans-shipment site where it appears expedient in order to safeguard nuclear material; at every other place where it appears expedient in order to safeguard nuclear material in transit; and at every place where it appears expedient in order to pursue or detain a person reasonably believed to have unlawfully removed or interfered with nuclear material being safeguarded by the Constabulary. The section is shown as extending to England, Wales and Scotland (E+W+S). It establishes a site-and-material jurisdiction, not a territorial one.',
+    note: 'SCOPE: the jurisdiction of Civil Nuclear Constabulary members. The official consolidated text, read directly. Supports that a member of the Constabulary has the powers and privileges of a constable at every place comprised in a relevant nuclear site and \u201ceverywhere within 5 kilometres of such a place\u201d; at every trans-shipment site where it appears expedient in order to safeguard nuclear material; at every other place where it appears expedient in order to safeguard nuclear material in transit; and at every place where it appears expedient in order to pursue or detain a person reasonably believed to have unlawfully removed or interfered with nuclear material being safeguarded by the Constabulary. The section is shown as extending to England, Wales and Scotland (E+W+S). It establishes a site-and-material jurisdiction, not a territorial one. The extent marker itself is an ANCHOR: this platform asserts that extent as evidence, so a run that no longer finds “E+W+S” beside the section heading fails rather than comparing a page whose extent may have changed.',
   },
   {
     id: 'uk-cca-2013-s1',
@@ -7307,9 +7347,10 @@ export const SOURCES: readonly SourceRecord[] = [
       anchors: [
         'the function of the NCA itself instituting criminal proceedings in Scotland',
         'crime-reduction function',
+        'U.K.',
       ],
     },
-    note: "SCOPE: the National Crime Agency's constitution and functions. The official consolidated text, read directly. Supports that the NCA has a crime-reduction function and a criminal intelligence function directed at organised crime and serious crime, and that the crime-reduction function expressly does NOT include the NCA itself prosecuting offences or instituting criminal proceedings in Scotland. The section is shown as extending to the whole United Kingdom (U.K.). It establishes a subject-matter remit; it confers no territorial policing role.",
+    note: "SCOPE: the National Crime Agency's constitution and functions. The official consolidated text, read directly. Supports that the NCA has a crime-reduction function and a criminal intelligence function directed at organised crime and serious crime, and that the crime-reduction function expressly does NOT include the NCA itself prosecuting offences or instituting criminal proceedings in Scotland. The section is shown as extending to the whole United Kingdom (U.K.). It establishes a subject-matter remit; it confers no territorial policing role. The extent marker itself is an ANCHOR: this platform asserts that extent as evidence, so a run that no longer finds “U.K.” beside the section heading fails rather than comparing a page whose extent may have changed.",
   },
   {
     id: 'uk-cca-2013-s5',
@@ -7329,9 +7370,10 @@ export const SOURCES: readonly SourceRecord[] = [
       anchors: [
         'the chief officer of an England and Wales police force',
         'the Chief Constable of the British Transport Police',
+        'U.K.',
       ],
     },
-    note: 'SCOPE: what the NCA may REQUEST and what it may DIRECT. The official consolidated text, read directly. Supports that the Director General may request a task of the chief officer of a UK police force or a UK law enforcement agency, but may DIRECT only the chief officer of an England and Wales police force, the Chief Constable of the British Transport Police and the Director of the Serious Fraud Office. That asymmetry is the evidence that a United Kingdom remit is not a uniform set of powers across the three legal systems. The section is shown as extending to the whole United Kingdom (U.K.).',
+    note: 'SCOPE: what the NCA may REQUEST and what it may DIRECT. The official consolidated text, read directly. Supports that the Director General may request a task of the chief officer of a UK police force or a UK law enforcement agency, but may DIRECT only the chief officer of an England and Wales police force, the Chief Constable of the British Transport Police and the Director of the Serious Fraud Office. That asymmetry is the evidence that a United Kingdom remit is not a uniform set of powers across the three legal systems. The section is shown as extending to the whole United Kingdom (U.K.). The extent marker itself is an ANCHOR: this platform asserts that extent as evidence, so a run that no longer finds “U.K.” beside the section heading fails rather than comparing a page whose extent may have changed.',
   },
   {
     id: 'uk-cca-2013-s10',
@@ -7351,9 +7393,10 @@ export const SOURCES: readonly SourceRecord[] = [
       anchors: [
         'the powers and privileges of a constable',
         'has received adequate training in respect of the exercise of those powers',
+        'U.K.',
       ],
     },
-    note: 'SCOPE: how an NCA officer comes to hold police powers. The official consolidated text, read directly. Supports that the Director General MAY DESIGNATE an NCA officer as a person having one or more of the powers and privileges of a constable, the powers of an officer of Revenue and Customs, the powers of a general customs official, or the powers of an immigration officer, and only where satisfied the officer is capable, adequately trained and otherwise suitable. Police powers are therefore conferred by designation on individuals rather than held by the Agency as a force. The section is shown as extending to the whole United Kingdom (U.K.).',
+    note: 'SCOPE: how an NCA officer comes to hold police powers. The official consolidated text, read directly. Supports that the Director General MAY DESIGNATE an NCA officer as a person having one or more of the powers and privileges of a constable, the powers of an officer of Revenue and Customs, the powers of a general customs official, or the powers of an immigration officer, and only where satisfied the officer is capable, adequately trained and otherwise suitable. Police powers are therefore conferred by designation on individuals rather than held by the Agency as a force. The section is shown as extending to the whole United Kingdom (U.K.). The extent marker itself is an ANCHOR: this platform asserts that extent as evidence, so a run that no longer finds “U.K.” beside the section heading fails rather than comparing a page whose extent may have changed.',
   },
   {
     id: 'bw-police-gov',
