@@ -227,9 +227,32 @@ describe('Wave 87 — the observation round, recorded honestly', () => {
         publisherCaused.push(id);
       }
     }
+    /*
+     * SUPERSEDED DELIBERATELY, and the supersession is the point of the guard.
+     *
+     * This asserted that NO publisher-caused change had ever been accepted, which was true while
+     * the review queue had never been closed. A later wave closed it: ten sources had changed, and
+     * each was re-read against its source note before any decision. Eight still said what this
+     * corpus cites them for and were accepted; two were not.
+     *
+     * So the assertion becomes a named list rather than an empty one. A blind acceptance now shows
+     * up as an id that is not on it, which is the thing worth catching — not the existence of
+     * accepted changes, but accepted changes nobody can point to a reading for.
+     */
+    const REVIEWED = new Set([
+      'ch-institut-suisse-police-organisation',
+      'de-berlin-polizei-ausbildung',
+      'de-berlin-polizei-studium',
+      'dk-politi',
+      'es-ertzaintza-home',
+      'id-bnn-profil',
+      'it-poliziadistato-organizzazione',
+      'sg-spf',
+    ]);
+    const unreviewed = publisherCaused.filter((id) => !REVIEWED.has(id));
     expect(
-      publisherCaused,
-      'a publisher-caused change was accepted into the baseline without the page being read',
+      unreviewed,
+      'a publisher-caused change was accepted into the baseline without a recorded reading',
     ).toEqual([]);
   });
 });

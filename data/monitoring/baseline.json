@@ -505,12 +505,19 @@
       "url": "https://www.fedpol.admin.ch/en/polizeikooperation-en"
     },
     "ch-institut-suisse-police-organisation": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-18",
       "contentType": "text/html",
-      "fingerprint": "437102f79f99f5c9f9fd485b90f6a512ffdae1f3af7317c1778d819a633d9710",
-      "history": [],
+      "fingerprint": "ad76ae9b7f90a58eb0eeb5456a6ab747350028417384fb0188e8f299d0b4e279",
+      "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "437102f79f99f5c9f9fd485b90f6a512ffdae1f3af7317c1778d819a633d9710",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T21:54:36.360Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:36.360Z",
+      "observedAt": "2026-09-18T10:30:41.220Z",
       "outcome": "content-observed",
       "sourceId": "ch-institut-suisse-police-organisation",
       "url": "https://www.institut-police.ch/fr/institut/organisation"
@@ -647,10 +654,16 @@
       "url": "https://www.gesetze-im-internet.de/bdsg_2018/__9.html"
     },
     "de-berlin-polizei-ausbildung": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-18",
       "contentType": "text/html",
-      "fingerprint": "a448cb13c3f803363fb1508e90e65e4a90468bca85346796eec47e0e9aebbca0",
+      "fingerprint": "e5e5fb3347aae31c3c2e42e04091a660bff22049ba209732879c667df8ebb7bc",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "a448cb13c3f803363fb1508e90e65e4a90468bca85346796eec47e0e9aebbca0",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:23.332Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "0979f93fe6b24448d327b39b561361ff4e014ee9317c63697e30d4f31921b5e2",
@@ -659,16 +672,22 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:23.332Z",
+      "observedAt": "2026-09-18T10:30:41.469Z",
       "outcome": "content-observed",
       "sourceId": "de-berlin-polizei-ausbildung",
       "url": "https://110prozent.berlin.de/einstiegsmoeglichkeiten/ausbildung-polizist-in/"
     },
     "de-berlin-polizei-studium": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-18",
       "contentType": "text/html",
-      "fingerprint": "0650fbeaa6e433c8cdc87f026088f55320924e217acecffbde1676e6e339679f",
+      "fingerprint": "fdf4413a47e112c135653ae14db36f5b409678c294dabf6af0f33c6244ed7d2a",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "0650fbeaa6e433c8cdc87f026088f55320924e217acecffbde1676e6e339679f",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:23.357Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "cba03b5094ce4d721097596c854eab42e5267b2d3e92f56942742028385e861d",
@@ -677,7 +696,7 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:23.357Z",
+      "observedAt": "2026-09-18T10:30:41.711Z",
       "outcome": "content-observed",
       "sourceId": "de-berlin-polizei-studium",
       "url": "https://110prozent.berlin.de/einstiegsmoeglichkeiten/studium-polizist-in/"
@@ -803,10 +822,16 @@
       "url": "https://www.berlin.de/polizei/verschiedenes/polizeihistorische-sammlung/"
     },
     "dk-politi": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-18",
       "contentType": "text/html",
-      "fingerprint": "3d5b8c0c20343bd9c489114782a5371d007368b536abb2d2d0793abf36e6705c",
+      "fingerprint": "d56bad3cc7aac43db6271f74b03520007b0cbd41eca64f10639590b71a7a92cb",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "3d5b8c0c20343bd9c489114782a5371d007368b536abb2d2d0793abf36e6705c",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:23.896Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "76471b65c2c54b3a54a31a58538e7af7b3ec17d1be1561a59aa65633894f0a3c",
@@ -815,7 +840,7 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:23.896Z",
+      "observedAt": "2026-09-18T10:30:42.180Z",
       "outcome": "content-observed",
       "sourceId": "dk-politi",
       "url": "https://politi.dk/en/"
@@ -898,11 +923,17 @@
       "url": "https://www.defensordelpueblo.es/el-defensor/que-es-el-defensor/"
     },
     "es-ertzaintza-home": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-18",
       "contentType": "text/html",
       "finalUrl": "https://www.ertzaintza.euskadi.eus/lfr/eu/web/ertzaintza",
-      "fingerprint": "874766140b0c53f8faac42e8e0f8e1d8a59ccf157c45af0855a097f6d17b4cd9",
+      "fingerprint": "ba96ba7c7cba3041d8e26ce36cdc884941f4254c97151fbeac1f79b37a88b285",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "874766140b0c53f8faac42e8e0f8e1d8a59ccf157c45af0855a097f6d17b4cd9",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:25.037Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "3b45d46c28dd56fb1ce7305109bb3d5a02c7daddff8e0076c1f63800293bc2b1",
@@ -911,7 +942,7 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:25.037Z",
+      "observedAt": "2026-09-18T10:30:43.222Z",
       "outcome": "content-observed",
       "sourceId": "es-ertzaintza-home",
       "url": "https://www.ertzaintza.euskadi.eus/"
@@ -1377,12 +1408,19 @@
       "url": "https://www.police.hu/hu/a-rendorsegrol/testulet/altalanosan/a-rendorseg-szervezete"
     },
     "id-bnn-profil": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-18",
       "contentType": "text/html",
-      "fingerprint": "8484bee3af1574f8a50cc3c1de195caa57c3e8c3e2ccedf6a4331a9dcab209d3",
-      "history": [],
+      "fingerprint": "12ec0ff19cf169fc8d2bc8a19ea4fd70ca35e7145959648a7e149903450b07ae",
+      "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "8484bee3af1574f8a50cc3c1de195caa57c3e8c3e2ccedf6a4331a9dcab209d3",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T21:54:24.707Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:24.707Z",
+      "observedAt": "2026-09-18T10:30:44.223Z",
       "outcome": "content-observed",
       "sourceId": "id-bnn-profil",
       "url": "https://bnn.go.id/profil/"
@@ -1554,10 +1592,16 @@
       "url": "https://presidenza.governo.it/USRI/ufficio_studi/normativa/Legge_121_1_Aprile_1981.pdf"
     },
     "it-poliziadistato-organizzazione": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-18",
       "contentType": "text/html",
-      "fingerprint": "d6a41717898023edd946d917e9ea1f5539a672c4edd91c9c1dc0020747be71fc",
+      "fingerprint": "b9e705049c3254ce3cce2a47e85ed624437be627693c09b565cf66be4a10eb62",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "d6a41717898023edd946d917e9ea1f5539a672c4edd91c9c1dc0020747be71fc",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:26.352Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "ff3d0ec1fc4dfc5b550600ded9f99349dc2489c6a915376ec757ca904b30aa45",
@@ -1566,7 +1610,7 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:26.352Z",
+      "observedAt": "2026-09-18T10:30:44.526Z",
       "outcome": "content-observed",
       "sourceId": "it-poliziadistato-organizzazione",
       "url": "https://www.poliziadistato.it/articolo/organizzazione-1"
@@ -2475,11 +2519,17 @@
       "url": "https://www.police.gov.sg/Join-Us/Police-Officer/Career-Roadmap"
     },
     "sg-spf": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-18",
       "contentType": "text/html",
       "finalUrl": "https://www.police.gov.sg/",
-      "fingerprint": "9d2955927ad157c66742fa7ff8889192e98aa2a0623261408fd709b3ed532d43",
+      "fingerprint": "6310b58e9c25bb598f2c525c8916162d635492002fc2a9d649dd2dce3282241a",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "9d2955927ad157c66742fa7ff8889192e98aa2a0623261408fd709b3ed532d43",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:29.651Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "68951aeeea7186316787c9539861bbcef0830077ba838d740d4b877b1c846e51",
@@ -2488,7 +2538,7 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.651Z",
+      "observedAt": "2026-09-18T10:30:44.699Z",
       "outcome": "content-observed",
       "sourceId": "sg-spf",
       "url": "https://www.police.gov.sg"

@@ -7063,8 +7063,8 @@ export const SOURCES: readonly SourceRecord[] = [
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'hr',
     volatility: 'structural',
-    health: 'healthy',
-    note: 'SCOPE: the Croatian Police Directorate only. Its own site, read directly. Supports the official name "Ravnateljstvo policije"; that it sits within the Ministarstvo unutarnjih poslova; that it is headed by a Director General; and that it operates through regional police administrations (policijske uprave) with a Police Academy and a forensic centre among its units. The DJELOKRUG — the statement of its statutory tasks — sits on a further page that served navigation only, so no task list is claimed here.',
+    health: 'content-changed',
+    note: 'SCOPE: the Croatian Police Directorate only. Its own site, read directly. RE-READ AND NARROWED: this record previously supported that the Directorate sits within the Ministarstvo unutarnjih poslova, is headed by a Director General, and operates through regional police administrations (policijske uprave). A monitoring run reported the page changed, and the re-read found those facts no longer stated as text — they appear only as navigation: a ministry link under “Važne poveznice”, a menu entry for “Policijske uprave”, and a link to a page about the glavni ravnatelj which turns out to be a biography of the current holder rather than a description of the office. This platform has met that failure before, when a citation was found to rest on a dropdown navigation menu rather than on a statement, and the response is the same. The record now supports only the official name “Ravnateljstvo policije” and that the directorate exists. Health is recorded as content-changed so the freshness queue carries it; re-sourcing the structural facts, most likely from the Police Act or the ministry’s own pages, is editorial work nobody has done.',
   },
   {
     id: 'pt-policia-judiciaria-missao',
