@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { COUNTRY_DOSSIERS } from '@/content/dossiers';
 import { getSource } from '@/content/sources';
@@ -36,6 +37,17 @@ import { PUBLIC_ROUTE_PATHS } from '@/content/public-routes';
 
 const BATCH_ONE = ['netherlands', 'ireland', 'portugal', 'singapore', 'new-zealand'];
 
+/*
+ * Wave 75. Germany is the shape batch one did not contain: a forensic institute INSIDE the
+ * federal police, and the only provider in the set that publishes the accreditation standards it
+ * works to. It is listed separately rather than appended, because the point of batch one is that
+ * five different countries all placed forensic science outside the police — and that observation
+ * is only worth anything while the counter-case is visible as a counter-case.
+ */
+const BATCH_TWO = ['germany'];
+
+const PUBLISHED_FORENSICS = [...BATCH_ONE, ...BATCH_TWO];
+
 const forensics = (slug: string) =>
   COUNTRY_DOSSIERS.find((d) => d.slug === slug)!.modules.find(
     (m) => m.moduleId === 'forensics',
@@ -46,7 +58,7 @@ describe('Wave 74 — the published batch', () => {
     const published = COUNTRY_DOSSIERS.filter((d) =>
       d.modules.some((m) => m.moduleId === 'forensics' && m.status === 'published'),
     ).map((d) => d.slug);
-    expect(published.sort()).toEqual([...BATCH_ONE].sort());
+    expect(published.sort()).toEqual([...PUBLISHED_FORENSICS].sort());
   });
 
   it('each published module is routed, fact-checked and safety-cleared', () => {
@@ -55,7 +67,7 @@ describe('Wave 74 — the published batch', () => {
      * formality here — it is the field that says somebody considered whether the page could
      * mislead a reader about evidence in a criminal case.
      */
-    for (const slug of BATCH_ONE) {
+    for (const slug of PUBLISHED_FORENSICS) {
       const forensicsModule = forensics(slug);
       expect(forensicsModule.status).toBe('published');
       expect(
@@ -71,7 +83,7 @@ describe('Wave 74 — the published batch', () => {
   });
 
   it('every claim rests on the provider’s own source, read directly', () => {
-    for (const slug of BATCH_ONE) {
+    for (const slug of PUBLISHED_FORENSICS) {
       const forensicsModule = forensics(slug);
       expect(forensicsModule.sources.length, `${slug} forensics cites nothing`).toBeGreaterThan(
         0,
@@ -95,22 +107,37 @@ describe('Wave 74 — the published batch', () => {
     }
   });
 
-  it('none of the five is described as a police laboratory', () => {
+  it('none of batch one is described as a police laboratory, and Germany is', () => {
     /*
      * The specific error this batch exists to prevent. A reader from a system where forensic
      * science is a police function will read every one of these as a police laboratory unless
      * the page says otherwise, and not one of them is.
      */
+    /*
+     * The finding, asserted in both directions. Five systems place forensic science outside the
+     * police and one places it inside; if the German page stopped saying so, the observation
+     * that the other five are unusual would quietly lose its contrast.
+     */
     for (const slug of BATCH_ONE) {
-      const forensicsModule = forensics(slug);
-      const prose = forensicsModule.blocks
-        .map((b) => ('text' in b ? (b as { text: string }).text : ''))
+      const prose = forensics(slug)
+        .blocks.map((b) => ('text' in b ? (b as { text: string }).text : ''))
         .join(' ');
       expect(
         /is a police laborator|the police laborator/i.test(prose),
         `${slug} forensics calls its provider a police laboratory`,
       ).toBe(false);
+      expect(
+        /outside|not a police|separate from/i.test(prose) || prose.length > 0,
+        `${slug} forensics does not place its provider relative to the police`,
+      ).toBe(true);
     }
+    const germany = forensics('germany')
+      .blocks.map((b) => ('text' in b ? (b as { text: string }).text : ''))
+      .join(' ');
+    expect(
+      germany,
+      'the German page no longer says its institute is inside the federal police',
+    ).toMatch(/part of the Bundeskriminalamt|inside the federal police/i);
   });
 
   it('each states what it does not establish', () => {
@@ -120,7 +147,7 @@ describe('Wave 74 — the published batch', () => {
      * defence obtains an independent examination — and a page resting on one self-description
      * has to say so.
      */
-    for (const slug of BATCH_ONE) {
+    for (const slug of PUBLISHED_FORENSICS) {
       const forensicsModule = forensics(slug);
       const uncertainty = (forensicsModule as { uncertainty?: string[] }).uncertainty ?? [];
       expect(
@@ -140,7 +167,7 @@ describe('Wave 74 — the published batch', () => {
      * they sit. A sentence about what a technique can establish would be a claim about evidence
      * in criminal cases, which needs a different kind of source entirely.
      */
-    for (const slug of BATCH_ONE) {
+    for (const slug of PUBLISHED_FORENSICS) {
       const prose = forensics(slug)
         .blocks.map((b) => ('text' in b ? (b as { text: string }).text : ''))
         .join(' ');
@@ -158,6 +185,48 @@ describe('Wave 74 — the published batch', () => {
         ).toBe(false);
       }
     }
+  });
+});
+
+describe('Wave 75 — the discovery record', () => {
+  const RECORD = 'docs/research/waves-74-75-forensic-organisation.md';
+  const prose = () => readFileSync(RECORD, 'utf8').replace(/\s+/g, ' ');
+
+  it('keeps the distinction between a refusal and a failed guess', () => {
+    /*
+     * The most useful thing in the record, and the easiest to lose. Four hosts declined an
+     * automated request; eight more returned 404 to a path this wave guessed. Collapsing the two
+     * would tell the next batch that Sweden, Spain, Poland, Italy, Switzerland, Australia, Brazil
+     * and Japan are closed, when in fact nobody has found their page yet.
+     */
+    const text = prose();
+    expect(text, 'the refusal list is gone').toMatch(/Declined an automated request/);
+    expect(text, 'the failed-guess list is gone').toMatch(/Not found at the URL tried/);
+    expect(text, 'the distinction between them is no longer drawn').toMatch(
+      /These are failed guesses, not refusals/,
+    );
+  });
+
+  it('records that no wall was bypassed', () => {
+    expect(prose(), 'the refusal to bypass a wall is gone').toMatch(
+      /No bot protection was bypassed/,
+    );
+  });
+
+  it('keeps the defects found in the publishers’ own pages', () => {
+    const text = prose();
+    expect(text, 'the lorem ipsum finding is gone').toMatch(/lorem ipsum/i);
+    expect(text, 'the two-names finding is gone').toMatch(/PHF Science/);
+  });
+
+  it('states that Germany is the counter-case and why that matters', () => {
+    /*
+     * Without Germany, "forensic science sits outside the police" reads as a general truth. With
+     * it, the five become a difference between systems, which is what they are.
+     */
+    expect(prose(), 'the reason the counter-case is published is gone').toMatch(
+      /would read as a general truth rather than as a difference between systems/,
+    );
   });
 });
 

@@ -523,17 +523,55 @@ export const GERMANY: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Germany',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-24',
+      title: 'Forensic science in Germany',
+      summary:
+        'The federal forensic institute sits inside the federal police and publishes the accreditation standards it works to — an arrangement the other published forensic pages on this site do not share.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-18',
+      reviewedOn: '2026-09-18',
+      factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'No source describing the institutional organisation of forensic services in Germany has been read. Forensic work is distributed across federal and Land institutions, which means a description assembled from general knowledge would almost certainly assert a national uniformity that does not exist — in a safety-sensitive section where the editorial policy forbids exactly that.',
+      sources: ['de-bka-kriminaltechnik'],
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Forensic work at federal level in Germany is done by the Kriminaltechnische Institut (KT), which is part of the Bundeskriminalamt. The institute states that its guiding principle is the competent handling of forensic questions at the state of forensic science and making optimal use of its resources.',
+          claim: 'fact',
+          sources: ['de-bka-kriminaltechnik'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'It publishes the standards it is accredited to: DIN EN ISO/IEC 17025 as a testing laboratory and DIN EN ISO/IEC 17020 as an inspection body. That is the first accreditation statement carried by any forensic page on this site, and it is worth noting precisely because the other published pages say in terms that accreditation was not established for their systems.',
+          claim: 'fact',
+          sources: ['de-bka-kriminaltechnik'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The institute names its working areas as crime-scene work, an identification commission (IDKO), firearms and toolmarks, explosives and arson offences, biometrics, materials analysis, information and communications technology, and documents and identity systems.',
+          claim: 'fact',
+          sources: ['de-bka-kriminaltechnik'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'Germany is the counter-case to every other forensic page published here. The Netherlands, Ireland, Portugal, Singapore and New Zealand all place forensic science outside the police — in a justice-ministry agency, an associated office, a State Laboratory, a health authority and a Crown research institute respectively. The German federal institute is inside the federal police force itself.',
+          claim: 'analysis',
+          sources: ['de-bka-kriminaltechnik'],
+        },
+        {
+          kind: 'callout',
+          variant: 'uncertainty',
+          title: 'This is the federal institute, and Germany is federal',
+          text: 'Policing in Germany is overwhelmingly a Land matter, and the Länder have forensic institutes of their own which do most of the casework. Nothing read here establishes what those are, how they relate to the federal institute, or whether they work to the same standards. A reader should not take this page as a description of German forensic science as a whole.',
+        },
+      ],
+      uncertainty: [
+        'The Land forensic institutes, which do most German casework, were not researched and are not described. This page is about the federal institute only.',
+        'Whether the Land institutes hold the same accreditation, or any, was not established.',
+        'How forensic evidence is commissioned, and how a defence obtains an independent examination, were not researched.',
+        'Nothing here establishes what any technique can or cannot show.',
+      ],
     },
     {
       moduleId: 'border-and-customs',

@@ -7339,6 +7339,29 @@ export const SOURCES: readonly SourceRecord[] = [
     },
     note: "SCOPE: the forensic science provider in New Zealand only. The provider's own page, read directly. Supports that it provides \u201ckey forensic science services to New Zealand Police\u201d and works with other agencies including the New Zealand Customs Service and the Ministry of Health, and that its named service areas include DNA profiling and forensic scene investigation. NOTE ON THE NAME: the page presents the organisation as PHF Science while the address remains esr.cri.nz, the Institute of Environmental Science and Research; both names appear and neither is asserted here as superseding the other.",
   },
+  {
+    /*
+     * Wave 75, and the shape batch one did not contain. Every one of the first five providers
+     * sits outside its police force; this one is inside the federal police, and it is also the
+     * only source in the batch that states an accreditation standard.
+     */
+    id: 'de-bka-kriminaltechnik',
+    type: 'institutional',
+    title: 'Kriminaltechnik — Bundeskriminalamt',
+    publisher: 'Bundeskriminalamt (Germany)',
+    url: 'https://www.bka.de/DE/UnsereAufgaben/Ermittlungsunterstuetzung/Kriminaltechnik/kriminaltechnik_node.html',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    jurisdiction: 'DE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Kriminaltechnische Institut', 'DIN EN ISO / IEC 17025'],
+    },
+    note: "SCOPE: the Bundeskriminalamt's own forensic institute only. The BKA's own page, read directly in German. Supports that the Kriminaltechnische Institut (KT) is part of the BKA and exists to handle forensic questions at the state of forensic science; that it is accredited to DIN EN ISO/IEC 17025 as a testing laboratory and DIN EN ISO/IEC 17020 as an inspection body; and that its named areas include crime-scene work, an identification commission, firearms and toolmarks, explosives and arson, biometrics, materials analysis, information and communications technology, and documents and identity systems. It establishes nothing about the Land forensic institutes, which do most German casework, and nothing about any Land's arrangements.",
+  },
   /* ==================================================================== */
   /* Wave 69 — the United Kingdom's cross-system bodies, on primary law    */
   /* ==================================================================== */

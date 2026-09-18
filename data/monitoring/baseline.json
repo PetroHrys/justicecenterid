@@ -545,6 +545,18 @@
       "sourceId": "de-bka-home",
       "url": "https://www.bka.de/DE/Home/home_node.html"
     },
+    "de-bka-kriminaltechnik": {
+      "acceptedOn": "2026-09-18",
+      "contentType": "text/html",
+      "fingerprint": "416694c56d71a1641ae30552a75de568ccf70b1b7e12ae88e56e2a3457eff455",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-18T06:46:02.105Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/DIN EN ISO / IEC 17025\u001fKriminaltechnische Institut",
+      "sourceId": "de-bka-kriminaltechnik",
+      "url": "https://www.bka.de/DE/UnsereAufgaben/Ermittlungsunterstuetzung/Kriminaltechnik/kriminaltechnik_node.html"
+    },
     "de-bundespolizei-home": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
