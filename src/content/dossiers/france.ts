@@ -379,6 +379,11 @@ export const FRANCE: CountryDossier = {
           claim: 'fact',
           sources: ['fr-justice-parquet'],
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The composition and powers of the Conseil supérieur de la magistrature in relation to parquet appointments and discipline have not been researched from primary sources and are not described here.',

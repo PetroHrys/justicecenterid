@@ -250,6 +250,11 @@ export const SWEDEN: CountryDossier = {
           title: 'The prosecutor leads the investigation',
           text: 'In more serious matters the prosecutor leads the preliminary investigation and decides which inquiries the police should make; the police carry out the investigative work. This is set out on the investigations page.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The exact statutory threshold at which the prosecutor rather than the police leads the preliminary investigation (in the Code of Judicial Procedure) was not verified from a fetched source.',

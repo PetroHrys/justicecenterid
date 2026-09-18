@@ -240,6 +240,11 @@ export const GREECE: CountryDossier = {
           title: 'What this page does not settle',
           text: "This page establishes the prosecution's place in the judiciary and its independence. It does not set out the internal hierarchy of the prosecution offices or the Organisation of Courts statute, which were not fetched.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The statute organising the courts and the prosecution was not directly fetched; the independence and judicial-branch placement are established from the Constitution and the e-Justice portal.',

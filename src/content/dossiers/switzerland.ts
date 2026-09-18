@@ -273,6 +273,11 @@ export const SWITZERLAND: CountryDossier = {
           title: 'What this page does not settle',
           text: 'This page states which prosecutor handles which matters. It does not describe the internal organisation or independence of the cantonal prosecution services or of the federal Office of the Attorney General, which were not researched from primary sources.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The precise list of matters reserved to the federal Office of the Attorney General is stated only in general terms.',

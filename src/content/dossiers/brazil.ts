@@ -365,6 +365,11 @@ export const BRAZIL: CountryDossier = {
           title: 'What this page does not settle',
           text: 'This page states the constitutional character, structure and functions of the Ministério Público. It does not research or characterise how its independence operates in any individual case, the balance between its criminal and civil roles in practice, or the relationship between the Procurador-Geral da República and the executive that appoints them.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "The full list of the Ministério Público's functions (Article 129 has nine) is summarised rather than enumerated.",

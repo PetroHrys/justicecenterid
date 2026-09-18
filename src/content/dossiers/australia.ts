@@ -291,6 +291,11 @@ export const AUSTRALIA: CountryDossier = {
           title: 'What this page does not settle',
           text: 'This page states which prosecutor handles which offences. It does not describe the relationship between the Commonwealth Attorney-General and the CDPP, or the independence and discretion of the state and territory DPPs, which were not researched from primary sources.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The individual state and territory DPPs are named collectively; none has been researched.',

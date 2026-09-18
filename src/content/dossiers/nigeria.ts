@@ -243,6 +243,11 @@ export const NIGERIA: CountryDossier = {
           title: 'What this page does not settle',
           text: 'The current office-holders are not named; the internal structure of the federal and state ministries of justice, and the statutes governing the EFCC and the ICPC, were not researched in detail.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The EFCC and ICPC are named from secondary sources; their establishing Acts were not re-fetched.',

@@ -228,6 +228,11 @@ export const INDONESIA: CountryDossier = {
           title: 'What this page does not settle',
           text: 'The precise post-2026 division of investigative authority between the police and the prosecution is left open, pending the operative articles of the new Criminal Procedure Code.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The new-KUHAP (Law 20/2025) mechanics of investigative direction were not fetched; only the dominus litis role from the Prosecution Law is stated.',

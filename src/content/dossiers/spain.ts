@@ -277,6 +277,11 @@ export const SPAIN: CountryDossier = {
           title: 'What this page does not settle',
           text: 'This page states the constitutional character and national reach of the Ministerio Fiscal. It does not describe the appointment of the Fiscal General del Estado, the relationship with the Government, or the role of the investigating judge (juez de instrucción) in Spanish criminal procedure, which were not researched from primary sources.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The role of the investigating judge in the Spanish inquisitorial-influenced procedure is not described.',

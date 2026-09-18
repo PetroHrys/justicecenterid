@@ -2035,6 +2035,65 @@ export interface PolicingStructureAnswer {
  * apparatus exists to let a reader see several systems side by side without a number implying
  * that one of them is better organised than another.
  */
+/* -------------------------------------------------------------------------- */
+/* Prosecution structures (Wave 72)                                          */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The five structural questions the second comparison asks.
+ *
+ * Chosen because the thirty-two prosecution modules already answer them from primary sources,
+ * and because together they separate arrangements that the English word "prosecutor" hides.
+ * Italy's magistrate-prosecutor, Portugal's autonomous service, Austria's chain of instruction
+ * ending in a minister, Poland's Prosecutor-General who IS the Minister of Justice, and the
+ * United States' elected county attorney are five different institutions sharing one noun.
+ *
+ * The first three are deliberately overlapping rather than one "where does it sit" field. A
+ * single enumerated placement would force a choice on systems that genuinely occupy two
+ * positions at once — Austria's service is constitutionally an organ of the ordinary judiciary
+ * AND bound by instructions terminating in the executive — and forcing that choice is how a
+ * comparison starts lying. Three presence questions let a system answer yes to more than one,
+ * and `different-function` carries the cases where neither yes nor no is honest.
+ */
+export const PROSECUTION_QUESTIONS = [
+  'singleNationalService',
+  'insideJudiciary',
+  'underJusticeMinistry',
+  'constitutionallyAutonomous',
+  'directsInvestigation',
+] as const;
+export type ProsecutionQuestion = (typeof PROSECUTION_QUESTIONS)[number];
+
+/** One answer, for one system, to one structural question. */
+export interface ProsecutionStructureAnswer {
+  state: PresenceState;
+  /** What the source actually establishes. Required — a bare state is not an answer. */
+  note: string;
+  /** Source ids. Required for every state except `unknown`. */
+  sources: string[];
+}
+
+/**
+ * How one system's prosecution is arranged, in a form that can be compared.
+ *
+ * As with the policing comparison: no score, no rank, and no system described as better
+ * organised than another. `unknown` is a first-class answer and appears often here on purpose —
+ * several dossiers state explicitly that they did not research the minister's power to instruct
+ * in an individual case, and a comparison that filled those cells would be inventing the most
+ * contested fact in the whole subject.
+ */
+export interface ProsecutionStructure {
+  countrySlug: string;
+  countryCode: string;
+  countryName: string;
+  /** One sentence a reader could take away on its own. */
+  summary: string;
+  answers: Record<ProsecutionQuestion, ProsecutionStructureAnswer>;
+  /** Where the system departs from its own general pattern, or from its neighbours. */
+  asymmetryNote?: string;
+  factsVerifiedOn: string;
+}
+
 export interface PolicingStructure {
   countrySlug?: string;
   countryCode: string;

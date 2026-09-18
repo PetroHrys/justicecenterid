@@ -240,6 +240,11 @@ export const POLAND: CountryDossier = {
           title: 'A proposed separation, recorded as proposed',
           text: 'The European Commission\'s 2025 Rule of Law Report (8 July 2025) records that steps have been taken toward separating the office of the Minister of Justice from that of the Prosecutor-General, but that "a law to that end is yet to be adopted". So as of the sources read, the 2016 personal union still stands; a separation is proposed, not enacted. This is stated by attribution, with its date, and nothing beyond it is implied.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'Later developments in the separation proposal, reported only by news media, are excluded; the page carries only what the dated Commission report states.',

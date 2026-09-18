@@ -233,6 +233,11 @@ export const INDIA: CountryDossier = {
           title: 'What this page does not settle',
           text: "The Directorate of Prosecution provision (BNSS s. 20) is described from reputable secondary sources, not a primary-fetched statute, and no individual State's prosecution service was researched.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'BNSS s. 20 is described from secondary sources; the bare Act was not primary-fetched.',

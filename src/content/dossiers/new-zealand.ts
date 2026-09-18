@@ -227,6 +227,11 @@ export const NEW_ZEALAND: CountryDossier = {
           title: 'What this page does not settle',
           text: "The verbatim independence wording lives in the Solicitor-General's Prosecution Guidelines, which were not re-fetched; the independence is described from the structure, not quoted.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The Crown Prosecution Regulations 2013 and the Prosecution Guidelines were not read in full.',

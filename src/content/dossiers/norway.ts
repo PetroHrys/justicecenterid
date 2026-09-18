@@ -251,6 +251,11 @@ export const NORWAY: CountryDossier = {
           title: 'What this page does not settle',
           text: 'This page states the independence principle and the three-level structure as the official overview describes them. It does not research the precise statutory articles of the Criminal Procedure Act, nor the boundary between the administrative role of the ministry and the prosecutorial independence of the authority.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The official overview relied on is a pre-2019 document (it gives an outdated police-district count); only its still-current independence and structure principles are used, corroborated in verification.',

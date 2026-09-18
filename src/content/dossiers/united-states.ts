@@ -362,6 +362,11 @@ export const UNITED_STATES: CountryDossier = {
           title: 'What this page does not settle',
           text: 'The relationship between United States Attorneys and the Attorney General and Department of Justice, and the degree of independence of elected local prosecutors, are important questions this pilot has not researched from primary sources. The page states who is appointed or elected and what they prosecute; it does not characterise the independence of either.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The relationship between United States Attorneys and the Department of Justice hierarchy has not been researched from primary sources.',

@@ -240,6 +240,11 @@ export const KENYA: CountryDossier = {
           title: 'What this page does not settle',
           text: 'The current Director is not named, and the internal structure of the ODPP was not researched.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "The ODPP is described from the Constitution and the office's own account; its internal divisions were not researched.",

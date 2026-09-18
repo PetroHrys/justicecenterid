@@ -251,6 +251,11 @@ export const DENMARK: CountryDossier = {
           title: 'What this page does not settle',
           text: "This page states the structure and the ministry subordination as the official sources describe them. It does not research the precise scope of the Minister of Justice's power to instruct prosecutors in individual cases, which the fetched sources did not establish.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The exact scope of ministerial instruction over prosecutors was not established from the sources fetched.',

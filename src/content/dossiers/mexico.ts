@@ -233,6 +233,11 @@ export const MEXICO: CountryDossier = {
           title: 'What this page does not settle',
           text: 'The internal structure of the federal prosecution and the individual state fiscalías were not researched beyond the constitutional autonomy and the investigation-directing role.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The state prosecutions are described from the constitutional framework; no individual state fiscalía was researched.',

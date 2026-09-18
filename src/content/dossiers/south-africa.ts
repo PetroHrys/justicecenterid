@@ -228,6 +228,11 @@ export const SOUTH_AFRICA: CountryDossier = {
           title: 'What this page does not settle',
           text: 'The current National Director is not named, and the internal structure of the NPA and its directorates was not researched.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The independence of the corruption directorate (IDAC) is contested; that debate is attributed to its sources.',

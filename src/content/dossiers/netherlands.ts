@@ -296,6 +296,11 @@ export const NETHERLANDS: CountryDossier = {
           title: 'What this page does not settle',
           text: "This page states the OM's place in the judiciary and its relationship to the minister as the official sources describe them. It does not research how ministerial responsibility operates in any individual case, nor the separate office of the Procurator General at the Supreme Court, which is a distinct role not examined here.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         "The Minister's statutory power to give instructions to the OM (the aanwijzingsbevoegdheid) rests in the Judiciary (Organisation) Act, whose exact text was not quoted; the political-responsibility relationship is established by the e-Justice Portal.",

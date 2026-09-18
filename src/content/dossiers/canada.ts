@@ -327,6 +327,11 @@ export const CANADA: CountryDossier = {
           title: 'What this page does not settle',
           text: 'This page states who prosecutes which offences and where. It does not describe the relationship between the Director of Public Prosecutions and the Attorney General of Canada, the independence of the provincial Crown services, or the exercise of prosecutorial discretion, which were not researched from primary sources.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The precise allocation of concurrent prosecutions (for example Criminal Code counts joined to federal charges) is stated only in general terms.',

@@ -224,6 +224,11 @@ export const SINGAPORE: CountryDossier = {
           title: 'What this page does not settle',
           text: "The current sitting Attorney-General is not named, and the internal organisation of the Attorney-General's Chambers beyond the Crime Division's prosecution role was not researched.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The incumbent Attorney-General is not asserted; no source naming the sitting office-holder was fetched.',

@@ -314,6 +314,11 @@ export const JAPAN: CountryDossier = {
           title: 'What this page does not settle',
           text: 'The relationship between the Minister of Justice and the public prosecutors — in particular any power of general direction — is deliberately not described here. The Public Prosecutor’s Office Act, which governs it, is not among the statutes available in official English translation, and this pilot does not assert the content of a law it has not read. The page states the structure and the charging power, which the read sources support, and stops there.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The Minister of Justice’s relationship to the prosecution service is not described, because the governing Act is not available in an official English translation and was not read.',

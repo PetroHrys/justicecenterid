@@ -321,6 +321,11 @@ export const IRELAND: CountryDossier = {
           title: 'What this page does not settle',
           text: 'The office states its own independence; this page reports that. It does not research or characterise how that independence operates in any individual case, nor the relationship between the DPP and the Attorney General, which is a distinct office not examined here.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The relationship between the DPP and the Attorney General has not been researched.',

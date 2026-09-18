@@ -250,6 +250,11 @@ export const ITALY: CountryDossier = {
           title: 'What this page does not settle',
           text: "This page states the prosecutor's constitutional position. It does not research how the mandatory-prosecution principle operates in practice given finite resources, nor the internal organisation of the prosecution offices.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The role of the National Anti-Mafia Directorate and specialised prosecution offices was not researched.',

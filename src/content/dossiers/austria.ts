@@ -252,6 +252,11 @@ export const AUSTRIA: CountryDossier = {
           title: 'A pending reform, described as a draft — not as law',
           text: 'A government consultation draft published in 2026 (the "Federal Act introducing a Bundesstaatsanwaltschaft") states its purpose as depoliticising the top of the chain of instruction by establishing an independent, instruction-free federal prosecution service to replace the Minister at the apex. As of 26 July 2026 it is a consultation draft only — its public-consultation window ran 30 June to 31 August 2026, it requires a two-thirds parliamentary majority, and it is not enacted. Until it is, §2(1) with the Minister at the apex remains the governing law. This is recorded neutrally and by attribution, not presented as current or certain.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The advisory council in the ministerial-instruction process (Weisungsrat) and the written-and-reasoned-instruction rule (StAG §29a) are noted in general terms but were not quoted from a fetched provision in this pass.',

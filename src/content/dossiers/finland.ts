@@ -256,6 +256,11 @@ export const FINLAND: CountryDossier = {
           title: 'What this page does not settle',
           text: "This page states the independence and structure as the official sources describe them. It does not research how the boundary between the ministry's administrative role and the prosecutor's decisional independence operates in practice.",
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The detailed powers of the Prosecutor-General to direct subordinate prosecutors were not researched from the primary Act.',

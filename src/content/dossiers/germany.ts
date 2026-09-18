@@ -354,6 +354,11 @@ export const GERMANY: CountryDossier = {
           title: 'A federal point that is easy to miss',
           text: 'Read § 147 alongside the federal structure and something becomes clear: the Federal Minister of Justice’s supervisory power reaches the federal prosecutors and stops there. Supervision of a Land prosecutor is a matter for that Land’s justice administration. There is no single ministry supervising prosecution across Germany.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The competences of the Generalbundesanwalt have not been researched from the relevant provisions and are not enumerated here.',

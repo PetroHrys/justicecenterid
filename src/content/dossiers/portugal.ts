@@ -241,6 +241,11 @@ export const PORTUGAL: CountryDossier = {
           title: 'What this page does not settle',
           text: 'This page states the constitutional autonomy and structure. It does not research the Estatuto do Ministério Público or how the criminal policy defined by the sovereignty organs is translated into prosecutorial priorities.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on five structural questions about the prosecution service is set out in [who prosecutes, and where they sit](/comparisons/who-prosecutes).',
+          claim: 'fact',
+        },
       ],
       uncertainty: [
         'The Estatuto do Ministério Público (the prosecution statute) is named but was not directly fetched; the autonomy is established from Constitution Article 219.',
