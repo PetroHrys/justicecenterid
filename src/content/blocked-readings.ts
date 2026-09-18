@@ -228,6 +228,78 @@ export const BLOCKED_READINGS: readonly BlockedReading[] = [
     ],
     permittedRoute: 'person-in-browser',
   },
+  /* ==================================================================== */
+  /* Wave 89 — Russia, attempted and declined on access                   */
+  /* ==================================================================== */
+  /*
+   * Eight official hosts were tried and one served. These entries are the four readings that would
+   * be enough for a first dossier; the full attempt, including the five hosts not listed here
+   * because nothing on them is needed first, is recorded in docs/research/wave-89-russia-attempted.md.
+   *
+   * ONE ENTRY WAS WRITTEN HERE AND REMOVED BEFORE IT SHIPPED, which is worth more than the three
+   * that stayed. The Prosecutor General's Office was registered as a wall because its about page
+   * 404ed after a redirect. A guard refused the entry — this file forbids a 404 as a blocking
+   * behaviour, because a 404 is what a wrong path looks like — and the host root was then tested,
+   * the method a later wave established after a host was found answering 404 to everything. The
+   * root loads. So that 404 was a guessed path, the office may well be readable, and registering it
+   * as blocked would have told the next attempt not to bother.
+   *
+   * Note what the behaviours are. Most are not refusals in the sense the rest of this register
+   * holds — several returned no response at all, which is consistent with network-level blocking in
+   * either direction and says less about the publisher than a 403 does. That distinction is kept in
+   * the behaviour text rather than smoothed into "declined".
+   */
+  {
+    id: 'ru-constitution-judicial-power',
+    host: 'constitution.ru',
+    behaviour:
+      'Refused the connection outright (ECONNREFUSED). This is a network-level failure rather than a served refusal, and it says less about the publisher than a 403 would.',
+    observedOn: '2026-09-18',
+    readingNeeded:
+      'The judicial-power articles of the Constitution of the Russian Federation — that justice is administered only by courts, that judges are independent and subordinate only to the Constitution and federal law, and the article constituting the prokuratura.',
+    unblocks: ['russia/justice-system', 'russia/courts', 'russia/prosecution'],
+    attempted: [
+      'The official constitution site, which refused the connection.',
+      'The presidential acts site, which returned no response.',
+      'The official legal information portal, which returned no response.',
+      'The Constitutional Court’s site, which refused the connection.',
+    ],
+    alternativesConsidered: [
+      'The Supreme Court’s English site, which serves and is the one reachable Russian host, but publishes plenum decisions, case reviews and statistics rather than the Constitution or the federal constitutional laws on the judicial system.',
+      'Third-party republications of the constitutional text were not used and will not be: this platform does not treat a republisher as proof of a current official text.',
+    ],
+    permittedRoute: 'person-in-browser',
+  },
+  {
+    id: 'ru-mvd-police',
+    host: 'mvd.ru',
+    behaviour: 'Returned no response at all, on the English-language host.',
+    observedOn: '2026-09-18',
+    readingNeeded:
+      'The Ministry of Internal Affairs’ own account of the police: what the politsiya is, what it is responsible for, and how it sits within the ministry.',
+    unblocks: ['russia/law-enforcement'],
+    attempted: ['The ministry’s English host, which returned no response.'],
+    alternativesConsidered: [
+      'The federal law on the police, published on the official legal information portal, which returned no response.',
+      'The Investigative Committee’s site, which answered 403 and in any case describes a different body — investigation in this system is separated from the police, which is itself one of the facts a dossier would need to establish rather than assume.',
+    ],
+    permittedRoute: 'person-in-browser',
+  },
+  {
+    id: 'ru-investigative-committee',
+    host: 'sledcom.ru',
+    behaviour: 'Returned HTTP 403 to an automated request.',
+    observedOn: '2026-09-18',
+    readingNeeded:
+      'The Investigative Committee’s own account of itself: what it investigates, and its relationship to the prosecution service and to the police — the separation that makes Russian pre-trial procedure unlike most systems described here.',
+    unblocks: ['russia/investigations'],
+    attempted: ['The committee’s own about page, which answered 403.'],
+    alternativesConsidered: [
+      'The federal law establishing the committee, on the official legal information portal, which returned no response.',
+      'The Prosecutor General’s Office, which would describe the relationship from the other side — and which 404ed. Describing either body from the other’s page is in any case the thing this platform refuses.',
+    ],
+    permittedRoute: 'person-in-browser',
+  },
 ];
 
 const BY_ID = new Map(BLOCKED_READINGS.map((entry) => [entry.id, entry]));

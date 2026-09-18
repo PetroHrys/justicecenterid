@@ -8,7 +8,7 @@ import { COUNTRY_MODULES } from '@/content/country-modules';
 import {
   PRESENCE_STATE_DESCRIPTIONS,
   PRESENCE_STATE_LABELS,
-  countryCoverageTotal,
+  coverageByRegion,
   plannedCountriesByRegion,
 } from '@/content/countries';
 import { PUBLISHED_DOSSIERS, publishedModules } from '@/content/dossiers';
@@ -46,7 +46,8 @@ export default function CountriesPage() {
   // WITHOUT a published dossier, and the denominator counts published + remaining-planned.
   const publishedCodes = new Set(PUBLISHED_DOSSIERS.map((dossier) => dossier.countryCode));
   const regions = plannedCountriesByRegion(publishedCodes);
-  const coverageTotal = countryCoverageTotal(publishedCodes);
+  const byRegion = coverageByRegion(publishedCodes);
+  const states = publishedCodes.size;
 
   return (
     <ContentPage
@@ -72,12 +73,38 @@ export default function CountriesPage() {
         </CoverageNotice>
       ) : (
         <CoverageNotice
-          title={`${PUBLISHED_DOSSIERS.length} of ${coverageTotal} countries have researched coverage`}
+          title={`${PUBLISHED_DOSSIERS.length} legal systems described, in ${states} states`}
         >
+          {/*
+            This headline used to read "35 of 34 countries have researched coverage" — wrong twice
+            over, and live. The arithmetic compared dossiers against states, and the United Kingdom
+            contributes three legal systems to one state. The framing was worse: "N of M" invites a
+            reader to take M for the universe, and M was 34 only because the planning queue held one
+            remaining entry, so the site read as within one country of complete.
+          */}
           <p>
-            Every other country below is at coverage status <strong>planned</strong>: it is in
-            the research queue and nothing has been written about it. A country page appears
-            only when its modules have been researched and sourced to primary material.
+            That is <strong>{states} of roughly two hundred states</strong>. The coverage is not
+            evenly spread and the shape matters more than the count:
+          </p>
+          <ul className="mt-3 space-y-1">
+            {byRegion.map((entry) => (
+              <li key={entry.region}>
+                <strong>{entry.region}</strong> — {entry.states}{' '}
+                {entry.states === 1 ? 'state' : 'states'}
+              </li>
+            ))}
+          </ul>
+          <p>
+            There is nothing here on China, Russia, Ukraine, Turkey, Egypt, Pakistan,
+            Bangladesh, Vietnam, the Philippines, Colombia or most of central and eastern
+            Europe. Where a country is absent, the research has not been done — that is never a
+            judgement that a system is unremarkable, and never a claim that it resembles one
+            described here.
+          </p>
+          <p>
+            A country page appears only when its modules have been researched and sourced to
+            primary material. Anything still in the research queue is listed below at coverage
+            status <strong>planned</strong>, with nothing written about it.
           </p>
           <ul className="mt-3 space-y-2">
             {PUBLISHED_DOSSIERS.map((dossier) => (

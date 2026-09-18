@@ -189,3 +189,89 @@ For the **United States**, at least three, and the land-border and maritime dime
 
 For the **European members**, none of this is the hard part. The Schengen external-border regime
 is the hard part, and it is a research programme rather than a module.
+
+---
+
+## 7. Third attempt: the United States passes, and the wall was never the only route
+
+The first attempt failed the United States on condition 1, and the reason given was exact:
+
+> Nothing read establishes the division between CBP and the other bodies at the same border —
+> Immigration and Customs Enforcement, the Coast Guard, or the state and tribal authorities on the
+> land borders. A module written now would describe the American border as CBP describes it.
+
+That was right, and it stayed right for as long as the only thing read was an agency's about page.
+What changed is not that the agencies became more forthcoming. It is that **the statutes were read
+instead**, from the Government Publishing Office's own service, which serves the United States Code
+as static HTML.
+
+### Condition 1 — every body states its own role, from its own primary source
+
+| Body                                      | Read from                                       |
+| ----------------------------------------- | ----------------------------------------------- |
+| U.S. Customs and Border Protection        | 6 U.S.C. § 211, and the agency's own about page |
+| U.S. Immigration and Customs Enforcement  | 6 U.S.C. § 252, and the agency's own about page |
+| U.S. Citizenship and Immigration Services | 6 U.S.C. § 271                                  |
+| United States Coast Guard                 | 14 U.S.C. §§ 102 and 522                        |
+
+The division the first attempt could not establish is stated by the statute itself. Section
+211(c)(8) directs CBP to act "in coordination with U.S. Immigration and Customs Enforcement and
+United States Citizenship and Immigration Services" in enforcing and administering all immigration
+laws — three named agencies, one function, written into the law rather than inferred from an
+organisation chart.
+
+### Condition 2 — the union dimension
+
+The United States is in no customs union, no common travel area and no shared external-border
+regime. The module says so rather than omitting it. The bilateral arrangements with Canada and
+Mexico were not researched, and the page says that too.
+
+### Condition 3 — no body described from another body's page
+
+Held per source. Each of the four is cited to its own statute or its own page, and the module
+describes none of them from another's account.
+
+### Condition 4 — and the wall that turned out not to be load-bearing
+
+`uscg.mil` answers an automated request with HTTP 403. No bot protection was bypassed.
+
+The first draft of this wave recorded that and left the maritime dimension unestablished — which
+would have failed condition 4, correctly, because a body with a material border role would have
+been among the unread. **The Code was already open on the same publisher for the other three
+agencies.** 14 U.S.C. § 102 gives the Coast Guard's primary duties and § 522 its law-enforcement
+authority, and together they establish the maritime role without any need for the service's own
+site.
+
+What the service says ABOUT ITSELF is still unread, and the module says so. That is the difference
+between a fact established by another route and a fact abandoned.
+
+### The lesson, which is now the fifth wave to learn it
+
+Recording the route that failed as though it were the only route to the fact. Oversight made this
+mistake three times, forensics twice, the border once, Russia once, and South Korea's page carried
+it until Wave 93 withdrew the claims that rested on it. Here it was caught inside the wave rather
+than after it, which is the first time that has happened.
+
+### What the statutes turned up that no agency page states
+
+Two of the three Homeland Security bodies are codified under names neither of them uses. Section
+252(a)(1) establishes ICE as "a bureau to be known as the Bureau of Border Security"; § 271(a)(1)
+establishes USCIS as "the Bureau of Citizenship and Immigration Services", and refers to the
+enforcement agency as "the Bureau of Border Security" throughout. Both names are from the 2002 Act.
+Section 211, amended later, uses the operating name.
+
+And § 522(b)(1) resolves the maritime question in one clause: Coast Guard officers enforcing a
+federal law "shall be deemed to be acting as agents of the particular executive department or
+independent establishment charged with the administration of the particular law". At sea, the
+service enforces whoever's law it is, as that department's agent — a fourth way of dividing a
+border, after function, geography and ministerial responsibility.
+
+### Still unread, and named as unread
+
+- What the Coast Guard says about itself. `uscg.mil` returns HTTP 403.
+- The Office of Field Operations, which works the ports of entry, is named on CBP's pages and not
+  in § 211, so it is not described.
+- Whether the reporting line in § 252 is the current one.
+- State and tribal authorities on the land borders. Border enforcement is a federal function and
+  these are not border authorities, but the first attempt named them and the module records that
+  their involvement was not researched.

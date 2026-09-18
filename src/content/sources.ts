@@ -7063,8 +7063,8 @@ export const SOURCES: readonly SourceRecord[] = [
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'hr',
     volatility: 'structural',
-    health: 'healthy',
-    note: 'SCOPE: the Croatian Police Directorate only. Its own site, read directly. Supports the official name "Ravnateljstvo policije"; that it sits within the Ministarstvo unutarnjih poslova; that it is headed by a Director General; and that it operates through regional police administrations (policijske uprave) with a Police Academy and a forensic centre among its units. The DJELOKRUG — the statement of its statutory tasks — sits on a further page that served navigation only, so no task list is claimed here.',
+    health: 'content-changed',
+    note: 'SCOPE: the Croatian Police Directorate only. Its own site, read directly. RE-READ AND NARROWED: this record previously supported that the Directorate sits within the Ministarstvo unutarnjih poslova, is headed by a Director General, and operates through regional police administrations (policijske uprave). A monitoring run reported the page changed, and the re-read found those facts no longer stated as text — they appear only as navigation: a ministry link under “Važne poveznice”, a menu entry for “Policijske uprave”, and a link to a page about the glavni ravnatelj which turns out to be a biography of the current holder rather than a description of the office. This platform has met that failure before, when a citation was found to rest on a dropdown navigation menu rather than on a statement, and the response is the same. The record now supports only the official name “Ravnateljstvo policije” and that the directorate exists. Health is recorded as content-changed so the freshness queue carries it; re-sourcing the structural facts, most likely from the Police Act or the ministry’s own pages, is editorial work nobody has done.',
   },
   {
     id: 'pt-policia-judiciaria-missao',
@@ -8989,6 +8989,237 @@ export const SOURCES: readonly SourceRecord[] = [
    * lesson the oversight wave learned twice: the fact and the page somebody hoped to find it on
    * are different things.
    */
+  /* ==================================================================== */
+  /* Wave 94 — the United States border, customs and immigration functions */
+  /* ==================================================================== */
+  /*
+   * The module these support was deferred with a precise reason: "the federal border, customs,
+   * immigration and coast functions are carried by several distinct agencies whose statutory roles
+   * have not been researched", and collapsing them into one description was named as the specific
+   * error the deferral existed to prevent.
+   *
+   * So the statutes are read first and the agencies' own pages second, rather than the other way
+   * round. The route is govinfo.gov, the Government Publishing Office's own service, which serves
+   * the United States Code as static HTML.
+   *
+   * A NOTE ON THE ROUTE, because it cost a detour. The obvious granule URLs on govinfo answer
+   * HTTP 200 with a page reading "Page Not Found". A soft 404 is worse than a hard one: a fetch
+   * that checks the status code believes it has the section, and a reader is never told. The
+   * documented link service (govinfo.gov/link/uscode/6/211) resolves to the correct granule, and
+   * that is the route these records were read through.
+   */
+  {
+    id: 'us-usc-6-211',
+    monitored: true,
+    type: 'legislation',
+    title:
+      '6 U.S.C. § 211 — Establishment of U.S. Customs and Border Protection; Commissioner, Deputy Commissioner, and operational offices',
+    publisher:
+      'U.S. Government Publishing Office (govinfo.gov) — United States Code, 2024 Edition',
+    url: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title6/html/USCODE-2024-title6-chap1-subchapIV-partB-sec211.htm',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'US',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'an agency to be known as U.S. Customs and Border Protection',
+        'at a place other than a designated port of entry',
+      ],
+    },
+    note: 'SCOPE: what CBP is, what it is required to do, and which offices are established inside it — and nothing about the other agencies except where this section names them. The official codified text, read directly from the Government Publishing Office. Supports § 211(a), that "There is established in the Department an agency to be known as U.S. Customs and Border Protection". Supports § 211(e)(1), that "There is established in U.S. Customs and Border Protection the U.S. Border Patrol", and § 211(e)(3)(A), giving the Border Patrol primary responsibility for interdiction "at a place other than a designated port of entry". Supports § 211(f), that Air and Marine Operations is established in CBP with primary responsibility in the air and maritime environment. THE STRUCTURAL FINDING IS § 211(c)(8): CBP is to "in coordination with U.S. Immigration and Customs Enforcement and United States Citizenship and Immigration Services, enforce and administer all immigration laws" — the three-way division of the immigration function is stated by the statute itself rather than inferred from an organisation chart. Establishes nothing about how any power is exercised, nothing about detention, and nothing about the Coast Guard.',
+  },
+  {
+    id: 'us-usc-6-252',
+    monitored: true,
+    type: 'legislation',
+    title: '6 U.S.C. § 252 — U.S. Immigration and Customs Enforcement',
+    publisher:
+      'U.S. Government Publishing Office (govinfo.gov) — United States Code, 2024 Edition',
+    url: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title6/html/USCODE-2024-title6-chap1-subchapIV-partD-sec252.htm',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'US',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['a bureau to be known as the', 'Bureau of Border Security'],
+    },
+    note: 'SCOPE: what the Code says ICE is. The official codified text, read directly. Supports the section heading "U.S. Immigration and Customs Enforcement" and, at § 252(a)(1), that "There shall be in the Department of Homeland Security a bureau to be known as the Bureau of Border Security". THE NAMES DIVERGE INSIDE THE SECTION, and that is the finding: the heading and every later provision say U.S. Immigration and Customs Enforcement, while the sentence that establishes the body says Bureau of Border Security. Supports that the head of ICE reports to the Under Secretary for Border and Transportation Security. This record does NOT establish whether that reporting line is the current one — the section states a chain of command as enacted, and whether it still runs that way was not researched. Establishes nothing about the directorates, which this section does not mention.',
+  },
+  {
+    id: 'us-usc-6-271',
+    monitored: true,
+    type: 'legislation',
+    title: '6 U.S.C. § 271 — Establishment of Bureau of Citizenship and Immigration Services',
+    publisher:
+      'U.S. Government Publishing Office (govinfo.gov) — United States Code, 2024 Edition',
+    url: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title6/html/USCODE-2024-title6-chap1-subchapIV-partE-sec271.htm',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'US',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['a bureau to be known as the', 'shall report directly to the Deputy Secretary'],
+    },
+    note: 'SCOPE: what the Code says the immigration-benefits agency is. The official codified text, read directly. Supports § 271(a)(1), that "There shall be in the Department a bureau to be known as the Bureau of Citizenship and Immigration Services", and § 271(a)(2)(A), that its Director "shall report directly to the Deputy Secretary". Supports that this section refers to the enforcement agency as "the Bureau of Border Security" throughout, including in the provision setting the Director\u2019s pay. Confirms from the other side the naming divergence recorded on us-usc-6-252: the two bodies created by the 2002 Act are codified under names neither of them uses, while § 211 — amended later — uses the operating name. Establishes nothing about which benefits are granted or on what terms.',
+  },
+  {
+    id: 'us-ice-about',
+    monitored: true,
+    type: 'institutional',
+    title: 'Who We Are — U.S. Immigration and Customs Enforcement',
+    publisher: 'U.S. Immigration and Customs Enforcement',
+    url: 'https://www.ice.gov/about-ice',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'US',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['investigative and interior enforcement elements'],
+    },
+    note: 'SCOPE: the agency\u2019s own account of what it is and where it came from. Read directly. Supports that "ICE was created in 2003 through a merger of the investigative and interior enforcement elements of the former U.S. Customs Service and the Immigration and Naturalization Service", and that the agency names Homeland Security Investigations, Enforcement and Removal Operations and the Office of the Principal Legal Advisor among its directorates. THE WORD THAT MATTERS IS "INTERIOR": the agency\u2019s own account of its origin places it away from the border, which is what distinguishes it from CBP and is stated in neither section of the Code. The page carries a headcount and an office count; NEITHER IS USED, for the same reason the CBP page\u2019s workforce figure is not. Establishes nothing about enforcement practice, detention or removal procedure, and this platform does not describe them.',
+  },
+  /*
+   * The Coast Guard, read from its own title of the Code because its own site would not serve it.
+   *
+   * uscg.mil answers an automated request with HTTP 403. The first version of this wave recorded
+   * that and left the maritime dimension unestablished — which would have failed condition 4 of
+   * the border gate, and rightly, because a body with a material border role would have been
+   * unread. The Code was already open on the same publisher for the other three agencies.
+   *
+   * That is the lesson this programme keeps paying for and keeps writing down: the route that
+   * failed is not the only route to the fact.
+   */
+  {
+    id: 'us-usc-14-102',
+    monitored: true,
+    type: 'legislation',
+    title: '14 U.S.C. § 102 — Primary duties of the Coast Guard',
+    publisher:
+      'U.S. Government Publishing Office (govinfo.gov) — United States Code, 2024 Edition',
+    url: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title14/html/USCODE-2024-title14-subtitleI-chap1-sec102.htm',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'US',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['enforce or assist in the enforcement of all applicable Federal laws'],
+    },
+    note: 'SCOPE: what the Coast Guard is required to do, from its own title of the Code. Read directly, because uscg.mil answers an automated request with HTTP 403 and no bot protection was bypassed. Supports § 102(1), that the Coast Guard shall "enforce or assist in the enforcement of all applicable Federal laws on, under, and over the high seas and waters subject to the jurisdiction of the United States", and § 102(2), maritime air surveillance or interdiction to enforce or assist in enforcing the laws of the United States. THE PHRASE THAT MATTERS IS "ALL APPLICABLE FEDERAL LAWS": the duty is not defined by subject matter but by place, which is the opposite of how the three Homeland Security agencies are defined. Establishes nothing about how the Coast Guard is organised, nothing about its relationship to the Navy beyond the cross-reference in § 102(7), and nothing about any operation.',
+  },
+  {
+    id: 'us-usc-14-522',
+    monitored: true,
+    type: 'legislation',
+    title: '14 U.S.C. § 522 — Law enforcement',
+    publisher:
+      'U.S. Government Publishing Office (govinfo.gov) — United States Code, 2024 Edition',
+    url: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title14/html/USCODE-2024-title14-subtitleI-chap5-subchapII-sec522.htm',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'US',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['deemed to be acting as agents of the particular executive department'],
+    },
+    note: 'SCOPE: the Coast Guard\u2019s law-enforcement authority and the capacity in which it exercises it. The official codified text, read directly. Supports § 522(a), that the Coast Guard "may make inquiries, examinations, inspections, searches, seizures, and arrests upon the high seas and waters over which the United States has jurisdiction, for the prevention, detection, and suppression of violations of laws of the United States". THE INSTITUTIONAL FINDING IS § 522(b)(1): officers enforcing a law of the United States under this section "shall be deemed to be acting as agents of the particular executive department or independent establishment charged with the administration of the particular law". That is what resolves the maritime dimension for this platform without describing any operation — at sea the Coast Guard enforces whoever\u2019s law it is, as that department\u2019s agent, rather than holding a border mandate of its own. Establishes nothing about immigration procedure, nothing about interdiction practice, and nothing about what happens to a person after an arrest.',
+  },
+  /* ==================================================================== */
+  /* Wave 95 — the Australian border: a force inside a department          */
+  /* ==================================================================== */
+  /*
+   * Both agency sites are empty shells. abf.gov.au and homeaffairs.gov.au each answer with over a
+   * megabyte of HTML containing about fifteen hundred characters of visible text — navigation,
+   * a language picker, an acknowledgement of country, and an empty "Page Content" slot. That is a client-rendered site rather than a refusal, and it is the same shape
+   * as the Chinese court pages that Wave 90 declined on.
+   *
+   * The statutes were reachable, and that is what these records rest on.
+   *
+   * THE ROUTE, which is the fourth national portal in this programme to have one. The Federal
+   * Register of Legislation serves an Angular shell at /latest/text: about eighty-seven thousand
+   * characters of table of contents and no provisions. Embedded in that shell is a link to the
+   * document itself, as static HTML, inside the EPUB package:
+   *
+   *   /C2015A00040/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html
+   *
+   * The pattern generalises — it was confirmed on a second Act before being used — and it joins
+   * the Swiss fedlex filestore, the Japanese e-Gov lawdata API and the Ukrainian zakon.rada
+   * /print route as a static document behind a rendered front.
+   */
+  {
+    id: 'au-abf-act-2015',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Australian Border Force Act 2015 (No. 40, 2015), sections 3 and 9 — the simplified outline, and the Commissioner’s control of operations',
+    publisher: 'Federal Register of Legislation (Australia)',
+    url: 'https://www.legislation.gov.au/C2015A00040/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html',
+    publishedOn: '2015',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'There is an Australian Border Force within the Department',
+        'the control of the operations of the Australian Border Force',
+      ],
+    },
+    note: 'SCOPE: what the Australian Border Force is, where it sits, and who directs it — and nothing about biosecurity, which is a different Act and a different portfolio. The official consolidated text, read directly through the register’s static document route. Supports s. 3, the simplified outline: "There is an Australian Border Force within the Department"; that the Commissioner "is to have the control of the operations of the Australian Border Force"; that the Commissioner and APS employees in the Force "are able to exercise powers under the Customs Act 1901, the Migration Act 1958, the Maritime Powers Act 2013 and other Commonwealth laws"; and that the Secretary may give directions to Immigration and Border Protection workers to do with the administration and control of the Department. Supports s. 9(2), that the Commissioner "has, under the Minister, the control of the operations of the Australian Border Force". THE STRUCTURAL FINDING IS "WITHIN THE DEPARTMENT": this is not a body corporate like Canada’s agency, nor an agency established in a department like the United States’, but a force inside the department itself, with two directing authorities over the same workers. The register records the Act as administered by the Department of Home Affairs. Establishes nothing about how any power is exercised, nothing about detention, and nothing about the content of the Customs, Migration or Maritime Powers Acts, none of which were read.',
+  },
+  {
+    id: 'au-biosecurity-act-2015',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Biosecurity Act 2015 (No. 61, 2015) — the definitions placing biosecurity administration in the Agriculture and Health portfolios',
+    publisher: 'Federal Register of Legislation (Australia)',
+    url: 'https://www.legislation.gov.au/C2015A00061/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html',
+    publishedOn: '2015',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'Agriculture Department means the Department administered by the Agriculture Minister',
+        'Director of Biosecurity',
+      ],
+    },
+    note: 'SCOPE: which portfolios administer biosecurity, and nothing more. The official consolidated text, read directly through the register’s static document route. Supports the definition "Agriculture Department means the Department administered by the Agriculture Minister", and "Agriculture Secretary means the Secretary of the Agriculture Department". Supports that the Act’s scheme runs through the Agriculture and Health portfolios: its provisions speak of "the Agriculture Minister or the Health Minister", "the Agriculture Secretary or the Health Secretary", "the Director of Biosecurity or the Director of Human Biosecurity", and "an APS employee in the Agriculture Department or the Health Department". THE FINDING IS WHO IS ABSENT: neither the Australian Border Force nor the Home Affairs portfolio appears in that scheme, which is the exact opposite of Canada, where the border agency’s own Act defines the agricultural and food-safety statutes as program legislation it administers. LIMITATION: who the two Directors actually are is fixed by ss. 540 and 544, which fall outside the part of the document fetched and were NOT read. This record establishes the portfolios, not the officeholders. Establishes nothing about biosecurity procedure at the border, and nothing about what is inspected.',
+  },
   {
     id: 'ca-cbsa-act-s3-s5',
     monitored: true,
@@ -9119,6 +9350,269 @@ export const SOURCES: readonly SourceRecord[] = [
       ],
     },
     note: 'SCOPE: the inspectorate’s own account of its mission. The body’s own page, read directly — which is the point of this record: Portugal’s oversight module previously described this body from a search result rather than from a fetched official page, and said so. Supports that the IGAI “tem por missão assegurar as funções de auditoria, inspeção e fiscalização de alto nível, relativamente a todas as entidades, serviços e organismos, dependentes, ou cuja atividade é legalmente tutelada ou regulada pelo membro do Governo responsável pela área da Administração Interna”. Supports that its work includes “averiguar todas as notícias de violação grave dos direitos fundamentais de cidadãos/ãs, por parte das forças e serviços de segurança”. Two features are worth separating. Its jurisdiction is defined by MINISTERIAL DEPENDENCY rather than by naming forces, so it reaches every entity under the interior minister rather than the police alone; and its rights mandate is triggered by news of a serious violation rather than only by a complaint. It establishes nothing about the inspectorate’s powers, what follows an inspection, or the internal-affairs arrangements of the forces themselves.',
+  },
+  /* ==================================================================== */
+  /* Wave 91 — Ukraine, on its own statutes                               */
+  /* ==================================================================== */
+  /*
+   * ACCESS, recorded because two countries were declined in the waves immediately before this one
+   * and the difference is instructive rather than lucky.
+   *
+   * Ukraine's official legislation portal renders client-side: a plain request returns a page that
+   * says the text "is being formatted". It also publishes a `/print` route for every law, and that
+   * route serves the full consolidated text. This is the third national portal in this programme to
+   * turn out to have a static route behind a client-rendered front — after the Swiss federal
+   * filestore and the Japanese law-data endpoint — and the first where the route was looked for
+   * BEFORE the country was declined rather than after.
+   *
+   * Two Ukrainian institutions did refuse: the Prosecutor General's Office answered 403, and the
+   * National Police returned 404 to the path tried. Neither mattered, because what the pages needed
+   * was each body's constituting statute, and those are on the portal. That is the lesson three
+   * earlier waves paid for: the fact and the page somebody hoped to find it on are different things.
+   *
+   * LANGUAGE. Every statute here is quoted in Ukrainian, which is the authoritative language. The
+   * English renderings on these pages are this platform's own and carry no legal weight; none is
+   * attributed to the legislator.
+   */
+  {
+    id: 'ua-judiciary-act-1402',
+    type: 'legislation',
+    title:
+      'Закон України «Про судоустрій і статус суддів» (№ 1402-VIII), статті 1, 2 і 17 — судова влада, право на справедливий суд, система судоустрою',
+    publisher: 'Верховна Рада України — Законодавство України',
+    url: 'https://zakon.rada.gov.ua/laws/show/1402-19/print',
+    publishedOn: '2016-06-02',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'UA',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'uk',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Систему судоустрою складають', 'незалежними та безсторонніми судами'],
+    },
+    note: 'SCOPE: the constitution of the Ukrainian court system, and nothing about prosecution or policing. The official consolidated Ukrainian text, read directly from the portal’s print route — the ordinary route renders client-side and serves a notice that the text is being formatted. Supports Art. 1(1), that judicial power in Ukraine «здійснюється незалежними та безсторонніми судами, утвореними законом». Supports Art. 2(1), that a court administering justice on the basis of the rule of law «забезпечує кожному право на справедливий суд». Supports Art. 17(3), that «Систему судоустрою складають: 1) місцеві суди; 2) апеляційні суди; 3) Верховний Суд», with higher specialised courts operating within that framework for defined categories. THREE LEVELS is the fact worth holding: local courts, appellate courts and one Supreme Court, rather than the separate supreme jurisdictions several systems on this platform have. Ukrainian is authoritative; no English wording is attributed to the legislator. This record establishes nothing about judicial appointment, discipline or governance, which are in other provisions not read here.',
+  },
+  {
+    id: 'ua-supreme-court-about',
+    type: 'government',
+    title: 'Про Суд — Верховний Суд',
+    publisher: 'Верховний Суд (Україна)',
+    url: 'https://supreme.court.gov.ua/supreme/pro_sud/',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'UA',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'uk',
+    volatility: 'structural',
+    monitored: true,
+    note: 'SCOPE: the Supreme Court’s own account of its place, and nothing more. The court’s own site, read directly. Supports that «Верховний Суд – це найвищий суд у системі судоустрою України». NO EVIDENCE SCOPE, and the reason is recorded rather than left as an omission: an anchor on that sentence came back missing from an observation of the same URL, because the page is client-rendered and the served markup does not carry the text a reader sees. The host is registered as client-rendered, so this source is watched for availability rather than for content — a content diff here would be a fact about the shell. Cited alongside the Law on the Judiciary rather than instead of it: the statute constitutes the system and the court states its own position within it, and this platform keeps those two kinds of claim on separate records. It establishes nothing about the court’s composition, its chambers, or its caseload.',
+  },
+  {
+    id: 'ua-police-act-580',
+    type: 'legislation',
+    title:
+      'Закон України «Про Національну поліцію» (№ 580-VIII), статті 1 і 2 — статус поліції та завдання',
+    publisher: 'Верховна Рада України — Законодавство України',
+    url: 'https://zakon.rada.gov.ua/laws/show/580-19/print',
+    publishedOn: '2015-07-02',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'UA',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'uk',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['центральний орган виконавчої влади', 'надання поліцейських послуг'],
+    },
+    note: 'SCOPE: the National Police as its own Act constitutes it. The official consolidated Ukrainian text, read directly from the print route. Supports Art. 1(1), that the National Police «це центральний орган виконавчої влади, який служить суспільству шляхом забезпечення охорони прав і свобод люди[ни]» — a central executive body, which places it inside the executive rather than as an independent agency. Supports Art. 2, that its tasks are «надання поліцейських послуг у сферах: 1) забезпечення публічної безпеки і порядку; 2) охорони прав і свобод людини…». The statute frames the whole function as the PROVISION OF POLICING SERVICES rather than as the exercise of authority, which is a drafting choice worth noticing and not one this platform will characterise further. This record establishes nothing about the ministry above the police, about other law-enforcement bodies, or about how a complaint against an officer is handled.',
+  },
+  {
+    id: 'ua-prosecution-act-1697',
+    type: 'legislation',
+    title:
+      'Закон України «Про прокуратуру» (№ 1697-VII), статті 1 і 2 — єдина система та функції прокуратури',
+    publisher: 'Верховна Рада України — Законодавство України',
+    url: 'https://zakon.rada.gov.ua/laws/show/1697-18/print',
+    publishedOn: '2014-10-14',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'UA',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'uk',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['становить єдину систему', 'підтримання державного обвинувачення в суді'],
+    },
+    note: 'SCOPE: the prosecution service as its own Act constitutes it. The official consolidated Ukrainian text, read directly from the print route. Supports Art. 1, that «Прокуратура України становить єдину систему, яка … здійснює встановлені Конституцією України функції з метою захисту прав і свобод людини, загальних інтересів суспільства та держави». Supports Art. 2, that its functions are «підтримання державного обвинувачення в суді»; «представництво інтересів громадянина або держави в суді у випадках, визначених цим Законом»; «нагляд за додержанням законів органами, що провадять оперативно-розшукову діяльність, дізнання, досудове слідство»; and «нагляд за додержанням законів при виконанні судових рішень у кримінальних справах». The third and fourth functions are the ones an English-speaking reader is least likely to expect: supervision over the bodies conducting investigation, and supervision over the execution of sentences. A service defined by those is not the same institution as one that only brings charges. This record establishes nothing about the appointment or removal of prosecutors.',
+  },
+  {
+    id: 'ua-cpc-4651-prosecutor',
+    type: 'legislation',
+    title:
+      'Кримінальний процесуальний кодекс України (№ 4651-VI), стаття 36 — прокурор і його процесуальна самостійність',
+    publisher: 'Верховна Рада України — Законодавство України',
+    url: 'https://zakon.rada.gov.ua/laws/show/4651-17/print',
+    publishedOn: '2012-04-13',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'UA',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'uk',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['є самостійним у своїй процесуальній діяльності'],
+    },
+    note: 'SCOPE: the prosecutor’s position in criminal procedure, and only what Art. 36(1) states. The official consolidated Ukrainian text, read directly from the print route. Supports that the prosecutor, exercising powers under the Code, «є самостійним у своїй процесуальній діяльності» — procedurally independent. LIMITATION, stated because it decides what the investigations page may say: the fetch of this Code is truncated before Art. 38, which lists the bodies that conduct pre-trial investigation, so that list is NOT established from this record and no page claims it from here. The bodies named on the Ukrainian pages are named from their own constituting statutes instead.',
+  },
+  {
+    id: 'ua-sbi-act-794',
+    type: 'legislation',
+    title:
+      'Закон України «Про Державне бюро розслідувань» (№ 794-VIII), статті 1 і 5 — статус і підслідність',
+    publisher: 'Верховна Рада України — Законодавство України',
+    url: 'https://zakon.rada.gov.ua/laws/show/794-19/print',
+    publishedOn: '2015-11-12',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'UA',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'uk',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'державним правоохоронним органом',
+        'суддями та працівниками правоохоронних органів',
+      ],
+    },
+    note: 'SCOPE: the State Bureau of Investigation only. The official consolidated Ukrainian text, read directly from the print route. Supports Art. 1(1), that the Bureau «є державним правоохоронним органом, на який покладаються завдання щодо запобігання, виявлення, припинення, розкриття та розслідування кримінальних правопорушень, віднесених до його компетенції». Supports Art. 5(1), that its jurisdiction covers offences committed by officials, «суддями та працівниками правоохоронних органів», by staff of the anti-corruption bureau and the specialised anti-corruption prosecution, and military offences, with stated exceptions. The design fact worth carrying: this is a body constituted to investigate judges and law-enforcement officers, which is a different arrangement from leaving those cases with the ordinary police. It establishes nothing about the other bodies that conduct pre-trial investigation.',
+  },
+  {
+    id: 'ua-penal-code-1129',
+    type: 'legislation',
+    title:
+      'Кримінально-виконавчий кодекс України (№ 1129-IV), статті 1 і 11 — завдання законодавства та органи виконання покарань',
+    publisher: 'Верховна Рада України — Законодавство України',
+    url: 'https://zakon.rada.gov.ua/laws/show/1129-15/print',
+    publishedOn: '2003-07-11',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'UA',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'uk',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'порядок і умови виконання та відбування кримінальних покарань',
+        'уповноважені органи з питань пробації',
+      ],
+    },
+    note: 'SCOPE: who executes criminal sentences in Ukraine, and what the legislation is for. The official consolidated Ukrainian text, read directly from the print route. Supports Art. 1, that the criminal-executive legislation «регламентує порядок і умови виконання та відбування кримінальних покарань з метою захисту інтересів особи, суспільства і держави». Supports Art. 11, that the bodies executing sentences are «центральний орган виконавчої влади, що реалізує державну політику у сфері виконання кримінальних покарань та пробації, його територіальні органи, уповноважені органи з питань пробації» — a central executive body, its territorial organs, and authorised probation bodies. Custody and probation sit under one policy authority here, which is not the arrangement everywhere. NO STATISTICAL CLAIM is supported: prison population, capacity, staffing and conditions are restricted categories on this platform and this record establishes none of them.',
+  },
+  /* ==================================================================== */
+  /* Wave 92 — forensic organisation, batch four: the federal dimension   */
+  /* ==================================================================== */
+  /*
+   * The published forensics set had a gap nobody had named: every country in it is unitary or is
+   * described at one level. Canada and Australia are federations, and in both the national force's
+   * forensic service covers some of the country and not the rest — for reasons that are structural
+   * rather than accidental.
+   *
+   * That is a third shape, beside "outside the police" and "inside the police". Here it is inside
+   * the police AND bounded by federalism, which means a reader asking "who does forensic work in
+   * Canada" gets a different answer depending on which province they are in.
+   */
+  {
+    id: 'ca-rcmp-fsis',
+    type: 'government',
+    title: 'Forensic Science and Identification Services — Royal Canadian Mounted Police',
+    publisher: 'Royal Canadian Mounted Police (Canada)',
+    url: 'https://rcmp.ca/en/specialized-policing-services/forensic-science-and-identification-services',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'CA',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['integral part of National Police Services', 'National DNA Data Bank'],
+    },
+    note: 'SCOPE: the RCMP’s own forensic service, and nothing about provincial laboratories. The force’s own page, read directly. Supports that FS&IS "is an integral part of National Police Services, with a mandate to provide quality investigative support services for frontline policing", and that it "provides a wide range of forensic programs and services to clients in Canada and internationally through forensic science services, crime scene forensic identification, fingerprint identification and criminal record repositories and the National DNA Data Bank". The institutional fact is the placement: this forensic service is INSIDE the national police force, which is the arrangement five of the first six countries published on this platform do not have. It establishes nothing about accreditation, nothing about what any technique can show, and nothing about the provincial laboratories.',
+  },
+  {
+    id: 'ca-rcmp-nfls',
+    type: 'government',
+    title: 'National Forensic Laboratory Services — Royal Canadian Mounted Police',
+    publisher: 'Royal Canadian Mounted Police (Canada)',
+    url: 'https://rcmp.ca/en/forensic-science-and-identification-services/national-forensic-laboratory-services',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'CA',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['excluding Ontario and Quebec', 'single public laboratory system'],
+    },
+    note: 'SCOPE: the national laboratory service and the boundary of what it covers. The force’s own page, read directly. Supports that NFLS "provides forensic services in biology, firearms, toxicology and trace evidence" — four named disciplines — "for police from across Canada, excluding Ontario and Quebec who have their own public forensic laboratories for provincial and municipal investigations". Supports that "It operates as a single public laboratory system with 3 sites located in Ottawa, Edmonton and Surrey". THE EXCLUSION IS THE FINDING, and it is stated by the national service itself rather than inferred: the two most populous provinces are outside the national laboratory’s coverage and run their own. A page describing this as Canada’s forensic system would be wrong about most of Canada’s population. This record establishes nothing about those provincial laboratories, which were not read.',
+  },
+  {
+    id: 'au-afp-forensics-command',
+    type: 'government',
+    title: 'Team member — Forensics: AFP Forensics Command',
+    publisher: 'Australian Federal Police',
+    url: 'https://www.afp.gov.au/jobs/roles/examiner-or-investigator-forensics',
+    accessedOn: '2026-09-18',
+    verifiedOn: '2026-09-18',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    monitored: true,
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Australian Capital Territory, national and international policing'],
+    },
+    note: 'SCOPE: the Australian Federal Police’s own forensic command, and only what this page states about it. Supports that "Forensics Command members support Australian Capital Territory, national and international policing", and the disciplines it names: crime scene investigation; firearms identification and armoury services; biological and chemical criminalistics; identification sciences including fingerprint and facial identification; document sciences; imagery and geomatics; digital forensics; audio and video analysis; bomb or hazardous scene examination; disaster victim identification; weapons and technical intelligence; forensic intelligence; and forensic drug intelligence. THE SCOPE SENTENCE IS THE FINDING: the command supports the Australian Capital Territory, national and international policing — and the states, which do the great majority of Australian policing, are not among them. LIMITATION, and it is the same one Sweden’s record carries: the page read is in the force’s recruitment section rather than an institutional description, so it establishes what the command covers and which disciplines it holds, and nothing about its legal basis, its governance, or its accreditation. The page gives no facility locations and none is claimed.',
   },
 ];
 

@@ -29,6 +29,13 @@ describe('Australia dossier', () => {
    * the guard that it must be present, with the scope and source guards held in the oversight
    * waves' own test files.
    */
+  /*
+   * SUPERSEDED. This asserted that `forensics` was DEFERRED here. It is published: the national
+   * force's own forensic pages were readable once the right addresses were used, and both this
+   * country's arrangement and its limits are now stated. The guard that forensics must be absent is
+   * replaced by the guard that it must be present, with the content guards in the forensics waves'
+   * own test file.
+   */
 
   it('publishes the required minimum set and defers the rest', () => {
     const ids = publishedModules(AU!).map((m) => m.moduleId);
@@ -40,11 +47,17 @@ describe('Australia dossier', () => {
       'investigations',
       'corrections',
       'sources',
+      'forensics',
       'oversight',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['forensics', 'border-and-customs', 'history', 'timeline']) {
+    /*
+     * Wave 95 published border-and-customs from the Australian Border Force Act 2015 and the
+     * Biosecurity Act 2015, after the border gate recorded Australia as meeting its four
+     * conditions. The other two stay deferred.
+     */
+    for (const d of ['history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });
@@ -223,7 +236,7 @@ describe('rendered Australia HTML', () => {
     ]) {
       expect(sitemap).not.toMatch(new RegExp(`/countries/australia/${slug}<`));
     }
-    for (const m of ['forensics', 'border-and-customs', 'history', 'timeline']) {
+    for (const m of ['history', 'timeline']) {
       expect(sitemap).not.toMatch(new RegExp(`/countries/australia/${m}<`));
     }
   });

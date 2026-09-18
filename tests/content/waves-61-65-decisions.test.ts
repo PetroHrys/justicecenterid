@@ -165,6 +165,41 @@ describe('Wave 63 - the border and customs decisions', () => {
      * the Immigration and Refugee Protection Act. The condition-by-condition reasoning is in
      * tests/content/wave73-border-gate.test.ts, where the gate lives.
      *
+     * WAVE 94 — and coming here to say so a second time, as this test requires.
+     *
+     * The list has gained the United States. Wave 73 failed it on condition 1, in terms worth
+     * repeating: "a module written now would describe the American border as CBP describes it".
+     * That stayed true for exactly as long as the only thing read was an agency's about page.
+     *
+     * What changed is the route rather than the agencies. The United States Code is served as
+     * static HTML by the Government Publishing Office, and it states the division that no agency
+     * page states: 6 U.S.C. § 211(c)(8) requires CBP to act "in coordination with U.S. Immigration
+     * and Customs Enforcement and United States Citizenship and Immigration Services" in enforcing
+     * all immigration laws. Three named agencies, one function, written into the law.
+     *
+     * Condition 4 nearly caught this wave, and should have. The first draft left the maritime
+     * dimension unestablished because uscg.mil answers HTTP 403 — a body with a material border
+     * role among the unread, which is exactly what condition 4 forbids. The Code was already open
+     * on the same publisher for the other three agencies; 14 U.S.C. §§ 102 and 522 establish the
+     * Coast Guard's role without its own site. That is the fifth time this programme has recorded
+     * the route that failed as though it were the only route to the fact, and the first time it
+     * was caught inside the wave rather than after it.
+     *
+     * WAVE 95 — a third country, and the third time this comment has been extended on purpose.
+     *
+     * Australia. Both its agency sites serve client-rendered shells with no page content, so the
+     * module is written entirely from statutes: the Australian Border Force Act 2015 and the
+     * Biosecurity Act 2015. The Federal Register of Legislation serves an Angular shell at
+     * /latest/text and the document itself as static HTML inside the EPUB package — the fourth
+     * national portal in this programme found to have a static route behind a rendered front.
+     *
+     * This wave also changed the gate's own publisher test, and that change deserves the same
+     * scrutiny as adding a country. The test counted distinct publishers, which measures the body
+     * only while the sources are agency pages. Two Acts from one legislation register are one
+     * publisher and two authorities, and the old count would have refused them while accepting two
+     * pages from a single department's website — exactly backwards. It now keys on the authority:
+     * a statute counts by its own title. The rule is unchanged; the proxy was wrong.
+     *
      * What is NOT superseded is the thing the Wave 63 decision was protecting: that a border page
      * must not collapse several authorities into a single "border force". That is now enforced by
      * the gate rather than by an absence, which is a stronger guarantee than this test ever was.
@@ -172,8 +207,10 @@ describe('Wave 63 - the border and customs decisions', () => {
     const modules = PUBLIC_ROUTE_PATHS.filter((p) =>
       /^\/countries\/[^/]+\/(border|customs|immigration)/.test(p),
     );
-    expect(modules, 'a country border module appeared below its own gate').toEqual([
+    expect(modules.sort(), 'a country border module appeared below its own gate').toEqual([
+      '/countries/australia/border-and-customs',
       '/countries/canada/border-and-customs',
+      '/countries/united-states/border-and-customs',
     ]);
   });
 

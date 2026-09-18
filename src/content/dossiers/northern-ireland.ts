@@ -138,6 +138,7 @@ export const NORTHERN_IRELAND: CountryDossier = {
         'The governance of the service, including the Northern Ireland Policing Board, was not researched.',
         'The powers of a police officer in Northern Ireland, as distinct from the general duty, were not researched.',
         'The National Crime Agency also operates in Northern Ireland on terms that differ from elsewhere; that is described on its own page.',
+        'Northern Ireland is absent from the who-polices-what comparison, and deliberately. That comparison asks five structural questions — whether there is a national force, a federal force, sub-national forces, municipal forces, a gendarmerie — and section 32 answers none of them. It states the general duty of a constable, not how the service is constituted. A row here would be five cells reading "unknown", which tells a reader the question was asked and answered when it was neither.',
       ],
     },
     {

@@ -133,9 +133,31 @@ describe('the offline fixture path', () => {
   });
 
   it('never claims a content change, because a run has nothing to compare against', () => {
-    const serialized = JSON.stringify(parsed());
-    expect(serialized).not.toMatch(/content-changed/);
-    expect(serialized).not.toMatch(/"verified"/);
+    /*
+     * Matched on the OUTCOME field rather than on the substring anywhere in the report.
+     *
+     * The first version searched the serialized JSON for `content-changed`, and it began failing
+     * the day a source record was given `health: 'content-changed'` — an honest note about a page
+     * whose descriptive text had been replaced by navigation, and nothing whatever to do with what
+     * this run claims. A guard that reads a whole document looking for a word will eventually be
+     * broken by that word appearing for an unrelated reason, and the person who hits it will be
+     * tempted to reword the innocent field rather than the guard.
+     */
+    const report = parsed() as {
+      observations?: Array<{ outcome?: string; comparison?: string; verified?: unknown }>;
+    };
+    for (const observation of report.observations ?? []) {
+      expect(
+        observation.outcome,
+        'a run with nothing to compare against claimed a change',
+      ).not.toBe('content-changed');
+      expect(
+        observation.comparison,
+        'a run with nothing to compare against reported a comparison',
+      ).not.toBe('content-changed');
+      expect(observation.verified, 'a run claimed to have verified something').toBeUndefined();
+    }
+    expect(JSON.stringify(parsed())).not.toMatch(/"verified"/);
   });
 
   it('survives being piped, rather than truncating the report at the pipe buffer', () => {

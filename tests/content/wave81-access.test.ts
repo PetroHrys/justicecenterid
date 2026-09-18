@@ -183,8 +183,17 @@ describe('Wave 81 — the blocked-reading register', () => {
       'a 404 was recorded as a blocking BEHAVIOUR, which makes a failed guess look like a wall',
     ).toBe(false);
     for (const entry of BLOCKED_READINGS) {
+      /*
+       * The vocabulary was written when every wall was a 403, and a country attempted later
+       * produced two kinds this list had no words for: a connection refused outright, and a host
+       * that returned nothing at all. Both are walls — arguably harder ones, because a 403 at least
+       * tells you a server is there and has decided. They are admitted here, and the register's own
+       * text keeps the distinction rather than flattening everything into "declined".
+       */
       expect(
-        /403|timed out|interstitial|shell|certificate|not respond/i.test(entry.behaviour),
+        /403|timed out|interstitial|shell|certificate|not respond|no response|refused the connection/i.test(
+          entry.behaviour,
+        ),
         `${entry.id} records a behaviour that is not a refusal or a wall`,
       ).toBe(true);
     }
@@ -226,8 +235,15 @@ describe('Wave 81 — the blocked-reading register', () => {
       if (!rest) continue;
       const moduleId = rest.split(' ')[0]!;
       const dossier = COUNTRY_DOSSIERS.find((d) => d.slug === slug);
-      expect(dossier, `${target} names a country that does not exist`).toBeDefined();
-      const found = dossier!.modules.find((m) => m.moduleId === moduleId);
+      /*
+       * A missing dossier is VALID here, and that was not obvious until a country was attempted and
+       * declined. This guard exists to stop an entry claiming to unblock something already
+       * published; a country with no dossier at all has published nothing, so the entry is exactly
+       * as honest as it can be. Requiring the dossier to exist would have made the register unable
+       * to express the one case it is most needed for — work on a country that does not exist yet.
+       */
+      if (!dossier) continue;
+      const found = dossier.modules.find((m) => m.moduleId === moduleId);
       if (!found) continue;
       const enriched = rest.includes('(');
       if (enriched) continue;

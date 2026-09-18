@@ -116,6 +116,8 @@ describe('France dossier', () => {
       'spain',
       'sweden',
       'switzerland',
+      /* Wave 91. The first new state added after two were declined on access. */
+      'ukraine',
       'united-states',
     ]);
   });

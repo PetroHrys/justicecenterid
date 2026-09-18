@@ -204,6 +204,23 @@ export const CLIENT_RENDERED_HOSTS: readonly AccessLimitation[] = [
     editorialAction:
       'Re-read in a browser and update verifiedOn by hand. A source here may instead declare an evidenceScope, but only if the served markup carries the evidence AND is ordered deterministically — Wave 71 found that politiet.no unit pages satisfy the first and fail the second.',
   },
+  {
+    /*
+     * The court serves its own institutional sentence to a reader and not to the monitor. A read
+     * obtained "Верховний Суд – це найвищий суд у системі судоустрою України" from this page; an
+     * observation of the same URL normalizes to a document that does not contain it, and the
+     * anchor came back missing.
+     *
+     * That is the signature of a client-rendered page, and it is NOT a refusal — the host answers,
+     * and what it answers with is a shell. Recording it as declining automation would be wrong in
+     * the other direction and would stop the source being watched at all.
+     */
+    host: 'supreme.court.gov.ua',
+    behaviour:
+      'Answers HTTP 200 with a client-rendered page: the served markup does not carry the institutional text a reader sees, so a content fingerprint says nothing about the document.',
+    editorialAction:
+      'Watch for availability only, and re-read in a browser when the page matters. A content diff here would be a fact about the shell rather than about the court.',
+  },
 ];
 
 function clientRendered(hostname: string): AccessLimitation | undefined {

@@ -126,6 +126,10 @@ export const SCOTLAND: CountryDossier = {
           title: 'What the Authority does is not on this page',
           text: 'Section 1 establishes the Scottish Police Authority and says where to find provision about its constitution. What the Authority may do, and how it relates to the chief constable, are in other provisions that were not read.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The organisations that police in Scotland have pages of their own: [Police Scotland](/police-organisations/police-scotland), and two bodies that are not Scottish forces but operate here — [British Transport Police](/police-organisations/british-transport-police) on the railway estate and the [Civil Nuclear Constabulary](/police-organisations/civil-nuclear-constabulary) at civil nuclear sites, each constituted under an Act extending to England, Wales and Scotland alike. How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what).',
+        },
       ],
       uncertainty: [
         'What the Scottish Police Authority does, and its relationship to the chief constable, were not researched.',

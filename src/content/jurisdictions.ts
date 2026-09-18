@@ -1927,6 +1927,29 @@ export const JURISDICTIONS: readonly JurisdictionRecord[] = [
   },
 
   /* -------------------------------------------------------------------------- */
+  /* Ukraine (Wave 91) — unitary; every justice function national               */
+  /* -------------------------------------------------------------------------- */
+  {
+    id: 'ua',
+    slug: 'ukraine',
+    name: 'Ukraine',
+    shortName: 'Ukraine',
+    countryCode: 'UA',
+    level: 'country',
+    legalSystemScope: 'own',
+    policingScope: 'own',
+    courtScope: 'own',
+    prosecutionScope: 'own',
+    correctionalScope: 'own',
+    temporalScope: 'current',
+    coverage: 'partial',
+    sources: ['ua-judiciary-act-1402', 'ua-police-act-580'],
+    notes:
+      "Ukraine is a unitary state and every justice function read for this record is national, so a single country-level record with all functions `own` states it accurately and no region record is created. What the record rests on is narrower than most here: the constituting statutes rather than the Constitution, which was not read. The court system runs in three levels to one Supreme Court (Law on the Judiciary and the Status of Judges, art. 17(3)); the National Police are a central executive body (Law on the National Police, art. 1); the prosecution service is a single system whose statutory functions include supervising the bodies that investigate and the execution of sentences (Law on the Prosecutor's Office, arts. 1-2); and custody and probation sit under one central executive body (Criminal Executive Code, art. 11). The Constitutional Court sits outside the system art. 17 describes and is NOT covered by this record. Nothing here or on the country pages describes the effect of the war on any of these institutions, or any territory not under the government's control.",
+    status: 'published',
+  },
+
+  /* -------------------------------------------------------------------------- */
   /* Greece (Batch B) — unitary, decentralised; justice all national            */
   /* -------------------------------------------------------------------------- */
   {

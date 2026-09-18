@@ -132,12 +132,17 @@ describe('Wave 86 — every comparison cell restates something the country alrea
      * `PolicingStructure.countrySlug` is optional, where the later two types require it. Some rows
      * legitimately describe systems with no country page; the rest are simply unauditable, which
      * is a quieter problem than being wrong and outlives more edits.
+     *
+     * Wave 93 took this from sixteen to fifteen. Scotland's row had carried no slug since it was
+     * written, so the one jurisdiction here with a full dossier of its own was unreachable from the
+     * comparison and the comparison was unreachable from it. The remaining fifteen are the
+     * intended case: states this platform compares without describing.
      */
     const untraceable = POLICING_STRUCTURES.filter((r) => !r.countrySlug);
     expect(
       untraceable.length,
       'the number of comparison rows that cannot be traced to a country page has grown',
-    ).toBeLessThanOrEqual(16);
+    ).toBeLessThanOrEqual(15);
   });
 
   it('no comparison scores or ranks anything', () => {

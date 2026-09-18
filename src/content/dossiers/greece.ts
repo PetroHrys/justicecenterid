@@ -150,6 +150,10 @@ export const GREECE: CountryDossier = {
           title: 'What this page does not describe',
           text: 'This page describes which national force exists and which ministry oversees it. It does not describe deployment, tactics, surveillance or operational procedure, and it will not.',
         },
+        {
+          kind: 'paragraph',
+          text: 'How this system compares with others on the five structural questions is set out in [who polices what](/comparisons/who-polices-what), where Greece is the one row resting on a foreign government’s report rather than on anything the country publishes.',
+        },
       ],
       uncertainty: [
         "The Hellenic Police's own establishment law was not fetched (astynomia.gr and minocp.gov.gr were bot-walled); the national-force and ministry attribution rests on the U.S. State Department report.",
