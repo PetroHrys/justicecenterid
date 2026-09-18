@@ -73,6 +73,80 @@ export const PROSECUTION_STRUCTURES: readonly ProsecutionStructure[] = [
     factsVerifiedOn: '2026-09-18',
   },
   {
+    countrySlug: 'scotland',
+    countryCode: 'GB',
+    countryName: 'Scotland',
+    summary:
+      'One service that prosecutes crime, investigates every sudden or unexplained death on behalf of the Lord Advocate, and investigates criminal allegations against on-duty police officers.',
+    answers: {
+      singleNationalService: {
+        state: 'present',
+        note: 'The Crown Office and Procurator Fiscal Service describes itself as Scotland’s prosecution service.',
+        sources: ['sc-copfs-about'],
+      },
+      insideJudiciary: {
+        state: 'absent',
+        note: 'It is a prosecution service and death investigation authority, not a court.',
+        sources: ['sc-copfs-about'],
+      },
+      underJusticeMinistry: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED. The office of the Lord Advocate, and the relationship between the Lord Advocate and the Scottish Government, were not established from anything read.',
+        sources: [],
+      },
+      constitutionallyAutonomous: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED. Nothing read establishes a constitutional standing for the service.',
+        sources: [],
+      },
+      directsInvestigation: {
+        state: 'different-function',
+        note: 'Crime is reported to the prosecutor, who processes reported crimes and prepares cases. Two categories are investigated by the service itself rather than reported to it: deaths, on behalf of the Lord Advocate, and criminal allegations against on-duty police officers.',
+        sources: ['sc-copfs-about'],
+      },
+    },
+    asymmetryNote:
+      'The combination of prosecution, death investigation and police-conduct investigation in one service is unique among the systems compared here. In England and Wales the death-investigation work belongs to coroners, who are part of the judiciary rather than the prosecution.',
+    factsVerifiedOn: '2026-09-18',
+  },
+  {
+    countrySlug: 'northern-ireland',
+    countryCode: 'GB',
+    countryName: 'Northern Ireland',
+    summary:
+      'A single principal prosecuting authority led by a Director appointed by the Attorney General for Northern Ireland.',
+    answers: {
+      singleNationalService: {
+        state: 'present',
+        note: 'The Public Prosecution Service describes itself as the principal prosecuting authority in Northern Ireland.',
+        sources: ['ni-pps-about'],
+      },
+      insideJudiciary: {
+        state: 'absent',
+        note: 'It is a prosecuting authority, described separately from the courts.',
+        sources: ['ni-pps-about'],
+      },
+      underJusticeMinistry: {
+        state: 'different-function',
+        note: 'Both the Director and the Deputy Director are public appointments made by the Attorney General for Northern Ireland. What that entails beyond appointment was not researched.',
+        sources: ['ni-pps-about'],
+      },
+      constitutionallyAutonomous: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED. Nothing read establishes a constitutional standing for the service.',
+        sources: [],
+      },
+      directsInvestigation: {
+        state: 'absent',
+        note: 'The service makes prosecution decisions in cases investigated by the police and considers cases investigated by other statutory authorities; it does not describe itself as directing the investigation.',
+        sources: ['ni-pps-about'],
+      },
+    },
+    asymmetryNote:
+      'This is the thinnest row in the comparison, and for a recorded reason: the police service and the police ombudsman in Northern Ireland both decline automated requests, so less is established here than for any other system.',
+    factsVerifiedOn: '2026-09-18',
+  },
+  {
     countrySlug: 'france',
     countryCode: 'FR',
     countryName: 'France',

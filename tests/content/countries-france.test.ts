@@ -104,9 +104,12 @@ describe('France dossier', () => {
       'netherlands',
       'new-zealand',
       'nigeria',
+      /* Wave 77. The other two legal systems of the United Kingdom, completing the set. */
+      'northern-ireland',
       'norway',
       'poland',
       'portugal',
+      'scotland',
       'singapore',
       'south-africa',
       'south-korea',

@@ -92,6 +92,60 @@ export const JURISDICTIONS: readonly JurisdictionRecord[] = [
   },
 
   /* ---------------------------------------------------------------------- */
+  /* Scotland and Northern Ireland — the other two legal systems             */
+  /* ---------------------------------------------------------------------- */
+  /*
+   * The reuse that earns the `legal-system` level. Wave 76 added it for England and Wales and
+   * said so plainly: the level was earned before it was reused, because Scotland and Northern
+   * Ireland are the same category of thing and a model that could not name what England and
+   * Wales IS would have to misname all three. Wave 77 is that reuse.
+   *
+   * Each has its own statutes with its own extent — `S` for the Police and Fire Reform
+   * (Scotland) Act 2012, `N.I.` for the Police (Northern Ireland) Act 2000 — which is what
+   * makes them separate systems rather than local variations of one.
+   */
+  {
+    id: 'gb-sct',
+    parentJurisdictionId: 'gb',
+    slug: 'scotland',
+    name: 'Scotland',
+    shortName: 'Scotland',
+    countryCode: 'GB',
+    level: 'legal-system',
+    legalSystemScope: 'own',
+    policingScope: 'own',
+    courtScope: 'own',
+    prosecutionScope: 'own',
+    correctionalScope: 'own',
+    temporalScope: 'current',
+    coverage: 'partial',
+    sources: ['sc-pfra-2012-s6', 'sc-copfs-about'],
+    notes:
+      'One of the three legal systems of the United Kingdom, with its own police service, its own prosecution service, its own courts and its own prison service. Sections 1 and 6 of the Police and Fire Reform (Scotland) Act 2012 — an Act of the Scottish Parliament — are shown as extending to Scotland (S). Scotland is also a constituent country of the United Kingdom; this record is about the legal system, which is why the level is `legal-system` and not `constituent-country`.',
+    status: 'published',
+  },
+  {
+    id: 'gb-nir',
+    parentJurisdictionId: 'gb',
+    slug: 'northern-ireland',
+    name: 'Northern Ireland',
+    shortName: 'Northern Ireland',
+    countryCode: 'GB',
+    level: 'legal-system',
+    legalSystemScope: 'own',
+    policingScope: 'own',
+    courtScope: 'own',
+    prosecutionScope: 'own',
+    correctionalScope: 'own',
+    temporalScope: 'current',
+    coverage: 'partial',
+    sources: ['ni-police-act-2000-s32', 'ni-pps-about'],
+    notes:
+      'The third legal system of the United Kingdom, with its own police service, its own prosecuting authority, its own courts and its own prison service. Section 32 of the Police (Northern Ireland) Act 2000 is shown as extending to Northern Ireland (N.I.). The police service itself and the Police Ombudsman both decline automated requests, so both are described only where another official source carries the fact.',
+    status: 'published',
+  },
+
+  /* ---------------------------------------------------------------------- */
   /* France — national                                                      */
   /* ---------------------------------------------------------------------- */
   {
