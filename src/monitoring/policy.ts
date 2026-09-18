@@ -364,6 +364,39 @@ export function monitoredSources(
   return sources.filter((source) => source.monitored === true);
 }
 
+/**
+ * The floor a source must clear before enrolment is even a question.
+ *
+ * Three conditions, all machine-checkable, each of which makes a monitoring signal meaningless if
+ * broken:
+ *
+ *   1. It was READ. A monitor compares against what the source said; if nobody established that,
+ *      a difference means nothing.
+ *   2. It is REQUESTABLE. Not on a host this repository documents as declining automated requests,
+ *      because the programme would otherwise generate refusals and call them signals.
+ *   3. Its facts CAN change. Not `fixed` — watching a judgment or a dated report for content
+ *      change is watching for something that cannot happen.
+ *
+ * The fourth condition is that somebody decided, and it is not here because it cannot be: that is
+ * the `monitored` field, and the whole reason the field exists rather than being derived.
+ *
+ * Passing this floor does not earn enrolment. 203 sources cited by published country pages pass it
+ * and are not enrolled, because enrolling them would roughly triple the programme's recurring
+ * network cost for a population that is overwhelmingly consolidated statute, where a text diff is
+ * a much blunter instrument than reading the amending instrument.
+ */
+export function meetsMonitoringFloor(source: SourceRecord): boolean {
+  if (source.verificationMethod !== 'content-confirmed') return false;
+  if (!source.url) return false;
+  if (source.volatility === 'fixed') return false;
+  try {
+    if (accessLimitation(new URL(source.url).hostname)) return false;
+  } catch {
+    return false;
+  }
+  return true;
+}
+
 /** Sources NOT enrolled in monitoring — printed by the plan audit rather than left to inference. */
 export function unmonitoredSources(
   sources: readonly SourceRecord[] = SOURCES,
