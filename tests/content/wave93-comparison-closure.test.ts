@@ -243,12 +243,23 @@ describe('Wave 93 — South Korea, and a claim that outran its source', () => {
      * reader is not served by it.
      *
      * What survives is the half that still protects a reader. The page is restored on a source
-     * that supports it, and it still refuses the two things that source does not carry: a date for
-     * the reorganisation, and a settled English name for the ministry.
+     * that supports it, and it still refuses what that source does not carry.
+     *
+     * WAVE 110 MOVED ONE OF THOSE REFUSALS. The commencement date is no longer refused, because the
+     * Addenda on the same page give it — and requiring the old refusal would now require the page
+     * to be wrong. What the page must still refuse is the LARGER claim the date invites: a date on
+     * which an Act enters into force is not an account of a reorganisation, and the page says so.
+     * The unsettled ministry name is unchanged and still refused.
      */
     const prose = proseOf('south-korea');
-    expect(prose, 'the page stopped refusing to date the reorganisation').toMatch(
-      /nothing read gives that amendment’s commencement date|no claim about a reform taking effect/i,
+    expect(
+      prose,
+      'the page stopped separating the commencement date from what changed',
+    ).toMatch(
+      /The date an Act enters into force is not the same claim as an account of a reorganisation/i,
+    );
+    expect(prose, 'the page stopped bounding the date to a reference translation').toMatch(
+      /COMMENCEMENT DATE RESTS ON A REFERENCE TRANSLATION/i,
     );
     expect(prose, 'the page stopped recording the unsettled ministry name').toMatch(
       /renders the same ministry/i,

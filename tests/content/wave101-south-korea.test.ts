@@ -166,8 +166,19 @@ describe('Wave 101 — only what the Act supports is restored', () => {
      * gap appeared, so it is now checked as a matter of course rather than per finding.
      */
     const note = getSource('kr-police-organisation-act')!.note ?? '';
-    expect(note, 'the record stopped refusing to date commencement').toMatch(
-      /COMMENCEMENT WAS NOT ESTABLISHED/i,
+    /*
+     * WAVE 110 REPLACED THIS ASSERTION RATHER THAN DELETING IT. The record used to say
+     * "COMMENCEMENT WAS NOT ESTABLISHED", and requiring that now would require the record to be
+     * wrong: the Addenda on the same page give the enforcement date. What must survive is the
+     * BOUNDING, which simply moved — the date rests on a reference translation, the authentic
+     * Korean text was not read, and the record has to keep saying so. That is the sentence a
+     * later edit would drop first, because it reads like a caveat on a fact everyone believes.
+     */
+    expect(note, 'the record stopped saying where the commencement date came from').toMatch(
+      /COMMENCEMENT IS NOW ESTABLISHED, FROM THE ADDENDA OF THE SAME DOCUMENT/,
+    );
+    expect(note, 'the record stopped bounding the date to a reference translation').toMatch(
+      /THE AUTHENTIC KOREAN TEXT WAS NOT READ/,
     );
     expect(note, 'the record stopped forbidding a separate-forces reading').toMatch(
       /must not be cited for that/i,
