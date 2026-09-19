@@ -1706,6 +1706,18 @@
       "sourceId": "hr-ravnateljstvo-policije",
       "url": "https://policija.gov.hr/"
     },
+    "hr-zakon-o-policiji-2011": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "32440b5570148b0f64228943c9586f3c488613580b6d3e59652efecd66bc66e2",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T20:37:35.359Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Policija je jedinstveno organizirana u tri hijerarhijske razine\u001fRavnateljstvo policije kao upravna organizacija u sastavu Ministarstva",
+      "sourceId": "hr-zakon-o-policiji-2011",
+      "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2011_03_34_762.html"
+    },
     "hu-rendorseg-feladata": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",

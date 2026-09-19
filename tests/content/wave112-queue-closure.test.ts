@@ -115,16 +115,28 @@ describe('Wave 112 — the two carried residuals are closed on their own terms',
   });
 
   it('the Croatian record keeps the research it has not done separate from the queue', () => {
+    /*
+     * WAVE 119 DID THE RESEARCH THIS GUARD WAS WAITING FOR. The structural facts are now sourced
+     * from the Zakon o policiji, reached through the gazette's own browse-by-issue route — which
+     * is the route this record had recorded as the one a later wave would use.
+     *
+     * What survives is the shape of the requirement, not its content: the record must still say
+     * what remains outstanding, and it must still keep that separate from a monitoring finding.
+     * The outstanding thing is now narrower — the text read is the Act AS ENACTED, and whether
+     * those articles are still in that form was not established. A guard that demanded the OLD
+     * reason would now demand the record be wrong.
+     */
     const note = getSource('hr-ravnateljstvo-policije')!.note!;
-    expect(note, 'the outstanding re-sourcing is no longer recorded').toMatch(
-      /RE-SOURCING THE STRUCTURAL FACTS IS STILL OUTSTANDING and is not a monitoring finding/,
+    expect(note, 'the re-sourcing from primary law is no longer recorded').toMatch(
+      /THE STRUCTURAL FACTS HAVE NOW BEEN RE-SOURCED FROM PRIMARY LAW/,
     );
-    expect(note, 'the route a later wave would use is no longer recorded').toMatch(
-      /official gazette serves and is searchable by year and issue number/,
+    expect(note, 'the record no longer says what remains outstanding').toMatch(
+      /Act AS ENACTED in 2011/,
     );
-    expect(note, 'the record no longer says nothing rests on the unsourced facts').toMatch(
-      /nothing here rests on those facts in the meantime/,
-    );
+    expect(
+      note,
+      'the record no longer distinguishes the narrowed reason from the old one',
+    ).toMatch(/narrower reason than the one this flag was set for/);
   });
 });
 

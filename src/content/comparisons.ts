@@ -90,13 +90,19 @@ export const COMPARISONS: readonly Comparison[] = [
         'every jurisdiction whose policing structure this platform has established from primary sources — which is more than the jurisdictions that have a dossier here',
       against:
         'roughly two hundred states, of which this platform describes a fraction; a row means the structure was researched, not that the system is important',
-      absentees: [
-        {
-          slug: 'northern-ireland',
-          reason:
-            'Section 32 of the Police (Northern Ireland) Act 2000 states the general duty of a constable and nothing about how the service is constituted, so all five answers would read "unknown" — which presents a question as asked and answered when it was neither.',
-        },
-      ],
+      /*
+       * EMPTY, AND THE EMPTINESS IS A RESULT RATHER THAN A DEFAULT. Northern Ireland was the one
+       * declared absentee, on the ground that section 32 of the Police (Northern Ireland) Act 2000
+       * states a constable's general duty and nothing about how the service is constituted. That
+       * was true of section 32 and stopped being the whole picture when sections 1, 2, 3 and 33
+       * were read: the jurisdiction now has a row resting on what constitutes the body.
+       *
+       * The entry was left here after the row was added, so the coverage disclosure told readers a
+       * jurisdiction was absent while the table showed it. A comparison whose declared universe
+       * contradicts its own rows is the exact failure condition 6 exists to prevent, and it was
+       * found by auditing the six conditions against live data rather than by a guard.
+       */
+      absentees: [],
     },
   },
   {
