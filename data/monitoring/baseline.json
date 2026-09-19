@@ -524,10 +524,16 @@
       "url": "https://www.opp.ca/index.php?id=123"
     },
     "ca-rcmp-act": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "4059e9119e71958f50b818a8e72acc62e7099f985a99b7bc3cd498af98029dca",
+      "fingerprint": "99d4ab0f4468f331ca7d951caa702c51d56b8fed25559b5b3ae4b37758c72467",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "4059e9119e71958f50b818a8e72acc62e7099f985a99b7bc3cd498af98029dca",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:23.051Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "7eb53b9a63d28108547a3596ea414647b24bcb443e04920e641eed8ed24168c0",
@@ -536,10 +542,11 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:23.051Z",
+      "observedAt": "2026-09-19T20:01:36.399Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/There shall continue to be a police force for Canada\u001fhas the control and management of the Force",
       "sourceId": "ca-rcmp-act",
-      "url": "https://laws-lois.justice.gc.ca/eng/acts/R-10/"
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/R-10/page-1.html"
     },
     "ca-rcmp-act-part-vi-crcc": {
       "acceptedOn": "2026-09-18",
@@ -919,7 +926,7 @@
       "url": "https://www.gesetze-im-internet.de/bpolzollv/__1.html"
     },
     "de-bundespolizei-home": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "finalUrl": "https://bundespolizei.de/",
       "fingerprint": "eef909f4578c5c82c9c97e259d4f5fc46ec114f5caec6324e021d449706a0f16",
@@ -932,8 +939,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.074Z",
+      "observedAt": "2026-09-19T20:01:35.453Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Wir sorgen für Sicherheit in Zügen und Bahnanlagen",
       "sourceId": "de-bundespolizei-home",
       "url": "https://www.bundespolizei.de/Web/DE/_Home/home_node.html"
     },
@@ -1219,7 +1227,7 @@
       "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-8468"
     },
     "es-lofcs": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "ced614dbe90ec0b7c496dc477d1c509f27d88f68ce34aa869a885d546eda224b",
       "history": [
@@ -1231,8 +1239,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:24.886Z",
+      "observedAt": "2026-09-19T20:01:34.055Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/El Cuerpo Nacional de Policía, que es un Instituto Armado de naturaleza civil",
       "sourceId": "es-lofcs",
       "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1986-6859"
     },
@@ -1719,10 +1728,16 @@
       "url": "https://www.garda.ie/en/about-us/"
     },
     "ie-garda-act-2005": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "8876e36349dd63d99b266aff680d6f2f6396ddaf35654d356f9603e0fd621bcc",
+      "fingerprint": "a1eb93d8fefd5b913a5fb7a2cb68a314413e1d94aa69cf7ed5094979401c67f2",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "8876e36349dd63d99b266aff680d6f2f6396ddaf35654d356f9603e0fd621bcc",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:25.796Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "5d975a6b56df0c5903da300c77d178aa789491101b1f541921961e32210dd405",
@@ -1731,10 +1746,11 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:25.796Z",
+      "observedAt": "2026-09-19T20:01:37.179Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The function of the Garda Síochána is to provide\u001fcontinues in being under this Act as a police service",
       "sourceId": "ie-garda-act-2005",
-      "url": "https://www.irishstatutebook.ie/eli/2005/act/20/enacted/en/html"
+      "url": "https://revisedacts.lawreform.ie/eli/2005/act/20/revised/en/html"
     },
     "ie-garda-educational-requirements": {
       "acceptedOn": "2026-09-17",
@@ -1809,7 +1825,7 @@
       "url": "https://www.garda.ie/en/careers/garda-trainee-recruitment-2024-it-s-a-job-worth-doing-campaign/information-booklet-garda-trainee-2024.pdf"
     },
     "it-carabinieri-compiti-funzioni-dipendenze": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "24b24f687a9f5bdc3b398f46d61c2190c98d2d72698b79c76aa40f24903e23b9",
       "history": [
@@ -1821,8 +1837,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:26.785Z",
+      "observedAt": "2026-09-19T20:01:34.974Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/in servizio permanente di pubblica sicurezza",
       "sourceId": "it-carabinieri-compiti-funzioni-dipendenze",
       "url": "https://www.carabinieri.it/chi-siamo/oggi/organizzazione/in-generale/compiti-funzioni-e-dipendenze"
     },
