@@ -87,7 +87,6 @@ const AVAILABILITY_ONLY = [
 const RESIDUAL: Record<string, string> = {
   'au-afp-act':
     'the address serves the Act’s metadata panel; the enacted text is assembled in the browser',
-  'pl-police': 'the address serves the Act’s table of contents; the article text is not in it',
   'ar-forces':
     'the page is assembled in the browser and serves 307 characters to a direct request',
   'es-policia-nacional-home':
@@ -99,7 +98,6 @@ const RESIDUAL: Record<string, string> = {
     'the served region is portal navigation; the force’s own statements are not in it',
   'lu-police-about':
     'the served region carries the motto, not the national-service statement cited',
-  'au-nt-police': 'the served region carries promotional text, not an institutional statement',
 };
 
 describe('Wave 115 — nothing consequential is watched by a check that verifies nothing', () => {

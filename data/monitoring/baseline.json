@@ -116,14 +116,15 @@
       "url": "https://www.bmi.gv.at/208/start.html"
     },
     "at-sicherheitsakademie": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "finalUrl": "https://www.bmi.gv.at/104/start.html",
       "fingerprint": "33657621a43f3b704d54868082479b1dc48e8e4fdc3fd84b82c4af0e3266771a",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:37.688Z",
+      "observedAt": "2026-09-19T20:21:40.103Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Die Sicherheitsakademie ist gemäß Sicherheitspolizeigesetz die Bildungs- und Forschungseinrichtung",
       "sourceId": "at-sicherheitsakademie",
       "url": "https://www.bmi.gv.at/104/start.aspx"
     },
@@ -262,7 +263,7 @@
       "url": "https://www.legislation.gov.au/C2022A00088/latest/text"
     },
     "au-nt-police": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "fb8611e2b4e8b7fc2c564e8f929798e007722caedf94439e4dae6a6cfd052c43",
       "history": [
@@ -274,8 +275,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:21.638Z",
+      "observedAt": "2026-09-19T20:18:41.790Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Maintaining a safer Northern Territory through our Police Force",
       "sourceId": "au-nt-police",
       "url": "https://pfes.nt.gov.au/police"
     },
@@ -377,13 +379,14 @@
       "url": "https://www.ejustice.just.fgov.be/eli/loi/1998/12/07/1998021488/justel"
     },
     "br-anp-institucional": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "00837decb51fc589a394b4d3443f0d3da22e2dccd0431bfe4d100118f144f139",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:43.525Z",
+      "observedAt": "2026-09-19T20:21:42.736Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/A Academia Nacional de Polícia é a porta de entrada para a Polícia Federal",
       "sourceId": "br-anp-institucional",
       "url": "https://www.gov.br/pf/pt-br/assuntos/academia-nacional-de-policia-anp/institucional"
     },
@@ -662,7 +665,7 @@
       "url": "https://www.fedpol.admin.ch/en/polizeikooperation-en"
     },
     "ch-institut-suisse-police-organisation": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "ad76ae9b7f90a58eb0eeb5456a6ab747350028417384fb0188e8f299d0b4e279",
       "history": [
@@ -674,8 +677,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:30:41.220Z",
+      "observedAt": "2026-09-19T20:21:43.238Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Structuré sous forme de processus opérationnels, de conduite et de soutien",
       "sourceId": "ch-institut-suisse-police-organisation",
       "url": "https://www.institut-police.ch/fr/institut/organisation"
     },
@@ -785,7 +789,7 @@
       "url": "https://www.polizei.bayern.de/wir-ueber-uns/index.html"
     },
     "de-bayern-polizei-ausbildung": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "d173140da1f60e7a3ea6198ca11148f2482b28d7aaaa5958553ad4ec13c82424",
       "history": [
@@ -797,8 +801,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:24.096Z",
+      "observedAt": "2026-09-19T20:18:42.709Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Wir bilden Dich 2,5 Jahre in den unterschiedlichsten Disziplinen aus",
       "sourceId": "de-bayern-polizei-ausbildung",
       "url": "https://team.polizei.bayern.de/deine-ausbildung/"
     },
@@ -829,8 +834,14 @@
     "de-berlin-polizei-ausbildung": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "346a7a78c9f2572588784dccb1c70110cc33a82d2bb0bc26afeea5ad888943b9",
+      "fingerprint": "440ea62cc8afa50a944f3caca48fe53a8948b4f1267ba7f00502790e09f426f5",
       "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "346a7a78c9f2572588784dccb1c70110cc33a82d2bb0bc26afeea5ad888943b9",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T17:32:07.724Z"
+        },
         {
           "acceptedOn": "2026-09-18",
           "fingerprint": "e5e5fb3347aae31c3c2e42e04091a660bff22049ba209732879c667df8ebb7bc",
@@ -851,8 +862,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:07.724Z",
+      "observedAt": "2026-09-19T20:18:38.738Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/zum Polizeimeister im Beamtenverhältnis auf Probe ernannt werden",
       "sourceId": "de-berlin-polizei-ausbildung",
       "url": "https://110prozent.berlin.de/einstiegsmoeglichkeiten/ausbildung-polizist-in/"
     },
@@ -1086,7 +1098,7 @@
       "url": "https://politi.dk/en/"
     },
     "dk-politimuseet-historie": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "93508ee058d601b25ac30004dede76131d571f94add40cb3003e88684ed10893",
       "history": [
@@ -1098,8 +1110,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:24.066Z",
+      "observedAt": "2026-09-19T20:20:06.769Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/at overføre Politihistorisk Museum",
       "sourceId": "dk-politimuseet-historie",
       "url": "https://politi.dk/politimuseet/om-politimuseet/politimuseets-historie"
     },
@@ -1276,7 +1289,7 @@
       "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1986-6859"
     },
     "es-mossos-desquadra": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "f12a9729367eee803bca7855734a92360c1cac90c604c1b8ae9871392e331e4d",
       "history": [
@@ -1288,8 +1301,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:24.980Z",
+      "observedAt": "2026-09-19T20:20:06.054Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Mossos d'Esquadra és la policia pròpia de Catalunya",
       "sourceId": "es-mossos-desquadra",
       "url": "https://mossos.gencat.cat/ca/els_mossos_desquadra/"
     },
@@ -1331,13 +1345,14 @@
       "url": "https://www.policia.es/_es/index.php"
     },
     "eu-cepol-mission": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "76fe963aad927ad8305608886e10a28599977f6fac6227b27878a4ce506e5ad7",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:37.448Z",
+      "observedAt": "2026-09-19T20:21:39.884Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/CEPOL's mission is making Europe a safer place through law enforcement training and learning",
       "sourceId": "eu-cepol-mission",
       "url": "https://www.cepol.europa.eu/about/mission-vision-and-values"
     },
@@ -1514,7 +1529,7 @@
       "url": "https://www.legislation.gov.uk/ukpga/1996/16/section/1"
     },
     "ew-police-eligibility-criteria": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "aa49508ad4629a3f7af84ef9805e545ddf584cd7e8b3103a7d2894d56d60aa81",
       "history": [
@@ -1526,8 +1541,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:25.649Z",
+      "observedAt": "2026-09-19T20:18:39.395Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/the 43 police forces across England and Wales recruit directly",
       "sourceId": "ew-police-eligibility-criteria",
       "url": "https://www.joiningthepolice.co.uk/is-policing-right-for-me/common-questions"
     },
@@ -1717,7 +1733,7 @@
       "url": "https://www.police.hu/hu/a-rendorsegrol/testulet/altalanosan/a-rendorseg-szervezete"
     },
     "id-bnn-profil": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "12ec0ff19cf169fc8d2bc8a19ea4fd70ca35e7145959648a7e149903450b07ae",
       "history": [
@@ -1729,8 +1745,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:30:44.223Z",
+      "observedAt": "2026-09-19T20:20:07.743Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/BKNN diganti dengan Badan Narkotika Nasional",
       "sourceId": "id-bnn-profil",
       "url": "https://bnn.go.id/profil/"
     },
@@ -1949,8 +1966,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:10.803Z",
+      "observedAt": "2026-09-19T20:20:07.961Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Al Dipartimento della Pubblica Sicurezza è preposto un prefetto con le funzioni di Capo della Polizia",
       "sourceId": "it-poliziadistato-organizzazione",
       "url": "https://www.poliziadistato.it/articolo/organizzazione-1"
     },
@@ -2202,13 +2220,14 @@
       "url": "https://wetten.overheid.nl/BWBR0023746"
     },
     "nl-fiod-what": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "7fd3423ce193875b970188f1d4070126c0ccfb62f7ec3798c8048f786957a8d1",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:23.513Z",
+      "observedAt": "2026-09-19T20:20:08.348Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Wij zijn de opsporingsdienst van het ministerie van Financiën",
       "sourceId": "nl-fiod-what",
       "url": "https://www.fiod.nl/wat-doet-de-fiod/"
     },
@@ -2264,7 +2283,7 @@
       "url": "https://www.forensischinstituut.nl/over-het-nfi"
     },
     "nl-politie-opleidingsoverzicht": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "f2ae788031944c2233eaeaf413e1971884e7ea7cc4cdaa5706738d66ae430a6d",
       "history": [
@@ -2276,13 +2295,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:26.931Z",
+      "observedAt": "2026-09-19T20:18:39.807Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/politieopleiding mbo 4-niveau",
       "sourceId": "nl-politie-opleidingsoverzicht",
       "url": "https://kombijde.politie.nl/agent-worden/overzicht-opleidingen/intro"
     },
     "nl-politie-toelatingseisen": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "305a5de7e56146b2706282bc15645acdb4958462eedc59bc11e7a6b4abe5cc1e",
       "history": [
@@ -2294,13 +2314,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:26.968Z",
+      "observedAt": "2026-09-19T20:18:39.614Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/de Nederlandse nationaliteit moet hebben",
       "sourceId": "nl-politie-toelatingseisen",
       "url": "https://kombijde.politie.nl/agent-worden/toelatingseisen/toelatingseisen"
     },
     "nl-politieacademie-basisopleidingen": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "924ffc8e6656cf821e0caacaa9c9551ae121234feca71477ca8bc3e8715444dc",
       "history": [
@@ -2312,8 +2333,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:27.018Z",
+      "observedAt": "2026-09-19T20:18:37.963Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/De basispolitieopleiding op niveau 4 duurt twee jaar",
       "sourceId": "nl-politieacademie-basisopleidingen",
       "url": "https://www.politieacademie.nl/opleidingen/ik-wil-bij-de-politie/basispolitieopleidingen"
     },
@@ -2337,13 +2359,14 @@
       "url": "https://www.politieacademie.nl/over-ons/organisatiestructuur"
     },
     "nl-politieacademie-over-ons": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "e924f8fcc4cc34cf1b4b958b747f9cc028c66079f63b3c58cddfc8871fe14f0b",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:44.165Z",
+      "observedAt": "2026-09-19T20:21:43.497Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/zodat politiecollega's hun werk goed, bekwaam en veilig kunnen doen",
       "sourceId": "nl-politieacademie-over-ons",
       "url": "https://www.politieacademie.nl/over-ons"
     },
@@ -2502,18 +2525,19 @@
       "url": "https://www.politihogskolen.no/om-oss/"
     },
     "no-politihogskolen-om-oss-2026": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "fcdc1751de4cab3ce9380966dd6da5fd5d88702e5fc447d6c7500d4f7e0208d9",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:34.479Z",
+      "observedAt": "2026-09-19T20:20:06.379Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Politihøgskolen er politiets utdanningsinstitusjon",
       "sourceId": "no-politihogskolen-om-oss-2026",
       "url": "https://www.politihogskolen.no/om-oss/"
     },
     "no-politihogskolen-opptakskrav": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "5bd7902dc15c7bf1e63b2c5f8aa77eda41ac57e7648a219deca5597b4c73971d",
       "history": [
@@ -2525,8 +2549,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:27.497Z",
+      "observedAt": "2026-09-19T20:18:43.096Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/er du nødt til å dekke alle opptakskravene, inkludert bestå opptaksprøver",
       "sourceId": "no-politihogskolen-opptakskrav",
       "url": "https://www.politihogskolen.no/studier/politiutdanning/soknad-og-opptak/opptakskrav/"
     },
@@ -2608,7 +2633,7 @@
       "url": "https://www.newcops.govt.nz/can-i-be-a-cop/what-do-i-need"
     },
     "nz-police-insignia-history": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "bef79246d7ba00b8006f9a1705742fe90c138156bea0eedbf7881cd4bfc1433a",
       "history": [
@@ -2620,8 +2645,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:28.503Z",
+      "observedAt": "2026-09-19T20:20:38.909Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The insignia of rank worn by New Zealand police officers have their origins in our colonial past",
       "sourceId": "nz-police-insignia-history",
       "url": "https://www.police.govt.nz/about-us/history/insignia"
     },
@@ -2717,7 +2743,7 @@
       "url": "https://clkp.policja.pl/clk/clkp/historia"
     },
     "pl-police": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "0272b9173dd1dc0bf7b5047da16b603c17287cd42d763162487f7d9081946e60",
       "history": [
@@ -2729,8 +2755,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.444Z",
+      "observedAt": "2026-09-19T20:20:37.709Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Tworzy się Policję, jako umundurowaną i uzbrojoną formację przeznaczoną do ochrony bezpieczeństwa obywateli",
       "sourceId": "pl-police",
       "url": "https://api.sejm.gov.pl/eli/acts/DU/1990/179/text.html"
     },
@@ -2789,7 +2816,7 @@
       "url": "https://www.policiajudiciaria.pt/wp-content/uploads/2021/12/Lei-49.2008-Lei-de-Organizacao-de-Investigacao-Criminal-DRE.pdf"
     },
     "pt-policia-judiciaria-missao": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "6acdeb83242bbb80843e1057fd660651e06997878a1865f0faf18882fae4dee1",
       "history": [
@@ -2801,8 +2828,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.882Z",
+      "observedAt": "2026-09-19T20:20:08.981Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Realizar, enquanto entidade oficial, perícias e exames",
       "sourceId": "pt-policia-judiciaria-missao",
       "url": "https://www.policiajudiciaria.pt/missao/"
     },
@@ -2937,7 +2965,7 @@
       "url": "https://polisen.se/en/the-swedish-police/the-swedish-police-authority/"
     },
     "se-polismuseet-om": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "8aa559d435e12b4369d27c1bd016932e948d0d3f879c03a023f45d4f8317348d",
       "history": [
@@ -2949,8 +2977,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.774Z",
+      "observedAt": "2026-09-19T20:20:05.811Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Vi är en del av polisen och har i uppdrag att förmedla kunskap om polisens arbete",
       "sourceId": "se-polismuseet-om",
       "url": "https://polismuseet.se/om-polismuseet/"
     },
@@ -2973,13 +3002,14 @@
       "url": "https://polismuseet.se/veta-mer/polismuseets-samlingar/"
     },
     "sg-home-team-academy-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "c326fabd04ea115dbacb2a3ebd1b4cc2eb3466aeede1726c91d81cad87f0c0bf",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:40.007Z",
+      "observedAt": "2026-09-19T20:21:40.298Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/the Home Team Academy (HTA) is a department of the Ministry of Home Affairs",
       "sourceId": "sg-home-team-academy-about",
       "url": "https://www.hta.gov.sg/about-hta/"
     },
@@ -3015,8 +3045,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:12.083Z",
+      "observedAt": "2026-09-19T20:20:39.119Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Under the unified Police scheme, non-graduate officers can look forward to a rewarding career",
       "sourceId": "sg-police-career-roadmap",
       "url": "https://www.police.gov.sg/Join-Us/Police-Officer/Career-Roadmap"
     },
@@ -3515,13 +3546,14 @@
       "url": "https://oig.justice.gov/about"
     },
     "us-fletc-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "31901ae4dfde41d9555c2935af1e24f5743bfc8ee02098806ede33affd46ef76",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:40.242Z",
+      "observedAt": "2026-09-19T20:21:40.683Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/provides career-long training to law enforcement professionals to help them fulfill their responsibilities",
       "sourceId": "us-fletc-about",
       "url": "https://www.fletc.gov/about"
     },

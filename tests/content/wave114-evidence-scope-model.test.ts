@@ -72,7 +72,7 @@ const unscoped = () => monitored().filter((s) => !s.evidenceScope);
  * MAY FALL. MAY NOT RISE. Wave 112 set it at 141; each wave that re-reads sources lowers it to the
  * real residual count. There is exactly one of these constants in the corpus.
  */
-export const UNSCOPED_MONITORED_CEILING = 69;
+export const UNSCOPED_MONITORED_CEILING = 43;
 
 describe('Wave 114 — the ratchet measures the real thing', () => {
   it('counts monitored sources carrying no evidence scope', () => {
@@ -100,7 +100,8 @@ describe('Wave 114 — the ratchet measures the real thing', () => {
     const rows = [
       ...ledger.matchAll(/^\|\s*\d+\s*\|\s*`[a-z0-9-]+`.*\|\s*([A-Z]+)\s*\|\s*$/gm),
     ];
-    const open = rows.filter((m) => m[1] === 'PENDING' || m[1] === 'RESIDUAL').length;
+    const OPEN = new Set(['PENDING', 'RESIDUAL', 'RECLASSIFIED']);
+    const open = rows.filter((m) => OPEN.has(m[1]!)).length;
     expect(
       rows.length,
       'the ledger no longer carries a status for every starting offender',
