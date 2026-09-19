@@ -1611,7 +1611,6 @@
     "hr-ravnateljstvo-policije": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "finalUrl": "https://policija.gov.hr/",
       "fingerprint": "a3f0314724787359d0f2b27b18a7bf44d78d77bf96c0c4cd511544fb2ee05678",
       "history": [
         {
@@ -1628,10 +1627,11 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:10.436Z",
+      "observedAt": "2026-09-19T19:31:31.273Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Ilica 335\u001fRavnateljstvo policije",
       "sourceId": "hr-ravnateljstvo-policije",
-      "url": "https://policija.gov.hr/about-us/23"
+      "url": "https://policija.gov.hr/"
     },
     "hu-rendorseg-feladata": {
       "acceptedOn": "2026-09-17",
@@ -2492,17 +2492,16 @@
       "url": "https://www.customs.govt.nz/about-us"
     },
     "nz-phf-forensic": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "finalUrl": "https://www.phfscience.nz/expertise/forensic-science/",
       "fingerprint": "ab965a33beee8240ce6d69992e177470cec0b348eb5b5b8e8f6764e89990b3b2",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:42:32.221Z",
+      "observedAt": "2026-09-19T19:31:30.968Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/Forensic science\u001fkey forensic science services to New Zealand Police",
       "sourceId": "nz-phf-forensic",
-      "url": "https://www.esr.cri.nz/expertise/forensic-science/"
+      "url": "https://www.phfscience.nz/expertise/forensic-science/"
     },
     "nz-police-about-us": {
       "acceptedOn": "2026-09-17",
