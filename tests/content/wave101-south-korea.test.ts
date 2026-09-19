@@ -264,11 +264,21 @@ describe('Wave 101 — the comparison row, restored under the gate', () => {
     );
   });
 
-  it('leaves Northern Ireland as the only named absentee', () => {
-    const absent = ['northern-ireland'];
+  it('leaves no named absentee, now that both jurisdictions have rows', () => {
+    /*
+     * WAVE 111 CLOSED THE LAST ABSENCE. Northern Ireland was the only named absentee, and the
+     * reason was exact: its page rested on section 32, which states a general duty and answers
+     * none of the five structural questions. Section 1 of the same Act answers the first — one
+     * body of constables, continued in being for the jurisdiction — so the row exists on evidence
+     * rather than on a decision to fill the table.
+     *
+     * The assertion is kept rather than deleted, pointing the other way. If either jurisdiction
+     * ever falls out of the comparison, that has to be a decision somebody makes and not a row
+     * quietly disappearing.
+     */
     const missing = ['northern-ireland', 'south-korea'].filter(
       (slug) => !POLICING_STRUCTURES.some((r) => r.countrySlug === slug),
     );
-    expect(missing, 'the absentee set changed without a decision').toEqual(absent);
+    expect(missing, 'a jurisdiction left the comparison without a decision').toEqual([]);
   });
 });

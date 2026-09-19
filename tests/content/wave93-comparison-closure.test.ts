@@ -62,8 +62,17 @@ describe('Wave 93 — the comparison is closed in both directions', () => {
      * The assertion the corpus did not have. Membership, not a floor — and stated as an exact set
      * so that adding a dossier without a row fails, and quietly dropping a row fails too.
      */
-    /* Wave 101 restored South Korea on the organic law it could not reach in Wave 93. */
-    const ABSENT = ['northern-ireland'];
+    /*
+     * Wave 101 restored South Korea on the organic law it could not reach in Wave 93, and Wave 111
+     * closed the last absence: Northern Ireland now has a row, resting on section 1 of the Police
+     * (Northern Ireland) Act 2000 rather than on the section 32 general duty that answered none of
+     * the comparison's questions.
+     *
+     * THE EMPTY LIST IS THE POINT, and it is why this is still stated as an exact set rather than
+     * deleted. Every published police page is now in the comparison; a future dossier arriving
+     * without a row fails here, and so does a row quietly disappearing.
+     */
+    const ABSENT: string[] = [];
     const missing = PUBLISHED_DOSSIERS.filter(
       (d) =>
         d.modules.some((m) => m.moduleId === 'law-enforcement' && m.status === 'published') &&

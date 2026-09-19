@@ -2040,6 +2040,42 @@
       "sourceId": "ni-police-act-1998-s55",
       "url": "https://www.legislation.gov.uk/ukpga/1998/32/section/55"
     },
+    "ni-police-act-2000-s1": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "03f74df5e1aa67d058b94fe93e498263956cda15d24bc46ddeb609f4a2872dfd",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:25:54.962Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/shall continue in being as the Police Service of Northern Ireland\u001fstyled for operational purposes",
+      "sourceId": "ni-police-act-2000-s1",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/1"
+    },
+    "ni-police-act-2000-s2": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "692d70ac7b4b36fdccd9ce23bad57a1ab70cac508bb538c985a325bcc6534857",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:25:55.333Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Police Authority for Northern Ireland is hereby dissolved\u001fbody corporate to be known as the Northern Ireland Policing Board",
+      "sourceId": "ni-police-act-2000-s2",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/2"
+    },
+    "ni-police-act-2000-s3": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "12a8f95e26eaf3f22c15d26398f33415b0c5f3b66ee2225b290a3f4dd60c8650",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:25:55.953Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Board shall secure the maintenance of the police in Northern Ireland\u001fhold the Chief Constable to account",
+      "sourceId": "ni-police-act-2000-s3",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/3"
+    },
     "ni-police-act-2000-s32": {
       "acceptedOn": "2026-09-18",
       "contentType": "application/xhtml+xml",
@@ -2051,6 +2087,18 @@
       "scopeIdentity": "document/1/General functions of the police\u001fto protect life and property",
       "sourceId": "ni-police-act-2000-s32",
       "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/32"
+    },
+    "ni-police-act-2000-s33": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "6f8d9060176724519e8583bc4d55a700c45a644488e11781a577239fea61c205",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:25:56.608Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/The police shall be under the direction and control of the Chief Constable\u001fshall have regard to the policing plan",
+      "sourceId": "ni-police-act-2000-s33",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/33"
     },
     "ni-pps-about": {
       "acceptedOn": "2026-09-18",

@@ -104,14 +104,20 @@ describe('Wave 69 — the invariant that replaced a list of names', () => {
      * the row restates them. Keeping the code on the forbidden list would have been keeping the
      * letter of a rule against its reason.
      *
+     * WAVE 111 REMOVED GB-NIR FOR THE SAME REASON GB-EAW WAS REMOVED, which is the test of
+     * whether the paragraph above meant what it said. Northern Ireland was forbidden because its
+     * page established a general duty of constables and nothing about how the service is
+     * constituted. It now carries section 1 of the Police (Northern Ireland) Act 2000, which
+     * continues one body of constables in being for the jurisdiction, and section 3(1), which
+     * makes the Policing Board responsible for maintaining "the police in Northern Ireland" in
+     * the singular. The row restates those and marks the other four questions not researched.
+     *
      * What stays forbidden is what remains unresearched or does not exist as a single system:
-     * a UK-wide or GB-wide row (three systems, not one), England or Wales alone (neither is a
-     * legal system; the system is England and Wales together), and Northern Ireland — whose page
-     * establishes a general duty of constables and nothing about how the service is constituted,
-     * which is why it is a named absentee rather than a row of five "unknown" cells.
+     * a UK-wide or GB-wide row (three systems, not one), and England or Wales alone (neither is
+     * a legal system; the system is England and Wales together).
      */
     const codes = POLICING_STRUCTURES.map((s) => s.countryCode);
-    for (const invented of ['GB', 'UK', 'GB-ENG', 'GB-WLS', 'GB-NIR']) {
+    for (const invented of ['GB', 'UK', 'GB-ENG', 'GB-WLS']) {
       expect(codes, `a ${invented} comparison row was invented`).not.toContain(invented);
     }
     for (const system of ['GB-SCT', 'GB-EW']) {
