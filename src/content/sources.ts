@@ -9131,7 +9131,10 @@ export const SOURCES: readonly SourceRecord[] = [
     evidenceScope: {
       mode: 'document',
       version: 1,
-      anchors: ['Northern Ireland Prison Service', 'Prisons'],
+      anchors: [
+        'Northern Ireland Prison Service',
+        'Northern Ireland Prison and Young Offenders Rules 1995',
+      ],
     },
     note: "SCOPE: that the Northern Ireland Prison Service operates under the Department of Justice, and that The Northern Ireland Prison and Young Offenders Rules 1995 set out the minimum entitlements any inmate serving a period of custody must receive. The department's own topic page, read directly. It establishes nothing about the prison estate's size, population, staffing or conditions, none of which is claimed here.",
   },
@@ -9332,7 +9335,7 @@ export const SOURCES: readonly SourceRecord[] = [
       version: 1,
       anchors: [
         'Civil justice in England and Wales is mainly dealt with in the County Courts',
-        'Jurisdictions',
+        'Coroners investigate certain deaths which are deemed to be unnatural',
       ],
     },
     note: "SCOPE: the jurisdictions into which judicial work is divided. The judiciary's own page, read directly. Supports that the work is presented as six jurisdictions \u2014 civil, criminal, family, tribunals, military and coroners \u2014 and that civil justice in England and Wales is mainly dealt with in the County Courts. It is an overview page and establishes nothing about the hierarchy of individual courts, rights of appeal, or the composition of any bench.",
@@ -9920,7 +9923,10 @@ export const SOURCES: readonly SourceRecord[] = [
     evidenceScope: {
       mode: 'document',
       version: 1,
-      anchors: ['there shall be a Police Ombudsman for Northern Ireland', 'N.I.'],
+      anchors: [
+        'there shall be a Police Ombudsman for Northern Ireland',
+        'The Police Ombudsman for Northern Ireland. N.I.',
+      ],
     },
     note: 'SCOPE: the office of the Police Ombudsman for Northern Ireland, as the statute constitutes it — not the office’s own account of itself, which could not be obtained. The official consolidated text, read directly. Supports that "For the purposes of this Part there shall be a Police Ombudsman for Northern Ireland", that the holder is a corporation sole, and that the Ombudsman shall exercise the powers conferred so as to secure "(a) the efficiency, effectiveness and independence of the police complaints system; and (b) the confidence of the public and of members of the police force in that system". The second limb is the one worth holding: the statutory objective names confidence among police officers alongside confidence among the public, which is a different design from an office charged only with satisfying complainants. The section is shown as extending to Northern Ireland (N.I.). It establishes nothing about what the Ombudsman may do in an investigation, which is in other sections.',
   },
@@ -9942,7 +9948,10 @@ export const SOURCES: readonly SourceRecord[] = [
     evidenceScope: {
       mode: 'document',
       version: 1,
-      anchors: ['may have resulted in the death of some other person', 'N.I.'],
+      anchors: [
+        'may have resulted in the death of some other person',
+        'Consideration of other matters by the Ombudsman. N.I.',
+      ],
     },
     note: 'SCOPE: the duties to refer matters to the Ombudsman where nobody has complained. The official consolidated text, read directly. Supports s. 55(2), that "The Chief Constable shall refer to the Ombudsman any matter which appears to the Chief Constable to indicate that conduct of a member of the police force may have resulted in the death of some other person" — a mandatory referral, owed by the head of the force, triggered by a death rather than by a complaint. Supports s. 55(4A), that the Director shall refer any matter appearing to indicate that a police officer may have committed a criminal offence, or may in the course of a criminal investigation have behaved in a manner justifying disciplinary proceedings, where that matter is not the subject of a complaint. Supports s. 55(1), that the Board, the Department of Justice or the Secretary of State may refer a matter where it appears an officer may have committed an offence or behaved in such a manner and the public interest requires investigation. This is the provision that makes the office something other than a complaints desk, and it is why the oversight page could be written from statute when the office’s own site could not be read. The section is shown as extending to Northern Ireland (N.I.).',
   },

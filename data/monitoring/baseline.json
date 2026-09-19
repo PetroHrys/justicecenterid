@@ -1479,14 +1479,14 @@
       "url": "https://www.joiningthepolice.co.uk/application-process/ways-in-to-policing/apprenticeship-pcda-entry-route"
     },
     "ew-judiciary-jurisdictions": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "fe06ae6a018fe5d8e61f39d30dac9de7b8527bed50d0c4c332f850e5c2b596e5",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:52:35.357Z",
+      "observedAt": "2026-09-19T21:26:39.447Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/Civil justice in England and Wales is mainly dealt with in the County Courts\u001fJurisdictions",
+      "scopeIdentity": "document/1/Civil justice in England and Wales is mainly dealt with in the County Courts\u001fCoroners investigate certain deaths which are deemed to be unnatural",
       "sourceId": "ew-judiciary-jurisdictions",
       "url": "https://www.judiciary.uk/about-the-judiciary/our-justice-system/jurisdictions/"
     },
@@ -2122,26 +2122,40 @@
       "url": "https://www.justice-ni.gov.uk/topics/courts-and-tribunals"
     },
     "ni-police-act-1998-s51": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "application/xhtml+xml",
-      "fingerprint": "a1ccc37698684074c87c8000c9494698bd55ae982f6dd6a884601381cba7933a",
-      "history": [],
+      "fingerprint": "9795b2f49abbc672163b2d99b0f413a10fffca87cbfb3732628d206973c15987",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "a1ccc37698684074c87c8000c9494698bd55ae982f6dd6a884601381cba7933a",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T08:53:31.205Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T08:53:31.205Z",
+      "observedAt": "2026-09-19T21:26:39.824Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/N.I.\u001fthere shall be a Police Ombudsman for Northern Ireland",
+      "scopeIdentity": "document/1/The Police Ombudsman for Northern Ireland. N.I.\u001fthere shall be a Police Ombudsman for Northern Ireland",
       "sourceId": "ni-police-act-1998-s51",
       "url": "https://www.legislation.gov.uk/ukpga/1998/32/section/51"
     },
     "ni-police-act-1998-s55": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "application/xhtml+xml",
-      "fingerprint": "f105dae760bd5e099de1c948c34428666f469f54b82d25687c3a38413d76575f",
-      "history": [],
+      "fingerprint": "9ff3b2609246dcba2202011171c8ac37dbd4455b9bdedb0f01fbbcbff99752ab",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "f105dae760bd5e099de1c948c34428666f469f54b82d25687c3a38413d76575f",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T08:53:31.918Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T08:53:31.918Z",
+      "observedAt": "2026-09-19T21:26:40.164Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/N.I.\u001fmay have resulted in the death of some other person",
+      "scopeIdentity": "document/1/Consideration of other matters by the Ombudsman. N.I.\u001fmay have resulted in the death of some other person",
       "sourceId": "ni-police-act-1998-s55",
       "url": "https://www.legislation.gov.uk/ukpga/1998/32/section/55"
     },
@@ -2219,14 +2233,14 @@
       "url": "https://www.ppsni.gov.uk/about-us"
     },
     "ni-prisons-doj": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "25e8afb59f15b1d8a67a546ab57ee0c14121c0b7230da70742916c5d9ed51db2",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:57:25.247Z",
+      "observedAt": "2026-09-19T21:26:38.829Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/Northern Ireland Prison Service\u001fPrisons",
+      "scopeIdentity": "document/1/Northern Ireland Prison Service\u001fNorthern Ireland Prison and Young Offenders Rules 1995",
       "sourceId": "ni-prisons-doj",
       "url": "https://www.justice-ni.gov.uk/topics/prisons"
     },
