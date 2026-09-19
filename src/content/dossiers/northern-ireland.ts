@@ -104,7 +104,7 @@ export const NORTHERN_IRELAND: CountryDossier = {
       moduleId: 'law-enforcement',
       title: 'Police in Northern Ireland',
       summary:
-        'The general duty of a police officer is set out in statute; the service itself declines automated requests and is described only from sources that carry the fact.',
+        'A service constituted in law as the continuation of the body that preceded it, carrying two statutory names; direction and control with the Chief Constable, and a separate body corporate to hold that officer to account.',
       status: 'published',
       review: 'fact-checked',
       safetyReview: 'not-required',
@@ -112,7 +112,13 @@ export const NORTHERN_IRELAND: CountryDossier = {
       reviewedOn: '2026-09-18',
       factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: ['ni-police-act-2000-s32'],
+      sources: [
+        'ni-police-act-2000-s1',
+        'ni-police-act-2000-s2',
+        'ni-police-act-2000-s3',
+        'ni-police-act-2000-s32',
+        'ni-police-act-2000-s33',
+      ],
       blocks: [
         {
           kind: 'paragraph',
@@ -127,6 +133,31 @@ export const NORTHERN_IRELAND: CountryDossier = {
           sources: ['ni-police-act-2000-s32'],
         },
         {
+          kind: 'paragraph',
+          text: 'The Act does not create a police service. It continues one. Section 1(1) provides that "the body of constables known as the Royal Ulster Constabulary shall continue in being as the Police Service of Northern Ireland (incorporating the Royal Ulster Constabulary)" — so in law the service is the same body of constables under a new name, and its full statutory name carries the former name inside it. Section 1(2) then adds that the body "shall be styled for operational purposes the ‘Police Service of Northern Ireland’". The Act therefore gives one body two names and says which one is for operational use. Section 1(3) and (4) do the same for the Reserve.',
+          claim: 'fact',
+          sources: ['ni-police-act-2000-s1'],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title:
+            'Two names, and why the distinction is in the statute rather than in this description',
+          text: 'It would be easy to write that the Royal Ulster Constabulary was renamed, and easy to write that it was replaced. The Act says something more particular than either: the body CONTINUES IN BEING, its statutory name incorporates the former name, and a separate subsection supplies a shorter name for operational use. Those are three distinct drafting choices, and a page that collapsed them into "renamed in 2001" would be describing a simpler event than the one the statute enacts. What the change meant in practice, and everything about the circumstances in which it was made, are outside what this page establishes.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Direction and accountability are separated, and the Act puts them in different sections. Under section 33(1) "the police shall be under the direction and control of the Chief Constable", who "shall have regard to the policing plan" in discharging those functions and to any code of practice under section 27 — the second duty applying only so far as it is consistent with the first. Section 2(1) then creates the body on the other side of that line: "there shall be a body corporate to be known as the Northern Ireland Policing Board". The Board is a separate legal person; the police service, as section 1 constitutes it, is a body of constables rather than a corporation.',
+          claim: 'fact',
+          sources: ['ni-police-act-2000-s33', 'ni-police-act-2000-s2'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'What the Board is for is set out in section 3. It "shall secure the maintenance of the police in Northern Ireland" and shall secure that the police, the police support staff and traffic wardens "are efficient and effective". In carrying out those functions it shall "hold the Chief Constable to account for the exercise of his functions and those of the police, the police support staff and traffic wardens", and monitor police performance in carrying out the general duty under section 32(1), in complying with the Human Rights Act 1998, and in carrying out the policing plan. Section 2(3) records what the Board replaced: "the Police Authority for Northern Ireland is hereby dissolved".',
+          claim: 'fact',
+          sources: ['ni-police-act-2000-s3', 'ni-police-act-2000-s2'],
+        },
+        {
           kind: 'callout',
           variant: 'uncertainty',
           title: 'The service\u2019s own account could not be read',
@@ -138,7 +169,12 @@ export const NORTHERN_IRELAND: CountryDossier = {
         'The governance of the service, including the Northern Ireland Policing Board, was not researched.',
         'The powers of a police officer in Northern Ireland, as distinct from the general duty, were not researched.',
         'The National Crime Agency also operates in Northern Ireland on terms that differ from elsewhere; that is described on its own page.',
-        'Northern Ireland is absent from the who-polices-what comparison, and deliberately. That comparison asks five structural questions — whether there is a national force, a federal force, sub-national forces, municipal forces, a gendarmerie — and section 32 answers none of them. It states the general duty of a constable, not how the service is constituted. A row here would be five cells reading "unknown", which tells a reader the question was asked and answered when it was neither.',
+        'Northern Ireland now appears in the who-polices-what comparison, on section 1 rather than on section 32. The earlier absence was right for its reason: section 32 states the general duty of a constable and answers none of the five structural questions, so a row resting on it would have been five cells reading "unknown". Section 1 answers the first — one body of constables is constituted for Northern Ireland — and the remaining four are shown as not researched rather than as absences.',
+        'WHETHER ANY OTHER FORCE POLICES IN NORTHERN IRELAND WAS NOT RESEARCHED. Section 1 constitutes one body of constables; it does not say that no other body operates, and nothing here should be read as saying so.',
+        'The composition of the Northern Ireland Policing Board was not established. Section 2(2) gives effect to Schedule 1 for that purpose and the Schedules were not read.',
+        'How the Board exercises accountability, and what a policing plan or a code of practice under section 27 contains, were not researched. The Act names these instruments; this page does not describe any of them.',
+        'The Police Service of Northern Ireland Reserve is named here only as continued and renamed by section 1(3) and (4). Whether it exists today, and in what form, was not established.',
+        'Nothing on this page describes the circumstances in which the 2000 Act was passed, or what the change of name meant in practice. Those are historical and political claims of a different kind, needing different evidence.',
       ],
     },
     {

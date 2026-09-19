@@ -469,10 +469,10 @@ export const ITALY: CountryDossier = {
         },
       ],
       uncertainty: [
-        'The Arma dei Carabinieri’s forensic arrangements were not researched, and Italy has more than one police force with general competence.',
+        'THE ARMA DEI CARABINIERI’S FORENSIC ARRANGEMENTS REMAIN UNESTABLISHED, and Italy has more than one police force with general competence, so this page describes part of a picture. The attempt is recorded rather than the outcome alone: the force’s own site publishes an index of several thousand addresses, and the pages it lists — including every one on scientific investigation — answer that they are gone, while a path taken from the live site answers normally. Its current navigation is assembled in the browser and exposes almost no addresses to a direct request. Nothing was worked around, and no Carabinieri body is described here from anyone else’s account of it.',
         'How work is divided between the central Service, the interregional and regional Gabinetti, the provincial Gabinetti and the Posti di segnalamento e documentazione was not established beyond the statement that the central office directs and coordinates them.',
         'Which disciplines are performed at which level was not researched. The page names fields of examination; it does not allocate them.',
-        'The scope of the ISO/IEC 17025 accreditation — which laboratories and which methods it covers — was not established. The page states the standard, not its extent.',
+        'THE SCOPE OF THE ISO/IEC 17025 ACCREDITATION — which laboratories and which methods it covers — IS STILL NOT ESTABLISHED. The page states the standard, not its extent. The national accreditation body publishes a register of laboratories accredited to that standard, and its search returned a byte-identical page for two different searches, so no search was in fact run and nothing about any Italian laboratory’s accreditation is asserted here.',
         'The page describes itself in promotional terms in places. None of that wording is reproduced here, and this platform makes no such claim about any provider.',
         'How a defence obtains an independent forensic examination in Italy was not researched.',
         'Nothing on this page says anything about what a forensic technique can establish, how well it works, or whether a court may use a result. Those are claims about evidence in criminal cases and need a different kind of source.',

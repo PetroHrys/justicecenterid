@@ -617,8 +617,8 @@ export const GERMANY: CountryDossier = {
         {
           kind: 'callout',
           variant: 'note',
-          title: 'Two Union regimes, two different maps',
-          text: 'Schengen governs checks on PERSONS and the customs union governs GOODS, and the two are not the same territory or the same set of participants. The Union Customs Code enumerates the customs territory Member State by Member State with express exclusions — the Faroe Islands and Greenland, Heligoland and Büsingen, Ceuta and Melilla, Livigno, the French overseas countries and territories, and "the territory of the Kingdom of the Netherlands in Europe". A reader who takes the customs territory for the sum of the Member States’ territory, or for the Schengen area, will be wrong in both directions. Which states apply the Schengen acquis, and how these maps differ in detail, is not established on this page.',
+          title: 'Two Union regimes, two different maps — and a list that has not caught up',
+          text: 'Schengen governs checks on PERSONS and the customs union governs GOODS, and the two are not the same territory or the same set of participants. Article 4 of the Union Customs Code enumerates the customs territory Member State by Member State. Some entries carry an express exclusion: the Faroe Islands and Greenland from Denmark, “the Island of Heligoland and the territory of Büsingen” from Germany, Ceuta and Melilla from Spain, Livigno from Italy, and the French overseas countries and territories from France. OTHER ENTRIES ARE BOUNDED RATHER THAN EXCEPTED — the Netherlands appears as “the territory of the Kingdom of the Netherlands in Europe”, which includes a part rather than excluding one. The consolidated list also still enumerates the United Kingdom, the Channel Islands and the Isle of Man, which is a property of a consolidation that states of itself that it has no legal effect. A reader who takes this list for the current map of either regime will be wrong in more than one way. Which states apply the Schengen acquis, and how these maps differ in detail, is not established on this page.',
         },
         {
           kind: 'paragraph',

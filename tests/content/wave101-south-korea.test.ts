@@ -166,8 +166,19 @@ describe('Wave 101 — only what the Act supports is restored', () => {
      * gap appeared, so it is now checked as a matter of course rather than per finding.
      */
     const note = getSource('kr-police-organisation-act')!.note ?? '';
-    expect(note, 'the record stopped refusing to date commencement').toMatch(
-      /COMMENCEMENT WAS NOT ESTABLISHED/i,
+    /*
+     * WAVE 110 REPLACED THIS ASSERTION RATHER THAN DELETING IT. The record used to say
+     * "COMMENCEMENT WAS NOT ESTABLISHED", and requiring that now would require the record to be
+     * wrong: the Addenda on the same page give the enforcement date. What must survive is the
+     * BOUNDING, which simply moved — the date rests on a reference translation, the authentic
+     * Korean text was not read, and the record has to keep saying so. That is the sentence a
+     * later edit would drop first, because it reads like a caveat on a fact everyone believes.
+     */
+    expect(note, 'the record stopped saying where the commencement date came from').toMatch(
+      /COMMENCEMENT IS NOW ESTABLISHED, FROM THE ADDENDA OF THE SAME DOCUMENT/,
+    );
+    expect(note, 'the record stopped bounding the date to a reference translation').toMatch(
+      /THE AUTHENTIC KOREAN TEXT WAS NOT READ/,
     );
     expect(note, 'the record stopped forbidding a separate-forces reading').toMatch(
       /must not be cited for that/i,
@@ -253,11 +264,21 @@ describe('Wave 101 — the comparison row, restored under the gate', () => {
     );
   });
 
-  it('leaves Northern Ireland as the only named absentee', () => {
-    const absent = ['northern-ireland'];
+  it('leaves no named absentee, now that both jurisdictions have rows', () => {
+    /*
+     * WAVE 111 CLOSED THE LAST ABSENCE. Northern Ireland was the only named absentee, and the
+     * reason was exact: its page rested on section 32, which states a general duty and answers
+     * none of the five structural questions. Section 1 of the same Act answers the first — one
+     * body of constables, continued in being for the jurisdiction — so the row exists on evidence
+     * rather than on a decision to fill the table.
+     *
+     * The assertion is kept rather than deleted, pointing the other way. If either jurisdiction
+     * ever falls out of the comparison, that has to be a decision somebody makes and not a row
+     * quietly disappearing.
+     */
     const missing = ['northern-ireland', 'south-korea'].filter(
       (slug) => !POLICING_STRUCTURES.some((r) => r.countrySlug === slug),
     );
-    expect(missing, 'the absentee set changed without a decision').toEqual(absent);
+    expect(missing, 'a jurisdiction left the comparison without a decision').toEqual([]);
   });
 });

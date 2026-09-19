@@ -410,6 +410,28 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
     factsVerifiedOn: '2026-09-13',
   },
   {
+    countrySlug: 'northern-ireland',
+    countryCode: 'GB-NIR',
+    countryName: 'Northern Ireland',
+    summary:
+      'One body of constables for Northern Ireland, constituted by statute as the continuation of the force that preceded it — and a separate body corporate created in the same Act to hold its Chief Constable to account.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'Section 1(1) of the Police (Northern Ireland) Act 2000 continues "the body of constables known as the Royal Ulster Constabulary" in being as the Police Service of Northern Ireland, and section 3(1) makes the Policing Board responsible for securing the maintenance of "the police in Northern Ireland" — one body, named in the singular, for the whole jurisdiction.',
+        sources: ['ni-police-act-2000-s1', 'ni-police-act-2000-s3'],
+      },
+      federalForce: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      subNationalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      municipalForces: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+      gendarmerie: { state: 'unknown', note: 'NOT RESEARCHED this wave.', sources: [] },
+    },
+    asymmetryNote:
+      'This row rests on primary law alone, and that is not the usual basis here. The service\u2019s own site refuses automated requests, so nothing it says about itself appears in this row or on the country page, and no bot protection was bypassed. The statute also does something no other row in this comparison records: it gives one body two names, a full statutory name that incorporates the former force\u2019s name and a shorter one "for operational purposes". No column asks that, and the country page carries it instead.',
+    institutionSlugs: [],
+    factsVerifiedOn: '2026-09-19',
+  },
+  {
     countrySlug: 'scotland',
     countryCode: 'GB-SCT',
     countryName: 'Scotland',

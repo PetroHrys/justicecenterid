@@ -103,6 +103,18 @@
       "sourceId": "at-bmi-dsn",
       "url": "https://www.bmi.gv.at/205/start.html"
     },
+    "at-bmi-landespolizeidirektionen": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "6d2b792c34aaca8e8f1b64fa5401b82e6c24e861cd894315fcc8b30c74ef73bd",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:11:54.529Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/das Landeskriminalamt (LKA)\u001fgelten als Dienststellen",
+      "sourceId": "at-bmi-landespolizeidirektionen",
+      "url": "https://www.bmi.gv.at/208/start.html"
+    },
     "at-sicherheitsakademie": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -211,6 +223,18 @@
       "scopeIdentity": "document/1/Each of the following is a maritime officer\u001fofficer of Customs",
       "sourceId": "au-maritime-powers-act-2013-s104",
       "url": "https://www.legislation.gov.au/C2013A00015/2025-11-08/2025-11-08/text/original/epub/OEBPS/document_1/document_1.html"
+    },
+    "au-migration-act-1958-authorised-system": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "349ccd09677526ac1f2df75656c0f5431a7185d2dd7166b249f322dd0dc0d2e2",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:06:31.009Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/an automated system authorised in writing by the Minister or the Secretary\u001fis with an officer or at an authorised system",
+      "sourceId": "au-migration-act-1958-authorised-system",
+      "url": "https://www.legislation.gov.au/C1958A00062/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
     },
     "au-migration-act-1958-officer": {
       "acceptedOn": "2026-09-19",
@@ -1587,7 +1611,6 @@
     "hr-ravnateljstvo-policije": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "finalUrl": "https://policija.gov.hr/",
       "fingerprint": "a3f0314724787359d0f2b27b18a7bf44d78d77bf96c0c4cd511544fb2ee05678",
       "history": [
         {
@@ -1604,10 +1627,11 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:10.436Z",
+      "observedAt": "2026-09-19T19:31:31.273Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Ilica 335\u001fRavnateljstvo policije",
       "sourceId": "hr-ravnateljstvo-policije",
-      "url": "https://policija.gov.hr/about-us/23"
+      "url": "https://policija.gov.hr/"
     },
     "hu-rendorseg-feladata": {
       "acceptedOn": "2026-09-17",
@@ -1921,9 +1945,9 @@
       "fingerprint": "2f93cb786ed6e845c57cb8fb6a2d9dadc379534286d312d60ca531ee6b55b39a",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:09:38.374Z",
+      "observedAt": "2026-09-19T19:22:12.468Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/Agencies taking partial charge of police duties in regional areas\u001fNational Police Agency shall be established under the control of the Minister",
+      "scopeIdentity": "document/1/Agencies taking partial charge of police duties in regional areas\u001fNational Police Agency shall be established under the control of the Minister\u001fThis Act shall enter into force on January 1, 2021",
       "sourceId": "kr-police-organisation-act",
       "url": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73561&lang=ENG"
     },
@@ -2016,6 +2040,42 @@
       "sourceId": "ni-police-act-1998-s55",
       "url": "https://www.legislation.gov.uk/ukpga/1998/32/section/55"
     },
+    "ni-police-act-2000-s1": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "03f74df5e1aa67d058b94fe93e498263956cda15d24bc46ddeb609f4a2872dfd",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:25:54.962Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/shall continue in being as the Police Service of Northern Ireland\u001fstyled for operational purposes",
+      "sourceId": "ni-police-act-2000-s1",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/1"
+    },
+    "ni-police-act-2000-s2": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "692d70ac7b4b36fdccd9ce23bad57a1ab70cac508bb538c985a325bcc6534857",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:25:55.333Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Police Authority for Northern Ireland is hereby dissolved\u001fbody corporate to be known as the Northern Ireland Policing Board",
+      "sourceId": "ni-police-act-2000-s2",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/2"
+    },
+    "ni-police-act-2000-s3": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "12a8f95e26eaf3f22c15d26398f33415b0c5f3b66ee2225b290a3f4dd60c8650",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:25:55.953Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Board shall secure the maintenance of the police in Northern Ireland\u001fhold the Chief Constable to account",
+      "sourceId": "ni-police-act-2000-s3",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/3"
+    },
     "ni-police-act-2000-s32": {
       "acceptedOn": "2026-09-18",
       "contentType": "application/xhtml+xml",
@@ -2027,6 +2087,18 @@
       "scopeIdentity": "document/1/General functions of the police\u001fto protect life and property",
       "sourceId": "ni-police-act-2000-s32",
       "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/32"
+    },
+    "ni-police-act-2000-s33": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "6f8d9060176724519e8583bc4d55a700c45a644488e11781a577239fea61c205",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:25:56.608Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/The police shall be under the direction and control of the Chief Constable\u001fshall have regard to the policing plan",
+      "sourceId": "ni-police-act-2000-s33",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/33"
     },
     "ni-pps-about": {
       "acceptedOn": "2026-09-18",
@@ -2052,6 +2124,19 @@
       "scopeIdentity": "document/1/Northern Ireland Prison Service\u001fPrisons",
       "sourceId": "ni-prisons-doj",
       "url": "https://www.justice-ni.gov.uk/topics/prisons"
+    },
+    "nl-douanewet-1-2-1-3": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "finalUrl": "https://wetten.overheid.nl/BWBR0023746/2026-07-01",
+      "fingerprint": "dec3c28b4df044ce1325e866dd67806f8c835ad8ae634cbd827fc72e6635c249",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T18:54:30.575Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Verordening (EU) nr. 952/2013\u001fdouaneautoriteiten, bevoegde autoriteiten of douane of douanediensten: de inspecteur of ontvanger",
+      "sourceId": "nl-douanewet-1-2-1-3",
+      "url": "https://wetten.overheid.nl/BWBR0023746"
     },
     "nl-fiod-what": {
       "acceptedOn": "2026-09-17",
@@ -2196,6 +2281,32 @@
       "sourceId": "nl-politieacademie-over-ons",
       "url": "https://www.politieacademie.nl/over-ons"
     },
+    "nl-politiewet-2012-3-4": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "finalUrl": "https://wetten.overheid.nl/BWBR0031788/2026-06-12",
+      "fingerprint": "da6f3370a64b696078664b8534d92d5de684a6efb217cae0ad7edfef47ae25a2",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T18:54:23.871Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/de bestrijding van mensensmokkel\u001fdie onder het beheer van Onze Minister van Defensie staat",
+      "sourceId": "nl-politiewet-2012-3-4",
+      "url": "https://wetten.overheid.nl/BWBR0031788"
+    },
+    "nl-vreemdelingenwet-2000-46-47": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "finalUrl": "https://wetten.overheid.nl/BWBR0011823/2026-09-01",
+      "fingerprint": "60f32cf0805b96640d8d4bcaf6016f0d98f6b817169bf7104612e40bc31db882",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T18:54:29.670Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/bedoelde grenswachters\u001fde regionale eenheid in het gebied waarin de haven van Rotterdam is gelegen",
+      "sourceId": "nl-vreemdelingenwet-2000-46-47",
+      "url": "https://wetten.overheid.nl/BWBR0011823"
+    },
     "no-kripos": {
       "acceptedOn": "2026-09-18",
       "contentType": "text/html",
@@ -2212,6 +2323,30 @@
       "outcome": "availability-observed",
       "sourceId": "no-kripos",
       "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos/"
+    },
+    "no-kripos-hovedarbeidsomrader": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "ce9e07002ad626fad202ceb4f71e572efbdcad76adad7778fc2b08ff83b8b173",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:17:47.457Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "body/1/Nasjonalt kriminalteknisk laboratorium (NKL)\u001fnasjonalt kriminalteknisk laboratorium",
+      "sourceId": "no-kripos-hovedarbeidsomrader",
+      "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos/kripos-hovedarbeidsomrader"
+    },
+    "no-kripos-om-oss": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "93951c7b1b5e8e58a20a42122f491aea2669ca0a9491ca898e7f0b0ef2db2cdc",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:17:47.143Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "body/1/fikk påtalemyndighet i 2005\u001funderlagt Politidirektoratet",
+      "sourceId": "no-kripos-om-oss",
+      "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos"
     },
     "no-nasjonalt-id-senter": {
       "acceptedOn": "2026-09-18",
@@ -2357,17 +2492,16 @@
       "url": "https://www.customs.govt.nz/about-us"
     },
     "nz-phf-forensic": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "finalUrl": "https://www.phfscience.nz/expertise/forensic-science/",
       "fingerprint": "ab965a33beee8240ce6d69992e177470cec0b348eb5b5b8e8f6764e89990b3b2",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:42:32.221Z",
+      "observedAt": "2026-09-19T19:31:30.968Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/Forensic science\u001fkey forensic science services to New Zealand Police",
       "sourceId": "nz-phf-forensic",
-      "url": "https://www.esr.cri.nz/expertise/forensic-science/"
+      "url": "https://www.phfscience.nz/expertise/forensic-science/"
     },
     "nz-police-about-us": {
       "acceptedOn": "2026-09-17",

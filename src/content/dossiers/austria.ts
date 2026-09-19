@@ -439,7 +439,7 @@ export const AUSTRIA: CountryDossier = {
       reviewedOn: '2026-09-19',
       factsVerifiedOn: '2026-09-19',
       temporalScope: 'current',
-      sources: ['at-bk-aufgaben'],
+      sources: ['at-bk-aufgaben', 'at-bmi-landespolizeidirektionen'],
       blocks: [
         {
           kind: 'paragraph',
@@ -465,10 +465,16 @@ export const AUSTRIA: CountryDossier = {
           title: 'A central office for nine Länder, not a laboratory for a police force',
           text: 'Beside the others described here, the shape is specific. Canada’s laboratory sits inside the national police and excludes two provinces by their own arrangement; Germany’s institute sits inside the federal police; Italy’s is a territorial hierarchy inside one national force. Austria’s is a central body constituted by its own federal Act whose stated job is to SUPPORT the Land police offices — so the relationship is between levels of policing rather than between a force and its laboratory.',
         },
+        {
+          kind: 'paragraph',
+          text: 'The Landeskriminalämter this page names have a position in the structure, and it is established from the ministry rather than from the federal office that supports them. Each is a specialist department subordinate to the management of a Landespolizeidirektion — listed there beside the Einsatz-, Grenz- und Fremdenpolizeiliche Abteilung, the Landesverkehrsabteilung, the Landesamt Verfassungsschutz, the Sicherheits- und Verwaltungspolizeiliche Abteilung, the Personalabteilung and the Logistikabteilung — and the ministry adds that the Landeskriminalamt, the Landesamt Verfassungsschutz and the Landesverkehrsabteilung "gelten als Dienststellen". There are nine Landespolizeidirektionen, one for each Land. WHAT A LANDESKRIMINALAMT DOES IS A DIFFERENT QUESTION, and the ministry page does not answer it: nothing read says whether any of them performs forensic examination, or of what kind.',
+          claim: 'fact',
+          sources: ['at-bmi-landespolizeidirektionen'],
+        },
       ],
       uncertainty: [
         'Accreditation and quality standards are not established. The page states none, and none is claimed — which is a different thing from there being none.',
-        'What forensic capability the Landeskriminalämter hold themselves was not researched. They are named here only as the bodies the federal office supports.',
+        'WHAT FORENSIC CAPABILITY THE LANDESKRIMINALÄMTER HOLD IS STILL NOT ESTABLISHED. Their position is now stated from the ministry — a specialist department of a Landespolizeidirektion, counted as a Dienststelle — and a position is not a function. Nothing read says whether any of them performs forensic examination, or of what kind.',
         'Where the remainder of the examination work is done is not established. The federal office says it does a large part; nothing read says who does the rest.',
         'The internal organisation of the federal office, and which of its departments does forensic work, were not researched.',
         'How a defence obtains an independent forensic examination in Austria was not researched.',
