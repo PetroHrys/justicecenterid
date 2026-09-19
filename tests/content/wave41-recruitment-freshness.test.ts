@@ -103,7 +103,12 @@ describe('Wave 41 — a verification date means a person read something', () => 
      * and Crime and Courts Act 2013 ss.1, 5 and 10. The RULE is unchanged: no source may claim
      * a verification date later than the last day a person worked on this corpus.
      */
-    const LAST_WORKING_DATE = '2026-09-18';
+    /*
+     * Advanced to 2026-09-19 for the Waves 97-105 programme. This constant is the whole point of
+     * the guard: it is a date a PERSON moved, so a record dated later than any day this programme
+     * actually ran cannot slip in from a copied template or a clock.
+     */
+    const LAST_WORKING_DATE = '2026-09-19';
     const future = SOURCES.filter((s) => (s.verifiedOn ?? '') > LAST_WORKING_DATE).map(
       (s) => s.id,
     );

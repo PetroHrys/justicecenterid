@@ -18,6 +18,49 @@ import type { ContentStatus, ReviewStatus } from './types';
  * its cells is a research programme wearing a table's clothes, and this registry is not where
  * one gets started.
  */
+/**
+ * What a comparison undertakes to cover completely, and what it does not.
+ *
+ * ---------------------------------------------------------------------------
+ * THE SIXTH CONDITION, AND THE HOLE IT FILLS
+ * ---------------------------------------------------------------------------
+ * The five conditions in the comparison gate all test whether a comparison would be WRONG. None of
+ * them tests whether its coverage would MISLEAD BY IMPLICATION — and a comparison is exactly the
+ * surface where sparse coverage reads as a claim about which cases matter. Wave 96 declined a
+ * candidate on that ground, noted that the ground was not in the gate, and deliberately did not
+ * invent a number to fix it.
+ *
+ * This is the fix, and it is deliberately NOT a number. A row count is arbitrary at the edges,
+ * changes meaning as the corpus grows, and fires as a side effect when a page is withdrawn. What
+ * matters is not how many rows a comparison has but whether a reader can tell what it is a
+ * comparison OF.
+ *
+ * So a comparison declares the set it covers, covers it completely, and shows the limit where the
+ * reader meets it. A two-row comparison of a declared two-member universe is honest. A forty-row
+ * comparison that quietly omits five is not.
+ *
+ * ---------------------------------------------------------------------------
+ * WHY `against` IS NOT OPTIONAL
+ * ---------------------------------------------------------------------------
+ * Declaring a universe in a data field and never showing it is how a rule becomes decorative. The
+ * page must state the rows it has AND the larger population a reader should measure them against,
+ * because "four systems" means nothing until you know whether it is four out of five or four out
+ * of two hundred.
+ */
+export interface ComparisonUniverse {
+  /** The set this comparison undertakes to cover completely, in a reader's words. */
+  declared: string;
+  /** The larger population a reader should measure that set against. */
+  against: string;
+  /**
+   * Members of the declared universe that are deliberately absent, each with a reason.
+   *
+   * An absentee is not an exemption. It is a member of the universe that cannot be given a row
+   * honestly, named so that a reader meets the same gap the editor did.
+   */
+  absentees: readonly { slug: string; reason: string }[];
+}
+
 export interface Comparison {
   slug: string;
   title: string;
@@ -27,6 +70,8 @@ export interface Comparison {
   review: ReviewStatus;
   updatedOn: string;
   factsVerifiedOn: string;
+  /** Condition 6. Required of every published comparison. */
+  universe: ComparisonUniverse;
 }
 
 export const COMPARISONS: readonly Comparison[] = [
@@ -40,6 +85,19 @@ export const COMPARISONS: readonly Comparison[] = [
     review: 'fact-checked',
     updatedOn: '2026-09-13',
     factsVerifiedOn: '2026-09-13',
+    universe: {
+      declared:
+        'every jurisdiction whose policing structure this platform has established from primary sources — which is more than the jurisdictions that have a dossier here',
+      against:
+        'roughly two hundred states, of which this platform describes a fraction; a row means the structure was researched, not that the system is important',
+      absentees: [
+        {
+          slug: 'northern-ireland',
+          reason:
+            'Section 32 of the Police (Northern Ireland) Act 2000 states the general duty of a constable and nothing about how the service is constituted, so all five answers would read "unknown" — which presents a question as asked and answered when it was neither.',
+        },
+      ],
+    },
   },
   {
     /*
@@ -61,6 +119,12 @@ export const COMPARISONS: readonly Comparison[] = [
     review: 'fact-checked',
     updatedOn: '2026-09-18',
     factsVerifiedOn: '2026-09-18',
+    universe: {
+      declared: 'every country dossier published on this platform',
+      against:
+        'roughly two hundred states; this comparison is complete over what is published here and is not a survey of the world',
+      absentees: [],
+    },
   },
   {
     /*
@@ -85,6 +149,37 @@ export const COMPARISONS: readonly Comparison[] = [
     review: 'fact-checked',
     updatedOn: '2026-09-18',
     factsVerifiedOn: '2026-09-18',
+    universe: {
+      declared: 'every country dossier that publishes an oversight module',
+      against:
+        'the thirty-six dossiers published here, of which one defers oversight, and roughly two hundred states beyond them',
+      absentees: [
+        {
+          slug: 'ukraine',
+          reason:
+            'The Ukrainian oversight module is deferred: no body that oversees the police there has been established from a source this platform has read, so there is nothing to compare rather than nothing to say.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'who-guards-the-border',
+    title: 'Who guards the border',
+    question:
+      'What kind of body guards a border — and who decides who may stay once it is crossed?',
+    summary:
+      'Four systems against seven structural questions. A body corporate, an agency established in a department, a force within a department, and a federal police force — four different things wearing one English phrase, with the immigration function in a different place in each.',
+    status: 'published',
+    review: 'fact-checked',
+    updatedOn: '2026-09-19',
+    factsVerifiedOn: '2026-09-19',
+    universe: {
+      declared:
+        'every country dossier that publishes a border-and-customs module — the four whose border arrangements this platform has established from primary sources',
+      against:
+        'the thirty-six dossiers published here, of which thirty-two still defer this module, and roughly two hundred states beyond them; four rows is a statement about what has been researched, not about which borders matter',
+      absentees: [],
+    },
   },
 ];
 

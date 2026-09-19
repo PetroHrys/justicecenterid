@@ -84,7 +84,7 @@ reach it.
 The 11 `procedural` additions are the World Prison Brief country profiles, which are maintained and
 whose figures are revised.
 
-The 33 `fixed` are listed here in full, because a list nobody can see is not a decision anybody can
+The `fixed` sources are listed here in full, because a list nobody can see is not a decision anybody can
 argue with:
 
 **Instruments as adopted** — `udhr`, `iccpr`, `rome-statute`, `echr-convention`,
@@ -92,6 +92,17 @@ argue with:
 `un-prosecutors-guidelines`, `mandela-rules`, `un-hrc-general-comment-29`. Note what is _not_
 here: the consolidated EU instruments on EUR-Lex are `structural`, because a consolidated text is
 maintained to reflect amendment.
+
+**Added in Wave 97** — `eu-sbc-2016-399-oj` and `eu-ucc-952-2013-oj`, the Schengen Borders Code and
+the Union Customs Code **as published in the Official Journal**. These are the first sources where
+this distinction is carried by two records of the same instrument rather than by a note. The
+Official Journal text is `fixed` and unmonitored because a published OJ text does not change; the
+consolidated text — `eu-sbc-2016-399-consolidated`, `eu-ucc-952-2013-consolidated` — is
+`structural` and monitored, because it is maintained to reflect amendment and says so of itself:
+"This text is meant purely as a documentation tool and has no legal effect."
+
+That is the paragraph above applied rather than restated. What is new is that the authentic act is
+now cited beside the maintained one, so a reader can see which warranty each carries.
 
 **Judgments and decisions** — `pl-cjeu-c204-21`, `nz-ellis-v-r`, `nz-borrowdale-2020`,
 `cz-usoud-nouzovy-stav`, `es-tc-estados-excepcionales`, `fr-cc-etats-exception`.

@@ -477,6 +477,10 @@ export const CZECHIA: CountryDossier = {
           sources: ['cz-police-recruitment-requirements'],
         },
         {
+          kind: 'paragraph',
+          text: 'That is the opposite pole from the education-admission systems described here. In [Norway](/countries/norway/police-recruitment) a candidate applies to a bachelor programme through the national higher-education admissions service; in Czechia a candidate enters a relationship whose conditions a statute fixes.',
+        },
+        {
           kind: 'callout',
           variant: 'analysis',
           title: 'Which gives the requirements a different kind of durability',

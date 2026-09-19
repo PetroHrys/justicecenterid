@@ -483,13 +483,19 @@ export const AUSTRALIA: CountryDossier = {
       reviewedOn: '2026-09-18',
       factsVerifiedOn: '2026-09-18',
       temporalScope: 'current',
-      sources: ['au-abf-act-2015', 'au-biosecurity-act-2015'],
+      sources: [
+        'au-abf-act-2015',
+        'au-biosecurity-act-2015',
+        'au-customs-act-1901-officer',
+        'au-migration-act-1958-officer',
+        'au-maritime-powers-act-2013-s104',
+      ],
       blocks: [
         {
           kind: 'callout',
           variant: 'scope',
           title: 'Written from the statutes, because both agency sites are empty',
-          text: 'abf.gov.au and homeaffairs.gov.au each answer an automated request with over a megabyte of HTML containing roughly fifteen hundred characters of visible text — navigation, a language picker, an acknowledgement of country, and an empty "Page Content" slot. That is a client-rendered site rather than a refusal, and no bot protection was bypassed. So nothing either body says about itself is used here. Everything below comes from the Acts, which state what these bodies are and what they are for, and cannot state what they do.',
+          text: 'abf.gov.au and homeaffairs.gov.au each answer an automated request with over a megabyte of HTML containing roughly fifteen hundred characters of visible text — navigation, a language picker, an acknowledgement of country, and an empty "Page Content" slot. That is a client-rendered site rather than a refusal, and no bot protection was bypassed. So nothing either body says about itself is used here. Everything below comes from the Acts, which state what these bodies are, what they are for, and who may act under them — and cannot state what they do.',
         },
         {
           kind: 'paragraph',
@@ -519,7 +525,31 @@ export const AUSTRALIA: CountryDossier = {
           kind: 'callout',
           variant: 'analysis',
           title: 'The same question, answered in opposite directions',
-          text: 'Two Commonwealth systems, one question: does the body that checks your passport also check what you are carrying for pests and disease? [Canada](/countries/canada/border-and-customs) says yes by statute — the Canada Border Services Agency Act defines the agricultural and food-safety statutes as program legislation the Agency administers. Australia says no, just as squarely: biosecurity is administered by Agriculture and Health, and the Force exercises customs, migration and maritime powers instead. Neither is the natural arrangement; both are choices, made in writing, and visible only because both Acts were read. The [United States](/countries/united-states/border-and-customs) answers a different question again — it keeps its ports and the ground between them in one agency, as Australia does, and then divides the immigration function across three.',
+          text: 'All four systems described here are set side by side in [who guards the border](/comparisons/who-guards-the-border), where Australia is the only one whose biosecurity sits entirely outside the border portfolio. Two Commonwealth systems, one question: does the body that checks your passport also check what you are carrying for pests and disease? [Canada](/countries/canada/border-and-customs) says yes by statute — the Canada Border Services Agency Act defines the agricultural and food-safety statutes as program legislation the Agency administers. Australia says no, just as squarely: biosecurity is administered by Agriculture and Health, and the Force exercises customs, migration and maritime powers instead. Neither is the natural arrangement; both are choices, made in writing, and visible only because both Acts were read. The [United States](/countries/united-states/border-and-customs) answers a different question again — it keeps its ports and the ground between them in one agency, as Australia does, and then divides the immigration function across three. [Germany](/countries/germany/border-and-customs) reverses the biosecurity comparison once more: there it is the immigration administration rather than biosecurity that sits outside the border bodies, with the Länder.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'The three Acts the Force’s own Act names have now been read, and they do not define their actors as the Force. Under s. 104(1) of the Maritime Powers Act 2013, "Each of the following is a maritime officer: (a) a member of the Australian Defence Force; (b) an officer of Customs (within the meaning of the Customs Act 1901); (c) a member or special member of the Australian Federal Police; (d) a person appointed as a maritime officer by the Minister." The Border Force is not on that list; its connection runs through limb (b).',
+          claim: 'fact',
+          sources: ['au-maritime-powers-act-2013-s104'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'Limb (b) leads to a departmental definition rather than a Force one. Under the Customs Act 1901, an "officer of Customs" is the Secretary of the Department, the Australian Border Force Commissioner — expressly named, including in the capacity of Comptroller-General of Customs — an APS employee in the Department, or a person authorised under the Act either generally or for a particular provision. The Migration Act 1958 draws its own category the same way: an "officer" there is an officer of the Department, a person who is an officer for the purposes of the Customs Act, or an AFP protective service officer, with the Minister able to exclude named people from each limb.',
+          claim: 'fact',
+          sources: ['au-customs-act-1901-officer', 'au-migration-act-1958-officer'],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'Being in the Force and holding a power are different questions',
+          text: 'Three statutes, three categories, and none of them is "a member of the Australian Border Force". The Force\u2019s own Act says its Commissioner and its public servants are able to exercise powers under these laws; the laws themselves speak of departmental employees, named office-holders, Defence members, police, and people the Minister appoints or authorises. The sets overlap and are not the same. On top of that, a maritime officer appointed by the Minister may be appointed for one specified law only, and the appointment "may limit the exercise of powers by the person as a maritime officer" — so even within one category the powers are not uniform. A reader who takes "the Border Force has maritime powers" to mean every officer holds every power would be wrong twice over.',
+        },
+        {
+          kind: 'callout',
+          variant: 'note',
+          title: 'Clearance may be performed by a system, not only by a person',
+          text: 'The Migration Act defines a "clearance authority" as "(a) a clearance officer; or (b) an authorised system", and a clearance officer as "an officer, or other person, authorised by the Minister to perform duties for the purposes of this Division". So the statute contemplates immigration clearance being carried out by an automated system as well as by a person. What that system is, how it is authorised, and how it operates were not researched and are not described here.',
         },
         {
           kind: 'paragraph',
@@ -530,7 +560,8 @@ export const AUSTRALIA: CountryDossier = {
       ],
       uncertainty: [
         'Nothing either agency says about itself is used. abf.gov.au and homeaffairs.gov.au serve client-rendered shells with no page content to an automated request, and no bot protection was bypassed.',
-        'The Customs Act 1901, the Migration Act 1958 and the Maritime Powers Act 2013 were NOT read. They are named here only because the Australian Border Force Act names them as the source of the Force’s powers; what those powers are is not established.',
+        'What the powers under those three Acts ARE is still not established. Each Act was read for who may exercise powers under it, not for what the powers do, and nothing on this page describes a power.',
+        'Whether a particular person is an authorised officer of Customs under s. 4(1)(d) or (f), or a maritime officer appointed under s. 104(1)(d), is a matter of individual authorisation that no statute settles and this page does not claim.',
         'Who the Director of Biosecurity and the Director of Human Biosecurity actually are is fixed by sections 540 and 544 of the Biosecurity Act, which fall outside the part of the document that was fetched. This page establishes the portfolios, not the officeholders.',
         'The Australian Federal Police’s role at the border, and any joint maritime command, were not researched. The Force’s maritime powers are stated from its own Act; whether another body operates alongside it at sea is not established here.',
         'Nothing on this page describes enforcement practice, detention, visa decisions, or how any power is exercised against a person. That is deliberate and permanent for this platform, not a gap awaiting research.',

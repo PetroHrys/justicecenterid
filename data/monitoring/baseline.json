@@ -18,6 +18,18 @@
       "sourceId": "ar-forces",
       "url": "https://www.argentina.gob.ar/policia-aeroportuaria/fuerzas-de-seguridad"
     },
+    "at-bk-aufgaben": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "f4b4791365ccd43dc34c26d8bcd5d78e9a5a19c8c3657ac7d1eb6838ec0751b2",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T17:02:05.391Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Ein Großteil dieser Untersuchungen\u001funterstützt als Zentralstelle",
+      "sourceId": "at-bk-aufgaben",
+      "url": "https://www.bundeskriminalamt.at/101/start.html"
+    },
     "at-bmi": {
       "acceptedOn": "2026-09-18",
       "contentType": "text/html",
@@ -176,6 +188,42 @@
       "sourceId": "au-biosecurity-act-2015",
       "url": "https://www.legislation.gov.au/C2015A00061/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html"
     },
+    "au-customs-act-1901-officer": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "58a28f1947e4fef202fa4771d9ff318d69e49ade43d9f5638dc8e9ca5eca2641",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:57:22.824Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Australian Border Force Commissioner\u001fofficer of Customs means",
+      "sourceId": "au-customs-act-1901-officer",
+      "url": "https://www.legislation.gov.au/C1901A00006/2026-08-27/2026-08-27/text/original/epub/OEBPS/document_1/document_1.html"
+    },
+    "au-maritime-powers-act-2013-s104": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "54dc7e20e3c074cc708ae5b9858c67461bc3784ffcf6502d0efd9bfec28555a1",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:57:25.716Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Each of the following is a maritime officer\u001fofficer of Customs",
+      "sourceId": "au-maritime-powers-act-2013-s104",
+      "url": "https://www.legislation.gov.au/C2013A00015/2025-11-08/2025-11-08/text/original/epub/OEBPS/document_1/document_1.html"
+    },
+    "au-migration-act-1958-officer": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "349ccd09677526ac1f2df75656c0f5431a7185d2dd7166b249f322dd0dc0d2e2",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:57:25.127Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/clearance authority means\u001fprotective service officer",
+      "sourceId": "au-migration-act-1958-officer",
+      "url": "https://www.legislation.gov.au/C1958A00062/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+    },
     "au-nacc-act-2022": {
       "acceptedOn": "2026-09-18",
       "contentType": "text/html",
@@ -219,12 +267,19 @@
       "url": "https://www.legislation.gov.au/C2004A01611/latest/text"
     },
     "au-tasmania-police-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "ce8640f0f1a59df99ba3bf0175e3130ff744aed8a901226616e75c619ab233da",
-      "history": [],
+      "fingerprint": "1430af5619d9d147ba6874e1eca01e8769ab930585323c853b3971ad17023dfd",
+      "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "ce8640f0f1a59df99ba3bf0175e3130ff744aed8a901226616e75c619ab233da",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T21:54:20.170Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:20.170Z",
+      "observedAt": "2026-09-19T17:32:07.400Z",
       "outcome": "content-observed",
       "sourceId": "au-tasmania-police-about",
       "url": "https://www.police.tas.gov.au/about-us/"
@@ -660,6 +715,18 @@
       "sourceId": "cz-police-recruitment-requirements",
       "url": "https://nabor.policie.gov.cz/pozadujeme-2"
     },
+    "de-aufenthg-71": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "65a8eb7215be67f60581b244397acfe67659d222f015e9054f04d558fddb7588",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:46:47.734Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Verordnung (EU) 2016/399\u001fsind die Ausländerbehörden zuständig",
+      "sourceId": "de-aufenthg-71",
+      "url": "https://www.gesetze-im-internet.de/aufenthg_2004/__71.html"
+    },
     "de-bayerische-polizei-about": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -714,10 +781,16 @@
       "url": "https://www.gesetze-im-internet.de/bdsg_2018/__9.html"
     },
     "de-berlin-polizei-ausbildung": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "e5e5fb3347aae31c3c2e42e04091a660bff22049ba209732879c667df8ebb7bc",
+      "fingerprint": "346a7a78c9f2572588784dccb1c70110cc33a82d2bb0bc26afeea5ad888943b9",
       "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "e5e5fb3347aae31c3c2e42e04091a660bff22049ba209732879c667df8ebb7bc",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T10:30:41.469Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "a448cb13c3f803363fb1508e90e65e4a90468bca85346796eec47e0e9aebbca0",
@@ -732,16 +805,22 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:30:41.469Z",
+      "observedAt": "2026-09-19T17:32:07.724Z",
       "outcome": "content-observed",
       "sourceId": "de-berlin-polizei-ausbildung",
       "url": "https://110prozent.berlin.de/einstiegsmoeglichkeiten/ausbildung-polizist-in/"
     },
     "de-berlin-polizei-studium": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "fdf4413a47e112c135653ae14db36f5b409678c294dabf6af0f33c6244ed7d2a",
+      "fingerprint": "d2ba018e56e6bdb4e0adf15c2929b6cd86d91ce7599395bbd5d8c115d374da67",
       "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "fdf4413a47e112c135653ae14db36f5b409678c294dabf6af0f33c6244ed7d2a",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T10:30:41.711Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "0650fbeaa6e433c8cdc87f026088f55320924e217acecffbde1676e6e339679f",
@@ -756,7 +835,7 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:30:41.711Z",
+      "observedAt": "2026-09-19T17:32:07.993Z",
       "outcome": "content-observed",
       "sourceId": "de-berlin-polizei-studium",
       "url": "https://110prozent.berlin.de/einstiegsmoeglichkeiten/studium-polizist-in/"
@@ -790,6 +869,30 @@
       "scopeIdentity": "document/1/DIN EN ISO / IEC 17025\u001fKriminaltechnische Institut",
       "sourceId": "de-bka-kriminaltechnik",
       "url": "https://www.bka.de/DE/UnsereAufgaben/Ermittlungsunterstuetzung/Kriminaltechnik/kriminaltechnik_node.html"
+    },
+    "de-bpolg-1-2-6": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "a1e79091f4be8ab91fbba8321fcb012fa26498e33c5e0249ea137a8903ce420c",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:46:46.915Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Grenzschutz\u001fsoweit nicht ein Land im Einvernehmen mit dem Bund",
+      "sourceId": "de-bpolg-1-2-6",
+      "url": "https://www.gesetze-im-internet.de/bgsg_1994/__2.html"
+    },
+    "de-bpolzollv-1": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "c8832ce42408a8c5a3f6cbde423afe961c5f2b877ba678d3698b656bbca30bff",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:46:47.455Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Unbeschadet der Aufgaben der Bundespolizei\u001fZollverwaltung",
+      "sourceId": "de-bpolzollv-1",
+      "url": "https://www.gesetze-im-internet.de/bpolzollv/__1.html"
     },
     "de-bundespolizei-home": {
       "acceptedOn": "2026-09-17",
@@ -881,11 +984,29 @@
       "sourceId": "de-polizeihistorische-sammlung-berlin",
       "url": "https://www.berlin.de/polizei/verschiedenes/polizeihistorische-sammlung/"
     },
-    "dk-politi": {
-      "acceptedOn": "2026-09-18",
+    "de-zollvg-1": {
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "d56bad3cc7aac43db6271f74b03520007b0cbd41eca64f10639590b71a7a92cb",
+      "fingerprint": "edb373335f7581632efff334f5180c8f6305abf81e7f754bba1093bd100cc287",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:47:25.697Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Verordnung (EU) Nr. 952/2013\u001fZollgebiets der Europäischen Union",
+      "sourceId": "de-zollvg-1",
+      "url": "https://www.gesetze-im-internet.de/zollvg/__1.html"
+    },
+    "dk-politi": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "8426f0aaf2ecab6870681383030a228ba323b7643ba1e90ec9d6cba0a6a73ed4",
       "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "d56bad3cc7aac43db6271f74b03520007b0cbd41eca64f10639590b71a7a92cb",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T10:30:42.180Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "3d5b8c0c20343bd9c489114782a5371d007368b536abb2d2d0793abf36e6705c",
@@ -900,7 +1021,7 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:30:42.180Z",
+      "observedAt": "2026-09-19T17:32:08.500Z",
       "outcome": "content-observed",
       "sourceId": "dk-politi",
       "url": "https://politi.dk/en/"
@@ -983,11 +1104,17 @@
       "url": "https://www.defensordelpueblo.es/el-defensor/que-es-el-defensor/"
     },
     "es-ertzaintza-home": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "finalUrl": "https://www.ertzaintza.euskadi.eus/lfr/eu/web/ertzaintza",
-      "fingerprint": "ba96ba7c7cba3041d8e26ce36cdc884941f4254c97151fbeac1f79b37a88b285",
+      "fingerprint": "37650bdae436ccd79054011d04a5bfd581917d4ea2443279ed98f17301bab540",
       "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "ba96ba7c7cba3041d8e26ce36cdc884941f4254c97151fbeac1f79b37a88b285",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T10:30:43.222Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "874766140b0c53f8faac42e8e0f8e1d8a59ccf157c45af0855a097f6d17b4cd9",
@@ -1002,7 +1129,7 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:30:43.222Z",
+      "observedAt": "2026-09-19T17:32:09.528Z",
       "outcome": "content-observed",
       "sourceId": "es-ertzaintza-home",
       "url": "https://www.ertzaintza.euskadi.eus/"
@@ -1151,6 +1278,30 @@
       "sourceId": "eu-cepol-mission",
       "url": "https://www.cepol.europa.eu/about/mission-vision-and-values"
     },
+    "eu-sbc-2016-399-consolidated": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "f2afb219d5ed2d66a1a50e0e01d0ca77cfb50fc8ba9cf1f72d90d1a576403e5b",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:46:46.053Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Internal borders may be crossed at any point without a border check on persons\u001fhas no legal effect",
+      "sourceId": "eu-sbc-2016-399-consolidated",
+      "url": "https://publications.europa.eu/resource/cellar/ccb228a7-aa87-11f0-89c6-01aa75ed71a1.0006.03/DOC_1"
+    },
+    "eu-ucc-952-2013-consolidated": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "3d91f027903b31a38f70804e70d37a8590c5d22d5b258cc8c8d8001a00afe35f",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:46:46.549Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/has no legal effect\u001fthe customs administrations of the Member States responsible for applying the customs legislation",
+      "sourceId": "eu-ucc-952-2013-consolidated",
+      "url": "https://publications.europa.eu/resource/cellar/1c0f12d9-8b8e-11ed-999b-01aa75ed71a1.0007.02/DOC_1"
+    },
     "ew-cps-about": {
       "acceptedOn": "2026-09-18",
       "contentType": "text/html",
@@ -1164,12 +1315,19 @@
       "url": "https://www.cps.gov.uk/about-cps"
     },
     "ew-cra-2005-s3": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "application/xhtml+xml",
-      "fingerprint": "28c00b21ba2a8725b09644edba55e78f903519555e6d7cd42a33daaf07ef57b6",
-      "history": [],
+      "fingerprint": "47a18a08fc257b06bf3cb6b223623fe4318e327fbb5ba4a938af9c5edee56bbc",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "28c00b21ba2a8725b09644edba55e78f903519555e6d7cd42a33daaf07ef57b6",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:52:33.587Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:52:33.587Z",
+      "observedAt": "2026-09-19T17:32:09.740Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/U.K.\u001fmust uphold the continued independence of the judiciary",
       "sourceId": "ew-cra-2005-s3",
@@ -1242,24 +1400,38 @@
       "url": "https://www.judiciary.uk/about-the-judiciary/our-justice-system/jurisdictions/"
     },
     "ew-pace-1984-s24": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "application/xhtml+xml",
-      "fingerprint": "7154052ee7442c89239aca561723927f2a49bb18b14f34ac0ea155f95b4ce316",
-      "history": [],
+      "fingerprint": "03554e52b29402df4b387b71252902f5424f0cf1d89d0627b6d18d349eca142e",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "7154052ee7442c89239aca561723927f2a49bb18b14f34ac0ea155f95b4ce316",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:52:32.874Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:52:32.874Z",
+      "observedAt": "2026-09-19T17:32:09.928Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/A constable may arrest without a warrant\u001fE+W",
       "sourceId": "ew-pace-1984-s24",
       "url": "https://www.legislation.gov.uk/ukpga/1984/60/section/24"
     },
     "ew-pcc-act-2011-s1": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "application/xhtml+xml",
-      "fingerprint": "51397c337ec988fa46fa1f47b6877a3685c22177273039ac6328c975ebbb11a1",
-      "history": [],
+      "fingerprint": "6316b957e2f98002a6dae0bc76bd2d7bcd9322bd06d29e0ee27f441133eb88ca",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "51397c337ec988fa46fa1f47b6877a3685c22177273039ac6328c975ebbb11a1",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:52:31.618Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:52:31.618Z",
+      "observedAt": "2026-09-19T17:32:10.113Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/E+W\u001fThere is to be a police and crime commissioner for each police area",
       "sourceId": "ew-pcc-act-2011-s1",
@@ -1413,11 +1585,17 @@
       "url": "https://www.police.gi/about-us/our-organisation"
     },
     "hr-ravnateljstvo-policije": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "finalUrl": "https://policija.gov.hr/",
-      "fingerprint": "68065872699c11b961c88cdbd67529f1adc06458829c08b726df4709910e359a",
+      "fingerprint": "a3f0314724787359d0f2b27b18a7bf44d78d77bf96c0c4cd511544fb2ee05678",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "68065872699c11b961c88cdbd67529f1adc06458829c08b726df4709910e359a",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:25.683Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "fadd2c33d9e19b12c6bf50bd7597f447a80ca11d00b920b0c31bc05dcfeabf32",
@@ -1426,7 +1604,7 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:25.683Z",
+      "observedAt": "2026-09-19T17:32:10.436Z",
       "outcome": "content-observed",
       "sourceId": "hr-ravnateljstvo-policije",
       "url": "https://policija.gov.hr/about-us/23"
@@ -1651,11 +1829,29 @@
       "sourceId": "it-legge-121-1981",
       "url": "https://presidenza.governo.it/USRI/ufficio_studi/normativa/Legge_121_1_Aprile_1981.pdf"
     },
-    "it-poliziadistato-organizzazione": {
-      "acceptedOn": "2026-09-18",
+    "it-polizia-scientifica": {
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "b9e705049c3254ce3cce2a47e85ed624437be627693c09b565cf66be4a10eb62",
+      "fingerprint": "ad5fd522652e1bea9724defc2d8bb00ae7352b4b6751f6a777192f6af30ff63f",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T17:02:05.955Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/ISO/IEC 17025\u001fstruttura specializzata della Polizia di Stato",
+      "sourceId": "it-polizia-scientifica",
+      "url": "https://www.poliziadistato.it/articolo/23433"
+    },
+    "it-poliziadistato-organizzazione": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "7b6c33b7c46dbf66a656895b61f510078e32aa9fd66b58a75d3415c94bf32b49",
       "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "b9e705049c3254ce3cce2a47e85ed624437be627693c09b565cf66be4a10eb62",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T10:30:44.526Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "d6a41717898023edd946d917e9ea1f5539a672c4edd91c9c1dc0020747be71fc",
@@ -1670,7 +1866,7 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:30:44.526Z",
+      "observedAt": "2026-09-19T17:32:10.803Z",
       "outcome": "content-observed",
       "sourceId": "it-poliziadistato-organizzazione",
       "url": "https://www.poliziadistato.it/articolo/organizzazione-1"
@@ -1696,10 +1892,16 @@
       "url": "https://www.npa.go.jp/english/Police_of_Japan/2020/poj2020_full.pdf"
     },
     "ke-nps-act-cap84-iau": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "ae84ef0e3ac3cb4b4c11331939ad2248d6b1bcd7ae5925cbdb8ee2fc485f2c93",
+      "fingerprint": "e802b1458e3bcc97f39bad93ccd8bca1cf1a68b8c097ca3f37b618c53f742d86",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "ae84ef0e3ac3cb4b4c11331939ad2248d6b1bcd7ae5925cbdb8ee2fc485f2c93",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:26.995Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "7064be5dd6d18f6135c301638063ff8535e71455dc0814f86d5d1dfc6ad050b0",
@@ -1708,10 +1910,22 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:26.995Z",
+      "observedAt": "2026-09-19T17:32:11.525Z",
       "outcome": "content-observed",
       "sourceId": "ke-nps-act-cap84-iau",
       "url": "https://new.kenyalaw.org/akn/ke/act/2011/11a/eng@2023-09-15"
+    },
+    "kr-police-organisation-act": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "2f93cb786ed6e845c57cb8fb6a2d9dadc379534286d312d60ca531ee6b55b39a",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T17:09:38.374Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Agencies taking partial charge of police duties in regional areas\u001fNational Police Agency shall be established under the control of the Minister",
+      "sourceId": "kr-police-organisation-act",
+      "url": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73561&lang=ENG"
     },
     "li-landespolizei-organisation": {
       "acceptedOn": "2026-09-17",
@@ -2409,24 +2623,38 @@
       "url": "https://www.copfs.gov.uk/about-copfs/"
     },
     "sc-pfra-2012-s1": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "application/xhtml+xml",
-      "fingerprint": "0898ba774f8c0036d38527efbdeb5636d383f850f3cef9245e637f5666c53c91",
-      "history": [],
+      "fingerprint": "f5ac05a7721a39713c2fe28ee033f0f65001f85fbf5e81f20a02358d0afae89b",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "0898ba774f8c0036d38527efbdeb5636d383f850f3cef9245e637f5666c53c91",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:57:22.400Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:57:22.400Z",
+      "observedAt": "2026-09-19T17:32:11.719Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/Scottish Police Authority\u001fbody corporate",
       "sourceId": "sc-pfra-2012-s1",
       "url": "https://www.legislation.gov.uk/asp/2012/8/section/1"
     },
     "sc-pfra-2012-s6": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "application/xhtml+xml",
-      "fingerprint": "f0406abbed19b9db1c5cbe4d040f66cd6ce9f4b3b1d9f881151905bb1b1f4546",
-      "history": [],
+      "fingerprint": "fd886a8ae692efb051b5013a91896a29fae9947ba9b02171e1e2471fefdcd19f",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "f0406abbed19b9db1c5cbe4d040f66cd6ce9f4b3b1d9f881151905bb1b1f4546",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:57:21.965Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:57:21.965Z",
+      "observedAt": "2026-09-19T17:32:11.906Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/The Police Service of Scotland\u001fa constable holding the office of chief constable",
       "sourceId": "sc-pfra-2012-s6",
@@ -2561,10 +2789,16 @@
       "url": "https://www.hsa.gov.sg/about-us"
     },
     "sg-police-career-roadmap": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "acf8c15b3a56e80b9e04473d4bb4d5ced93fe64dabef1ee06c38b4efd1c2d922",
+      "fingerprint": "04fca9cc68b9a69d43f78cab7cdb0bc8e61173243ef3709313b591e3f8218022",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "acf8c15b3a56e80b9e04473d4bb4d5ced93fe64dabef1ee06c38b4efd1c2d922",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:29.634Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "eaa3c3a59953c5bd17cf3ae8a495174e027dddc04aa7d55fb5bddbf14dc48edb",
@@ -2573,17 +2807,23 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.634Z",
+      "observedAt": "2026-09-19T17:32:12.083Z",
       "outcome": "content-observed",
       "sourceId": "sg-police-career-roadmap",
       "url": "https://www.police.gov.sg/Join-Us/Police-Officer/Career-Roadmap"
     },
     "sg-spf": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "finalUrl": "https://www.police.gov.sg/",
-      "fingerprint": "6310b58e9c25bb598f2c525c8916162d635492002fc2a9d649dd2dce3282241a",
+      "fingerprint": "22481776360f1ea35041329a32c9d0a8da8a98a43202562923669ea37cd3dc4c",
       "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "6310b58e9c25bb598f2c525c8916162d635492002fc2a9d649dd2dce3282241a",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T10:30:44.699Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "9d2955927ad157c66742fa7ff8889192e98aa2a0623261408fd709b3ed532d43",
@@ -2598,7 +2838,7 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:30:44.699Z",
+      "observedAt": "2026-09-19T17:32:12.259Z",
       "outcome": "content-observed",
       "sourceId": "sg-spf",
       "url": "https://www.police.gov.sg"
@@ -2633,72 +2873,114 @@
       "url": "https://ttps.gov.tt/about/"
     },
     "ua-cpc-4651-prosecutor": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "7e72bb1c4452230ac3005e414d6fc52843090088034d63995cb035c4243337ac",
-      "history": [],
+      "fingerprint": "d7d279f479e5575b9f49e08903ec07c14cfd624222c9da0934f0558239d90612",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "7e72bb1c4452230ac3005e414d6fc52843090088034d63995cb035c4243337ac",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T10:55:50.431Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:55:50.431Z",
+      "observedAt": "2026-09-19T17:32:12.897Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/є самостійним у своїй процесуальній діяльності",
       "sourceId": "ua-cpc-4651-prosecutor",
       "url": "https://zakon.rada.gov.ua/laws/show/4651-17/print"
     },
     "ua-judiciary-act-1402": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "73682ff8c7623995d3829b27e3ecd05cda2eef20c6bf97008b589a7becb71109",
-      "history": [],
+      "fingerprint": "8a0b10f92d0ac59bc701b8173b23b2b346d8a684f1f5c22ac640ee2151d83012",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "73682ff8c7623995d3829b27e3ecd05cda2eef20c6bf97008b589a7becb71109",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T10:55:44.509Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:55:44.509Z",
+      "observedAt": "2026-09-19T17:32:13.371Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/Систему судоустрою складають\u001fнезалежними та безсторонніми судами",
       "sourceId": "ua-judiciary-act-1402",
       "url": "https://zakon.rada.gov.ua/laws/show/1402-19/print"
     },
     "ua-penal-code-1129": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "876294d619cc818b087527c8122e108b78dc7b0ed67d011a0771fede566e8cec",
-      "history": [],
+      "fingerprint": "2d9cdbb0d075ad4b9d4ec84a61cdc8da66955f0553017e080426d262692295c9",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "876294d619cc818b087527c8122e108b78dc7b0ed67d011a0771fede566e8cec",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T10:55:54.747Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:55:54.747Z",
+      "observedAt": "2026-09-19T17:32:13.811Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/порядок і умови виконання та відбування кримінальних покарань\u001fуповноважені органи з питань пробації",
       "sourceId": "ua-penal-code-1129",
       "url": "https://zakon.rada.gov.ua/laws/show/1129-15/print"
     },
     "ua-police-act-580": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "8f51069b0e871dfb4598846cbf7cfdc5cb9fd5b60eae4fea3f627379477fdbaa",
-      "history": [],
+      "fingerprint": "2d57623ecb2b0db3f171c3bf41f59942ab5b9bf5b5df8ab4a98558567eee78cc",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "8f51069b0e871dfb4598846cbf7cfdc5cb9fd5b60eae4fea3f627379477fdbaa",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T10:55:47.276Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:55:47.276Z",
+      "observedAt": "2026-09-19T17:32:14.245Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/надання поліцейських послуг\u001fцентральний орган виконавчої влади",
       "sourceId": "ua-police-act-580",
       "url": "https://zakon.rada.gov.ua/laws/show/580-19/print"
     },
     "ua-prosecution-act-1697": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "6101b813e91556efeb0d8a4f7a8256a8f6321c2342745fd747c567ea7dc534d3",
-      "history": [],
+      "fingerprint": "89ead77ffb6cec56e5812fac00ec4f966f892a0e6cd9af36ffd9990ea7fd7699",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "6101b813e91556efeb0d8a4f7a8256a8f6321c2342745fd747c567ea7dc534d3",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T10:55:48.530Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:55:48.530Z",
+      "observedAt": "2026-09-19T17:32:15.669Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/підтримання державного обвинувачення в суді\u001fстановить єдину систему",
       "sourceId": "ua-prosecution-act-1697",
       "url": "https://zakon.rada.gov.ua/laws/show/1697-18/print"
     },
     "ua-sbi-act-794": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "555d99cd1a520cbd547752296c51510efd95034ca555809990436d6b7a5c8458",
-      "history": [],
+      "fingerprint": "013dfed6fe55d6f6788d2398529304b85442eb9889583dfcacbbdff7ae81a792",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "555d99cd1a520cbd547752296c51510efd95034ca555809990436d6b7a5c8458",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T10:55:51.817Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:55:51.817Z",
+      "observedAt": "2026-09-19T17:32:16.122Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/державним правоохоронним органом\u001fсуддями та працівниками правоохоронних органів",
       "sourceId": "ua-sbi-act-794",
@@ -2790,12 +3072,19 @@
       "url": "https://www.gov.uk/government/organisations/civil-nuclear-constabulary/about"
     },
     "uk-energy-act-2004-s56": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "application/xhtml+xml",
-      "fingerprint": "997d6fb84d28824f8ee63ea7ce4572e6a7755c74ec6c693fee0df7f64f081054",
-      "history": [],
+      "fingerprint": "8306a1b85a0cab0d8ea25e9a0c89aecbee1ddb8606d5f0c7d6ac142d073c0ec7",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "997d6fb84d28824f8ee63ea7ce4572e6a7755c74ec6c693fee0df7f64f081054",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:08:38.070Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:08:38.070Z",
+      "observedAt": "2026-09-19T17:32:16.344Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/E+W+S\u001feverywhere within 5 kilometres of such a place\u001fto safeguard nuclear material which is in transit",
       "sourceId": "uk-energy-act-2004-s56",
@@ -2904,10 +3193,16 @@
       "url": "https://www.scotland.police.uk/recruitment/police-officer-recruitment/"
     },
     "us-bjs-csllea-2018": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "be8227e25bf4ab9f31fc8fba4fcd221f7d72300e488a36968be2cd2eba841b34",
+      "fingerprint": "440fa7441280fd7b686568b0b29a7153452a818760bbd6aea30e7bbfdedc1950",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "be8227e25bf4ab9f31fc8fba4fcd221f7d72300e488a36968be2cd2eba841b34",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:30.514Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "6d424d27a7da416019afb118b4b1fd3fdafe04ae16f54fe4d901648284a896f4",
@@ -2916,7 +3211,7 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:30.514Z",
+      "observedAt": "2026-09-19T17:32:16.714Z",
       "outcome": "content-observed",
       "sourceId": "us-bjs-csllea-2018",
       "url": "https://bjs.ojp.gov/library/publications/census-state-and-local-law-enforcement-agencies-2018-statistical-tables"
@@ -3206,5 +3501,5 @@
     }
   },
   "schema": 1,
-  "updatedOn": "2026-09-18"
+  "updatedOn": "2026-09-19"
 }

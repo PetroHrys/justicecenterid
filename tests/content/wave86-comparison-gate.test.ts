@@ -198,8 +198,22 @@ describe('Wave 86 — the gate, and the candidate it turned away', () => {
     );
   });
 
-  it('the registry still holds exactly three, and each says why it earned a place', () => {
-    expect(PUBLISHED_COMPARISONS.length, 'a fourth comparison was published').toBe(3);
+  it('the registry holds four, and each says why it earned a place', () => {
+    /*
+     * SUPERSEDED DELIBERATELY. This asserted three, and the number was the point: a comparison is
+     * the most error-prone thing this platform does, so the registry growing had to be a decision
+     * somebody came here to make rather than a file that quietly got longer.
+     *
+     * Wave 102 made it. "Who guards the border" was declined in Wave 96 on a ground the gate did
+     * not state — sparse coverage reading as a claim about which cases matter — and that wave
+     * deliberately did not invent a number to fix it. The sixth condition is the fix: a declared
+     * universe, covered completely, with its limits visible where the reader meets them. The
+     * candidate satisfies all six, and it is admitted on a principle rather than on arithmetic:
+     * diversity, not count, is what makes a comparison teach something. Four legal forms of border
+     * body across four rows is more structural difference per row than the fifty-row policing
+     * comparison carries.
+     */
+    expect(PUBLISHED_COMPARISONS.length, 'a fifth comparison was published').toBe(4);
     for (const comparison of PUBLISHED_COMPARISONS) {
       expect(comparison.summary.length, `${comparison.slug} has no summary`).toBeGreaterThan(
         80,

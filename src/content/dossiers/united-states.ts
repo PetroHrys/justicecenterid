@@ -628,7 +628,7 @@ export const UNITED_STATES: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'The contrast with the one other system described here is sharp in both directions. [Canada](/countries/canada/border-and-customs) puts customs, immigration examination and food-safety inspection into a single agency at the ports of entry, and the federal police between them — so the ports/between-ports line is a line between two organisations. The United States draws that same line inside one agency, and instead divides the immigration function across three. Neither country has a single body that both guards the border and decides who may stay. [Australia](/countries/australia/border-and-customs) is a third arrangement again: one force holding customs, migration and maritime powers together, inside the department rather than beside it.',
+          text: 'All four systems described here are set side by side in [who guards the border](/comparisons/who-guards-the-border), where the United States is the only one that divides the immigration function across three agencies by statute. The contrast with the other systems is sharp in both directions. [Canada](/countries/canada/border-and-customs) puts customs, immigration examination and food-safety inspection into a single agency at the ports of entry, and the federal police between them — so the ports/between-ports line is a line between two organisations. The United States draws that same line inside one agency, and instead divides the immigration function across three. Neither country has a single body that both guards the border and decides who may stay. [Australia](/countries/australia/border-and-customs) is a third arrangement again: one force holding customs, migration and maritime powers together, inside the department rather than beside it. [Germany](/countries/germany/border-and-customs) is the only one of the four with a supranational layer above it, and divides by statutory task instead of by organisation.',
           claim: 'analysis',
           sources: ['us-usc-6-211'],
         },
@@ -739,6 +739,10 @@ export const UNITED_STATES: CountryDossier = {
           kind: 'paragraph',
           text: 'Policing in the United States is carried out by a large number of separate employers at municipal, county, state and federal level. Each hires on its own terms. There is no national recruiter, and asking for "the US police requirements" asks for something that does not exist.',
           claim: 'analysis',
+        },
+        {
+          kind: 'paragraph',
+          text: '[Germany](/countries/germany/police-recruitment) is the other system described here with no national recruiter, and the reason differs: there the absence follows from policing being organised at Land level, with the Bundespolizei recruiting separately again, rather than from the number of separate employers.',
         },
         {
           kind: 'callout',

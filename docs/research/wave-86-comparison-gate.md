@@ -12,7 +12,7 @@ follow two.
 
 ## 1. The gate
 
-A fourth comparison may be published when **all five** hold.
+A comparison may be published when **all six** hold.
 
 1. **One English word covers institutions that are not the same thing**, such that a reader who
    knows one will read the others wrongly. This is the test the three published comparisons were
@@ -28,6 +28,13 @@ A fourth comparison may be published when **all five** hold.
    audited per cell and a guide is not.
 5. **No score, no rank, no index.** The comparison describes arrangements; whether an arrangement
    works is a claim of a different kind and needs different evidence.
+6. **The comparison completely covers a declared, defensible universe, and makes the limits of that
+   universe visible where the reader meets them.** Every member of the declared set is a row or a
+   named absentee with a reason. The page states the rows it has and the larger population to
+   measure them against, and says that inclusion means published here — not that a system is
+   important, representative, or worth comparing more than one that is absent.
+
+   _Added in Wave 102. See section 6 below for the options considered and why this one._
 
 ---
 
@@ -130,3 +137,65 @@ traced to a dossier at all. They are not wrong; they are unauditable, which is a
 quieter one. The field stays optional — several rows describe systems that have no country page —
 but the test now counts them and holds the count, so the untraceable set can shrink and cannot
 grow.
+
+---
+
+## 6. Wave 102 — the sixth condition, and what it replaced
+
+Wave 96 declined "who guards the border" although it satisfied all five conditions. The ground was
+one the gate did not state:
+
+> The five conditions test whether a comparison would be **wrong**. They do not test whether its
+> coverage would **mislead by implication** — and a comparison is exactly the surface where sparse
+> coverage reads as a claim about which cases matter.
+
+That wave deliberately did not invent a number, on the reasoning that a threshold chosen to justify
+one decision is the kind of guard-shaped number Wave 93 spent a section on. This is the repair.
+
+### The options, and why each was rejected or kept
+
+|     | Option                                                              | Verdict                                                                                                                                                                                                                                         |
+| --- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A   | Fixed minimum row count                                             | **Rejected.** Arbitrary at the edges; meaningless as the corpus grows; and it fires when a set SHRINKS, so withdrawing one page hands an unrelated wave a demand for new rows.                                                                  |
+| B   | Fixed percentage of all dossiers                                    | **Rejected.** Same arbitrariness, plus it makes every comparison's validity depend on how many countries exist elsewhere in the corpus. A comparison of common-law systems should not become invalid because six civil-law dossiers were added. |
+| C   | Completeness across every published instance of the relevant module | **Kept, as half the condition.** This is the real guarantee: no silent omissions.                                                                                                                                                               |
+| D   | A declared universe with complete inclusion                         | **Kept, as the other half.** Completeness is only meaningful once the set is named.                                                                                                                                                             |
+| E   | Explicit sparse-coverage disclosure                                 | **Kept, and made structural.** A declared universe nobody renders is decorative.                                                                                                                                                                |
+| F   | Minimum diversity across materially different system types          | **Not made a condition, but it is the reason a sparse comparison can be worth publishing at all.** Diversity is a judgement; making it a rule invites arguing about how different is different enough.                                          |
+| G   | Completeness + disclosure + diversity                               | **Adopted as C + D + E, with F as the editorial reason rather than the test.**                                                                                                                                                                  |
+
+### Why it is semantic rather than numeric
+
+**A row count measures the wrong thing.** What matters is not how many rows a comparison has but
+whether a reader can tell what it is a comparison OF. A two-row comparison of a declared two-member
+universe is honest; a forty-row comparison that quietly omits five is not.
+
+### Applied retrospectively to the three that existed
+
+The condition was tested against all three before being adopted, because a rule that invalidates
+existing work without addressing it is not a rule, it is a complaint.
+
+| Comparison       | Declared universe                                                               | Absentees                       | Verdict    |
+| ---------------- | ------------------------------------------------------------------------------- | ------------------------------- | ---------- |
+| who polices what | every jurisdiction whose policing structure is established from primary sources | Northern Ireland, with a reason | **passes** |
+| who prosecutes   | every country dossier published here                                            | none                            | **passes** |
+| who watches      | every dossier that publishes an oversight module                                | Ukraine, with a reason          | **passes** |
+
+All three passed on completeness and absentee-naming, and **none of them disclosed its universe to
+a reader**. That was the defect the condition exposed, and it was fixed rather than waived: the
+`universe` field is now required on every comparison, and `CoverageDisclosure` renders it as the
+first thing on every comparison page.
+
+### And then the candidate
+
+"Who guards the border" now covers **four** of the thirty-six dossiers — every one that publishes a
+border-and-customs module, with no absentees. It is **published**.
+
+The reason is not that four is enough. It is that **diversity, not count, is what makes a comparison
+teach something**: a body corporate, an agency established in a department, a force within a
+department, and a federal police force whose customs administration holds the same statutory tasks.
+Four legal forms in four rows is more structural difference per row than the fifty-row policing
+comparison carries, and a reader who knows any one of the four will read the other three wrongly.
+
+What makes it _safe_ is the sixth condition — the universe is declared, complete, and disclosed at
+the top of the page.

@@ -643,7 +643,8 @@ export const SOURCES: readonly SourceRecord[] = [
     publisher: 'Bureau of Justice Statistics, U.S. Department of Justice',
     url: 'https://bjs.ojp.gov/library/publications/census-state-and-local-law-enforcement-agencies-2018-statistical-tables',
     publishedOn: '2018',
-    verifiedOn: '2026-07-24',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'US',
     volatility: 'structural',
@@ -1701,8 +1702,8 @@ export const SOURCES: readonly SourceRecord[] = [
     title: 'About the Danish police',
     publisher: 'Rigspolitiet (Danish National Police), politi.dk',
     url: 'https://politi.dk/en/',
-    accessedOn: '2026-09-13',
-    verifiedOn: '2026-09-13',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'DK',
     volatility: 'structural',
@@ -3001,7 +3002,8 @@ export const SOURCES: readonly SourceRecord[] = [
     title: 'Singapore Police Force — official site',
     publisher: 'Singapore Police Force (Ministry of Home Affairs)',
     url: 'https://www.police.gov.sg',
-    verifiedOn: '2026-07-27',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'SG',
     volatility: 'structural',
@@ -3051,7 +3053,7 @@ export const SOURCES: readonly SourceRecord[] = [
     verifiedOn: '2026-07-27',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'IN',
-    note: 'The Government of India\'s Press Information Bureau release (PRID 2039055), fetched and re-confirmed by curl. Supports that the Bharatiya Nyaya Sanhita 2023 (BNS), the Bharatiya Nagarik Suraksha Sanhita 2023 (BNSS) and the Bharatiya Sakshya Adhiniyam 2023 (BSA) "were notified in the Gazette of India on 25th December, 2023" and came into force "from 1st of July, 2024" (with a narrow exception), replacing the Indian Penal Code 1860, the Code of Criminal Procedure 1973 and the Indian Evidence Act 1872. Establishes the enacted, in-force national criminal codes.',
+    note: 'The Government of India\'s Press Information Bureau release (PRID 2039055), fetched and re-confirmed directly. Supports that the Bharatiya Nyaya Sanhita 2023 (BNS), the Bharatiya Nagarik Suraksha Sanhita 2023 (BNSS) and the Bharatiya Sakshya Adhiniyam 2023 (BSA) "were notified in the Gazette of India on 25th December, 2023" and came into force "from 1st of July, 2024" (with a narrow exception), replacing the Indian Penal Code 1860, the Code of Criminal Procedure 1973 and the Indian Evidence Act 1872. Establishes the enacted, in-force national criminal codes.',
   },
   {
     id: 'wpb-india',
@@ -3653,7 +3655,8 @@ export const SOURCES: readonly SourceRecord[] = [
     publisher: 'National Council for Law Reporting (Kenya Law)',
     url: 'https://new.kenyalaw.org/akn/ke/act/2011/11a/eng@2023-09-15',
     publishedOn: '2011',
-    verifiedOn: '2026-08-25',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'KE',
     translationStatus: 'not-a-translation',
@@ -5262,8 +5265,8 @@ export const SOURCES: readonly SourceRecord[] = [
     title: 'Ausbildung — Polizistin/Polizist werden (mittlerer Dienst)',
     publisher: 'Polizei Berlin (Germany)',
     url: 'https://110prozent.berlin.de/einstiegsmoeglichkeiten/ausbildung-polizist-in/',
-    accessedOn: '2026-09-13',
-    verifiedOn: '2026-09-06',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'DE',
     volatility: 'procedural',
@@ -5277,8 +5280,8 @@ export const SOURCES: readonly SourceRecord[] = [
     title: 'Studium — Polizistin/Polizist werden (gehobener Dienst)',
     publisher: 'Polizei Berlin (Germany)',
     url: 'https://110prozent.berlin.de/einstiegsmoeglichkeiten/studium-polizist-in/',
-    accessedOn: '2026-09-13',
-    verifiedOn: '2026-09-06',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'DE',
     volatility: 'procedural',
@@ -6349,8 +6352,8 @@ export const SOURCES: readonly SourceRecord[] = [
     title: 'Organizzazione — Polizia di Stato',
     publisher: 'Polizia di Stato (Dipartimento della Pubblica Sicurezza)',
     url: 'https://www.poliziadistato.it/articolo/organizzazione-1',
-    accessedOn: '2026-09-13',
-    verifiedOn: '2026-09-13',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'IT',
     translationStatus: 'not-a-translation',
@@ -6482,8 +6485,8 @@ export const SOURCES: readonly SourceRecord[] = [
     title: 'Ertzaintza — official site (Eusko Jaurlaritza)',
     publisher: 'Ertzaintza, Segurtasun Saila, Eusko Jaurlaritza (Basque Government)',
     url: 'https://www.ertzaintza.euskadi.eus/',
-    accessedOn: '2026-09-13',
-    verifiedOn: '2026-09-13',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'ES',
     translationStatus: 'not-a-translation',
@@ -6619,8 +6622,8 @@ export const SOURCES: readonly SourceRecord[] = [
     title: 'Career Roadmap — Singapore Police Force',
     publisher: 'Singapore Police Force',
     url: 'https://www.police.gov.sg/Join-Us/Police-Officer/Career-Roadmap',
-    accessedOn: '2026-09-13',
-    verifiedOn: '2026-09-13',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'SG',
     volatility: 'procedural',
@@ -7056,8 +7059,8 @@ export const SOURCES: readonly SourceRecord[] = [
     title: 'Ravnateljstvo policije — official site',
     publisher: 'Ravnateljstvo policije, Ministarstvo unutarnjih poslova (Croatia)',
     url: 'https://policija.gov.hr/about-us/23',
-    accessedOn: '2026-09-13',
-    verifiedOn: '2026-09-13',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'HR',
     translationStatus: 'not-a-translation',
@@ -7254,8 +7257,8 @@ export const SOURCES: readonly SourceRecord[] = [
     title: 'About Us — Tasmania Police',
     publisher: 'Tasmania Police',
     url: 'https://www.police.tas.gov.au/about-us/',
-    accessedOn: '2026-09-17',
-    verifiedOn: '2026-09-17',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'AU',
     volatility: 'structural',
@@ -7888,8 +7891,8 @@ export const SOURCES: readonly SourceRecord[] = [
       'Police and Fire Reform (Scotland) Act 2012, section 6 (The Police Service of Scotland) — legislation.gov.uk',
     publisher: 'The National Archives (United Kingdom)',
     url: 'https://www.legislation.gov.uk/asp/2012/8/section/6',
-    accessedOn: '2026-09-18',
-    verifiedOn: '2026-09-18',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'GB',
     volatility: 'structural',
@@ -7912,8 +7915,8 @@ export const SOURCES: readonly SourceRecord[] = [
       'Police and Fire Reform (Scotland) Act 2012, section 1 (The Scottish Police Authority) — legislation.gov.uk',
     publisher: 'The National Archives (United Kingdom)',
     url: 'https://www.legislation.gov.uk/asp/2012/8/section/1',
-    accessedOn: '2026-09-18',
-    verifiedOn: '2026-09-18',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'GB',
     volatility: 'structural',
@@ -8129,8 +8132,8 @@ export const SOURCES: readonly SourceRecord[] = [
       'Police Reform and Social Responsibility Act 2011, section 1 (Police and crime commissioners) — legislation.gov.uk',
     publisher: 'The National Archives (United Kingdom)',
     url: 'https://www.legislation.gov.uk/ukpga/2011/13/section/1',
-    accessedOn: '2026-09-18',
-    verifiedOn: '2026-09-18',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'GB',
     volatility: 'structural',
@@ -8171,8 +8174,8 @@ export const SOURCES: readonly SourceRecord[] = [
       'Police and Criminal Evidence Act 1984, section 24 (Arrest without warrant: constables) — legislation.gov.uk',
     publisher: 'The National Archives (United Kingdom)',
     url: 'https://www.legislation.gov.uk/ukpga/1984/60/section/24',
-    accessedOn: '2026-09-18',
-    verifiedOn: '2026-09-18',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'GB',
     volatility: 'structural',
@@ -8192,8 +8195,8 @@ export const SOURCES: readonly SourceRecord[] = [
       'Constitutional Reform Act 2005, section 3 (Guarantee of continued judicial independence) — legislation.gov.uk',
     publisher: 'The National Archives (United Kingdom)',
     url: 'https://www.legislation.gov.uk/ukpga/2005/4/section/3',
-    accessedOn: '2026-09-18',
-    verifiedOn: '2026-09-18',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'GB',
     volatility: 'structural',
@@ -8356,8 +8359,8 @@ export const SOURCES: readonly SourceRecord[] = [
     title: 'Energy Act 2004, section 56 (Jurisdiction of Constabulary) — legislation.gov.uk',
     publisher: 'The National Archives (United Kingdom)',
     url: 'https://www.legislation.gov.uk/ukpga/2004/20/section/56',
-    accessedOn: '2026-09-18',
-    verifiedOn: '2026-09-18',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'GB',
     volatility: 'structural',
@@ -9008,6 +9011,222 @@ export const SOURCES: readonly SourceRecord[] = [
    * documented link service (govinfo.gov/link/uscode/6/211) resolves to the correct granule, and
    * that is the route these records were read through.
    */
+  /* ==================================================================== */
+  /* Wave 97 — the EU union dimension, resolved through Cellar metadata     */
+  /* ==================================================================== */
+  /*
+   * Wave 96 recorded these instruments as unreachable and said where the next attempt should
+   * start. It started there and finished.
+   *
+   * Every EUR-Lex HTML endpoint still answers HTTP 202 with a zero-byte body — an acceptance that
+   * delivers nothing, which a fetch checking only for 4xx and 5xx records as a document. The route
+   * that works is the Publications Office's own Cellar service, and the chain is taken from
+   * predicates present in the official graph rather than guessed:
+   *
+   *   /resource/celex/<CELEX>  -303->  the Work notice
+   *     cdm:work_has_expression                    -> one Expression per language
+   *     cdm:expression_uses_language               -> .../authority/language/ENG
+   *     cdm:expression_manifested_by_manifestation -> one Manifestation per format
+   *     cdm:manifestation_type / manifestationMimeType
+   *
+   * THE LANGUAGE IS NEVER READ OFF A URL. For Regulation (EU) 2016/399 the English expression is
+   * Cellar item .0006; .0001 is Bulgarian. The resolver is scripts/research/cellar-resolve.mjs and
+   * is research tooling — the site never imports it, and no deterministic gate fetches anything.
+   *
+   * TWO RECORDS PER INSTRUMENT, AND THE REASON IS LEGAL RATHER THAN TECHNICAL. The consolidated
+   * text states of itself that it "is meant purely as a documentation tool and has no legal
+   * effect", and that the authentic version is the one published in the Official Journal. So the
+   * authentic act and the current wording are different documents making different warranties,
+   * and collapsing them into one citation would misdescribe both. The Official Journal act is
+   * 'fixed' — a published OJ text does not change — and is not monitored, because it cannot.
+   */
+  {
+    id: 'eu-sbc-2016-399-oj',
+    type: 'legislation',
+    title:
+      'Regulation (EU) 2016/399 (Schengen Borders Code) — the act as published in the Official Journal, OJ L 77, 23.3.2016',
+    publisher:
+      'Publications Office of the European Union (Cellar) — Official Journal of the European Union',
+    url: 'https://publications.europa.eu/resource/cellar/42fba6c3-f0c5-11e5-8529-01aa75ed71a1.0006.03/DOC_1',
+    publishedOn: '2016-03-23',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'en',
+    jurisdiction: 'INT',
+    volatility: 'fixed',
+    note: 'SCOPE: the authentic text of the Schengen Borders Code as enacted, and nothing about how any Member State implements it. Read directly from the Publications Office. THE ENGLISH TEXT WAS IDENTIFIED FROM THE PUBLISHER\u2019S OWN LANGUAGE METADATA, which names the EU authority-list concept for English, and NOT from the URL — where the English item is numbered .0006 and item .0001 is Bulgarian, so anything that took the first item or read a language off an address would be wrong by accident. The retrieved document opens "L_2016077EN.01000101.xml … Official Journal of the European Union L 77/1 … REGULATION (EU) 2016/399 … of 9 March 2016 … (codification)", which confirms instrument, language and Official Journal placement together. THIS IS THE AUTHENTIC VERSION: the consolidated text disclaims legal effect and points here. It does NOT carry later amendments — Regulation (EU) 2017/2225 and Regulation (EU) 2024/1717 amend it, and the current wording is on eu-sbc-2016-399-consolidated. Establishes nothing about national institutions, nothing about Frontex, and nothing about which states apply the Code.',
+  },
+  {
+    id: 'eu-sbc-2016-399-consolidated',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Regulation (EU) 2016/399 (Schengen Borders Code) — consolidated text as at 12 October 2025 (02016R0399 — EN — 12.10.2025 — 006.001)',
+    publisher: 'Publications Office of the European Union (Cellar) — consolidated text',
+    url: 'https://publications.europa.eu/resource/cellar/ccb228a7-aa87-11f0-89c6-01aa75ed71a1.0006.03/DOC_1',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'en',
+    jurisdiction: 'INT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'Internal borders may be crossed at any point without a border check on persons',
+        'has no legal effect',
+      ],
+    },
+    note: 'SCOPE: the current wording of the Schengen Borders Code, and only what it says at Union level. Read directly from the Publications Office. The publisher\u2019s own metadata records the latest consolidation of the whole act — as distinct from its individually consolidated segments — as 2016R0399/20251012, dated 12 October 2025 and marked final. It consolidates the original act, Regulation (EU) 2017/2225, Regulation (EU) 2024/1717 and corrigenda, over the previous 10 July 2024 consolidation. LEGAL EFFECT, STATED BY THE DOCUMENT ITSELF: "This text is meant purely as a documentation tool and has no legal effect. … The authentic versions of the relevant acts … are those published in the Official Journal of the European Union." It is cited for current wording, never as the authentic instrument. Supports Art. 1, that the Regulation "provides for the absence of border control of persons crossing the internal borders between the Member States of the Union" and "lays down rules governing border control of persons crossing the external borders". Supports Art. 2(1) and 2(2), defining internal borders (common land borders, airports for internal flights, ports for regular internal ferry connections) and external borders (land, sea, air and port borders "provided that they are not internal borders"). Supports Art. 22, that "Internal borders may be crossed at any point without a border check on persons, irrespective of their nationality, being carried out", and Art. 23, that this "shall not affect … the exercise of police or other public powers". Supports Art. 5(1), that external borders "may be crossed only at border crossing points and during the fixed opening hours", with Member States notifying their list to the Commission. Supports Art. 15, that "Member States shall deploy appropriate staff and resources in sufficient numbers to carry out border control at the external borders", and Art. 16(1), that border control "shall be carried out by border guards". Supports Art. 2(14), that a "border guard" is "any public official assigned, in accordance with national law, to a border crossing point … who carries out, in accordance with this Regulation and national law, border control tasks". THE AGENCY APPEARS EXACTLY ONCE in the whole consolidated text, and only as a recipient of Member State risk assessments and six-monthly reports: this record does NOT support any claim that the European Border and Coast Guard Agency carries out border checks or replaces a national authority. Establishes nothing about which states apply the Code, nothing about customs, and nothing about any national institution.',
+  },
+  {
+    id: 'eu-ucc-952-2013-oj',
+    type: 'legislation',
+    title:
+      'Regulation (EU) No 952/2013 laying down the Union Customs Code — the act as published in the Official Journal, OJ L 269, 10.10.2013',
+    publisher:
+      'Publications Office of the European Union (Cellar) — Official Journal of the European Union',
+    url: 'https://publications.europa.eu/resource/cellar/80502785-3178-11e3-8d1c-01aa75ed71a1.0006.03/DOC_1',
+    publishedOn: '2013-10-10',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'en',
+    jurisdiction: 'INT',
+    volatility: 'fixed',
+    note: 'SCOPE: the authentic text of the Union Customs Code as enacted, and nothing about how any Member State administers customs. Read directly from the Publications Office, with the English text identified from the publisher\u2019s own language metadata rather than from the URL. THIS IS THE AUTHENTIC VERSION, and it does NOT carry later amendments — the current wording is on eu-ucc-952-2013-consolidated. Establishes nothing about national customs administrations beyond the Code\u2019s own definition, and nothing about border checks on persons, which are a different regime under the Schengen Borders Code.',
+  },
+  {
+    id: 'eu-ucc-952-2013-consolidated',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Regulation (EU) No 952/2013 (Union Customs Code) — consolidated text as at 12 December 2022 (02013R0952 — EN — 12.12.2022 — 004.001)',
+    publisher: 'Publications Office of the European Union (Cellar) — consolidated text',
+    url: 'https://publications.europa.eu/resource/cellar/1c0f12d9-8b8e-11ed-999b-01aa75ed71a1.0007.02/DOC_1',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'en',
+    jurisdiction: 'INT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'the customs administrations of the Member States responsible for applying the customs legislation',
+        'has no legal effect',
+      ],
+    },
+    note: 'SCOPE: the current wording of the Union Customs Code, and only what it says at Union level. Read directly from the Publications Office; the publisher\u2019s own metadata dates this consolidation 12 December 2022 and marks it final. LEGAL EFFECT, STATED BY THE DOCUMENT ITSELF: it "is meant purely as a documentation tool and has no legal effect", the authentic versions being those in the Official Journal. Supports Art. 1(1), that the Code lays down "the general rules and procedures applicable to goods brought into or taken out of the customs territory of the Union" and "shall apply uniformly throughout the customs territory of the Union". Supports Art. 5(1), that "customs authorities" means "the customs administrations of the Member States responsible for applying the customs legislation and any other authorities empowered under national law to apply certain customs legislation" — THE BODIES ARE NATIONAL AND ARE DESIGNATED NATIONALLY, which is the customs counterpart of the Schengen definition of a border guard. Supports Art. 4, the customs territory of the Union, enumerated Member State by Member State WITH EXPRESS EXCLUSIONS: the Faroe Islands and Greenland, Heligoland and Büsingen, Ceuta and Melilla, the municipality of Livigno, the French overseas countries and territories to which Part Four of the TFEU applies, and "the territory of the Kingdom of the Netherlands in Europe". That enumeration is what refutes the assumption that the customs territory is the sum of the Member States\u2019 territories. Establishes nothing about border checks on persons, nothing about Schengen — which is a different regime with different participants — and nothing about any national customs body beyond the definition above.',
+  },
+  /* ==================================================================== */
+  /* Wave 98 — the German border: four bodies, four constituting texts      */
+  /* ==================================================================== */
+  /*
+   * The border gate requires every material body's role to come from its own primary source, and
+   * forbids describing one body from another's account. Germany satisfies that from statute in
+   * every case, which matters because the arrangement is not one an agency page would state: the
+   * customs administration exercises FEDERAL POLICE border tasks at listed crossing points, by a
+   * regulation neither body's website is obliged to mention.
+   *
+   * The route is gesetze-im-internet.de, the Federal Ministry of Justice's own service, reached
+   * through its official alphabetical index rather than by guessing deep URLs. The Federal Police
+   * Act is filed under `bgsg_1994` — its original name, the Bundesgrenzschutzgesetz — which is why
+   * a guessed `/bpolg/` path 404s and the index does not.
+   */
+  {
+    id: 'de-bpolg-1-2-6',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Bundespolizeigesetz (BPolG), §§ 1, 2 and 6 — the Federal Police, border protection, and tasks at sea',
+    publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz — gesetze-im-internet.de',
+    url: 'https://www.gesetze-im-internet.de/bgsg_1994/__2.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'de',
+    jurisdiction: 'DE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['soweit nicht ein Land im Einvernehmen mit dem Bund', 'Grenzschutz'],
+    },
+    note: 'SCOPE: what the Federal Police is and which border tasks the Act gives it — nothing about customs, nothing about residence law, and nothing about how any power is used. The official consolidated text, read directly. Supports § 1(1), that "Die Bundespolizei wird in bundeseigener Verwaltung geführt. Sie ist eine Polizei des Bundes im Geschäftsbereich des Bundesministeriums des Innern" — a federal police force in the Interior Ministry\u2019s portfolio. Supports § 2(1), that border-police protection of federal territory falls to the Bundespolizei "SOWEIT NICHT EIN LAND IM EINVERNEHMEN MIT DEM BUND Aufgaben des grenzpolizeilichen Einzeldienstes mit eigenen Kräften wahrnimmt" — the statute itself provides for a Land doing border-police work with its own forces by agreement. WHICH LÄNDER DO SO IS NOT ESTABLISHED by this record and is not claimed anywhere. Supports § 2(2), that Grenzschutz comprises police surveillance of the borders; police control of cross-border traffic, including checking border-crossing documents and entitlement to cross, border search and averting dangers; and averting dangers to border security in the border area to a depth of 30 km inland and 50 km from the seaward boundary. Supports § 6, that at sea beyond the German territorial sea the Bundespolizei takes the measures Germany is entitled to take under international law, "unbeschadet der Zuständigkeit anderer Behörden oder der Streitkräfte". Establishes nothing about the powers themselves, nothing about their exercise, and nothing about any Land police force.',
+  },
+  {
+    id: 'de-zollvg-1',
+    monitored: true,
+    type: 'legislation',
+    title: 'Zollverwaltungsgesetz (ZollVG), § 1 — tasks of the customs administration',
+    publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz — gesetze-im-internet.de',
+    url: 'https://www.gesetze-im-internet.de/zollvg/__1.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'de',
+    jurisdiction: 'DE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Zollgebiets der Europäischen Union', 'Verordnung (EU) Nr. 952/2013'],
+    },
+    note: 'SCOPE: what the German customs administration supervises, and the Union instrument its own statute names. The official consolidated text, read directly. Supports § 1(1), that traffic in goods across the border of the customs territory of the European Union is subject to customs supervision, which "sichert insbesondere die Erhebung der Einfuhr- und Ausfuhrabgaben sowie die Einhaltung des Zollrechts". THE UNION LINK IS IN THE GERMAN STATUTE ITSELF: § 1(1) defines "Zollkodex der Union" as "die Verordnung (EU) Nr. 952/2013 … zur Festlegung des Zollkodex der Union (ABl. L 269 vom 10.10.2013, S. 1) in der jeweils geltenden Fassung" — so the national and Union layers are connected by the national text rather than by inference here. Note that the object is GOODS and the territory is the UNION customs territory, neither of which is the same as the Schengen regime for persons. Establishes nothing about checks on persons, nothing about the customs administration\u2019s organisation, and nothing about border-police tasks, which reach customs through a separate instrument.',
+  },
+  {
+    id: 'de-bpolzollv-1',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Verordnung über die Übertragung von Bundespolizeiaufgaben auf die Zollverwaltung (BPolZollV), § 1',
+    publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz — gesetze-im-internet.de',
+    url: 'https://www.gesetze-im-internet.de/bpolzollv/__1.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'de',
+    jurisdiction: 'DE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Unbeschadet der Aufgaben der Bundespolizei', 'Zollverwaltung'],
+    },
+    note: 'SCOPE: the transfer of named Federal Police border tasks to the customs administration, and nothing else. The official consolidated text, read directly. Supports § 1, that "Unbeschadet der Aufgaben der Bundespolizei werden der Zollverwaltung die Aufgaben 1. der polizeilichen Überwachung der Grenzen (§ 2 Abs. 2 Nr. 1 des Bundespolizeigesetzes), 2. der polizeilichen Kontrolle des grenzüberschreitenden Verkehrs (§ 2 Abs. 2 Nr. 2 des Bundespolizeigesetzes) an den in der Anlage aufgeführten Grenzübergangsstellen sowie außerhalb dieser Grenzübergangsstellen und 3. der Beseitigung von Störungen und der Abwehr von Gefahren, die die Sicherheit der Grenzen beeinträchtigen" übertragen. THIS IS THE INSTITUTIONAL FINDING AND NO AGENCY PAGE STATES IT: the customs administration exercises tasks the Federal Police Act gives the Federal Police, at crossing points listed in an annex, and it does so WITHOUT the Federal Police losing them — "unbeschadet" preserves both. The annex itself was NOT read, so which crossing points are listed is not established and is claimed nowhere. Establishes nothing about customs duties, nothing about how either body is organised, and nothing about practice.',
+  },
+  {
+    id: 'de-aufenthg-71',
+    monitored: true,
+    type: 'legislation',
+    title: 'Aufenthaltsgesetz (AufenthG), § 71 — competent authorities under residence law',
+    publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz — gesetze-im-internet.de',
+    url: 'https://www.gesetze-im-internet.de/aufenthg_2004/__71.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'de',
+    jurisdiction: 'DE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['sind die Ausländerbehörden zuständig', 'Verordnung (EU) 2016/399'],
+    },
+    note: 'SCOPE: which authorities are competent under German residence law, and nothing about what they decide or how. The official consolidated text, read directly. Supports § 71(1), that "Für aufenthalts- und passrechtliche Maßnahmen und Entscheidungen nach diesem Gesetz … sind die AUSLÄNDERBEHÖRDEN zuständig", with the Land government or the body it designates determining which, and each Land designating a central body for carrying out removals. THE IMMIGRATION ADMINISTRATION IS THEREFORE A LAND FUNCTION, not a federal one and not the border police\u2019s. Supports § 71(3), that the authorities charged with police control of cross-border traffic are competent for refusal of entry and turning back at the border, and for removals at the border in the circumstances listed. THE UNION LINK IS AGAIN IN THE GERMAN TEXT: § 71(3)(1a) speaks of a border "im Sinne des Artikels 2 Nummer 1 der Verordnung (EU) 2016/399 (Binnengrenze)", and § 71(1)(8) of the external border of "eines Mitgliedstaates, der den Schengen-Besitzstand vollständig anwendet". Establishes nothing about the Bundesamt für Migration und Flüchtlinge, which this section does not make competent for the measures above and which is not described on these pages. Establishes nothing about asylum procedure, nothing about detention, and nothing about any individual decision.',
+  },
   {
     id: 'us-usc-6-211',
     monitored: true,
@@ -9170,6 +9389,95 @@ export const SOURCES: readonly SourceRecord[] = [
    * the Swiss fedlex filestore, the Japanese e-Gov lawdata API and the Ukrainian zakon.rada
    * /print route as a static document behind a rendered front.
    */
+  /* ==================================================================== */
+  /* Wave 99 — the three Australian Acts named on the border page, now read */
+  /* ==================================================================== */
+  /*
+   * Wave 95 named these three as the source of the Australian Border Force's powers and said
+   * plainly that none of them had been read, so what those powers are was not established. That
+   * limitation is now replaced by evidence — and the evidence is not what a reader would guess.
+   *
+   * NONE OF THE THREE DEFINES ITS ACTOR AS "A MEMBER OF THE AUSTRALIAN BORDER FORCE." The Maritime
+   * Powers Act lists Defence members, officers of Customs, AFP members and ministerial appointees.
+   * The Customs Act defines an officer of Customs by reference to the Department and named
+   * office-holders. The Migration Act defines an officer as an officer of the Department, a Customs
+   * Act officer, or an AFP protective service officer — each subject to ministerial exclusion.
+   *
+   * So the Force exercises powers under these Acts, as its own Act says; the Acts themselves draw
+   * their categories differently, and the two are not the same set. That distinction is the whole
+   * value of having read them.
+   *
+   * ROUTE: the Federal Register of Legislation's static EPUB document, with the compilation
+   * identifier and date taken from the publisher's own record page and the static link taken from
+   * the shell rather than constructed. The register id for each Act came from the Register's own
+   * OData index, not from a guess.
+   */
+  {
+    id: 'au-customs-act-1901-officer',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Customs Act 1901 (Cth), s. 4(1) — the definition of "officer of Customs" (compilation C2026C00378, 27 August 2026)',
+    publisher: 'Federal Register of Legislation (Australia)',
+    url: 'https://www.legislation.gov.au/C1901A00006/2026-08-27/2026-08-27/text/original/epub/OEBPS/document_1/document_1.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'en',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['officer of Customs means', 'Australian Border Force Commissioner'],
+    },
+    note: 'SCOPE: who the Customs Act treats as an officer of Customs — not what any such officer may do, and not customs procedure. The current compilation, read directly through the Register\u2019s static EPUB route. Supports that "officer of Customs means: (a) the Secretary of the Department; or (b) the Australian Border Force Commissioner (including in his or her capacity as the Comptroller-General of Customs); or (c) an APS employee in the Department; or (d) a person authorised under subsection (1B) to exercise all the powers and perform all the functions of an officer of Customs; or (e) a person who from time to time holds, occupies, or performs the duties of an office or position … specified under subsection (1C)", and that paragraph (f) provides for authorisation in relation to a particular provision. THE CATEGORY IS DEPARTMENTAL AND BY OFFICE, NOT BY MEMBERSHIP OF THE BORDER FORCE: the ABF Commissioner is named expressly, and the general class is "an APS employee in the Department" — which includes departmental staff who are not in the Force and is therefore not co-extensive with it. Paragraphs (d) and (f) also mean an authorisation may be general or provision-specific, so being an officer of Customs does not imply holding every power. Establishes nothing about what any power is, nothing about its exercise, and nothing about goods procedure.',
+  },
+  {
+    id: 'au-migration-act-1958-officer',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Migration Act 1958 (Cth), s. 5(1) — the definitions of "officer", "clearance officer" and "clearance authority" (compilation C2026C00232, 4 June 2026)',
+    publisher: 'Federal Register of Legislation (Australia)',
+    url: 'https://www.legislation.gov.au/C1958A00062/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'en',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['clearance authority means', 'protective service officer'],
+    },
+    note: 'SCOPE: who the Migration Act treats as an officer for its purposes, and who performs clearance — not migration procedure, not visa criteria, not detention, and not any decision. The current compilation, read directly through the Register\u2019s static EPUB route. Supports that "officer means: (a) an officer of the Department, other than an officer specified by the Minister in writing …; or (b) a person who is an officer for the purposes of the Customs Act 1901, other than such an officer specified by the Minister …; or (c) a person who is a protective service officer for the purposes of the Australian Federal Police Act 1979, other than such a person specified by the Minister …". AGAIN THE CATEGORY IS NOT THE BORDER FORCE, and each limb carries a ministerial power to exclude named people from it. Supports that "clearance officer means an officer, or other person, authorised by the Minister to perform duties for the purposes of this Division", and that "clearance authority means: (a) a clearance officer; or (b) an authorised system" — the Act contemplates clearance by a SYSTEM as well as by a person, which is an institutional fact no agency page states. A CAUTION CARRIED FROM THE READING: the Act also defines "officer" separately for Environment Protection and Biodiversity Conservation Act purposes, so a search for the word finds definitions that are not this one. Establishes nothing about what an officer may do.',
+  },
+  {
+    id: 'au-maritime-powers-act-2013-s104',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Maritime Powers Act 2013 (Cth), ss. 104 and 105 — who is a maritime officer (compilation C2025C00632, 8 November 2025)',
+    publisher: 'Federal Register of Legislation (Australia)',
+    url: 'https://www.legislation.gov.au/C2013A00015/2025-11-08/2025-11-08/text/original/epub/OEBPS/document_1/document_1.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'en',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Each of the following is a maritime officer', 'officer of Customs'],
+    },
+    note: 'SCOPE: who may act as a maritime officer, and on what terms — not what a maritime power is, not when it may be used, and nothing about any operation at sea. The current compilation, read directly through the Register\u2019s static EPUB route. Supports s. 104(1), that "Each of the following is a maritime officer: (a) a member of the Australian Defence Force; (b) an officer of Customs (within the meaning of the Customs Act 1901); (c) a member or special member of the Australian Federal Police; (d) a person appointed as a maritime officer by the Minister." THE AUSTRALIAN BORDER FORCE IS NOT IN THAT LIST. Its connection is indirect and runs through limb (b) and the Customs Act definition, which is itself departmental rather than Force-based. Supports s. 104(2) and (3), that a ministerial appointment may be limited to a specified law or international agreement, may carry other conditions, and "may limit the exercise of powers by the person as a maritime officer" — so maritime officers do not all hold the same powers. Supports s. 105(1), that a maritime officer authorised to carry arms in another capacity may do so as a maritime officer, with the same conditions. Establishes nothing about the powers in Parts 2 to 6, nothing about authorisation to exercise them in a particular case, and nothing about practice.',
+  },
   {
     id: 'au-abf-act-2015',
     monitored: true,
@@ -9382,8 +9690,8 @@ export const SOURCES: readonly SourceRecord[] = [
     publisher: 'Верховна Рада України — Законодавство України',
     url: 'https://zakon.rada.gov.ua/laws/show/1402-19/print',
     publishedOn: '2016-06-02',
-    accessedOn: '2026-09-18',
-    verifiedOn: '2026-09-18',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     retrievalRoute: 'automated',
     jurisdiction: 'UA',
@@ -9423,8 +9731,8 @@ export const SOURCES: readonly SourceRecord[] = [
     publisher: 'Верховна Рада України — Законодавство України',
     url: 'https://zakon.rada.gov.ua/laws/show/580-19/print',
     publishedOn: '2015-07-02',
-    accessedOn: '2026-09-18',
-    verifiedOn: '2026-09-18',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     retrievalRoute: 'automated',
     jurisdiction: 'UA',
@@ -9447,8 +9755,8 @@ export const SOURCES: readonly SourceRecord[] = [
     publisher: 'Верховна Рада України — Законодавство України',
     url: 'https://zakon.rada.gov.ua/laws/show/1697-18/print',
     publishedOn: '2014-10-14',
-    accessedOn: '2026-09-18',
-    verifiedOn: '2026-09-18',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     retrievalRoute: 'automated',
     jurisdiction: 'UA',
@@ -9471,8 +9779,8 @@ export const SOURCES: readonly SourceRecord[] = [
     publisher: 'Верховна Рада України — Законодавство України',
     url: 'https://zakon.rada.gov.ua/laws/show/4651-17/print',
     publishedOn: '2012-04-13',
-    accessedOn: '2026-09-18',
-    verifiedOn: '2026-09-18',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     retrievalRoute: 'automated',
     jurisdiction: 'UA',
@@ -9495,8 +9803,8 @@ export const SOURCES: readonly SourceRecord[] = [
     publisher: 'Верховна Рада України — Законодавство України',
     url: 'https://zakon.rada.gov.ua/laws/show/794-19/print',
     publishedOn: '2015-11-12',
-    accessedOn: '2026-09-18',
-    verifiedOn: '2026-09-18',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     retrievalRoute: 'automated',
     jurisdiction: 'UA',
@@ -9522,8 +9830,8 @@ export const SOURCES: readonly SourceRecord[] = [
     publisher: 'Верховна Рада України — Законодавство України',
     url: 'https://zakon.rada.gov.ua/laws/show/1129-15/print',
     publishedOn: '2003-07-11',
-    accessedOn: '2026-09-18',
-    verifiedOn: '2026-09-18',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
     verificationMethod: 'content-confirmed',
     retrievalRoute: 'automated',
     jurisdiction: 'UA',
@@ -9554,6 +9862,106 @@ export const SOURCES: readonly SourceRecord[] = [
    * the police AND bounded by federalism, which means a reader asking "who does forensic work in
    * Canada" gets a different answer depending on which province they are in.
    */
+  /* ==================================================================== */
+  /* Wave 100 — forensic organisation, batch five: Austria and Italy        */
+  /* ==================================================================== */
+  /*
+   * Both were found through the publisher's own navigation rather than by guessing a path, which
+   * mattered: the Austrian federal criminal police office has NO forensics section in its menu —
+   * the fact lives on its tasks page — and the Italian scientific police sits three clicks down
+   * behind opaque numeric article ids.
+   *
+   * The two are a useful pair because they are both inside the police and are organised along
+   * different axes: Austria's is a federal central office serving the Länder, Italy's is a
+   * territorial hierarchy inside a single national force.
+   */
+  /* ==================================================================== */
+  /* Wave 101 — South Korea's organic police law, located and read          */
+  /* ==================================================================== */
+  /*
+   * Wave 93 withdrew the claims that the Korean National Police Agency exists, sits under a
+   * ministry, and was reorganised in 2021, because the page cited only the Constitution — which
+   * establishes none of those things and does not mention the agency. This is the source that does.
+   *
+   * FINDING IT WAS THE WORK. The Korea Law Information Center is a client-rendered application:
+   * its English search answers "LAW 0 Result" with the correct parameters, and its canonical
+   * Korean permalink returns a 1.3 KB shell. The Korea Legislation Research Institute's search
+   * endpoint answers HTTP 500. What serves is KLRI's browsable index — ordered by KOREAN title,
+   * 3,059 statutes over 306 pages — and a bounded BINARY SEARCH over that ordering found the Act
+   * in six requests. Crawling 306 pages would have found it too; six is the considerate way, and
+   * the ordering is the publisher's own.
+   *
+   * TRANSLATION STATUS IS NOT A FOOTNOTE HERE. The service states: "Translations provided here are
+   * for reference only, and are neither official nor legally effective." The Korean text is
+   * authoritative. This record is used for what the Act constitutes, never as the authentic text.
+   */
+  {
+    id: 'kr-police-organisation-act',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Act on the Organization and Operation of National Police and Autonomous Police (국가경찰과 자치경찰의 조직 및 운영에 관한 법률), Act No. 20727 — English translation',
+    publisher: 'Korea Legislation Research Institute — Korea Law Translation Center',
+    url: 'https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73561&lang=ENG',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'ko',
+    jurisdiction: 'KR',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'National Police Agency shall be established under the control of the Minister',
+        'Agencies taking partial charge of police duties in regional areas',
+      ],
+    },
+    note: 'SCOPE: what this Act constitutes — which bodies exist, where they sit, and how police work is organised regionally. NOT what any of them does, and nothing about policing practice. TRANSLATION STATUS: the publisher states that "Translations provided here are for reference only, and are neither official nor legally effective"; the KOREAN TEXT IS AUTHORITATIVE, and this record is cited for institutional structure rather than as the authentic instrument. Legal currency as shown on the document: "Act No. 20727, Jan. 31, 2025", "Wholly Amended by Act No. 17689, Dec. 22, 2020", then amended by Act No. 17990 (Mar. 30, 2021), Act No. 19023 (Nov. 15, 2022) and Act No. 20727 (Jan. 31, 2025); the competent body is shown as 경찰청, the National Police Agency. Supports Art. 12, that the "National Police Agency shall be established under the control of the Minister … to administer affairs concerning public security". Supports Art. 7, that "The Korean National Police Commission shall be established in the Ministry … to deliberate and resolve on matters concerning national police administration", comprising seven members including one chairperson. Supports Art. 13, headed "Agencies taking partial charge of police duties in regional areas", that a Special Metropolitan City, Metropolitan City, Do or Special Self-Governing Province "shall have a City/Do police agency, and police stations shall be established under the authority of the commissioner of the City/Do police agency". Supports the chapter structure: Chapter II the National Police Commission, Chapter III the National Police Agency, Chapter IV the COMMITTEE on City/Do Autonomous Police, Chapter V City/Do police agencies and police stations. WHAT THIS DOES NOT SUPPORT, AND THE DISTINCTION MATTERS: the Act creates regional AGENCIES of the police and a COMMITTEE structure for autonomous police matters. It does not, on the provisions read, create separate territorial police forces, and this record must not be cited for that. A TRANSLATION INCONSISTENCY, RECORDED RATHER THAN RESOLVED: the same ministry is rendered "Minister of Public Administration and Security" four times and "Minister of the Interior and Safety" five times in this one translation, so the ministry\u2019s English name is not settled by this document and is not asserted anywhere. COMMENCEMENT WAS NOT ESTABLISHED: the wholly amending Act is dated 22 December 2020 and nothing read gives its commencement date, so no "2021 reform" claim rests on this record.',
+  },
+  {
+    id: 'at-bk-aufgaben',
+    monitored: true,
+    type: 'government',
+    title: 'Aufgaben — Bundeskriminalamt (Austria)',
+    publisher: 'Bundeskriminalamt (Österreich)',
+    url: 'https://www.bundeskriminalamt.at/101/start.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'de',
+    jurisdiction: 'AT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['unterstützt als Zentralstelle', 'Ein Großteil dieser Untersuchungen'],
+    },
+    note: 'SCOPE: what the Austrian federal criminal police office is and that forensic examination happens inside it — nothing about the Land criminal police offices\u2019 own capabilities, and nothing about technique. The office\u2019s own page, read directly. Supports that its legal basis is "das Bundesgesetz über die Einrichtung und Organisation des Bundeskriminalamts", that it began operating in 2003, and that it "unterstützt als Zentralstelle in Österreich alle Landeskriminalämter und nachgeordneten Polizeidienststellen durch Assistenzdienste, Supportleistungen und Controlling". Supports that "im Bundeskriminalamt werden erkennungsdienstliche Daten wie Fingerabdrücke und DNA erfasst und in nationalen und internationalen Datenbanken verglichen", and that traces must be examined in laboratories, of which "ein Großteil dieser Untersuchungen erfolgt im Bundeskriminalamt". THE QUALIFIER IS LOAD-BEARING: "ein Großteil" is a large part, NOT all, so this page cannot support a claim that the federal office does all forensic examination in Austria. NO ACCREDITATION IS STATED anywhere on the page and none is claimed. The page also carries a staffing figure and names the office\u2019s director; NEITHER IS USED. Establishes nothing about what any technique can show, nothing about the Länder, and nothing about defence access.',
+  },
+  {
+    id: 'it-polizia-scientifica',
+    monitored: true,
+    type: 'government',
+    title: 'La Polizia scientifica — Polizia di Stato',
+    publisher: 'Polizia di Stato (Italia)',
+    url: 'https://www.poliziadistato.it/articolo/23433',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'it',
+    jurisdiction: 'IT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['struttura specializzata della Polizia di Stato', 'ISO/IEC 17025'],
+    },
+    note: 'SCOPE: the scientific police of the Polizia di Stato only — one of Italy\u2019s police forces, and nothing about any other. The force\u2019s own page, read directly. Supports that "La Polizia Scientifica è la struttura specializzata della Polizia di Stato che interviene ogniqualvolta, per l\u2019espletamento delle funzioni di polizia giudiziaria e preventiva, siano richiesti specifici accertamenti tecnico scientifici nei settori delle scienze biologiche, chimiche, fisiche, dattiloscopiche, informatiche e in altri ambiti tecnico-scientifici". Supports the territorial structure: "L\u2019ufficio centrale, il Servizio Polizia Scientifica, dirige e coordina gli uffici decentrati sul territorio: i Gabinetti interregionali e regionali, i Gabinetti provinciali e i Posti di segnalamento e documentazione". Supports that laboratories operate at the Servizio and at the interregional and regional Gabinetti, and that the institution dates from 1902. ACCREDITATION IS STATED, WHICH IS RARE IN THIS CORPUS: the Polizia Scientifica "opera secondo il sistema di gestione certificato ISO 9001, mentre i laboratori sono accreditati secondo la norma ISO/IEC 17025". That is a claim about a quality-management system and laboratory competence, and it is NOT a claim that any technique is reliable or that any result is correct. The page also carries promotional wording — "livelli di eccellenza", "tecnologie all\u2019avanguardia" — which is NOT reproduced, because a self-description of excellence is not an institutional fact. The page does not mention the Arma dei Carabinieri, whose own forensic arrangements were not researched.',
+  },
   {
     id: 'ca-rcmp-fsis',
     type: 'government',

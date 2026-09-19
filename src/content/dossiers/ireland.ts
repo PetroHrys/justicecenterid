@@ -629,6 +629,10 @@ export const IRELAND: CountryDossier = {
           sources: ['ie-garda-trainee-booklet-2024'],
         },
         {
+          kind: 'paragraph',
+          text: '[New Zealand](/countries/new-zealand/police-recruitment) has the same single-service shape and runs it the other way: recruitment there is run centrally BY the police service, where Ireland’s competition is run by a separate public appointments body on the Commissioner’s behalf.',
+        },
+        {
           kind: 'callout',
           variant: 'analysis',
           title: 'Two documents, two different lifespans',

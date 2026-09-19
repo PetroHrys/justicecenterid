@@ -133,13 +133,26 @@ test.describe('England and Wales does not present itself as a country', () => {
     await expect(page.locator('main a[href^="/countries/united-kingdom"]')).toHaveCount(0);
   });
 
-  test('no England-and-Wales or United Kingdom country route exists', async ({ page }) => {
+  test('no United Kingdom-wide country route exists', async ({ page }) => {
+    /*
+     * SUPERSEDED DELIBERATELY, and this test had been failing since Wave 76 without anybody
+     * noticing — which is worth recording as plainly as the fix.
+     *
+     * It asserted that `/countries/england-and-wales` 404s. That was right when Wave 25.5 wrote
+     * it: England and Wales had no dossier, and a country route would have claimed one. Wave 76
+     * then published the England and Wales dossier — a legal system getting the page its absence
+     * had been protecting — and this assertion became false the moment that route existed. The
+     * deterministic suite never saw it because the assertion lives only here.
+     *
+     * What the test was protecting is unchanged and still checked: there is no UNITED KINGDOM
+     * country page, and there must not be. The United Kingdom is three legal systems, and the
+     * Wave 69 rule forbids a row or a route for any of the UK-wide spellings. Those entries stay.
+     */
     for (const rejected of [
-      '/countries/england-and-wales',
       '/countries/united-kingdom',
-      '/countries/england-and-wales/police-recruitment',
       '/countries/united-kingdom/police-recruitment',
       '/countries/great-britain',
+      '/countries/britain',
     ]) {
       const response = await page.goto(rejected);
       expect(response?.status(), `${rejected} did not 404`).toBe(404);

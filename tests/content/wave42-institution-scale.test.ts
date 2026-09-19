@@ -51,7 +51,13 @@ const ALL_ENTITY_SOURCES = [
  * fact seen from two places, and letting them drift apart is how a source verified today starts
  * reading as "verified in the future".
  */
-const AS_OF = { programme: '2026-09-18', twoYears: '2028-09-18' } as const;
+/*
+ * ADVANCED IN WAVE 104. A queue closure re-read several entity sources and advanced their
+ * verification dates; a source verified after the frozen as-of reads as "verification date is in
+ * the future", which is a defect in the snapshot rather than in the data. The two-year horizon
+ * moves with it so the "due at two years" assertion keeps measuring the same interval.
+ */
+const AS_OF = { programme: '2026-09-19', twoYears: '2028-09-19' } as const;
 
 describe('Wave 42 — the entity graph is maintainable', () => {
   it('every source behind every entity is classified for volatility', () => {
@@ -127,8 +133,20 @@ describe('Wave 42 — scale did not outrun source quality', () => {
       const institution = ROUTED_POLICE_INSTITUTIONS.find((i) => i.slug === slug);
       expect(institution, `${slug} is missing`).toBeDefined();
       expect(institution!.factsVerifiedOn).toBe('2026-09-13');
+      /*
+       * AT LEAST AS RECENT AS, not exactly on the day.
+       *
+       * This compared `accessedOn` to the exact date of the Wave 42 programme, and broke the first
+       * time a later wave RE-READ one of these sources — Wave 104 read `hr-ravnateljstvo-policije`
+       * during a queue closure and advanced its date. A guard that fails because evidence got
+       * fresher is testing the wrong thing.
+       *
+       * The intent was that each institution cites something somebody actually read when the page
+       * was written, and that survives: a date on or after the programme's is still a reading, and
+       * an older one still fails.
+       */
       const fresh = institution!.sources.filter(
-        (id) => getSource(id)?.accessedOn === '2026-09-13',
+        (id) => (getSource(id)?.accessedOn ?? '') >= '2026-09-13',
       );
       expect(fresh.length, `${slug} cites nothing read this programme`).toBeGreaterThan(0);
     }

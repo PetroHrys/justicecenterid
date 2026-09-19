@@ -37,7 +37,11 @@ describe('Austria dossier', () => {
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['forensics', 'border-and-customs', 'history', 'timeline']) {
+    /*
+     * Wave 100 published forensics from the provider's own official page, after batch five
+     * added Austria and Italy. The rest stay deferred.
+     */
+    for (const d of ['border-and-customs', 'history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });
