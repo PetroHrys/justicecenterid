@@ -131,7 +131,7 @@ describe('Wave 100 — the qualifiers that bound each claim', () => {
      * Italy has more than one force with general competence. This is the same discipline as
      * Canada's Ontario and Quebec exclusion: the page names what it is NOT describing.
      */
-    const { blocks, uncertainty } = proseOf('italy');
+    const { uncertainty } = proseOf('italy');
     /*
      * The callout TITLE, not an alternation. A mutation replaced "One of Italy's police forces,
      * not all of them" with "Forensic science in Italy" and this guard held, because the other
