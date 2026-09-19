@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { COUNTRY_DOSSIERS } from '@/content/dossiers';
 import { SOURCES, getSource } from '@/content/sources';
+import { EVIDENCE_SCOPE_REASON_KINDS } from '@/monitoring/surface';
 import { POLICING_STRUCTURES } from '@/content/policing-structures';
 import { BORDER_STRUCTURES } from '@/content/border-structures';
 import { PROSECUTION_STRUCTURES } from '@/content/prosecution-structures';
@@ -234,18 +235,32 @@ describe('Wave 115 — the scopes added are anchored on claims, not on chrome', 
     }
   });
 
-  it('every body-scope record argues for the region in its own note', () => {
+  it('every body-scope record argues for the region, in metadata rather than in its note', () => {
     /*
      * Carried from the observation-surface audit into the test suite, because this is where a new
      * body scope gets added and the audit is where it gets caught a run later.
+     *
+     * This guard used to demand the literal string `<main>` in the source NOTE. The claim was
+     * right and the surface was wrong: notes render, so the guard was requiring a DOM selector in
+     * text written for readers. The argument now has to be in `evidenceScopeReason`, which is
+     * never rendered — and it has to name WHICH pattern was met, so prose cannot stand in for a
+     * finding.
      */
     for (const source of SOURCES) {
       if (source.evidenceScope?.mode !== 'body') continue;
-      const note = source.note ?? '';
+      const reason = source.evidenceScopeReason;
       expect(
-        /body/i.test(note) && note.includes('<main>'),
-        `${source.id} uses the body scope without arguing for it against <main> in its note`,
-      ).toBe(true);
+        reason?.kind,
+        `${source.id} uses the body region without recording which pattern forced it`,
+      ).toBeDefined();
+      expect(
+        EVIDENCE_SCOPE_REASON_KINDS as readonly string[],
+        `${source.id} records a scope-reason kind outside the closed set`,
+      ).toContain(reason!.kind);
+      expect(
+        (reason!.detail ?? '').trim().length,
+        `${source.id} records a scope reason too short to be an explanation`,
+      ).toBeGreaterThanOrEqual(40);
     }
   });
 });

@@ -695,8 +695,8 @@ export type SourceHealth = (typeof SOURCE_HEALTH_STATES)[number];
  * rather than here, because a scope's meaning is monitoring's business; this file needs only
  * its shape. Re-exported so content modules can name it without reaching into src/monitoring.
  */
-import type { EvidenceScope } from '../monitoring/surface';
-export type { EvidenceScope };
+import type { EvidenceScope, EvidenceScopeReason } from '../monitoring/surface';
+export type { EvidenceScope, EvidenceScopeReason };
 
 export interface SourceRecord {
   id: string;
@@ -864,6 +864,15 @@ export interface SourceRecord {
    * region rule, which is what every source used before this field existed.
    */
   evidenceScope?: EvidenceScope;
+  /**
+   * Why this source needs a scope region other than the default one.
+   *
+   * MONITORING METADATA, NOT READER-FACING. Required whenever `evidenceScope.mode` is anything but
+   * the default, and refused otherwise — a rationale on a default-region source would be explaining
+   * a decision nobody made. It is never rendered, never serialized into structured data, and never
+   * reaches a client payload; guards hold all three.
+   */
+  evidenceScopeReason?: EvidenceScopeReason;
 }
 
 /* -------------------------------------------------------------------------- */
