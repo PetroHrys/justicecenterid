@@ -9008,6 +9008,222 @@ export const SOURCES: readonly SourceRecord[] = [
    * documented link service (govinfo.gov/link/uscode/6/211) resolves to the correct granule, and
    * that is the route these records were read through.
    */
+  /* ==================================================================== */
+  /* Wave 97 — the EU union dimension, resolved through Cellar metadata     */
+  /* ==================================================================== */
+  /*
+   * Wave 96 recorded these instruments as unreachable and said where the next attempt should
+   * start. It started there and finished.
+   *
+   * Every EUR-Lex HTML endpoint still answers HTTP 202 with a zero-byte body — an acceptance that
+   * delivers nothing, which a fetch checking only for 4xx and 5xx records as a document. The route
+   * that works is the Publications Office's own Cellar service, and the chain is taken from
+   * predicates present in the official graph rather than guessed:
+   *
+   *   /resource/celex/<CELEX>  -303->  the Work notice
+   *     cdm:work_has_expression                    -> one Expression per language
+   *     cdm:expression_uses_language               -> .../authority/language/ENG
+   *     cdm:expression_manifested_by_manifestation -> one Manifestation per format
+   *     cdm:manifestation_type / manifestationMimeType
+   *
+   * THE LANGUAGE IS NEVER READ OFF A URL. For Regulation (EU) 2016/399 the English expression is
+   * Cellar item .0006; .0001 is Bulgarian. The resolver is scripts/research/cellar-resolve.mjs and
+   * is research tooling — the site never imports it, and no deterministic gate fetches anything.
+   *
+   * TWO RECORDS PER INSTRUMENT, AND THE REASON IS LEGAL RATHER THAN TECHNICAL. The consolidated
+   * text states of itself that it "is meant purely as a documentation tool and has no legal
+   * effect", and that the authentic version is the one published in the Official Journal. So the
+   * authentic act and the current wording are different documents making different warranties,
+   * and collapsing them into one citation would misdescribe both. The Official Journal act is
+   * 'fixed' — a published OJ text does not change — and is not monitored, because it cannot.
+   */
+  {
+    id: 'eu-sbc-2016-399-oj',
+    type: 'legislation',
+    title:
+      'Regulation (EU) 2016/399 (Schengen Borders Code) — the act as published in the Official Journal, OJ L 77, 23.3.2016',
+    publisher:
+      'Publications Office of the European Union (Cellar) — Official Journal of the European Union',
+    url: 'https://publications.europa.eu/resource/cellar/42fba6c3-f0c5-11e5-8529-01aa75ed71a1.0006.03/DOC_1',
+    publishedOn: '2016-03-23',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'en',
+    jurisdiction: 'INT',
+    volatility: 'fixed',
+    note: 'SCOPE: the authentic text of the Schengen Borders Code as enacted, and nothing about how any Member State implements it. Resolved from CELEX 32016R0399 through the Cellar Work/Expression/Manifestation graph and read directly as application/xhtml+xml. The English expression was selected from cdm:expression_uses_language naming the EU authority-list concept .../authority/language/ENG — NOT from the URL, where English is Cellar item .0006 and .0001 is Bulgarian. The retrieved document opens "L_2016077EN.01000101.xml … Official Journal of the European Union L 77/1 … REGULATION (EU) 2016/399 … of 9 March 2016 … (codification)", which confirms instrument, language and Official Journal placement together. THIS IS THE AUTHENTIC VERSION: the consolidated text disclaims legal effect and points here. It does NOT carry later amendments — Regulation (EU) 2017/2225 and Regulation (EU) 2024/1717 amend it, and the current wording is on eu-sbc-2016-399-consolidated. Establishes nothing about national institutions, nothing about Frontex, and nothing about which states apply the Code.',
+  },
+  {
+    id: 'eu-sbc-2016-399-consolidated',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Regulation (EU) 2016/399 (Schengen Borders Code) — consolidated text as at 12 October 2025 (02016R0399 — EN — 12.10.2025 — 006.001)',
+    publisher: 'Publications Office of the European Union (Cellar) — consolidated text',
+    url: 'https://publications.europa.eu/resource/cellar/ccb228a7-aa87-11f0-89c6-01aa75ed71a1.0006.03/DOC_1',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'en',
+    jurisdiction: 'INT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'Internal borders may be crossed at any point without a border check on persons',
+        'has no legal effect',
+      ],
+    },
+    note: 'SCOPE: the current wording of the Schengen Borders Code, and only what it says at Union level. Resolved through Cellar: cdm:resource_legal_consolidated_by_act_consolidated on the Work gave the consolidations, the latest WHOLE ACT (not one of its numbered segments) is 2016R0399/20251012, and cdm:act_consolidated_date confirms 2025-10-12 with cdm:work_version "final". It consolidates the original act, Regulation (EU) 2017/2225, Regulation (EU) 2024/1717 and corrigenda, over the previous 10 July 2024 consolidation. LEGAL EFFECT, STATED BY THE DOCUMENT ITSELF: "This text is meant purely as a documentation tool and has no legal effect. … The authentic versions of the relevant acts … are those published in the Official Journal of the European Union." It is cited for current wording, never as the authentic instrument. Supports Art. 1, that the Regulation "provides for the absence of border control of persons crossing the internal borders between the Member States of the Union" and "lays down rules governing border control of persons crossing the external borders". Supports Art. 2(1) and 2(2), defining internal borders (common land borders, airports for internal flights, ports for regular internal ferry connections) and external borders (land, sea, air and port borders "provided that they are not internal borders"). Supports Art. 22, that "Internal borders may be crossed at any point without a border check on persons, irrespective of their nationality, being carried out", and Art. 23, that this "shall not affect … the exercise of police or other public powers". Supports Art. 5(1), that external borders "may be crossed only at border crossing points and during the fixed opening hours", with Member States notifying their list to the Commission. Supports Art. 15, that "Member States shall deploy appropriate staff and resources in sufficient numbers to carry out border control at the external borders", and Art. 16(1), that border control "shall be carried out by border guards". Supports Art. 2(14), that a "border guard" is "any public official assigned, in accordance with national law, to a border crossing point … who carries out, in accordance with this Regulation and national law, border control tasks". THE AGENCY APPEARS EXACTLY ONCE in the whole consolidated text, and only as a recipient of Member State risk assessments and six-monthly reports: this record does NOT support any claim that the European Border and Coast Guard Agency carries out border checks or replaces a national authority. Establishes nothing about which states apply the Code, nothing about customs, and nothing about any national institution.',
+  },
+  {
+    id: 'eu-ucc-952-2013-oj',
+    type: 'legislation',
+    title:
+      'Regulation (EU) No 952/2013 laying down the Union Customs Code — the act as published in the Official Journal, OJ L 269, 10.10.2013',
+    publisher:
+      'Publications Office of the European Union (Cellar) — Official Journal of the European Union',
+    url: 'https://publications.europa.eu/resource/cellar/80502785-3178-11e3-8d1c-01aa75ed71a1.0006.03/DOC_1',
+    publishedOn: '2013-10-10',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'en',
+    jurisdiction: 'INT',
+    volatility: 'fixed',
+    note: 'SCOPE: the authentic text of the Union Customs Code as enacted, and nothing about how any Member State administers customs. Resolved from CELEX 32013R0952 through the same Cellar graph; the English expression was selected from cdm:expression_uses_language, not from the URL. THIS IS THE AUTHENTIC VERSION, and it does NOT carry later amendments — the current wording is on eu-ucc-952-2013-consolidated. Establishes nothing about national customs administrations beyond the Code\u2019s own definition, and nothing about border checks on persons, which are a different regime under the Schengen Borders Code.',
+  },
+  {
+    id: 'eu-ucc-952-2013-consolidated',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Regulation (EU) No 952/2013 (Union Customs Code) — consolidated text as at 12 December 2022 (02013R0952 — EN — 12.12.2022 — 004.001)',
+    publisher: 'Publications Office of the European Union (Cellar) — consolidated text',
+    url: 'https://publications.europa.eu/resource/cellar/1c0f12d9-8b8e-11ed-999b-01aa75ed71a1.0007.02/DOC_1',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'en',
+    jurisdiction: 'INT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'the customs administrations of the Member States responsible for applying the customs legislation',
+        'has no legal effect',
+      ],
+    },
+    note: 'SCOPE: the current wording of the Union Customs Code, and only what it says at Union level. Resolved through Cellar; cdm:act_consolidated_date gives 12 December 2022 with cdm:work_version "final". LEGAL EFFECT, STATED BY THE DOCUMENT ITSELF: it "is meant purely as a documentation tool and has no legal effect", the authentic versions being those in the Official Journal. Supports Art. 1(1), that the Code lays down "the general rules and procedures applicable to goods brought into or taken out of the customs territory of the Union" and "shall apply uniformly throughout the customs territory of the Union". Supports Art. 5(1), that "customs authorities" means "the customs administrations of the Member States responsible for applying the customs legislation and any other authorities empowered under national law to apply certain customs legislation" — THE BODIES ARE NATIONAL AND ARE DESIGNATED NATIONALLY, which is the customs counterpart of the Schengen definition of a border guard. Supports Art. 4, the customs territory of the Union, enumerated Member State by Member State WITH EXPRESS EXCLUSIONS: the Faroe Islands and Greenland, Heligoland and Büsingen, Ceuta and Melilla, the municipality of Livigno, the French overseas countries and territories to which Part Four of the TFEU applies, and "the territory of the Kingdom of the Netherlands in Europe". That enumeration is what refutes the assumption that the customs territory is the sum of the Member States\u2019 territories. Establishes nothing about border checks on persons, nothing about Schengen — which is a different regime with different participants — and nothing about any national customs body beyond the definition above.',
+  },
+  /* ==================================================================== */
+  /* Wave 98 — the German border: four bodies, four constituting texts      */
+  /* ==================================================================== */
+  /*
+   * The border gate requires every material body's role to come from its own primary source, and
+   * forbids describing one body from another's account. Germany satisfies that from statute in
+   * every case, which matters because the arrangement is not one an agency page would state: the
+   * customs administration exercises FEDERAL POLICE border tasks at listed crossing points, by a
+   * regulation neither body's website is obliged to mention.
+   *
+   * The route is gesetze-im-internet.de, the Federal Ministry of Justice's own service, reached
+   * through its official alphabetical index rather than by guessing deep URLs. The Federal Police
+   * Act is filed under `bgsg_1994` — its original name, the Bundesgrenzschutzgesetz — which is why
+   * a guessed `/bpolg/` path 404s and the index does not.
+   */
+  {
+    id: 'de-bpolg-1-2-6',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Bundespolizeigesetz (BPolG), §§ 1, 2 and 6 — the Federal Police, border protection, and tasks at sea',
+    publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz — gesetze-im-internet.de',
+    url: 'https://www.gesetze-im-internet.de/bgsg_1994/__2.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'de',
+    jurisdiction: 'DE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['soweit nicht ein Land im Einvernehmen mit dem Bund', 'Grenzschutz'],
+    },
+    note: 'SCOPE: what the Federal Police is and which border tasks the Act gives it — nothing about customs, nothing about residence law, and nothing about how any power is used. The official consolidated text, read directly. Supports § 1(1), that "Die Bundespolizei wird in bundeseigener Verwaltung geführt. Sie ist eine Polizei des Bundes im Geschäftsbereich des Bundesministeriums des Innern" — a federal police force in the Interior Ministry\u2019s portfolio. Supports § 2(1), that border-police protection of federal territory falls to the Bundespolizei "SOWEIT NICHT EIN LAND IM EINVERNEHMEN MIT DEM BUND Aufgaben des grenzpolizeilichen Einzeldienstes mit eigenen Kräften wahrnimmt" — the statute itself provides for a Land doing border-police work with its own forces by agreement. WHICH LÄNDER DO SO IS NOT ESTABLISHED by this record and is not claimed anywhere. Supports § 2(2), that Grenzschutz comprises police surveillance of the borders; police control of cross-border traffic, including checking border-crossing documents and entitlement to cross, border search and averting dangers; and averting dangers to border security in the border area to a depth of 30 km inland and 50 km from the seaward boundary. Supports § 6, that at sea beyond the German territorial sea the Bundespolizei takes the measures Germany is entitled to take under international law, "unbeschadet der Zuständigkeit anderer Behörden oder der Streitkräfte". Establishes nothing about the powers themselves, nothing about their exercise, and nothing about any Land police force.',
+  },
+  {
+    id: 'de-zollvg-1',
+    monitored: true,
+    type: 'legislation',
+    title: 'Zollverwaltungsgesetz (ZollVG), § 1 — tasks of the customs administration',
+    publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz — gesetze-im-internet.de',
+    url: 'https://www.gesetze-im-internet.de/zollvg/__1.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'de',
+    jurisdiction: 'DE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Zollgebiets der Europäischen Union', 'Verordnung (EU) Nr. 952/2013'],
+    },
+    note: 'SCOPE: what the German customs administration supervises, and the Union instrument its own statute names. The official consolidated text, read directly. Supports § 1(1), that traffic in goods across the border of the customs territory of the European Union is subject to customs supervision, which "sichert insbesondere die Erhebung der Einfuhr- und Ausfuhrabgaben sowie die Einhaltung des Zollrechts". THE UNION LINK IS IN THE GERMAN STATUTE ITSELF: § 1(1) defines "Zollkodex der Union" as "die Verordnung (EU) Nr. 952/2013 … zur Festlegung des Zollkodex der Union (ABl. L 269 vom 10.10.2013, S. 1) in der jeweils geltenden Fassung" — so the national and Union layers are connected by the national text rather than by inference here. Note that the object is GOODS and the territory is the UNION customs territory, neither of which is the same as the Schengen regime for persons. Establishes nothing about checks on persons, nothing about the customs administration\u2019s organisation, and nothing about border-police tasks, which reach customs through a separate instrument.',
+  },
+  {
+    id: 'de-bpolzollv-1',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Verordnung über die Übertragung von Bundespolizeiaufgaben auf die Zollverwaltung (BPolZollV), § 1',
+    publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz — gesetze-im-internet.de',
+    url: 'https://www.gesetze-im-internet.de/bpolzollv/__1.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'de',
+    jurisdiction: 'DE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Unbeschadet der Aufgaben der Bundespolizei', 'Zollverwaltung'],
+    },
+    note: 'SCOPE: the transfer of named Federal Police border tasks to the customs administration, and nothing else. The official consolidated text, read directly. Supports § 1, that "Unbeschadet der Aufgaben der Bundespolizei werden der Zollverwaltung die Aufgaben 1. der polizeilichen Überwachung der Grenzen (§ 2 Abs. 2 Nr. 1 des Bundespolizeigesetzes), 2. der polizeilichen Kontrolle des grenzüberschreitenden Verkehrs (§ 2 Abs. 2 Nr. 2 des Bundespolizeigesetzes) an den in der Anlage aufgeführten Grenzübergangsstellen sowie außerhalb dieser Grenzübergangsstellen und 3. der Beseitigung von Störungen und der Abwehr von Gefahren, die die Sicherheit der Grenzen beeinträchtigen" übertragen. THIS IS THE INSTITUTIONAL FINDING AND NO AGENCY PAGE STATES IT: the customs administration exercises tasks the Federal Police Act gives the Federal Police, at crossing points listed in an annex, and it does so WITHOUT the Federal Police losing them — "unbeschadet" preserves both. The annex itself was NOT read, so which crossing points are listed is not established and is claimed nowhere. Establishes nothing about customs duties, nothing about how either body is organised, and nothing about practice.',
+  },
+  {
+    id: 'de-aufenthg-71',
+    monitored: true,
+    type: 'legislation',
+    title: 'Aufenthaltsgesetz (AufenthG), § 71 — competent authorities under residence law',
+    publisher: 'Bundesministerium der Justiz / Bundesamt für Justiz — gesetze-im-internet.de',
+    url: 'https://www.gesetze-im-internet.de/aufenthg_2004/__71.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'de',
+    jurisdiction: 'DE',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['sind die Ausländerbehörden zuständig', 'Verordnung (EU) 2016/399'],
+    },
+    note: 'SCOPE: which authorities are competent under German residence law, and nothing about what they decide or how. The official consolidated text, read directly. Supports § 71(1), that "Für aufenthalts- und passrechtliche Maßnahmen und Entscheidungen nach diesem Gesetz … sind die AUSLÄNDERBEHÖRDEN zuständig", with the Land government or the body it designates determining which, and each Land designating a central body for carrying out removals. THE IMMIGRATION ADMINISTRATION IS THEREFORE A LAND FUNCTION, not a federal one and not the border police\u2019s. Supports § 71(3), that the authorities charged with police control of cross-border traffic are competent for refusal of entry and turning back at the border, and for removals at the border in the circumstances listed. THE UNION LINK IS AGAIN IN THE GERMAN TEXT: § 71(3)(1a) speaks of a border "im Sinne des Artikels 2 Nummer 1 der Verordnung (EU) 2016/399 (Binnengrenze)", and § 71(1)(8) of the external border of "eines Mitgliedstaates, der den Schengen-Besitzstand vollständig anwendet". Establishes nothing about the Bundesamt für Migration und Flüchtlinge, which this section does not make competent for the measures above and which is not described on these pages. Establishes nothing about asylum procedure, nothing about detention, and nothing about any individual decision.',
+  },
   {
     id: 'us-usc-6-211',
     monitored: true,

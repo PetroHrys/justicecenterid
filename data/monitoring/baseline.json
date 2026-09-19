@@ -660,6 +660,18 @@
       "sourceId": "cz-police-recruitment-requirements",
       "url": "https://nabor.policie.gov.cz/pozadujeme-2"
     },
+    "de-aufenthg-71": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "65a8eb7215be67f60581b244397acfe67659d222f015e9054f04d558fddb7588",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:46:47.734Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Verordnung (EU) 2016/399\u001fsind die Ausländerbehörden zuständig",
+      "sourceId": "de-aufenthg-71",
+      "url": "https://www.gesetze-im-internet.de/aufenthg_2004/__71.html"
+    },
     "de-bayerische-polizei-about": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -791,6 +803,30 @@
       "sourceId": "de-bka-kriminaltechnik",
       "url": "https://www.bka.de/DE/UnsereAufgaben/Ermittlungsunterstuetzung/Kriminaltechnik/kriminaltechnik_node.html"
     },
+    "de-bpolg-1-2-6": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "a1e79091f4be8ab91fbba8321fcb012fa26498e33c5e0249ea137a8903ce420c",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:46:46.915Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Grenzschutz\u001fsoweit nicht ein Land im Einvernehmen mit dem Bund",
+      "sourceId": "de-bpolg-1-2-6",
+      "url": "https://www.gesetze-im-internet.de/bgsg_1994/__2.html"
+    },
+    "de-bpolzollv-1": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "c8832ce42408a8c5a3f6cbde423afe961c5f2b877ba678d3698b656bbca30bff",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:46:47.455Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Unbeschadet der Aufgaben der Bundespolizei\u001fZollverwaltung",
+      "sourceId": "de-bpolzollv-1",
+      "url": "https://www.gesetze-im-internet.de/bpolzollv/__1.html"
+    },
     "de-bundespolizei-home": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -880,6 +916,18 @@
       "outcome": "content-observed",
       "sourceId": "de-polizeihistorische-sammlung-berlin",
       "url": "https://www.berlin.de/polizei/verschiedenes/polizeihistorische-sammlung/"
+    },
+    "de-zollvg-1": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "edb373335f7581632efff334f5180c8f6305abf81e7f754bba1093bd100cc287",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:47:25.697Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Verordnung (EU) Nr. 952/2013\u001fZollgebiets der Europäischen Union",
+      "sourceId": "de-zollvg-1",
+      "url": "https://www.gesetze-im-internet.de/zollvg/__1.html"
     },
     "dk-politi": {
       "acceptedOn": "2026-09-18",
@@ -1150,6 +1198,30 @@
       "outcome": "content-observed",
       "sourceId": "eu-cepol-mission",
       "url": "https://www.cepol.europa.eu/about/mission-vision-and-values"
+    },
+    "eu-sbc-2016-399-consolidated": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "f2afb219d5ed2d66a1a50e0e01d0ca77cfb50fc8ba9cf1f72d90d1a576403e5b",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:46:46.053Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Internal borders may be crossed at any point without a border check on persons\u001fhas no legal effect",
+      "sourceId": "eu-sbc-2016-399-consolidated",
+      "url": "https://publications.europa.eu/resource/cellar/ccb228a7-aa87-11f0-89c6-01aa75ed71a1.0006.03/DOC_1"
+    },
+    "eu-ucc-952-2013-consolidated": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "application/xhtml+xml",
+      "fingerprint": "3d91f027903b31a38f70804e70d37a8590c5d22d5b258cc8c8d8001a00afe35f",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:46:46.549Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/has no legal effect\u001fthe customs administrations of the Member States responsible for applying the customs legislation",
+      "sourceId": "eu-ucc-952-2013-consolidated",
+      "url": "https://publications.europa.eu/resource/cellar/1c0f12d9-8b8e-11ed-999b-01aa75ed71a1.0007.02/DOC_1"
     },
     "ew-cps-about": {
       "acceptedOn": "2026-09-18",
@@ -3206,5 +3278,5 @@
     }
   },
   "schema": 1,
-  "updatedOn": "2026-09-18"
+  "updatedOn": "2026-09-19"
 }

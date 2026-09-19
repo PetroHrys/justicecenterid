@@ -102,7 +102,41 @@ const prose = () => readFileSync(RECORD, 'utf8').replace(/\s+/g, ' ');
  *      under the Biosecurity Act are named as not established, because ss. 540 and 544 fall
  *      outside the part of the document fetched.
  */
-const COUNTRIES_MEETING_THE_GATE: readonly string[] = ['canada', 'united-states', 'australia'];
+/*
+ * ---------------------------------------------------------------------------
+ * GERMANY, THE FIRST WITH A UNION LAYER — AND FRANCE, WHICH FAILED CONDITION 1
+ * ---------------------------------------------------------------------------
+ * Both were researched as candidates and only one is published, because the gate is about evidence
+ * rather than about how interesting a country is.
+ *
+ *   1. Every body states its own role from its own primary source. The Bundespolizei from §§ 1, 2
+ *      and 6 BPolG; the customs administration from § 1 ZollVG and, for the border-police tasks it
+ *      exercises, from § 1 BPolZollV; the Ausländerbehörden from § 71 AufenthG. Four bodies, four
+ *      constituting texts, none described from another's account.
+ *   2. The union dimension, established from BOTH directions. Regulation (EU) 2016/399 and
+ *      Regulation (EU) No 952/2013 were resolved in Wave 97 through Cellar metadata — and the
+ *      German statutes cite them BY NUMBER: § 71(3)(1a) AufenthG identifies an internal border
+ *      "im Sinne des Artikels 2 Nummer 1 der Verordnung (EU) 2016/399", and § 1(1) ZollVG defines
+ *      the Union Customs Code as "die Verordnung (EU) Nr. 952/2013". The layer is not inferred.
+ *   3. No body described from another body's page. Held by the guard below, per source.
+ *   4. Everything unread is named: the BPolZollV annex listing the crossing points, which Länder
+ *      use the § 2(1) carve-out, the BAMF, Land police, and the Zollkriminalamt.
+ *
+ * FRANCE WAS DECLINED ON CONDITION 1, and the reason is access rather than judgement. The body
+ * that performs border checks is within the Police nationale, and every route to it refused an
+ * automated request: police-nationale.interieur.gouv.fr and interieur.gouv.fr both answer HTTP
+ * 403, and the statutory route is closed too — legifrance.gouv.fr answers 403 at its own root, on
+ * its code pages, and on its API. Testing the HOST ROOT is what distinguishes this from a wrong
+ * path; the root refuses. douane.gouv.fr serves and ofpra.gouv.fr serves, but condition 3 forbids
+ * describing the border police from the customs administration's pages, so a French module would
+ * have described the border with its principal body missing. No bot protection was bypassed.
+ */
+const COUNTRIES_MEETING_THE_GATE: readonly string[] = [
+  'canada',
+  'united-states',
+  'australia',
+  'germany',
+];
 
 describe('Wave 73 — the gate is a condition, not a prohibition', () => {
   it('routes a country border module only for a country that meets the gate', () => {

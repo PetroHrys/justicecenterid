@@ -200,6 +200,21 @@ describe('Wave 63 - the border and customs decisions', () => {
      * pages from a single department's website — exactly backwards. It now keys on the authority:
      * a statute counts by its own title. The rule is unchanged; the proxy was wrong.
      *
+     * WAVE 98 — a fourth country, and the first with a layer of law above the national one.
+     *
+     * Germany. Four bodies, four constituting texts: the Bundespolizei from the BPolG, the customs
+     * administration from the ZollVG and — for the Federal Police border tasks it exercises at
+     * listed crossing points — from the BPolZollV, and the Ausländerbehörden from § 71 AufenthG.
+     * Above them, Regulation (EU) 2016/399 and Regulation (EU) No 952/2013, resolved in Wave 97
+     * through the Publications Office's Cellar metadata and cited BY NUMBER in the German statutes
+     * themselves, so condition 2 is established from both directions rather than asserted.
+     *
+     * France was researched as the alternative candidate and declined on condition 1. Its border
+     * police is unreachable (HTTP 403 on interieur.gouv.fr and police-nationale.interieur.gouv.fr)
+     * and so is its statute portal (legifrance.gouv.fr answers 403 at its own ROOT, not merely on a
+     * guessed path). A French module would have described the border with its principal body taken
+     * from somebody else's account, which is the thing condition 3 exists to forbid.
+     *
      * What is NOT superseded is the thing the Wave 63 decision was protecting: that a border page
      * must not collapse several authorities into a single "border force". That is now enforced by
      * the gate rather than by an absence, which is a stronger guarantee than this test ever was.
@@ -210,6 +225,7 @@ describe('Wave 63 - the border and customs decisions', () => {
     expect(modules.sort(), 'a country border module appeared below its own gate').toEqual([
       '/countries/australia/border-and-customs',
       '/countries/canada/border-and-customs',
+      '/countries/germany/border-and-customs',
       '/countries/united-states/border-and-customs',
     ]);
   });
