@@ -105,8 +105,19 @@ describe('Wave 106 — the Netherlands border module rests on the Acts it cites'
      * establish is the border task — and the page has to say so, or the next wave repeats it.
      */
     const prose = proseOf('netherlands');
-    expect(prose, 'the page no longer says the Police Act omits the term').toMatch(
-      /does not use the word "grensbewaking"|does not, however, define the border task/,
+    /*
+     * MUTATION TESTING CAUGHT THIS GUARD. It was written as an alternation — the grensbewaking
+     * fact OR the "does not define the border task" fact — and deleting the first left the second
+     * standing, so the guard passed while the page had stopped saying the thing it exists to say.
+     * That is the same defect as a guard matching a word rather than a claim, in the form an
+     * alternation takes: every branch is a way for the claim to disappear. Both halves are now
+     * required, because both are load-bearing and neither implies the other.
+     */
+    expect(prose, 'the page no longer says the Police Act omits the term').toContain(
+      'does not use the word "grensbewaking"',
+    );
+    expect(prose, 'the page no longer says the Police Act leaves the task undefined').toContain(
+      'does not, however, define the border task',
     );
     expect(prose, 'the routing through the Aliens Act is no longer stated').toContain(
       'Vreemdelingenwet 2000',
@@ -138,8 +149,14 @@ describe('Wave 106 — the Netherlands border module rests on the Acts it cites'
      */
     const text = blockWithTitle('netherlands', 'tightest form the Union link takes');
     expect(text, 'the designating words are gone').toContain('bedoelde grenswachters');
-    expect(text, 'the article that does the designating is no longer named').toMatch(
-      /46\(3\)|artikel 2, onder 14/,
+    /*
+     * Also caught by mutation testing, and the same alternation defect. The quoted Union article
+     * "artikel 2, onder 14" is part of the Dutch text being quoted, so it survives the deletion of
+     * the DUTCH article that does the designating — which is the fact that distinguishes this
+     * module from Germany's. The national article is required by name.
+     */
+    expect(text, 'the Dutch article that does the designating is no longer named').toContain(
+      'Article 46(3) Vreemdelingenwet 2000',
     );
     const source = getSource('nl-vreemdelingenwet-2000-46-47')!;
     expect(
