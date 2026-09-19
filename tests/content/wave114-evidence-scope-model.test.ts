@@ -72,7 +72,7 @@ const unscoped = () => monitored().filter((s) => !s.evidenceScope);
  * MAY FALL. MAY NOT RISE. Wave 112 set it at 141; each wave that re-reads sources lowers it to the
  * real residual count. There is exactly one of these constants in the corpus.
  */
-export const UNSCOPED_MONITORED_CEILING = 136;
+export const UNSCOPED_MONITORED_CEILING = 69;
 
 describe('Wave 114 — the ratchet measures the real thing', () => {
   it('counts monitored sources carrying no evidence scope', () => {
@@ -282,11 +282,42 @@ describe('Wave 114 — the ledger accounts for every starting offender', () => {
 
   it('every ledger entry names a real source', () => {
     const ledger = readFileSync(LEDGER, 'utf8');
-    const ids = [...ledger.matchAll(/^\|\s*\d+\s*\|\s*`([a-z0-9-]+)`/gm)].map((m) => m[1]);
+    const ids = [...ledger.matchAll(/^\|\s*\d+\s*\|\s*`([a-z0-9-]+)`/gm)].map((m) => m[1]!);
     const unknown = ids.filter((id) => !getSource(id));
     expect(
       unknown,
       `the ledger names sources that do not exist: ${unknown.join(', ')}`,
+    ).toEqual([]);
+  });
+
+  it('agrees with the corpus about which rows are closed', () => {
+    /*
+     * MUTATION TESTING FOUND THIS. The ceiling is answerable to the ledger's open rows, which stops
+     * it being RAISED — but nothing stopped the ledger drifting the other way. A row flipped back
+     * to PENDING makes the open count larger and every bound still passes, while the ledger now
+     * says research is outstanding that has in fact been done.
+     *
+     * So the ledger and the corpus must agree exactly: a starting offender is marked RESOLVED if
+     * and only if it now carries a scope. The ledger is evidence, and evidence that can drift
+     * without failing is decoration.
+     */
+    const ledger = readFileSync(LEDGER, 'utf8');
+    const rows = [
+      ...ledger.matchAll(/^\|\s*\d+\s*\|\s*`([a-z0-9-]+)`.*\|\s*([A-Z]+)\s*\|\s*$/gm),
+    ];
+    const disagreements: string[] = [];
+    for (const [, id, status] of rows) {
+      const scoped = Boolean(getSource(id!)?.evidenceScope);
+      const closed = status === 'RESOLVED' || status === 'CORRECTED';
+      if (scoped !== closed) {
+        disagreements.push(
+          `${id}: ledger says ${status}, corpus says ${scoped ? 'scoped' : 'unscoped'}`,
+        );
+      }
+    }
+    expect(
+      disagreements,
+      `the ledger and the corpus disagree: ${disagreements.slice(0, 6).join('; ')}`,
     ).toEqual([]);
   });
 
