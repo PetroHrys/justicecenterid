@@ -417,7 +417,7 @@ export const SWITZERLAND: CountryDossier = {
       sources: [],
       blocks: [],
       deferredReason:
-        'Forensic science in Switzerland is delivered through cantonal and university forensic institutes, and has not been read to the standard required. Forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
+        'THE OFFICIAL NAVIGATION HAS NOW BEEN FOLLOWED TO ITS END, AND THIS MODULE IS STILL DECLINED, for two reasons that are different from each other. The federal police office serves its site as an application assembled in the browser \u2014 a direct request returns about a thousand characters of chrome and no navigation \u2014 so no federal forensic arrangement could be read from its own pages. AND THE COUNTRY-LEVEL SHAPE MAY NOT BE THE RIGHT ONE: forensic science in Switzerland is delivered through cantonal and university institutes, and a module that named one canton\u2019s laboratory or one university\u2019s institute would be presenting a part as the whole. This platform does not change the model to make a country fit it, and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
     },
     {
       moduleId: 'border-and-customs',
