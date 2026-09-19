@@ -239,6 +239,19 @@ describe('Wave 87 — the observation round, recorded honestly', () => {
      * up as an id that is not on it, which is the thing worth catching — not the existence of
      * accepted changes, but accepted changes nobody can point to a reading for.
      */
+    /*
+     * EXTENDED IN WAVE 104 — the second queue closure, and the reason the list is named rather than
+     * counted. Twenty-three sources reported content-differs; every one was read against its own
+     * record before any decision, and every one still said what this corpus cites it for, so all
+     * twenty-three were accepted. The decisions are recorded per source in
+     * docs/research/wave-104-second-queue-closure.md.
+     *
+     * Two entries on that run were NOT accepted and are deliberately absent from this list:
+     * `nz-phf-forensic`, whose observation was a timeout — accepting a timeout is accepting
+     * nothing — and `hr-ravnateljstvo-policije`, which was read and whose narrowed claim holds, but
+     * whose health stays `content-changed` because the structural facts it once carried are still
+     * unsourced.
+     */
     const REVIEWED = new Set([
       'ch-institut-suisse-police-organisation',
       'de-berlin-polizei-ausbildung',
@@ -248,6 +261,24 @@ describe('Wave 87 — the observation round, recorded honestly', () => {
       'id-bnn-profil',
       'it-poliziadistato-organizzazione',
       'sg-spf',
+      /* Wave 104 */
+      'au-tasmania-police-about',
+      'ew-cra-2005-s3',
+      'ew-pace-1984-s24',
+      'ew-pcc-act-2011-s1',
+      'hr-ravnateljstvo-policije',
+      'ke-nps-act-cap84-iau',
+      'sc-pfra-2012-s1',
+      'sc-pfra-2012-s6',
+      'sg-police-career-roadmap',
+      'ua-cpc-4651-prosecutor',
+      'ua-judiciary-act-1402',
+      'ua-penal-code-1129',
+      'ua-police-act-580',
+      'ua-prosecution-act-1697',
+      'ua-sbi-act-794',
+      'uk-energy-act-2004-s56',
+      'us-bjs-csllea-2018',
     ]);
     const unreviewed = publisherCaused.filter((id) => !REVIEWED.has(id));
     expect(

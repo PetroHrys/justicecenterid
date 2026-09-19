@@ -201,8 +201,14 @@ describe('Wave 44 — a destination is exactly as verified as its source', () =>
       /*
        * Frozen date, deliberately. A guard that reads the clock fails on a day nobody
        * changed anything, which trains the reader to ignore it.
+       *
+       * ADVANCED TO 2026-09-19 IN WAVE 104, because the frozen date had fallen behind the corpus:
+       * a queue closure re-read several of these sources and advanced their verification dates, and
+       * a source verified AFTER the frozen as-of reads as "verification date is in the future".
+       * The date is a snapshot of when the check was last made, not a rule about evidence, so
+       * moving it forward is maintenance rather than a weakening — the assertion is unchanged.
        */
-      const assessment = reviewPriority(source, '2026-09-14');
+      const assessment = reviewPriority(source, '2026-09-19');
       expect(
         assessment.tier,
         `${destination.id} rests on a source already overdue on the day it was published`,
