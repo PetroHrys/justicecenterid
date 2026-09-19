@@ -2103,6 +2103,56 @@ export interface RankSystem {
  * whenever a country turns out to be interesting stops being a comparison and becomes a
  * collection of footnotes.
  */
+/**
+ * The seven questions the fourth comparison asks.
+ *
+ * Every one is answerable from what the four published border modules already establish, which is
+ * condition 3 of the comparison gate. None asks what a body DOES — only what exists and where it
+ * sits — because those pages establish institutional structure and refuse enforcement practice.
+ *
+ * `legalForm` is first because it is the question a reader does not know they need. "Border agency"
+ * invites the picture of a separate organisation, and of the four systems compared only one is: a
+ * body corporate, an agency established in a department, a force within a department, and a federal
+ * police force are four different things wearing one English phrase.
+ */
+export const BORDER_STRUCTURE_QUESTIONS = [
+  'legalForm',
+  'customsBody',
+  'immigrationAdministration',
+  'betweenPorts',
+  'maritime',
+  'biosecurity',
+  'unionDimension',
+] as const;
+export type BorderStructureQuestion = (typeof BORDER_STRUCTURE_QUESTIONS)[number];
+
+/** One answer, for one country, to one border-structure question. */
+export interface BorderStructureAnswer {
+  state: PresenceState;
+  /** What the source actually establishes. Required — a bare state is not an answer. */
+  note: string;
+  /** Source ids. Required for every state except `unknown`. */
+  sources: string[];
+}
+
+/**
+ * How one country's border arrangements are structured, in a form that can be compared.
+ *
+ * NO score, NO rank, NO count of how "integrated" a border is. The apparatus exists so a reader can
+ * see four systems side by side without a number implying one of them is better arranged.
+ */
+export interface BorderStructure {
+  countrySlug: string;
+  /** ISO 3166-1 alpha-2. */
+  countryCode: string;
+  countryName: string;
+  summary: string;
+  answers: Record<BorderStructureQuestion, BorderStructureAnswer>;
+  /** Where the comparison's frame does not fit this system, said in that system's terms. */
+  asymmetryNote?: string;
+  factsVerifiedOn: string;
+}
+
 export const POLICING_STRUCTURE_QUESTIONS = [
   'nationalForce',
   'federalForce',

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Callout } from '@/components/ui/Callout';
+import { CoverageDisclosure } from '@/components/content/CoverageDisclosure';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ScriptText } from '@/components/content/ScriptText';
 import { SourceList } from '@/components/content/SourceList';
@@ -102,6 +103,7 @@ export function WhoPolicesWhatPage({ comparison }: { comparison: Comparison }) {
       width="measure"
     >
       <div className="max-w-measure">
+        <CoverageDisclosure comparison={comparison} rows={structures.length} />
         <Callout variant="scope" title="A comparison of structures, not of quality">
           Nothing here ranks a country, scores a system, or says that one arrangement works
           better than another. This platform publishes no such measure, because it has no

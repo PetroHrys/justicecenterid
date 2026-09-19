@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { WhoPolicesWhatPage } from '@/components/pages/WhoPolicesWhatPage';
 import { WhoProsecutesPage } from '@/components/pages/WhoProsecutesPage';
 import { WhoWatchesPage } from '@/components/pages/WhoWatchesPage';
+import { WhoGuardsTheBorderPage } from '@/components/pages/WhoGuardsTheBorderPage';
 import {
   PUBLISHED_COMPARISONS,
   getComparison,
@@ -19,6 +20,7 @@ const PAGES: Record<
   'who-polices-what': WhoPolicesWhatPage,
   'who-prosecutes': WhoProsecutesPage,
   'who-watches': WhoWatchesPage,
+  'who-guards-the-border': WhoGuardsTheBorderPage,
 };
 
 export const dynamicParams = false;

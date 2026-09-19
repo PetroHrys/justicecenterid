@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Callout } from '@/components/ui/Callout';
+import { CoverageDisclosure } from '@/components/content/CoverageDisclosure';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SourceList } from '@/components/content/SourceList';
 import { ContentPage } from './ContentPage';
@@ -108,6 +109,7 @@ export function WhoProsecutesPage({ comparison }: { comparison: Comparison }) {
       width="measure"
     >
       <div className="max-w-measure">
+        <CoverageDisclosure comparison={comparison} rows={structures.length} />
         <Callout variant="scope" title="A comparison of arrangements, not of independence">
           Nothing here scores a prosecution service, ranks one country against another, or says
           that one arrangement produces better decisions. There is no independence index on this
