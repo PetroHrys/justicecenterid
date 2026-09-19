@@ -100,10 +100,12 @@ export const OUTCOME_SEVERITY: Record<ObservationOutcome, 'ok' | 'attention' | '
  *
  *   - `content`      — fetch, normalize, fingerprint. The only mode that can support a change
  *                      claim.
- *   - `availability` — confirm the endpoint answers, and stop. For documents whose bytes change
- *                      on every fetch for reasons that are not editorial — a PDF carrying a
- *                      generation timestamp is the worked example — where a fingerprint would
- *                      manufacture a change every single run.
+ *   - `availability` — confirm the endpoint answers, and stop. For documents a fingerprint
+ *                      cannot say anything useful about. Two kinds qualify: a document nothing
+ *                      here can read, so no text could be normalized and no anchor declared —
+ *                      every PDF in the corpus — and a document whose bytes change between
+ *                      fetches for reasons that are not editorial, where a fingerprint would
+ *                      manufacture a change every run. Both were measured in Wave 124.
  *   - `manual-only`  — never fetched. For publishers who decline automated requests. This is
  *                      the field that records a limitation instead of working around one.
  */

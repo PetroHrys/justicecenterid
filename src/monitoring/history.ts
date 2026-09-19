@@ -188,8 +188,9 @@ export const CHANGE_CLASSES = [
    *
    * This class exists because its absence was a live defect, found on the first real run of the
    * publication-safety workflow. An availability-only source carries no fingerprint by design —
-   * official PDFs embed generation timestamps that change the bytes without changing the
-   * document, which is the whole reason the mode exists. Comparing one to its baseline
+   * the mode is for documents a fingerprint cannot say anything useful about, either because
+   * nothing here can read them or because their bytes change between fetches for reasons that
+   * are not editorial. Comparing one to its baseline
    * therefore returned `baseline-not-content`, which classified as `not-comparable`, which the
    * revocation generator treats as `evidence-not-comparable` and revokes on.
    *
