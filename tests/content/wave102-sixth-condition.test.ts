@@ -218,10 +218,10 @@ describe('Wave 102 — the border comparison, published under all six', () => {
      * table's clothes. A cell may restate; it may not discover.
      */
     for (const row of BORDER_STRUCTURES) {
-      const module = getDossier(row.countrySlug)!.modules.find(
+      const borderModule = getDossier(row.countrySlug)!.modules.find(
         (m) => m.moduleId === 'border-and-customs',
       )!;
-      const cited = new Set(module.sources);
+      const cited = new Set(borderModule.sources);
       for (const question of BORDER_STRUCTURE_QUESTIONS) {
         const answer = row.answers[question];
         for (const id of answer.sources) {
@@ -318,10 +318,10 @@ describe('Wave 102 — the border comparison, published under all six', () => {
      * with.
      */
     for (const row of BORDER_STRUCTURES) {
-      const module = getDossier(row.countrySlug)!.modules.find(
+      const borderModule = getDossier(row.countrySlug)!.modules.find(
         (m) => m.moduleId === 'border-and-customs',
       )!;
-      const prose = module.blocks
+      const prose = borderModule.blocks
         .map((b) => ('text' in b ? (b as { text: string }).text : ''))
         .join(' ');
       expect(
