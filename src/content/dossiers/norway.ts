@@ -506,6 +506,10 @@ export const NORWAY: CountryDossier = {
           sources: ['no-politihogskolen-opptakskrav'],
         },
         {
+          kind: 'paragraph',
+          text: 'Two other systems make entry a question of admission rather than appointment, and they do it differently. The [Netherlands](/countries/netherlands/police-recruitment) also admits a candidate to an education programme first — but to a named POLICE programme whose choice determines the kind of work being prepared for, where Norway routes candidates through the admissions service used for higher education generally. [Czechia](/countries/czechia/police-recruitment) is the sharpest contrast on this platform: there the conditions of entry are set in legislation governing a service relationship, not in the admission criteria of a degree.',
+        },
+        {
           kind: 'callout',
           variant: 'analysis',
           title: 'That is a different thing from being recruited',

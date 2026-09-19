@@ -782,6 +782,10 @@ export const GERMANY: CountryDossier = {
           claim: 'analysis',
         },
         {
+          kind: 'paragraph',
+          text: 'The [United States](/countries/united-states/police-recruitment) reaches the same answer from a different direction. Germany has no national recruiter because policing is organised at Land level with the federal police recruiting separately again; the United States has none because policing is carried out by a large number of separate employers at municipal, county, state and federal level. In both, asking for the national requirements asks for something that does not exist.',
+        },
+        {
           kind: 'callout',
           variant: 'analysis',
           title: 'Which makes one habit especially misleading',

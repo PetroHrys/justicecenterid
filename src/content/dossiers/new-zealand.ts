@@ -503,6 +503,10 @@ export const NEW_ZEALAND: CountryDossier = {
           sources: ['nz-police-eligibility'],
         },
         {
+          kind: 'paragraph',
+          text: '[Ireland](/countries/ireland/police-recruitment) is the closest comparison on this platform — one national service, one route — and differs in who runs the competition: there it is a separate public appointments body acting on the Commissioner’s behalf rather than the service itself.',
+        },
+        {
           kind: 'callout',
           variant: 'analysis',
           title: 'Two thresholds, not one',

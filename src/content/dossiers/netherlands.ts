@@ -580,6 +580,10 @@ export const NETHERLANDS: CountryDossier = {
         },
         {
           kind: 'paragraph',
+          text: '[Norway](/countries/norway/police-recruitment) inverts the shape the same way and arrives somewhere else: a candidate there applies through the national coordinated admissions service used for higher education generally and competes on a points score, so the police route sits inside the ordinary university system rather than beside it.',
+        },
+        {
+          kind: 'paragraph',
           text: 'Six entry programmes are published: the politieopleiding at mbo 4-niveau lasting two years, and four three-year hbo bachelors — bachelor Politiekunde Politieagent, bachelor Politiekunde Wijkagent, bachelor Rechercheur and bachelor Politieleider.',
           claim: 'fact',
           sources: ['nl-politie-opleidingsoverzicht'],

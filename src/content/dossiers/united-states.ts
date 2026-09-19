@@ -741,6 +741,10 @@ export const UNITED_STATES: CountryDossier = {
           claim: 'analysis',
         },
         {
+          kind: 'paragraph',
+          text: '[Germany](/countries/germany/police-recruitment) is the other system described here with no national recruiter, and the reason differs: there the absence follows from policing being organised at Land level, with the Bundespolizei recruiting separately again, rather than from the number of separate employers.',
+        },
+        {
           kind: 'callout',
           variant: 'analysis',
           title: 'The most common error, and why it is easy to make',
