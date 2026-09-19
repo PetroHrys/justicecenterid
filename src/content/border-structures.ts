@@ -4,7 +4,7 @@ import type { BorderStructure } from './types';
  * The fourth comparison: who guards the border.
  *
  * ---------------------------------------------------------------------------
- * WHY FOUR ROWS IS NOT THE OBJECTION IT LOOKS LIKE
+ * WHY A SMALL NUMBER OF ROWS IS NOT THE OBJECTION IT LOOKS LIKE
  * ---------------------------------------------------------------------------
  * Wave 96 declined this candidate when the set was three, on a ground the comparison gate did not
  * state: sparse coverage reads as a claim about which cases matter. That was right, and it said the
@@ -15,20 +15,31 @@ import type { BorderStructure } from './types';
  * admits it on a principle rather than on arithmetic: **diversity, not count, is what makes a
  * comparison teach something.**
  *
- * These four systems differ more per row than the fifty-row policing comparison does. Four
- * different legal forms of the principal border body; four different placements of the immigration
- * function; four different maritime arrangements; and one of them with a layer of law above it.
- * A reader who knows any one of them will get the other three wrong.
+ * These systems differ more per row than the fifty-row policing comparison does. A body corporate,
+ * an agency established in a department, a force within a department, a federal police force, and a
+ * component of the armed forces — five different legal forms of the principal border body, five
+ * different placements of the immigration function, and two of them with a layer of law above.
+ * A reader who knows any one of them will get the others wrong.
+ *
+ * Wave 106 added the Netherlands and deliberately did NOT edit the count into this comment as a
+ * number. A comment that names a total has to be corrected every time a row is added, and a
+ * comment that is corrected by hand is a comment that will eventually be wrong. The count a reader
+ * sees is derived from the rows themselves; what is written down here is what the rows TEACH.
  *
  * ---------------------------------------------------------------------------
  * WHY THESE SEVEN QUESTIONS
  * ---------------------------------------------------------------------------
- * Every one is answerable from what the four country modules already publish, which is condition 3.
+ * Every one is answerable from what the country modules already publish, which is condition 3.
  * None of them asks what a body DOES — only what exists and where it sits — because these pages
  * establish institutional structure and nothing about enforcement practice.
  *
  * `legalForm` comes first because it is the question a reader does not know they need. "Border
- * agency" invites the picture of a separate organisation, and only one of these four is one.
+ * agency" invites the picture of a separate organisation, and only one of these is one.
+ *
+ * The seven questions do not ask everything worth asking, and the Netherlands is where that shows:
+ * no column asks whether a single named place is carved out of the national scheme, and Dutch law
+ * carves one out. That row says so in its `asymmetryNote` rather than forcing the fact into a
+ * column that was not built for it.
  */
 export const BORDER_STRUCTURES: readonly BorderStructure[] = [
   {
@@ -214,6 +225,58 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
         ],
       },
     },
+    factsVerifiedOn: '2026-09-19',
+  },
+  {
+    countrySlug: 'netherlands',
+    countryCode: 'NL',
+    countryName: 'Netherlands',
+    summary:
+      'A military body under the Defence Minister holding the border task, one named seaport lifted out of that scheme by statute and given to the national police, customs defined as officials of the Finance Minister \u2014 and a statute that declares its own officials to be the Union instrument\u2019s border guards.',
+    answers: {
+      legalForm: {
+        state: 'different-function',
+        note: 'A component of the armed forces carrying police tasks. Article 4(1) Politiewet 2012 lays police tasks on the Koninklijke Marechaussee "die onder het beheer van Onze Minister van Defensie staat" \u2014 a military body managed by the Defence Minister, which none of the other four is.',
+        sources: ['nl-politiewet-2012-3-4', 'nl-marechaussee-defensie'],
+      },
+      customsBody: {
+        state: 'different-function',
+        note: 'A function rather than an organisation, and a third ministry. Article 1:3 Algemene douanewet defines "douaneautoriteiten \u2026 de inspecteur of ontvanger" \u2014 officials designated by regulation of the Minister of Finance.',
+        sources: ['nl-douanewet-1-2-1-3'],
+      },
+      immigrationAdministration: {
+        state: 'different-function',
+        note: 'Separated from border control by a different and wider list of officials. Article 47(1) Vreemdelingenwet 2000 charges supervision of compliance with the rules on aliens to police officials, Marechaussee officials and ministerial designees, where article 46 charges border control to a narrower set. The crossing points are designated by the Minister of Asylum and Migration.',
+        sources: ['nl-vreemdelingenwet-2000-46-47', 'nl-politiewet-2012-3-4'],
+      },
+      betweenPorts: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED. Dutch law divides these functions by task \u2014 border control under article 46, supervision of aliens under article 47 \u2014 rather than by drawing a line between crossing points and the ground between them, and nothing read draws that line.',
+        sources: [],
+      },
+      maritime: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED. Nothing read allocates coastguard or maritime enforcement functions for the European Netherlands. The customs Act reaches the territorial sea, but that states where an Act applies rather than who patrols.',
+        sources: [],
+      },
+      biosecurity: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED. Nothing read allocates sanitary or phytosanitary control at the Dutch border.',
+        sources: [],
+      },
+      unionDimension: {
+        state: 'present',
+        note: 'The tightest of the five. Article 46(3) Vreemdelingenwet 2000 declares the designated officials to be "de in artikel 2, onder 14, van de Schengengrenscode bedoelde grenswachters", and article 1:3(a) Algemene douanewet defines the Union Customs Code as "Verordening (EU) nr. 952/2013". The Dutch text places its own officials inside the Union definition rather than only citing it.',
+        sources: [
+          'nl-vreemdelingenwet-2000-46-47',
+          'nl-douanewet-1-2-1-3',
+          'eu-sbc-2016-399-consolidated',
+          'eu-ucc-952-2013-consolidated',
+        ],
+      },
+    },
+    asymmetryNote:
+      'Three of the seven questions are unknown here, and that is a statement about this wave rather than about the Netherlands. The two that the Dutch arrangement answers in a way the frame did not anticipate are customsBody \u2014 where the answer is a designated official rather than a body \u2014 and the statutory carve-out of a single named seaport, which no column asks about at all.',
     factsVerifiedOn: '2026-09-19',
   },
 ];

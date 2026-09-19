@@ -131,11 +131,51 @@ const prose = () => readFileSync(RECORD, 'utf8').replace(/\s+/g, ' ');
  * describing the border police from the customs administration's pages, so a French module would
  * have described the border with its principal body missing. No bot protection was bypassed.
  */
+/*
+ * ---------------------------------------------------------------------------
+ * THE NETHERLANDS, WHERE ONE STATUTE ROUTES TO ANOTHER — AND FOUR CANDIDATES THAT DID NOT
+ * ---------------------------------------------------------------------------
+ *   1. Every body states its own role from its own primary source. The Koninklijke Marechaussee
+ *      from article 4(1) Politiewet 2012; the officials charged with border control, and the
+ *      separate and wider list charged with supervision of aliens, from articles 46 and 47
+ *      Vreemdelingenwet 2000; the customs authorities from articles 1:2 and 1:3 Algemene
+ *      douanewet. Three statutes, three authorities, none described from another's account.
+ *   2. The union dimension, established from BOTH directions and more tightly than anywhere else
+ *      in this comparison. The Dutch Acts cite the Union instruments by number — "Verordening
+ *      (EU) nr. 952/2013" in article 1:3(a) Adw, "Verordening (EU) 2016/399" in the Vw
+ *      definitions — and article 46(3) Vw goes further, DESIGNATING its own officials as "de in
+ *      artikel 2, onder 14, van de Schengengrenscode bedoelde grenswachters".
+ *   3. No body described from another body's page. Held by the guard below, per source.
+ *   4. Everything unread is named: the maritime arrangement for the European Netherlands, the
+ *      sanitary and phytosanitary function, the grenslogies regime, the IND, and the reason the
+ *      port of Rotterdam is charged to a regional police unit.
+ *
+ * THE ROUTING IS WHY THREE STATUTES APPEAR AND NOT ONE. The Police Act does not contain the word
+ * "grensbewaking"; article 4(1)(f) routes the border function through the Vreemdelingenwet 2000
+ * instead. A module built on the Police Act alone would have named the right body and established
+ * nothing about the task, which is condition 1 failing quietly rather than loudly.
+ *
+ * FOUR CANDIDATES WERE RESEARCHED AND NOT PUBLISHED, on access rather than on judgement:
+ *   - AUSTRIA. ris.bka.gv.at answers HTTP 503 at its own root and at /Bundesrecht/. The host
+ *     root is what distinguishes an outage from a wrong path, and the root is down.
+ *   - BELGIUM. The consolidated-legislation service answers HTTP 500 and politie.be answers 403.
+ *   - ITALY and SPAIN are the two that did NOT fail. Normattiva serves legge 121/1981 through its
+ *     official URN resolver, and the BOE serves its consolidated texts. Both are reachable, and
+ *     neither was carried far enough to satisfy condition 1 for a whole border within this wave —
+ *     the customs, maritime and immigration allocations were not read. They are recorded here as
+ *     REACHABLE AND UNFINISHED rather than as refused, because the distinction is the difference
+ *     between a limit of access and a limit of work.
+ *
+ * FRANCE was re-checked once and still refuses: legifrance.gouv.fr, interieur.gouv.fr and
+ * police-nationale.interieur.gouv.fr all answer HTTP 403 at their own roots. No bot protection
+ * was bypassed for any candidate.
+ */
 const COUNTRIES_MEETING_THE_GATE: readonly string[] = [
   'canada',
   'united-states',
   'australia',
   'germany',
+  'netherlands',
 ];
 
 describe('Wave 73 — the gate is a condition, not a prohibition', () => {

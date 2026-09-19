@@ -168,7 +168,7 @@ export const COMPARISONS: readonly Comparison[] = [
     question:
       'What kind of body guards a border — and who decides who may stay once it is crossed?',
     summary:
-      'Four systems against seven structural questions. A body corporate, an agency established in a department, a force within a department, and a federal police force — four different things wearing one English phrase, with the immigration function in a different place in each.',
+      'Five systems against seven structural questions. A body corporate, an agency established in a department, a force within a department, a federal police force, and a component of the armed forces — five different things wearing one English phrase, with the immigration function in a different place in each.',
     status: 'published',
     review: 'fact-checked',
     updatedOn: '2026-09-19',
@@ -177,8 +177,34 @@ export const COMPARISONS: readonly Comparison[] = [
       declared:
         'every country dossier that publishes a border-and-customs module — the four whose border arrangements this platform has established from primary sources',
       against:
-        'the thirty-six dossiers published here, of which thirty-two still defer this module, and roughly two hundred states beyond them; four rows is a statement about what has been researched, not about which borders matter',
-      absentees: [],
+        'the thirty-six dossiers published here, of which thirty-one still defer this module, and roughly two hundred states beyond them; this many rows is a statement about what has been researched, not about which borders matter',
+      absentees: [
+        {
+          slug: 'france',
+          reason:
+            'Declined on access rather than on judgement, and re-checked once in Wave 106 with the same result: the statutory route and the two ministry routes to the body that performs border checks all refuse an automated request at their own host roots. A French row would have described the border with its principal body missing.',
+        },
+        {
+          slug: 'austria',
+          reason:
+            'The national legal-information system was unreachable throughout Wave 106, answering with a server error at its own root. Nothing was read, so nothing is claimed; the candidate is unfinished rather than refused.',
+        },
+        {
+          slug: 'belgium',
+          reason:
+            'Both routes refused in Wave 106 — the consolidated-legislation service with a server error and the police portal with a refusal. No Belgian body could be described from its own primary source.',
+        },
+        {
+          slug: 'italy',
+          reason:
+            'Reachable and unfinished. The official resolver serves the founding statute of the Polizia di Stato, but the customs, maritime and immigration allocations were not read, and a row built on part of the arrangement would have implied the rest.',
+        },
+        {
+          slug: 'spain',
+          reason:
+            'Reachable and unfinished, for the same reason as Italy. The official gazette serves consolidated texts, and the allocation of border and customs functions between the two national forces was not carried far enough to answer seven questions honestly.',
+        },
+      ],
     },
   },
 ];

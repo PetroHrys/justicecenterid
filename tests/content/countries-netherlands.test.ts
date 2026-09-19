@@ -40,10 +40,16 @@ describe('Netherlands dossier', () => {
     }
     /*
      * `forensics` moved out of this list deliberately: the provider's own account of its
-     * institutional position was read directly and the module is published on it. The other
-     * three remain deferred, and the list is the record of which.
+     * institutional position was read directly and the module is published on it.
+     *
+     * `border-and-customs` moved out in Wave 106, on three Acts read directly rather than on one.
+     * The deferral reason had named the difficulty precisely — the Marechaussee, the customs
+     * administration, the Schengen and customs context, and the major port — and the research
+     * bore it out: the Politiewet 2012 does not contain the word "grensbewaking" and routes the
+     * border function to the Vreemdelingenwet 2000, so a module built on the Police Act alone
+     * would have named the right body and established nothing about the task.
      */
-    for (const d of ['border-and-customs', 'history', 'timeline']) {
+    for (const d of ['history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });

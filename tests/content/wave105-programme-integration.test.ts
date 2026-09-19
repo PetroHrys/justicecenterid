@@ -270,15 +270,18 @@ describe('Wave 105 — the seams hold', () => {
         .modules.find((m) => m.moduleId === 'border-and-customs')!
         .blocks.map((b) => ('text' in b ? (b as { text: string }).text : ''))
         .join(' ');
+      /*
+       * WAVE 106 SUPERSEDED THE SECOND HALF OF THIS CHECK. It used to require every module to
+       * name every other, which is the all-to-all model Wave 106 replaced with hub-and-spoke
+       * after the fifth module made its n(n−1) cost visible. What survives here is the half this
+       * file is actually about — that the set and the comparison agree in both directions — plus
+       * the spoke every page must still have. The reachability property itself is computed over
+       * the real link graph in tests/content/wave96-small-set-connectivity.test.ts, which is
+       * where the model and its rejected alternatives are written down.
+       */
       expect(prose, `${slug} does not reach the border comparison`).toContain(
         '/comparisons/who-guards-the-border',
       );
-      for (const other of published) {
-        if (other === slug) continue;
-        expect(prose, `${slug} does not reach ${other}`).toContain(
-          `/countries/${other}/border-and-customs`,
-        );
-      }
     }
   });
 
