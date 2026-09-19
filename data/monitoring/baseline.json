@@ -2053,6 +2053,19 @@
       "sourceId": "ni-prisons-doj",
       "url": "https://www.justice-ni.gov.uk/topics/prisons"
     },
+    "nl-douanewet-1-2-1-3": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "finalUrl": "https://wetten.overheid.nl/BWBR0023746/2026-07-01",
+      "fingerprint": "dec3c28b4df044ce1325e866dd67806f8c835ad8ae634cbd827fc72e6635c249",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T18:54:30.575Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Verordening (EU) nr. 952/2013\u001fdouaneautoriteiten, bevoegde autoriteiten of douane of douanediensten: de inspecteur of ontvanger",
+      "sourceId": "nl-douanewet-1-2-1-3",
+      "url": "https://wetten.overheid.nl/BWBR0023746"
+    },
     "nl-fiod-what": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
@@ -2195,6 +2208,32 @@
       "outcome": "content-observed",
       "sourceId": "nl-politieacademie-over-ons",
       "url": "https://www.politieacademie.nl/over-ons"
+    },
+    "nl-politiewet-2012-3-4": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "finalUrl": "https://wetten.overheid.nl/BWBR0031788/2026-06-12",
+      "fingerprint": "da6f3370a64b696078664b8534d92d5de684a6efb217cae0ad7edfef47ae25a2",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T18:54:23.871Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/de bestrijding van mensensmokkel\u001fdie onder het beheer van Onze Minister van Defensie staat",
+      "sourceId": "nl-politiewet-2012-3-4",
+      "url": "https://wetten.overheid.nl/BWBR0031788"
+    },
+    "nl-vreemdelingenwet-2000-46-47": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "finalUrl": "https://wetten.overheid.nl/BWBR0011823/2026-09-01",
+      "fingerprint": "60f32cf0805b96640d8d4bcaf6016f0d98f6b817169bf7104612e40bc31db882",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T18:54:29.670Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/bedoelde grenswachters\u001fde regionale eenheid in het gebied waarin de haven van Rotterdam is gelegen",
+      "sourceId": "nl-vreemdelingenwet-2000-46-47",
+      "url": "https://wetten.overheid.nl/BWBR0011823"
     },
     "no-kripos": {
       "acceptedOn": "2026-09-18",
