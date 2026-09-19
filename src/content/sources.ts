@@ -9859,6 +9859,61 @@ export const SOURCES: readonly SourceRecord[] = [
    * the police AND bounded by federalism, which means a reader asking "who does forensic work in
    * Canada" gets a different answer depending on which province they are in.
    */
+  /* ==================================================================== */
+  /* Wave 100 — forensic organisation, batch five: Austria and Italy        */
+  /* ==================================================================== */
+  /*
+   * Both were found through the publisher's own navigation rather than by guessing a path, which
+   * mattered: the Austrian federal criminal police office has NO forensics section in its menu —
+   * the fact lives on its tasks page — and the Italian scientific police sits three clicks down
+   * behind opaque numeric article ids.
+   *
+   * The two are a useful pair because they are both inside the police and are organised along
+   * different axes: Austria's is a federal central office serving the Länder, Italy's is a
+   * territorial hierarchy inside a single national force.
+   */
+  {
+    id: 'at-bk-aufgaben',
+    monitored: true,
+    type: 'government',
+    title: 'Aufgaben — Bundeskriminalamt (Austria)',
+    publisher: 'Bundeskriminalamt (Österreich)',
+    url: 'https://www.bundeskriminalamt.at/101/start.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'de',
+    jurisdiction: 'AT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['unterstützt als Zentralstelle', 'Ein Großteil dieser Untersuchungen'],
+    },
+    note: 'SCOPE: what the Austrian federal criminal police office is and that forensic examination happens inside it — nothing about the Land criminal police offices\u2019 own capabilities, and nothing about technique. The office\u2019s own page, read directly. Supports that its legal basis is "das Bundesgesetz über die Einrichtung und Organisation des Bundeskriminalamts", that it began operating in 2003, and that it "unterstützt als Zentralstelle in Österreich alle Landeskriminalämter und nachgeordneten Polizeidienststellen durch Assistenzdienste, Supportleistungen und Controlling". Supports that "im Bundeskriminalamt werden erkennungsdienstliche Daten wie Fingerabdrücke und DNA erfasst und in nationalen und internationalen Datenbanken verglichen", and that traces must be examined in laboratories, of which "ein Großteil dieser Untersuchungen erfolgt im Bundeskriminalamt". THE QUALIFIER IS LOAD-BEARING: "ein Großteil" is a large part, NOT all, so this page cannot support a claim that the federal office does all forensic examination in Austria. NO ACCREDITATION IS STATED anywhere on the page and none is claimed. The page also carries a staffing figure and names the office\u2019s director; NEITHER IS USED. Establishes nothing about what any technique can show, nothing about the Länder, and nothing about defence access.',
+  },
+  {
+    id: 'it-polizia-scientifica',
+    monitored: true,
+    type: 'government',
+    title: 'La Polizia scientifica — Polizia di Stato',
+    publisher: 'Polizia di Stato (Italia)',
+    url: 'https://www.poliziadistato.it/articolo/23433',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'it',
+    jurisdiction: 'IT',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['struttura specializzata della Polizia di Stato', 'ISO/IEC 17025'],
+    },
+    note: 'SCOPE: the scientific police of the Polizia di Stato only — one of Italy\u2019s police forces, and nothing about any other. The force\u2019s own page, read directly. Supports that "La Polizia Scientifica è la struttura specializzata della Polizia di Stato che interviene ogniqualvolta, per l\u2019espletamento delle funzioni di polizia giudiziaria e preventiva, siano richiesti specifici accertamenti tecnico scientifici nei settori delle scienze biologiche, chimiche, fisiche, dattiloscopiche, informatiche e in altri ambiti tecnico-scientifici". Supports the territorial structure: "L\u2019ufficio centrale, il Servizio Polizia Scientifica, dirige e coordina gli uffici decentrati sul territorio: i Gabinetti interregionali e regionali, i Gabinetti provinciali e i Posti di segnalamento e documentazione". Supports that laboratories operate at the Servizio and at the interregional and regional Gabinetti, and that the institution dates from 1902. ACCREDITATION IS STATED, WHICH IS RARE IN THIS CORPUS: the Polizia Scientifica "opera secondo il sistema di gestione certificato ISO 9001, mentre i laboratori sono accreditati secondo la norma ISO/IEC 17025". That is a claim about a quality-management system and laboratory competence, and it is NOT a claim that any technique is reliable or that any result is correct. The page also carries promotional wording — "livelli di eccellenza", "tecnologie all\u2019avanguardia" — which is NOT reproduced, because a self-description of excellence is not an institutional fact. The page does not mention the Arma dei Carabinieri, whose own forensic arrangements were not researched.',
+  },
   {
     id: 'ca-rcmp-fsis',
     type: 'government',

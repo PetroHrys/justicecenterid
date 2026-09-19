@@ -73,7 +73,25 @@ const BATCH_THREE = ['spain', 'sweden', 'poland'];
  */
 const BATCH_FOUR = ['canada', 'australia'];
 
-const PUBLISHED_FORENSICS = [...BATCH_ONE, ...BATCH_TWO, ...BATCH_THREE, ...BATCH_FOUR];
+/*
+ * Batch five: Europe, and two providers that are both inside the police and organised along
+ * different axes. Austria's is a federal central body constituted by its own Act whose stated job
+ * is to SUPPORT the Land criminal police offices — a relationship between levels of policing.
+ * Italy's is a territorial hierarchy inside a single national force, with a central Service
+ * directing interregional, regional and provincial offices.
+ *
+ * Italy is also only the second provider in the whole set to publish an accreditation standard,
+ * which is why the guards below check that the page says what that standard does NOT mean.
+ */
+const BATCH_FIVE = ['austria', 'italy'];
+
+const PUBLISHED_FORENSICS = [
+  ...BATCH_ONE,
+  ...BATCH_TWO,
+  ...BATCH_THREE,
+  ...BATCH_FOUR,
+  ...BATCH_FIVE,
+];
 
 const forensics = (slug: string) =>
   COUNTRY_DOSSIERS.find((d) => d.slug === slug)!.modules.find(

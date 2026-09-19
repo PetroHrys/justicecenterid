@@ -431,17 +431,52 @@ export const ITALY: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Italy',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      title: 'Forensic science in Italy',
+      summary:
+        'A specialised structure inside one of Italy’s police forces, organised as a central service directing interregional, regional and provincial offices — and the first provider described here whose laboratories state an accreditation standard.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-19',
+      reviewedOn: '2026-09-19',
+      factsVerifiedOn: '2026-09-19',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'The organisation of forensic science in Italy (the scientific police services of the several forces and the medico-legal institutes) has not been read to the standard required, and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
+      sources: ['it-polizia-scientifica'],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'One of Italy’s police forces, not all of them',
+          text: 'This page describes the Polizia Scientifica, which is part of the Polizia di Stato. Italy has more than one police force with general competence, and the Arma dei Carabinieri is not mentioned on the page read and its own forensic arrangements were not researched. A reader who takes this for "forensic science in Italy" will be reading about one force’s structure.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'The placement is stated in the first sentence of the force’s own account: "La Polizia Scientifica è la struttura specializzata della Polizia di Stato che interviene ogniqualvolta, per l’espletamento delle funzioni di polizia giudiziaria e preventiva, siano richiesti specifici accertamenti tecnico scientifici nei settori delle scienze biologiche, chimiche, fisiche, dattiloscopiche, informatiche e in altri ambiti tecnico-scientifici." So it is a specialised structure OF the police force, called on when judicial or preventive police functions need technical-scientific examination.',
+          claim: 'fact',
+          sources: ['it-polizia-scientifica'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'Its organisation is territorial rather than single-site. "L’ufficio centrale, il Servizio Polizia Scientifica, dirige e coordina gli uffici decentrati sul territorio: i Gabinetti interregionali e regionali, i Gabinetti provinciali e i Posti di segnalamento e documentazione." Laboratories operate at the central Service and at the interregional and regional Gabinetti. The institution dates from 1902.',
+          claim: 'fact',
+          sources: ['it-polizia-scientifica'],
+        },
+        {
+          kind: 'callout',
+          variant: 'note',
+          title: 'An accreditation standard, stated — and what it does not mean',
+          text: 'Italy is the second provider described on this platform to publish a standard rather than leave the question open: the Polizia Scientifica "opera secondo il sistema di gestione certificato ISO 9001, mentre i laboratori sono accreditati secondo la norma ISO/IEC 17025". That is worth recording precisely because most providers here state nothing. It is also worth stating what it is NOT. ISO 9001 is a management-system certification and ISO/IEC 17025 concerns the competence of testing laboratories. Neither says anything about whether a particular technique works, whether a given result is correct, or whether any evidence may be used in court. This platform makes no claim of that kind about any system, and a standard recorded here is a fact about an institution rather than about evidence.',
+        },
+      ],
+      uncertainty: [
+        'The Arma dei Carabinieri’s forensic arrangements were not researched, and Italy has more than one police force with general competence.',
+        'How work is divided between the central Service, the interregional and regional Gabinetti, the provincial Gabinetti and the Posti di segnalamento e documentazione was not established beyond the statement that the central office directs and coordinates them.',
+        'Which disciplines are performed at which level was not researched. The page names fields of examination; it does not allocate them.',
+        'The scope of the ISO/IEC 17025 accreditation — which laboratories and which methods it covers — was not established. The page states the standard, not its extent.',
+        'The page describes itself in promotional terms in places. None of that wording is reproduced here, and this platform makes no such claim about any provider.',
+        'How a defence obtains an independent forensic examination in Italy was not researched.',
+        'Nothing on this page says anything about what a forensic technique can establish, how well it works, or whether a court may use a result. Those are claims about evidence in criminal cases and need a different kind of source.',
+      ],
     },
     {
       moduleId: 'border-and-customs',

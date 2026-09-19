@@ -18,6 +18,18 @@
       "sourceId": "ar-forces",
       "url": "https://www.argentina.gob.ar/policia-aeroportuaria/fuerzas-de-seguridad"
     },
+    "at-bk-aufgaben": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "f4b4791365ccd43dc34c26d8bcd5d78e9a5a19c8c3657ac7d1eb6838ec0751b2",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T17:02:05.391Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Ein Großteil dieser Untersuchungen\u001funterstützt als Zentralstelle",
+      "sourceId": "at-bk-aufgaben",
+      "url": "https://www.bundeskriminalamt.at/101/start.html"
+    },
     "at-bmi": {
       "acceptedOn": "2026-09-18",
       "contentType": "text/html",
@@ -1758,6 +1770,18 @@
       "outcome": "availability-observed",
       "sourceId": "it-legge-121-1981",
       "url": "https://presidenza.governo.it/USRI/ufficio_studi/normativa/Legge_121_1_Aprile_1981.pdf"
+    },
+    "it-polizia-scientifica": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "ad5fd522652e1bea9724defc2d8bb00ae7352b4b6751f6a777192f6af30ff63f",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T17:02:05.955Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/ISO/IEC 17025\u001fstruttura specializzata della Polizia di Stato",
+      "sourceId": "it-polizia-scientifica",
+      "url": "https://www.poliziadistato.it/articolo/23433"
     },
     "it-poliziadistato-organizzazione": {
       "acceptedOn": "2026-09-18",

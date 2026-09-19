@@ -429,17 +429,52 @@ export const AUSTRIA: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Austria',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      title: 'Forensic science in Austria',
+      summary:
+        'Inside the federal criminal police office, which serves the Land criminal police offices as a central body — and which says it does a large part of the examination work rather than all of it.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-19',
+      reviewedOn: '2026-09-19',
+      factsVerifiedOn: '2026-09-19',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'The organisation of forensic science in Austria (institutes of forensic medicine and the criminal-police forensic capacity within the Bundeskriminalamt) has not been read to the standard required, and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
+      sources: ['at-bk-aufgaben'],
+      blocks: [
+        {
+          kind: 'paragraph',
+          text: 'Forensic examination in Austria sits inside the federal criminal police office. The Bundeskriminalamt began operating in 2003 on the basis of "das Bundesgesetz über die Einrichtung und Organisation des Bundeskriminalamts", and it describes itself as a central body that "unterstützt als Zentralstelle in Österreich alle Landeskriminalämter und nachgeordneten Polizeidienststellen durch Assistenzdienste, Supportleistungen und Controlling" — supporting all the Land criminal police offices and subordinate police units.',
+          claim: 'fact',
+          sources: ['at-bk-aufgaben'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The forensic function is stated in two parts. Identification data — "erkennungsdienstliche Daten wie Fingerabdrücke und DNA" — are recorded at the federal office and compared in national and international databases. And traces recovered from a scene must be examined in laboratories, of which, in the office’s own words, "ein Großteil dieser Untersuchungen erfolgt im Bundeskriminalamt".',
+          claim: 'fact',
+          sources: ['at-bk-aufgaben'],
+        },
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'A large part is not all, and the page says so',
+          text: 'The qualifier does the work here. "Ein Großteil" means a large part of these examinations happens at the federal office — not all of them. Where the rest happens was not established: the Land criminal police offices are named as the bodies the federal office supports, and nothing read says what forensic capability they hold themselves. So this page describes the federal share of Austrian forensic work and does not describe the whole of it.',
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'A central office for nine Länder, not a laboratory for a police force',
+          text: 'Beside the others described here, the shape is specific. Canada’s laboratory sits inside the national police and excludes two provinces by their own arrangement; Germany’s institute sits inside the federal police; Italy’s is a territorial hierarchy inside one national force. Austria’s is a central body constituted by its own federal Act whose stated job is to SUPPORT the Land police offices — so the relationship is between levels of policing rather than between a force and its laboratory.',
+        },
+      ],
+      uncertainty: [
+        'Accreditation and quality standards are not established. The page states none, and none is claimed — which is a different thing from there being none.',
+        'What forensic capability the Landeskriminalämter hold themselves was not researched. They are named here only as the bodies the federal office supports.',
+        'Where the remainder of the examination work is done is not established. The federal office says it does a large part; nothing read says who does the rest.',
+        'The internal organisation of the federal office, and which of its departments does forensic work, were not researched.',
+        'How a defence obtains an independent forensic examination in Austria was not researched.',
+        'Nothing on this page says anything about what a forensic technique can establish. That is a claim about evidence in criminal cases and needs a different kind of source.',
+        'The page carries a staffing figure and names the office’s director. Neither is published here.',
+      ],
     },
     {
       moduleId: 'border-and-customs',
