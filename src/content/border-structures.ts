@@ -178,6 +178,57 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
     factsVerifiedOn: '2026-09-19',
   },
   {
+    countrySlug: 'spain',
+    countryCode: 'ES',
+    countryName: 'Spain',
+    summary:
+      'Two State security forces with different legal natures, dividing the border between the question who may cross and the places where crossing happens — and two Spanish cities outside the Union customs territory.',
+    answers: {
+      legalForm: {
+        state: 'different-function',
+        note: 'Two forces, not one, and two legal natures. Article 9 of the Ley Orgánica 2/1986 makes the Cuerpo Nacional de Policía "un Instituto Armado de naturaleza civil" and the Guardia Civil "un Instituto Armado de naturaleza militar", both answering to the Interior Minister for these functions.',
+        sources: ['es-lofcs'],
+      },
+      customsBody: {
+        state: 'different-function',
+        note: 'A policing function over goods rather than a named administration. Article 12(B)(b) gives the Guardia Civil "el resguardo fiscal del Estado y las actuaciones encaminadas a evitar y perseguir el contrabando". Which body administers customs was not established.',
+        sources: ['es-lofcs'],
+      },
+      immigrationAdministration: {
+        state: 'present',
+        note: 'Inside the civil police. Article 12(A) gives the Cuerpo Nacional de Policía "el control de entrada y salida del territorio nacional de españoles y extranjeros" and the functions under the legislation on "extranjería, refugio y asilo, extradición, expulsión, emigración e inmigración".',
+        sources: ['es-lofcs'],
+      },
+      betweenPorts: {
+        state: 'different-function',
+        note: 'The line is between two forces and it is drawn by subject rather than by geography: the civil police control who crosses, while article 12(B)(d) gives the Guardia Civil "la custodia de vías de comunicación terrestre, costas, fronteras, puertos, aeropuertos" — the places themselves.',
+        sources: ['es-lofcs'],
+      },
+      maritime: {
+        state: 'different-function',
+        note: 'Only as far as the coast. Article 12(B)(d) gives the Guardia Civil custody of the coasts; what happens in the territorial sea or beyond was not established, and no maritime body is named.',
+        sources: ['es-lofcs'],
+      },
+      biosecurity: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED. Nothing read allocates sanitary or phytosanitary control at the Spanish border.',
+        sources: [],
+      },
+      unionDimension: {
+        state: 'present',
+        note: 'Present, and through a different instrument from the German and Dutch links. The Ley Orgánica 4/2000 cites the "Convenio de aplicación del Acuerdo de Schengen de 14 de junio de 1990" by name and date, not Regulation (EU) 2016/399. And the Union Customs Code enumerates "the territory of the Kingdom of Spain, EXCEPT CEUTA AND MELILLA".',
+        sources: [
+          'es-lo-4-2000-extranjeria',
+          'eu-ucc-952-2013-consolidated',
+          'eu-sbc-2016-399-consolidated',
+        ],
+      },
+    },
+    asymmetryNote:
+      'Two Spanish cities are outside the Union customs territory by the Code\u2019s own words, and no column asks about a territorial carve-out. What follows from the exclusion for goods, for persons, or for either city\u2019s administration is not established, and the country page says so rather than letting the row imply an answer. The autonomous-community forces are also outside this row: the Ertzaintza and the Mossos d\u2019Esquadra exist and are described elsewhere, and whether either has any border function was not established.',
+    factsVerifiedOn: '2026-09-19',
+  },
+  {
     countrySlug: 'germany',
     countryCode: 'DE',
     countryName: 'Germany',

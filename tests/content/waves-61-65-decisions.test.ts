@@ -227,6 +227,7 @@ describe('Wave 63 - the border and customs decisions', () => {
       '/countries/canada/border-and-customs',
       '/countries/germany/border-and-customs',
       '/countries/netherlands/border-and-customs',
+      '/countries/spain/border-and-customs',
       '/countries/united-states/border-and-customs',
     ]);
   });

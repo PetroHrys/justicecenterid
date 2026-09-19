@@ -344,12 +344,16 @@ describe('Wave 106 — the comparison absorbed the row without losing its limits
     const comparison = COMPARISONS.find((c) => c.slug === 'who-guards-the-border')!;
     const absentees = comparison.universe.absentees;
     const slugs = absentees.map((a) => a.slug).sort();
+    /*
+     * WAVE 117 PUBLISHED SPAIN, so it left the absentee list for a row. The set is still asserted
+     * exactly, because an absentee quietly disappearing is the same defect as one quietly
+     * appearing — both change what the coverage disclosure tells a reader.
+     */
     expect(slugs, 'the absentee set changed without the guard changing').toEqual([
       'austria',
       'belgium',
       'france',
       'italy',
-      'spain',
     ]);
     for (const absentee of absentees) {
       expect(
@@ -368,7 +372,11 @@ describe('Wave 106 — the comparison absorbed the row without losing its limits
     const comparison = COMPARISONS.find((c) => c.slug === 'who-guards-the-border')!;
     const reasonFor = (slug: string) =>
       comparison.universe.absentees.find((a) => a.slug === slug)!.reason;
-    for (const slug of ['italy', 'spain']) {
+    /*
+     * Spain is no longer an absentee — Wave 117 published it, which is what "unfinished" was
+     * always supposed to mean. Italy stays, and stays unfinished rather than refused.
+     */
+    for (const slug of ['italy']) {
       expect(reasonFor(slug), `${slug} is recorded as refused rather than unfinished`).toMatch(
         /[Rr]eachable and unfinished/,
       );

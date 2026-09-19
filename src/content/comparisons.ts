@@ -175,9 +175,9 @@ export const COMPARISONS: readonly Comparison[] = [
     factsVerifiedOn: '2026-09-19',
     universe: {
       declared:
-        'every country dossier that publishes a border-and-customs module — the four whose border arrangements this platform has established from primary sources',
+        'every country dossier that publishes a border-and-customs module — those whose border arrangements this platform has established from primary sources',
       against:
-        'the thirty-six dossiers published here, of which thirty-one still defer this module, and roughly two hundred states beyond them; this many rows is a statement about what has been researched, not about which borders matter',
+        'the thirty-six dossiers published here, of which thirty still defer this module, and roughly two hundred states beyond them; this many rows is a statement about what has been researched, not about which borders matter',
       absentees: [
         {
           slug: 'france',
@@ -198,11 +198,6 @@ export const COMPARISONS: readonly Comparison[] = [
           slug: 'italy',
           reason:
             'Reachable and unfinished. The official resolver serves the founding statute of the Polizia di Stato, but the customs, maritime and immigration allocations were not read, and a row built on part of the arrangement would have implied the rest.',
-        },
-        {
-          slug: 'spain',
-          reason:
-            'Reachable and unfinished, for the same reason as Italy. The official gazette serves consolidated texts, and the allocation of border and customs functions between the two national forces was not carried far enough to answer seven questions honestly.',
         },
       ],
     },

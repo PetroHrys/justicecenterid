@@ -170,12 +170,39 @@ const prose = () => readFileSync(RECORD, 'utf8').replace(/\s+/g, ' ');
  * police-nationale.interieur.gouv.fr all answer HTTP 403 at their own roots. No bot protection
  * was bypassed for any candidate.
  */
+/*
+ * ---------------------------------------------------------------------------
+ * SPAIN, WHERE ONE STATUTE DOES ALL OF IT — AND ITALY, STILL UNFINISHED
+ * ---------------------------------------------------------------------------
+ *   1. Every body states its own role from its own primary source. Both State security forces are
+ *      constituted by article 9 of the Ley Orgánica 2/1986 and given their border functions by
+ *      article 12 of the same Act. One statute, two bodies, no agency page used for either.
+ *   2. The union dimension, established from both directions and through a DIFFERENT instrument
+ *      from the German and Dutch links: the Ley Orgánica 4/2000 cites the "Convenio de aplicación
+ *      del Acuerdo de Schengen de 14 de junio de 1990" by name and date rather than Regulation
+ *      (EU) 2016/399, and the Union Customs Code excludes Ceuta and Melilla from the customs
+ *      territory in its own words.
+ *   3. No body described from another body's page. Held by the guard below, per source.
+ *   4. Everything unread is named: the customs administration, the maritime arrangement beyond the
+ *      coast, sanitary control, what follows from the Ceuta and Melilla exclusion, and whether the
+ *      autonomous-community forces have any border function.
+ *
+ * ITALY WAS RESEARCHED AGAIN AND IS STILL NOT PUBLISHABLE, on evidence rather than on access. Its
+ * constituting statute — legge 121/1981 — is served as a PDF, which the monitor reads as binary and
+ * which therefore cannot carry a text evidence scope. The Polizia di Stato's own site assembles its
+ * navigation in the browser and exposes no path to the frontier police to a direct request, so the
+ * body that performs border checks cannot be described from its own page. The customs agency and
+ * the Guardia di Finanza both serve, and describing an Italian border from those two while its
+ * principal body was missing is precisely what condition 3 forbids. The candidate stays REACHABLE
+ * AND UNFINISHED rather than refused.
+ */
 const COUNTRIES_MEETING_THE_GATE: readonly string[] = [
   'canada',
   'united-states',
   'australia',
   'germany',
   'netherlands',
+  'spain',
 ];
 
 describe('Wave 73 — the gate is a condition, not a prohibition', () => {
