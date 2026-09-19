@@ -103,6 +103,18 @@
       "sourceId": "at-bmi-dsn",
       "url": "https://www.bmi.gv.at/205/start.html"
     },
+    "at-bmi-landespolizeidirektionen": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "6d2b792c34aaca8e8f1b64fa5401b82e6c24e861cd894315fcc8b30c74ef73bd",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:11:54.529Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/das Landeskriminalamt (LKA)\u001fgelten als Dienststellen",
+      "sourceId": "at-bmi-landespolizeidirektionen",
+      "url": "https://www.bmi.gv.at/208/start.html"
+    },
     "at-sicherheitsakademie": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
