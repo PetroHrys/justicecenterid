@@ -9,35 +9,35 @@ Branch `feat/waves-106-113-eu-scale-forensics-maintenance`, from `dadc074`.
 
 ## 1. What the programme did
 
-| Wave | Subject | Outcome |
-| --- | --- | --- |
-| 106 | EU border scale II | Netherlands published. Border comparison → 5 rows. Connectivity model chosen. |
-| 107 | Australian "authorised system" | Established from the Migration Act against a seven-part gate. |
-| 108 | Austrian and Italian forensic depth | Austria's position resolved; both Italian limits preserved with reasons. |
-| 109 | European forensics batch six | Eight researched, Norway published, seven declines recorded. |
-| 110 | Korean Act No. 17689 | Commencement published from the Addenda, bounded to a reference translation. |
-| 111 | Northern Ireland police structure | Four sections read; comparison closed in both directions. |
-| 112 | Third queue closure | Both residuals closed; a 141-source defect found and ratcheted. |
-| 113 | Consolidation | Reader-surface audit; this record. |
+| Wave | Subject                             | Outcome                                                                       |
+| ---- | ----------------------------------- | ----------------------------------------------------------------------------- |
+| 106  | EU border scale II                  | Netherlands published. Border comparison → 5 rows. Connectivity model chosen. |
+| 107  | Australian "authorised system"      | Established from the Migration Act against a seven-part gate.                 |
+| 108  | Austrian and Italian forensic depth | Austria's position resolved; both Italian limits preserved with reasons.      |
+| 109  | European forensics batch six        | Eight researched, Norway published, seven declines recorded.                  |
+| 110  | Korean Act No. 17689                | Commencement published from the Addenda, bounded to a reference translation.  |
+| 111  | Northern Ireland police structure   | Four sections read; comparison closed in both directions.                     |
+| 112  | Third queue closure                 | Both residuals closed; a 141-source defect found and ratcheted.               |
+| 113  | Consolidation                       | Reader-surface audit; this record.                                            |
 
 ### Corpus, before and after
 
-| Measure | Wave 105 | Wave 113 | Δ |
-| --- | --- | --- | --- |
-| Published dossiers | 36 | 36 | — |
-| Published modules | 310 | 312 | +2 |
-| Sources | 590 | 601 | +11 |
-| Monitored sources | 232 | 243 | +11 |
-| Public routes | 751 | 753 | +2 |
-| Comparisons | 4 | 4 | — |
-| Policing rows | 50 | 51 | +1 |
-| Border rows | 4 | 5 | +1 |
-| Forensics modules | 13 | 14 | +1 |
-| Exported pages | 753 | 755 | +2 |
-| Client JavaScript | 663,716 B | 663,716 B | **0** |
-| CSS | 30,527 B | 30,527 B | **0** |
-| Sitemap URLs | 751 | 753 | +2 |
-| Tests | 12,897 | 13,044 | +147 |
+| Measure            | Wave 105  | Wave 113  | Δ     |
+| ------------------ | --------- | --------- | ----- |
+| Published dossiers | 36        | 36        | —     |
+| Published modules  | 310       | 312       | +2    |
+| Sources            | 590       | 601       | +11   |
+| Monitored sources  | 232       | 243       | +11   |
+| Public routes      | 751       | 753       | +2    |
+| Comparisons        | 4         | 4         | —     |
+| Policing rows      | 50        | 51        | +1    |
+| Border rows        | 4         | 5         | +1    |
+| Forensics modules  | 13        | 14        | +1    |
+| Exported pages     | 753       | 755       | +2    |
+| Client JavaScript  | 663,716 B | 663,716 B | **0** |
+| CSS                | 30,527 B  | 30,527 B  | **0** |
+| Sitemap URLs       | 751       | 753       | +2    |
+| Tests              | 12,897    | 13,044    | +147  |
 
 No fifth comparison was created. No new dossier was created. Not one byte of client JavaScript was
 added by eight waves of work.
@@ -72,22 +72,22 @@ It was found by closing a queue entry, not by an audit.
 
 ### Established or confirmed this programme
 
-| Route | Status |
-| --- | --- |
-| wetten.overheid.nl — path-filter title index, then the undated BWBR permalink | Three Dutch statutes read |
-| legislation.gov.uk — `/ukpga/YYYY/N/section/M` | Four NI sections read |
-| Federal Register of Legislation — static compilation route | Australian statutes, four sources |
-| elaw.klri.re.kr content view — the Addenda are on the same page as the body | Korean commencement |
-| politiet.no organisation page → its own links | Norwegian forensics |
-| carabinieri.it sitemap | **Serves, entirely stale** |
-| narodne-novine.nn.hr | Serves; searchable by year and issue number; not yet used |
+| Route                                                                         | Status                                                    |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------- |
+| wetten.overheid.nl — path-filter title index, then the undated BWBR permalink | Three Dutch statutes read                                 |
+| legislation.gov.uk — `/ukpga/YYYY/N/section/M`                                | Four NI sections read                                     |
+| Federal Register of Legislation — static compilation route                    | Australian statutes, four sources                         |
+| elaw.klri.re.kr content view — the Addenda are on the same page as the body   | Korean commencement                                       |
+| politiet.no organisation page → its own links                                 | Norwegian forensics                                       |
+| carabinieri.it sitemap                                                        | **Serves, entirely stale**                                |
+| narodne-novine.nn.hr                                                          | Serves; searchable by year and issue number; not yet used |
 
 ### New response categories that look like success
 
 1. **A sitemap that serves and is entirely stale.** The Carabinieri site publishes an index of 7,654
    addresses over HTTP 200. Every forensic page it lists answers HTTP 410, and so did a random
-   sample of six others, while a path taken from the live site answers 200. *An index is not
-   evidence that what it indexes exists.*
+   sample of six others, while a path taken from the live site answers 200. _An index is not
+   evidence that what it indexes exists._
 2. **A search that ignores its query.** The Italian accreditation register returned a byte-identical
    page for two different searches. Identical length across different inputs is what tells you the
    search never ran.
@@ -173,14 +173,14 @@ the list would have kept the letter of a rule against its reason.
 
 Mutation testing found six, and five are one family.
 
-| Wave | Defect | Why it passed |
-| --- | --- | --- |
-| 106 | Two guards written as alternations | Deleting the claim left the other branch standing |
-| 107 | Two more alternations | The surviving branch was inside a quotation another guard already pinned |
-| 108 | Evaluation guard read block prose only | An evaluative sentence in the uncertainty list passed untouched |
-| 111 | A guard matched its own warning sentence | The warning necessarily contains the summary it forbids |
-| 112 | A ratchet could be loosened rather than lowered | Raising the constant satisfies its own bound |
-| 112 | A guard that reads its own file | The phrase searched for was present in the regex literal doing the searching |
+| Wave | Defect                                          | Why it passed                                                                |
+| ---- | ----------------------------------------------- | ---------------------------------------------------------------------------- |
+| 106  | Two guards written as alternations              | Deleting the claim left the other branch standing                            |
+| 107  | Two more alternations                           | The surviving branch was inside a quotation another guard already pinned     |
+| 108  | Evaluation guard read block prose only          | An evaluative sentence in the uncertainty list passed untouched              |
+| 111  | A guard matched its own warning sentence        | The warning necessarily contains the summary it forbids                      |
+| 112  | A ratchet could be loosened rather than lowered | Raising the constant satisfies its own bound                                 |
+| 112  | A guard that reads its own file                 | The phrase searched for was present in the regex literal doing the searching |
 
 Two rules came out of these and are written where the next author will meet them:
 
