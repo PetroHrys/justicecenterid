@@ -9535,6 +9535,31 @@ export const SOURCES: readonly SourceRecord[] = [
     note: 'SCOPE: who the Migration Act treats as an officer for its purposes, and who performs clearance — not migration procedure, not visa criteria, not detention, and not any decision. The current compilation, read directly through the Register\u2019s static EPUB route. Supports that "officer means: (a) an officer of the Department, other than an officer specified by the Minister in writing …; or (b) a person who is an officer for the purposes of the Customs Act 1901, other than such an officer specified by the Minister …; or (c) a person who is a protective service officer for the purposes of the Australian Federal Police Act 1979, other than such a person specified by the Minister …". AGAIN THE CATEGORY IS NOT THE BORDER FORCE, and each limb carries a ministerial power to exclude named people from it. Supports that "clearance officer means an officer, or other person, authorised by the Minister to perform duties for the purposes of this Division", and that "clearance authority means: (a) a clearance officer; or (b) an authorised system" — the Act contemplates clearance by a SYSTEM as well as by a person, which is an institutional fact no agency page states. A CAUTION CARRIED FROM THE READING: the Act also defines "officer" separately for Environment Protection and Biodiversity Conservation Act purposes, so a search for the word finds definitions that are not this one. Establishes nothing about what an officer may do.',
   },
   {
+    id: 'au-migration-act-1958-authorised-system',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Migration Act 1958 (Cth), ss. 5(1), 5(1B), 5BB, 166 and 172 — what an "authorised system" is, who authorises it, and what it does in immigration clearance (compilation C2026C00232, 4 June 2026)',
+    publisher: 'Federal Register of Legislation (Australia)',
+    url: 'https://www.legislation.gov.au/C1958A00062/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'en',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'an automated system authorised in writing by the Minister or the Secretary',
+        'is with an officer or at an authorised system',
+      ],
+    },
+    note: 'SCOPE: what the Migration Act provides about an "authorised system" — its definition, who may authorise one, what a provision may ask it to do, and what follows in law when it does. NOT what any system is, NOT whether any system has been authorised, NOT how any system works, and NOT any control around one. The current compilation, read directly through the Register\u2019s static EPUB route. Supports the definition in s. 5(1): "AUTHORISED SYSTEM, when used in a provision of this Act, means AN AUTOMATED SYSTEM AUTHORISED IN WRITING BY THE MINISTER OR THE SECRETARY FOR THE PURPOSES OF THAT PROVISION" \u2014 so the term is relative to a provision rather than naming one thing, and the authorisation is a written act of a named office-holder. Supports s. 5(1B), that "the Minister or the Secretary has the power to give authorisations as provided by the definition of authorised system". Supports s. 166(1), that a person entering Australia must present evidence of identity to A CLEARANCE AUTHORITY and, where they present it to an authorised system, must "provide to the authorised system a photograph or other image of the person\u2019s face". Supports s. 166(2), headed "Who may use an authorised system", which permits that route only if "the person holds an eligible passport" and only if a clearance officer has not required the person to deal with a clearance officer instead, or has determined that the person has complied. Supports s. 172(1), that a person is immigration cleared only on leaving "with the permission of a clearance authority", and s. 172(2), that a person is in immigration clearance if the person "IS WITH AN OFFICER OR AT AN AUTHORISED SYSTEM" \u2014 the Act treats the two as alternatives. Supports s. 5BB, that where a provision requires a person to provide an image to an authorised system and the system collects it, "the person is taken to provide" it. DISTINGUISH FROM s. 495A, which is a different mechanism entirely: computer programs used under the Minister\u2019s control to make decisions under the designated migration law, with the decision deemed by s. 495A(2) to be the Minister\u2019s own. Establishes nothing about whether any authorisation has ever been given, nothing about any named system, nothing about biometric or other techniques, and nothing about any control protecting a system.',
+  },
+  {
     id: 'au-maritime-powers-act-2013-s104',
     monitored: true,
     type: 'legislation',

@@ -485,6 +485,7 @@ export const AUSTRALIA: CountryDossier = {
       temporalScope: 'current',
       sources: [
         'au-abf-act-2015',
+        'au-migration-act-1958-authorised-system',
         'au-biosecurity-act-2015',
         'au-customs-act-1901-officer',
         'au-migration-act-1958-officer',
@@ -549,7 +550,37 @@ export const AUSTRALIA: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'Clearance may be performed by a system, not only by a person',
-          text: 'The Migration Act defines a "clearance authority" as "(a) a clearance officer; or (b) an authorised system", and a clearance officer as "an officer, or other person, authorised by the Minister to perform duties for the purposes of this Division". So the statute contemplates immigration clearance being carried out by an automated system as well as by a person. What that system is, how it is authorised, and how it operates were not researched and are not described here.',
+          text: 'The Migration Act defines a "clearance authority" as "(a) a clearance officer; or (b) an authorised system", and a clearance officer as "an officer, or other person, authorised by the Minister to perform duties for the purposes of this Division". So the statute contemplates immigration clearance being carried out by an automated system as well as by a person \u2014 and it says what such a system is, which is the subject of the rest of this section.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'The Act defines the term rather than naming a thing. Section 5(1): "authorised system, when used in a provision of this Act, means an automated system authorised in writing by the Minister or the Secretary for the purposes of that provision." Three things follow from that sentence and nothing else does. The system is AUTOMATED. It is authorised IN WRITING, by one of two named office-holders \u2014 section 5(1B) confirms that "the Minister or the Secretary has the power to give authorisations as provided by the definition of authorised system". And the authorisation is FOR THE PURPOSES OF THAT PROVISION, so "authorised system" is not the name of a single system but a status a system can hold for one provision at a time.',
+          claim: 'fact',
+          sources: ['au-migration-act-1958-authorised-system'],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'What the Act provides for, and what it does not tell you',
+          text: 'A statute that provides for something is not evidence that the thing exists. The Act creates a POWER to authorise an automated system in writing; whether that power has ever been exercised, for which provisions, and over what, is settled by the written authorisations rather than by the Act, and none was read. So this page establishes that Australian law makes room for automated immigration clearance and does NOT establish that any system has been authorised, that any is in use, or that any particular arrangement at an Australian airport is one. The Act also says nothing about how such a system works, and nothing here should be read as describing any technique, any technology, or anything protecting one.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'What a provision may ask the system to do is set out where the provision is. Under section 166(1) a person entering Australia must present evidence of identity to a clearance authority, provide required information, and \u2014 "if under paragraph (a) the person presents evidence to an authorised system" \u2014 "provide to the authorised system a photograph or other image of the person\u2019s face". Section 5BB then supplies the legal effect: where a provision requires a person to provide an image to an authorised system and the system collects it, "the person is taken to provide" it. The deeming matters because the obligation is the person\u2019s and the act is the system\u2019s, and without the provision the two would not meet.',
+          claim: 'fact',
+          sources: ['au-migration-act-1958-authorised-system'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The route is bounded, and a person keeps the way back to a human being. Section 166(2) is headed "Who may use an authorised system" and permits that route only if "the person holds an eligible passport", and only if a clearance officer has not required the person to present evidence to a clearance officer instead \u2014 or, where no such requirement was made, only if "a clearance officer determines that the person has complied". Section 172(2) then puts the two in the same sentence as alternatives: a person is in immigration clearance if the person "is with an officer or at an authorised system". And what completes clearance is permission: under section 172(1) a person is immigration cleared only on leaving the port "with the permission of a clearance authority", which the definition makes either the officer or the system.',
+          claim: 'fact',
+          sources: ['au-migration-act-1958-authorised-system'],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'Two different automation provisions, which the Act keeps apart',
+          text: 'The Migration Act contains a second and unrelated mechanism, and conflating them would misdescribe both. Section 495A lets the Minister arrange for the use, UNDER THE MINISTER\u2019S CONTROL, of computer programs to make decisions under what the section calls the designated migration law \u2014 and section 495A(2) deems the MINISTER to have made any decision so made. Section 495B then lets the Minister substitute a more favourable decision where a certificate states that the program "was not functioning correctly". That is a decision-making arrangement attributed to a minister. An authorised system under section 5(1) is something a person presents a passport to. One concerns who is treated as having decided; the other concerns who is treated as having been presented to. This page establishes that both exist in the same Act and that they are different provisions doing different work.',
         },
         {
           kind: 'paragraph',
@@ -559,6 +590,10 @@ export const AUSTRALIA: CountryDossier = {
         },
       ],
       uncertainty: [
+        'WHETHER ANY AUTHORISED SYSTEM EXISTS IS NOT ESTABLISHED. The Act creates a power to authorise an automated system in writing; no written authorisation was read, so nothing here says that the power has been exercised, for which provisions, or over what.',
+        'No named system, product, gate or arrangement at any Australian airport or seaport is identified with the statutory term, and none is described. A reader who matches the words on this page to something they have walked through is making that connection themselves.',
+        'How an authorised system operates was not researched and is deliberately not described. Nothing here establishes any technique, any technology, any use of biometric or facial data beyond the words of the provisions quoted, or anything protecting such a system.',
+        'What an eligible passport is under section 175A was not read. Section 166(2) conditions the route on holding one; which passports qualify, and who determines it, are not established here.',
         'Nothing either agency says about itself is used. abf.gov.au and homeaffairs.gov.au serve client-rendered shells with no page content to an automated request, and no bot protection was bypassed.',
         'What the powers under those three Acts ARE is still not established. Each Act was read for who may exercise powers under it, not for what the powers do, and nothing on this page describes a power.',
         'Whether a particular person is an authorised officer of Customs under s. 4(1)(d) or (f), or a maritime officer appointed under s. 104(1)(d), is a matter of individual authorisation that no statute settles and this page does not claim.',

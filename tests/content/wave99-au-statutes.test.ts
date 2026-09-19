@@ -201,11 +201,19 @@ describe('Wave 99 — the statutory actors, kept distinct', () => {
      * "clearance authority means: (a) a clearance officer; or (b) an authorised system." An
      * institutional fact about who — or what — performs immigration clearance, stated by statute
      * and by no agency page.
+     *
+     * WAVE 107 ANSWERED TWO OF THE THREE QUESTIONS this guard used to require the page to decline.
+     * The Act does say what an authorised system is and who authorises one, so requiring the page
+     * to say those were "not researched" would now require it to be wrong. The third question —
+     * how such a system operates — is still declined, and the bound that replaced the old phrase
+     * is the one that actually protects a reader: the Act creates a POWER, and a power is not
+     * evidence that anything exists. That bound is asserted here and in wave107, so this file
+     * keeps its own reason for existing.
      */
     const prose = surfaces().prose;
     expect(prose, 'the authorised-system limb is gone').toMatch(/an authorised system/);
     expect(prose, 'the page stopped bounding what it knows about that system').toMatch(
-      /not researched and are not described here/i,
+      /does NOT establish that any system has been authorised/,
     );
   });
 });

@@ -212,6 +212,18 @@
       "sourceId": "au-maritime-powers-act-2013-s104",
       "url": "https://www.legislation.gov.au/C2013A00015/2025-11-08/2025-11-08/text/original/epub/OEBPS/document_1/document_1.html"
     },
+    "au-migration-act-1958-authorised-system": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "349ccd09677526ac1f2df75656c0f5431a7185d2dd7166b249f322dd0dc0d2e2",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:06:31.009Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/an automated system authorised in writing by the Minister or the Secretary\u001fis with an officer or at an authorised system",
+      "sourceId": "au-migration-act-1958-authorised-system",
+      "url": "https://www.legislation.gov.au/C1958A00062/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+    },
     "au-migration-act-1958-officer": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",

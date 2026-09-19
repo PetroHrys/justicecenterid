@@ -132,7 +132,7 @@ describe('Wave 106 — the Netherlands border module rests on the Acts it cites'
      */
     const source = getSource('nl-politiewet-2012-3-4')!;
     expect(
-      source.note.toLowerCase(),
+      source.note!.toLowerCase(),
       'the Police Act record no longer supports the Defence management clause',
     ).toContain('die onder het beheer van onze minister van defensie staat');
     expect(
@@ -160,7 +160,7 @@ describe('Wave 106 — the Netherlands border module rests on the Acts it cites'
     );
     const source = getSource('nl-vreemdelingenwet-2000-46-47')!;
     expect(
-      source.note.toLowerCase(),
+      source.note!.toLowerCase(),
       'the source no longer supports the designation',
     ).toContain('bedoelde grenswachters');
   });
@@ -188,7 +188,7 @@ describe('Wave 106 — the Netherlands border module rests on the Acts it cites'
     ] as const) {
       expect(prose, `${ministry} is no longer named on the page`).toContain(ministry);
       expect(
-        getSource(act)!.note.toLowerCase(),
+        getSource(act)!.note!.toLowerCase(),
         `${act} no longer supports ${ministry}`,
       ).toContain(ministry.toLowerCase());
     }
