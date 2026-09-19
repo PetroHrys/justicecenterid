@@ -215,7 +215,7 @@ describe('Wave 114 — the pilot proves the method before it is applied at scale
      * check pass.
      */
     expect(getSource('ca-rcmp-act')!.note!, 'the Canadian narrowing is unrecorded').toMatch(
-      /WAVE 114 RE-READ AND NARROWED THIS RECORD/,
+      /THIS RECORD WAS RE-READ AND NARROWED/,
     );
     expect(
       getSource('ca-rcmp-act')!.note!,
@@ -224,11 +224,11 @@ describe('Wave 114 — the pilot proves the method before it is applied at scale
     expect(
       getSource('ie-garda-act-2005')!.note!,
       'the Irish re-addressing is unrecorded',
-    ).toMatch(/WAVE 114 RE-READ AND RE-ADDRESSED THIS RECORD/);
+    ).toMatch(/THIS RECORD WAS RE-READ AND RE-ADDRESSED/);
     expect(
       getSource('de-bundespolizei-home')!.note!,
       'the German narrowing is unrecorded',
-    ).toMatch(/WAVE 114 NARROWED THIS RECORD ON RE-READING/);
+    ).toMatch(/THIS RECORD WAS NARROWED ON RE-READING/);
     expect(
       getSource('de-bundespolizei-home')!.note!,
       'the reason a navigation link is not evidence is gone',

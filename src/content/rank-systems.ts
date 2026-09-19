@@ -36,7 +36,7 @@ import type { RankSystem } from './types';
  *
  * The page here was explicitly historical and would not have made a current claim. Narrowing
  * a working guard so that new content can pass it is still the wrong move: the guard is older
- * than this wave and was written by someone who had just been burned. Wave 39, which is about
+ * than this platform and was written by someone who had just been burned. Wave 39, which is about
  * heritage and will need archival sources as its primary evidence, has to confront that rule
  * properly rather than around the edges.
  *
@@ -335,7 +335,7 @@ export const RANK_SYSTEMS: readonly RankSystem[] = [
     insteadOfALadder:
       'Position codes (stillingskoder) used across the state employment system, rather than ranks belonging to the police. The resource analysis names two police codes — politibetjent 1 and politioverbetjent — because those are the ones it calculates costs for, not because they are the only ones that exist.',
     uncertainty: [
-      'No official Norwegian source setting out a complete police rank or position structure could be read this wave. The two codes named are the two the budget document happens to cost.',
+      'No official Norwegian source setting out a complete police rank or position structure could be read. The two codes named are the two the budget document happens to cost.',
       'Whether Norway uses the word "rank" for these positions at all is NOT established.',
       'Cost figures in the source are deliberately not republished.',
     ],

@@ -1192,7 +1192,9 @@ describe('the Wave 21 source base is sound', () => {
       const s = getSource(id);
       expect(s, `${id} missing`).toBeDefined();
       expect(s?.verificationMethod).toBe('content-confirmed');
-      expect(s?.note).toMatch(/WAVE 21 ADDITION/);
+      expect(s?.note, `${id} no longer records that its text was read later`).toMatch(
+        /LATER ADDITION/,
+      );
     }
   });
 
@@ -1219,7 +1221,7 @@ describe('the Wave 21 source base is sound', () => {
       'iccpr',
     ]) {
       const s = getSource(id);
-      expect(s?.note, `${id} was not extended`).toMatch(/WAVE 21 ADDITION/);
+      expect(s?.note, `${id} was not extended`).toMatch(/LATER ADDITION/);
       const sameUrl = SOURCES.filter((x) => x.url && x.url === s?.url);
       expect(sameUrl.length, `${id} was duplicated rather than extended`).toBe(1);
     }

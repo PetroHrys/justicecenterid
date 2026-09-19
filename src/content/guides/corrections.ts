@@ -3,7 +3,7 @@ import type { Guide } from '../types';
 /**
  * Corrections, sentencing and reintegration — Wave 13.
  *
- * The section had zero guides before this wave, while holding a section page, an institution
+ * The section had zero guides before this platform, while holding a section page, an institution
  * record and a profession record. Those three establish WHO operates custody and WHAT the role
  * involves. None of them, and no country dossier, addressed why custodial systems exist or what
  * a legislature says punishment is for. That is the gap these pages fill.
@@ -16,7 +16,7 @@ import type { Guide } from '../types';
  * arrangement as the baseline. Where the platform has no verified figure — Japanese detention
  * capacity is the standing example — the absence is stated rather than approximated.
  *
- * SAFETY. `corrections` was added to SAFETY_SENSITIVE_SECTIONS by this wave, on the same
+ * SAFETY. `corrections` was added to SAFETY_SENSITIVE_SECTIONS by this platform, on the same
  * reasoning that added `defence` in Wave 11: material about how custody, supervision and
  * release operate is one step from material about defeating them. Nothing here describes how
  * to evade supervision, defeat a recall decision, bypass any security arrangement, or minimise

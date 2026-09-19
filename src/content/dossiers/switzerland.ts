@@ -455,7 +455,7 @@ export const SWITZERLAND: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'Switzerland supplies the most precisely drawn oversight provision read anywhere in this wave, and it is precise about a limit rather than a power. The federal supervisory authority over the Bundesanwaltschaft may issue general instructions about how the prosecution service performs its tasks — and the same article then removes from that power the individual case, by name and by stage.',
+          text: 'Switzerland supplies the most precisely drawn oversight provision read anywhere on this platform, and it is precise about a limit rather than a power. The federal supervisory authority over the Bundesanwaltschaft may issue general instructions about how the prosecution service performs its tasks — and the same article then removes from that power the individual case, by name and by stage.',
           claim: 'analysis',
           sources: ['ch-stbog-29-weisungen'],
         },

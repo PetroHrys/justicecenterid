@@ -1154,7 +1154,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
   /* ==========================================================================
      WAVE 21 — investigation as a rights problem
      ==========================================================================
-     Before this wave /investigations was entirely institutional: who investigates,
+     Before this platform /investigations was entirely institutional: who investigates,
      which body is competent, what an investigating judge is. It said nothing about
      what protected interest an investigative act touches or what authorisation it
      needs — `seizure` appeared zero times in the whole corpus and `privacy` twice,
@@ -1298,7 +1298,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
       },
       {
         kind: 'paragraph',
-        text: 'Germany names neither a general privacy right nor a search-and-seizure right in the provisions read for this wave. It states two inviolabilities without naming a holder: Article 10(1), "Das Briefgeheimnis sowie das Post- und Fernmeldegeheimnis sind unverletzlich", and Article 13(1), "Die Wohnung ist unverletzlich". Spain does the reverse and names the interests directly: Article 18(1) guarantees the rights to honour, to personal and family intimacy, and to one’s own image.',
+        text: 'Germany names neither a general privacy right nor a search-and-seizure right in the provisions read here. It states two inviolabilities without naming a holder: Article 10(1), "Das Briefgeheimnis sowie das Post- und Fernmeldegeheimnis sind unverletzlich", and Article 13(1), "Die Wohnung ist unverletzlich". Spain does the reverse and names the interests directly: Article 18(1) guarantees the rights to honour, to personal and family intimacy, and to one’s own image.',
         claim: 'fact',
         sources: ['de-grundgesetz', 'es-constitution'],
       },
@@ -1434,7 +1434,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
     definition: [
       {
         kind: 'paragraph',
-        text: 'Almost every constitution read for this wave says something about entering the place a person lives, and the provisions are unusually specific — more specific, in several systems, than the provisions about liberty. What they specify is who may authorise the entry, and on what.',
+        text: 'Almost every constitution read here says something about entering the place a person lives, and the provisions are unusually specific — more specific, in several systems, than the provisions about liberty. What they specify is who may authorise the entry, and on what.',
       },
       {
         kind: 'callout',
@@ -1655,7 +1655,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
     definition: [
       {
         kind: 'paragraph',
-        text: 'Most constitutions that protect the home also protect what a person says to somebody else — letters, post, telephone calls, telegraph, and in some texts data. What almost none of them do is protect the two in the same way, and the differences are sharper here than anywhere else in this wave.',
+        text: 'Most constitutions that protect the home also protect what a person says to somebody else — letters, post, telephone calls, telegraph, and in some texts data. What almost none of them do is protect the two in the same way, and the differences are sharper here than anywhere else on this platform.',
       },
       {
         kind: 'callout',
@@ -1724,7 +1724,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
       {
         kind: 'callout',
         variant: 'analysis',
-        title: 'Brazil’s exception is the narrowest read in this wave',
+        title: 'Brazil’s exception is the narrowest read on this platform',
         text: 'Three limits operate at once in one sentence: only telephone communications, only on judicial order, and only for criminal investigation or criminal procedural instruction. A measure that satisfied two of those and not the third would not be within the exception as written.',
       },
       {
@@ -1888,9 +1888,9 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
     readingTimeMinutes: 9,
     keyTerms: ['criminal-investigation'],
     uncertainty: [
-      'Four systems and one treaty were read for this wave, all as statutory or treaty text. No case law was researched in any of them, and in several the operative content of these rules is judicial.',
+      'Four systems and one treaty were read here, all as statutory or treaty text. No case law was researched in any of them, and in several the operative content of these rules is judicial.',
       'Nothing here describes any investigative technique, any technology, or anything about how data is obtained, held or protected. That is a deliberate limit on the research rather than a gap in it.',
-      'The United States chapters named are the two read for this wave. The Wiretap Act, 18 U.S.C. ch. 119, was not read, and nothing here is asserted about it.',
+      'The United States chapters named are the two read here. The Wiretap Act, 18 U.S.C. ch. 119, was not read, and nothing here is asserted about it.',
     ],
     definition: [
       {
@@ -1975,7 +1975,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
       {
         claim: 'If investigators can technically obtain something, they are allowed to.',
         reality:
-          'Japan’s Code provides that compulsory dispositions shall not be applied unless special provisions have been established in the Code. Technical availability is not one of the conditions in any provision read for this wave.',
+          'Japan’s Code provides that compulsory dispositions shall not be applied unless special provisions have been established in the Code. Technical availability is not one of the conditions in any provision read here.',
       },
       {
         claim: 'Digital investigation is a special legal category with its own rules.',
@@ -1987,7 +1987,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
           'A power that covers physical things automatically covers their digital equivalents.',
         reality:
           'The systems read here legislate specifically rather than by analogy. Germany added § 110(3) to extend the examination of papers to electronic storage media, and Spain inserted an entire chapter in 2015 for technological measures. Neither treated the existing provisions as already sufficient.',
-        note: 'Whether a given provision reaches an object it does not name is a question of interpretation, and no case law was researched for this wave.',
+        note: 'Whether a given provision reaches an object it does not name is a question of interpretation, and no case law was researched here.',
       },
       {
         claim: 'A legal basis means investigators may use the power to look for wrongdoing.',
@@ -2017,7 +2017,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
         items: [
           'Inside the general procedure code, as separately conditioned powers — Germany, StPO §§ 94, 100a, 100b, 100g, 100j, 110.',
           'In a dedicated chapter of the procedure code, under shared guiding principles — Spain, LECrim arts. 588 bis a and following, inserted by Ley Orgánica 13/2015 and in force from 6 December 2015.',
-          'Across separate statutory chapters, each with its own instrument — United States: stored communications in 18 U.S.C. ch. 121 and pen registers in ch. 206, both read for this wave.',
+          'Across separate statutory chapters, each with its own instrument — United States: stored communications in 18 U.S.C. ch. 121 and pen registers in ch. 206, both read here.',
           'Partly outside the procedure code: Japan’s Art. 222-2 provides that compulsory measures for the interception of electronic communications without the consent of either party "shall be executed based upon other acts".',
           'As a treaty obligation on Parties to establish powers in their own law, subject to Arts. 14 and 15 — Council of Europe, Convention on Cybercrime.',
         ],
@@ -2026,7 +2026,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
         kind: 'callout',
         variant: 'scope',
         title: 'Scope of these statements',
-        text: 'Each national provision is the law of its own country. The Convention obliges its Parties to legislate; it is not evidence of what any Party has enacted, and no country claim here rests on it. Twelve of the sixteen jurisdictions this wave was asked to consider were not researched and nothing is asserted about them.',
+        text: 'Each national provision is the law of its own country. The Convention obliges its Parties to legislate; it is not evidence of what any Party has enacted, and no country claim here rests on it. Twelve of the sixteen jurisdictions within the scope of this page were not researched and nothing is asserted about them.',
       },
     ],
     rightsAndAccountability: [
@@ -2097,7 +2097,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
     keyTerms: ['evidence', 'chain-of-custody'],
     uncertainty: [
       'Germany and the Convention are described from primary text; Japan from an official reference translation whose version indicator reflects amendments to 2006 and may lag later ones. Spain’s chapter on technological measures was read for its guiding principles only, not for the article governing seizure of storage devices.',
-      'United States device-search law rests largely on constitutional case law, which this wave did not research. Nothing here is asserted about it.',
+      'United States device-search law rests largely on constitutional case law, which this platform did not research. Nothing here is asserted about it.',
       'Nothing on this page describes how any examination is performed, what any tool can do, or anything about how data on a device is stored or protected. That is a deliberate limit on the research.',
     ],
     definition: [
@@ -2308,7 +2308,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
     factsVerifiedOn: '2026-09-05',
     readingTimeMinutes: 10,
     uncertainty: [
-      'The United States Wiretap Act was not read for this wave; only the stored-communications provisions were. Nothing here states the American standard for real-time interception.',
+      'The United States Wiretap Act was not read; only the stored-communications provisions were. Nothing here states the American standard for real-time interception.',
       'The Japanese Act to which Article 222-2 refers was not read. That the Code excludes interception is a fact about the Code and says nothing about the content of the separate Act.',
       'Nothing here describes any interception method, any technology, or anything about how a communication is transmitted, secured or obtained. That is a deliberate limit on the research.',
     ],
@@ -2378,7 +2378,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
         kind: 'callout',
         variant: 'uncertainty',
         title: 'What that absence establishes, and what it does not',
-        text: 'It establishes that the Code excludes interception and directs it elsewhere. It establishes nothing about the separate Act — its conditions, its authorising body, or its safeguards — which was not read for this wave. An absence from one instrument is not an absence from a legal system.',
+        text: 'It establishes that the Code excludes interception and directs it elsewhere. It establishes nothing about the separate Act — its conditions, its authorising body, or its safeguards — which was not read. An absence from one instrument is not an absence from a legal system.',
       },
       {
         kind: 'paragraph',
@@ -2621,7 +2621,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
       {
         claim: 'The categories mean the same thing in every legal system.',
         reality:
-          'They are defined separately in each instrument, and this page describes them separately for that reason. The German definitions sit in telecommunications and digital-services statutes that were not read for this wave, and no alignment with the Convention’s categories is assumed.',
+          'They are defined separately in each instrument, and this page describes them separately for that reason. The German definitions sit in telecommunications and digital-services statutes that were not read, and no alignment with the Convention’s categories is assumed.',
       },
     ],
     variation: [
@@ -2705,7 +2705,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
     readingTimeMinutes: 8,
     keyTerms: ['disclosure'],
     uncertainty: [
-      'This page rests mainly on one treaty. National preservation regimes were not researched in any of the four systems this wave examined, and nothing is asserted about them.',
+      'This page rests mainly on one treaty. National preservation regimes were not researched in any of the four systems examined here, and nothing is asserted about them.',
       'A general retention mandate — an obligation on providers to keep data about everyone for a period — is a third and different instrument. Retention regimes were not researched and this page makes no claim about any of them.',
       'Nothing here describes how data is stored, preserved, transferred or obtained.',
     ],
@@ -2796,7 +2796,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
       {
         claim: 'A preservation order and a data-retention obligation are the same thing.',
         reality:
-          'A preservation order concerns specified data already held, in a particular case. A retention mandate is a general obligation to keep data about everyone for a period, whether or not any investigation exists. Retention regimes were not researched for this wave and nothing here describes one.',
+          'A preservation order concerns specified data already held, in a particular case. A retention mandate is a general obligation to keep data about everyone for a period, whether or not any investigation exists. Retention regimes were not researched and nothing here describes one.',
       },
       {
         claim: 'The person whose data was preserved will be told.',
@@ -2821,7 +2821,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
           'Expedited preservation with partial disclosure of enough traffic data to identify the providers and the path — Convention Art. 17.',
           'A production order: specified stored computer data from a person, or subscriber information from a service provider — Convention Art. 18.',
           'Graded national production routes differing by what is sought and whether notice is given — United States, 18 U.S.C. § 2703(b)–(c), with delayed notice under § 2705.',
-          'A general retention mandate — a different instrument entirely, NOT researched for this wave and not described here.',
+          'A general retention mandate — a different instrument entirely, NOT researched and not described here.',
         ],
       },
       {
@@ -2896,7 +2896,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
     definition: [
       {
         kind: 'paragraph',
-        text: 'Every system read for this wave requires someone other than the investigator to authorise the more intrusive digital measures. Which someone, and how much of a someone, varies more than the shared vocabulary of "warrants" suggests — and within a single legal system it varies from power to power.',
+        text: 'Every system read here requires someone other than the investigator to authorise the more intrusive digital measures. Which someone, and how much of a someone, varies more than the shared vocabulary of "warrants" suggests — and within a single legal system it varies from power to power.',
       },
       {
         kind: 'callout',
@@ -3022,7 +3022,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
         claim:
           'Criminal-procedure authorisation rules describe what intelligence services may do.',
         reality:
-          'They do not, and this wave did not research intelligence powers in any system. Every provision on this page is a criminal-procedure provision, and Article 14 of the Convention establishes its powers "for the purpose of specific criminal investigations or proceedings".',
+          'They do not, and this platform did not research intelligence powers in any system. Every provision on this page is a criminal-procedure provision, and Article 14 of the Convention establishes its powers "for the purpose of specific criminal investigations or proceedings".',
       },
     ],
     variation: [
@@ -3047,7 +3047,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
         kind: 'callout',
         variant: 'scope',
         title: 'Scope of these statements',
-        text: 'Each national provision is the law of its own country. The Convention obliges Parties to legislate and is not evidence of what any Party enacted. Twelve of the jurisdictions this wave was asked to consider were not researched.',
+        text: 'Each national provision is the law of its own country. The Convention obliges Parties to legislate and is not evidence of what any Party enacted. Twelve of the jurisdictions within the scope of this page were not researched.',
       },
     ],
     rightsAndAccountability: [
@@ -3466,7 +3466,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
         claim: 'The CLOUD Act lets the United States obtain data anywhere.',
         reality:
           'Section 2713 governs providers already subject to the obligations of chapter 121 of Title 18 and removes the data’s location as an answer. It creates no power over foreign territory and establishes nothing about any other country’s law.',
-        note: 'Which foreign governments qualify under § 2703(h) depends on executive agreements made under § 2523, and that coverage was not researched for this wave.',
+        note: 'Which foreign governments qualify under § 2703(h) depends on executive agreements made under § 2523, and that coverage was not researched.',
       },
       {
         claim: 'If data can be reached from a computer at home, it may be reached.',
@@ -3549,7 +3549,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
     readingTimeMinutes: 10,
     uncertainty: [
       'The Convention’s cooperation chapter and Article 1 of the European Investigation Order Directive were read. No bilateral mutual assistance treaty was read, and no national mutual assistance legislation was read for any country.',
-      'How long any request takes, how often requests are made, and how any State responds in practice are outside this page and were not researched. No such figure appears anywhere in this wave.',
+      'How long any request takes, how often requests are made, and how any State responds in practice are outside this page and were not researched. No such figure appears anywhere on this platform.',
       'Nothing here describes how a request is prepared, transmitted or executed. That is a deliberate limit on the research.',
     ],
     definition: [
@@ -3784,7 +3784,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
         kind: 'callout',
         variant: 'note',
         title: 'Dual criminality is mechanism-specific here, not a general rule',
-        text: 'The Convention does not say dual criminality is or is not required for cooperation. It says it may not be required for preservation, and that a Party which requires it for disclosure may look ahead. Whether any State requires it, and for what, is a question about that State and was not researched for this wave.',
+        text: 'The Convention does not say dual criminality is or is not required for cooperation. It says it may not be required for preservation, and that a Party which requires it for disclosure may look ahead. Whether any State requires it, and for what, is a question about that State and was not researched.',
       },
       {
         kind: 'paragraph',
@@ -3922,7 +3922,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
     uncertainty: [
       'Five instruments were read. No national implementing legislation was read for any country, and nothing here establishes which mechanisms are available between any particular pair of States.',
       'Which foreign governments qualify under 18 U.S.C. § 2703(h) depends on executive agreements under § 2523, and that coverage was not researched.',
-      'No provider is named anywhere in this wave, and nothing here compares how any provider or any jurisdiction responds. That is a deliberate limit on the research.',
+      'No provider is named anywhere on this platform, and nothing here compares how any provider or any jurisdiction responds. That is a deliberate limit on the research.',
     ],
     definition: [
       {
@@ -4230,7 +4230,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
       {
         claim: 'Because the Protocol has been adopted, these routes are available.',
         reality:
-          'Every one of Articles 6 to 9 requires each Party to adopt legislative and other measures. And the register consulted for this wave records the Protocol as concluded on 12 May 2022 with no entry-into-force date.',
+          'Every one of Articles 6 to 9 requires each Party to adopt legislative and other measures. And the register consulted here records the Protocol as concluded on 12 May 2022 with no entry-into-force date.',
       },
       {
         claim: 'Direct provider cooperation replaces mutual legal assistance.',
@@ -4730,7 +4730,7 @@ export const INVESTIGATIONS_GUIDES: readonly Guide[] = [
     readingTimeMinutes: 10,
     uncertainty: [
       'Three instruments were read. Whether any national law adopts any of these definitions, or defines the categories differently again, was NOT RESEARCHED for any country.',
-      'The Convention’s definitions of traffic data and content data outside Article 18(3), and the Protocol’s Article 14 on personal data, were not read for this wave.',
+      'The Convention’s definitions of traffic data and content data outside Article 18(3), and the Protocol’s Article 14 on personal data, were not read.',
       'Nothing here describes what any particular provider holds, or how any category of data is generated, stored or obtained.',
     ],
     definition: [

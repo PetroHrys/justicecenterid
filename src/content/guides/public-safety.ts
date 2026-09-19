@@ -513,7 +513,7 @@ export const PUBLIC_SAFETY_GUIDES: Guide[] = [
       {
         kind: 'callout',
         variant: 'analysis',
-        title: 'The most precise civil-primacy rule in the wave',
+        title: 'The most precise civil-primacy rule read for these pages',
         text: 'A power is defined once and given to a civilian office. Everyone else — police, coast guard, military — may exercise the same power only in the office-holder’s absence, and must tell them afterwards. That is a stronger statement of civilian primacy than a declaration of principle, because it is enforceable in the individual case.',
       },
       {
@@ -544,7 +544,7 @@ export const PUBLIC_SAFETY_GUIDES: Guide[] = [
         kind: 'callout',
         variant: 'analysis',
         title: 'Five institutional forms, one function',
-        text: 'Across the fourteen systems researched for this wave the civil-protection function is discharged by a standing agency in six, by a centre inside a department in one, by a council in a cabinet office in one, by a statutory system of named partners in four, and — in Ireland — by a section of a ministry. Five forms, and the modal one accounts for fewer than half. The function recurs everywhere; the institution recurs only loosely, which is why this platform describes it in prose rather than adding an institution type for it.',
+        text: 'Across the fourteen systems researched here the civil-protection function is discharged by a standing agency in six, by a centre inside a department in one, by a council in a cabinet office in one, by a statutory system of named partners in four, and — in Ireland — by a section of a ministry. Five forms, and the modal one accounts for fewer than half. The function recurs everywhere; the institution recurs only loosely, which is why this platform describes it in prose rather than adding an institution type for it.',
       },
     ],
     misconceptions: [
@@ -1466,7 +1466,7 @@ export const PUBLIC_SAFETY_GUIDES: Guide[] = [
         kind: 'callout',
         variant: 'analysis',
         title: 'Executive, executive-with-permission, legislature',
-        text: 'Three regimes on one ladder, and the rung determines who decides. It is the clearest statement in this wave that "who declares an emergency" has no single answer even within one country.',
+        text: 'Three regimes on one ladder, and the rung determines who decides. It is the clearest statement on this platform that "who declares an emergency" has no single answer even within one country.',
       },
       {
         kind: 'paragraph',

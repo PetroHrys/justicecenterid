@@ -1035,7 +1035,7 @@ export const JUSTICE_GUIDES: readonly Guide[] = [
     readingTimeMinutes: 9,
     keyTerms: ['rule-of-law', 'due-process'],
     uncertainty: [
-      'The four limits described here are drawn from the constitutions read for this wave. They are a way of reading those texts, not a universal scheme, and a system may organise the same protections differently.',
+      'The four limits described here are drawn from the constitutions read here. They are a way of reading those texts, not a universal scheme, and a system may organise the same protections differently.',
       'Proportionality — the doctrine several constitutional courts use to assess whether a limit on a right goes further than necessary — is not described. None of the four constitutions read here states it in terms, and the jurisprudence that develops it was not researched.',
     ],
     definition: [
@@ -3678,7 +3678,7 @@ export const JUSTICE_GUIDES: readonly Guide[] = [
     countryExamples: [
       {
         countrySlug: 'south-africa',
-        note: 'Uses a Table of Non-Derogable Rights and adds two absolute bars that appear nowhere else in this wave: no emergency legislation may indemnify the state or any person for an unlawful act, and none may derogate from s. 37 itself.',
+        note: 'Uses a Table of Non-Derogable Rights and adds two absolute bars that appear nowhere else on this platform: no emergency legislation may indemnify the state or any person for an unlawful act, and none may derogate from s. 37 itself.',
       },
       {
         countrySlug: 'kenya',
@@ -4888,7 +4888,7 @@ export const JUSTICE_GUIDES: readonly Guide[] = [
     keyTerms: ['rule-of-law'],
     uncertainty: [
       'Every statement here is about constitutional text. How any court has construed a holder term — and several have construed them more widely than the words suggest — was not researched, and no page on this site treats the textual holder as the operative holder.',
-      'Only the provisions relevant to this wave’s questions were read in each constitution. A system may word other rights differently again.',
+      'Only the provisions relevant to these questions were read in each constitution. A system may word other rights differently again.',
     ],
     definition: [
       {
@@ -4929,7 +4929,7 @@ export const JUSTICE_GUIDES: readonly Guide[] = [
       },
       {
         kind: 'paragraph',
-        text: 'Others are worded for anyone: "Jeder hat das Recht auf die freie Entfaltung seiner Persönlichkeit" (Art. 2(1)), and "Alle Menschen sind vor dem Gesetz gleich" (Art. 3(1)). And two of the provisions this wave reads most closely name no holder at all: Article 10(1) states that "Das Briefgeheimnis sowie das Post- und Fernmeldegeheimnis sind unverletzlich", and Article 13(1) that "Die Wohnung ist unverletzlich".',
+        text: 'Others are worded for anyone: "Jeder hat das Recht auf die freie Entfaltung seiner Persönlichkeit" (Art. 2(1)), and "Alle Menschen sind vor dem Gesetz gleich" (Art. 3(1)). And two of the provisions read most closely here name no holder at all: Article 10(1) states that "Das Briefgeheimnis sowie das Post- und Fernmeldegeheimnis sind unverletzlich", and Article 13(1) that "Die Wohnung ist unverletzlich".',
         claim: 'fact',
         sources: ['de-grundgesetz'],
       },
@@ -5042,7 +5042,7 @@ export const JUSTICE_GUIDES: readonly Guide[] = [
     rightsAndAccountability: [
       {
         kind: 'paragraph',
-        text: 'The European Convention answers the holder question at the level of the state’s obligation rather than the individual’s nationality: the rights read here are worded for "Everyone", and the two articles most relevant to this wave — Article 5 on liberty and Article 8 on private life, home and correspondence — use that word without qualification.',
+        text: 'The European Convention answers the holder question at the level of the state’s obligation rather than the individual’s nationality: the rights read here are worded for "Everyone", and the two articles most relevant here — Article 5 on liberty and Article 8 on private life, home and correspondence — use that word without qualification.',
         claim: 'fact',
         sources: ['echr-convention'],
       },
@@ -5475,7 +5475,7 @@ export const JUSTICE_GUIDES: readonly Guide[] = [
     keyTerms: ['due-process'],
     uncertainty: [
       'These are constitutional maxima. Whether any system’s ordinary practice reaches them, and what statutory rules operate inside them, was not researched.',
-      'Several systems run different clocks for different categories of detention. Only the provisions read for this wave are described, and no page here states a complete account of any country’s detention law.',
+      'Several systems run different clocks for different categories of detention. Only the provisions read here are described, and no page here states a complete account of any country’s detention law.',
     ],
     definition: [
       {
@@ -5595,7 +5595,7 @@ export const JUSTICE_GUIDES: readonly Guide[] = [
         claim: 'Every deprivation of liberty runs on the same clock.',
         reality:
           'The provisions read here attach to different situations — arrest on suspicion, preventive detention, deprivation of liberty by a non-judicial body. Switzerland’s Article 31(4) covers the last of those separately, and gives recourse "at any time" rather than after a period.',
-        note: 'Only the provisions read for this wave are described. Several systems run further clocks this page does not cover.',
+        note: 'Only the provisions read here are described. Several systems run further clocks this page does not cover.',
       },
     ],
     variation: [

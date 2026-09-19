@@ -3,7 +3,7 @@ import type { Guide } from '../types';
 /**
  * Forensics and evidence systems — Wave 16.
  *
- * The section held one guide before this wave: `what-is-forensic-science`, which lives in
+ * The section held one guide before this platform: `what-is-forensic-science`, which lives in
  * process.ts and establishes the general case — forensic science answers narrow questions, does
  * not establish who committed an offence, and varies in scientific foundation between
  * disciplines. None of that is repeated here.

@@ -2993,7 +2993,7 @@ export const COURTS_GUIDES: readonly Guide[] = [
   /* ==========================================================================
      WAVE 21 — the public hearing
      ==========================================================================
-     Every existing mention of "public hearing" in the corpus before this wave was
+     Every existing mention of "public hearing" in the corpus before this platform was
      a UDHR or ICCPR recital inside another page's rights section. No page owned
      the question, and the constitutional material turns out to be more varied
      than the treaty formula suggests: Japan names categories that must ALWAYS be
@@ -3003,7 +3003,7 @@ export const COURTS_GUIDES: readonly Guide[] = [
      The lawful-judge and extraordinary-courts material is deliberately absent
      here: `courts-during-a-state-of-emergency` already owns GG Art. 101,
      CF Art. 5º XXXVII and CE Art. 117(5)-(6), and duplicating it would be the
-     cannibalization this wave's audit exists to prevent.
+     cannibalization this platform's audit exists to prevent.
      ========================================================================== */
   {
     slug: 'why-hearings-are-public',
@@ -3223,7 +3223,7 @@ export const COURTS_GUIDES: readonly Guide[] = [
    *
    * BOUNDARY against commerce, which is sharper in this cluster than in any before it. Legal
    * qualification is surrounded by a preparation market — courses, tutoring, application
-   * coaching — in a way police recruitment is not. No provider is named anywhere in this wave,
+   * coaching — in a way police recruitment is not. No provider is named anywhere on this platform,
    * no route is recommended, and no published fee, salary or award figure is reproduced.
    */
   {
@@ -3455,7 +3455,7 @@ export const COURTS_GUIDES: readonly Guide[] = [
    * arrangement as having points in common with a jury system rather than being one. Every page
    * here uses "lay participation" as the general term and reserves "jury" for the specific thing.
    *
-   * Second, unsourced numbers. Jury size is the fact every reader expects and the one this wave
+   * Second, unsourced numbers. Jury size is the fact every reader expects and the one this platform
    * cannot supply: the section of the Juries Act read here governs qualification, not size, and no
    * source establishing a number was obtained. No jury size appears on any of these pages.
    *
@@ -3503,7 +3503,7 @@ export const COURTS_GUIDES: readonly Guide[] = [
     readingTimeMinutes: 7,
     uncertainty: [
       'Three systems are cited on this page — Germany, Japan and the United States. England and Wales is researched only for eligibility, on a separate page. How lay participation is arranged anywhere else was NOT RESEARCHED, and arrangements differ substantially even within each family described here.',
-      'Austria could NOT be researched this wave. Its constitution requires lay participation, but the official legal-information system returned HTTP 503 to every automated request, so no Austrian provision is quoted or relied on. That is an access limitation and not evidence about Austrian arrangements.',
+      'Austria could NOT be researched. Its constitution requires lay participation, but the official legal-information system returned HTTP 503 to every automated request, so no Austrian provision is quoted or relied on. That is an access limitation and not evidence about Austrian arrangements.',
       'Whether lay participation produces better, worse or different outcomes than professional judging alone is an empirical question this platform has NOT researched and does not answer.',
       'How lay members are selected, summoned, excused or replaced was NOT RESEARCHED for any system.',
       'Nothing here describes deliberation, verdict rules or what any person called to serve should do.',
@@ -3633,14 +3633,14 @@ export const COURTS_GUIDES: readonly Guide[] = [
           'Lay courts formed for the criminal business of the local courts, except where a single judge decides — Germany.',
           'A mixed panel of professional judges and lay judges for certain serious cases, since 2009 — Japan.',
           'Trial by an impartial jury entrenched in the constitution — United States.',
-          'Not researched: Austria, whose constitution requires lay participation but whose official texts could not be reached this wave, and every other country.',
+          'Not researched: Austria, whose constitution requires lay participation but whose official texts could not be reached, and every other country.',
         ],
       },
       {
         kind: 'callout',
         variant: 'scope',
         title: 'Why no jury size appears anywhere on these pages',
-        text: 'It is the fact readers most expect, and this wave could not source it. The statute read here governs who is qualified to serve, not how many sit. A number nobody verified is worse than an absence that says so.',
+        text: 'It is the fact readers most expect, and this platform could not source it. The statute read here governs who is qualified to serve, not how many sit. A number nobody verified is worse than an absence that says so.',
       },
     ],
     rightsAndAccountability: [
@@ -3801,7 +3801,7 @@ export const COURTS_GUIDES: readonly Guide[] = [
       {
         claim: 'This page will tell you how many people sit on a jury.',
         reality:
-          'It will not. No source establishing jury size was obtained this wave, and a number nobody verified is worse than an absence that says so.',
+          'It will not. No source establishing jury size was obtained, and a number nobody verified is worse than an absence that says so.',
       },
     ],
     variation: [
@@ -4070,7 +4070,7 @@ export const COURTS_GUIDES: readonly Guide[] = [
         kind: 'callout',
         variant: 'scope',
         title: 'What this page is and is not',
-        text: 'This describes one statutory qualification test. It is not advice to anyone called to serve, it describes no summons, excusal or deferral, and it does not describe the disqualifications, which are in a Schedule this wave did not read.',
+        text: 'This describes one statutory qualification test. It is not advice to anyone called to serve, it describes no summons, excusal or deferral, and it does not describe the disqualifications, which are in a Schedule that was not read.',
       },
     ],
     whyItExists: [
@@ -4166,7 +4166,7 @@ export const COURTS_GUIDES: readonly Guide[] = [
       {
         claim: 'This page describes who cannot serve.',
         reality:
-          'It does not. The disqualifications sit in a Schedule that was not read this wave, so only the qualifying conditions are described.',
+          'It does not. The disqualifications sit in a Schedule that was not read, so only the qualifying conditions are described.',
       },
       {
         claim: 'This page tells you what to do if you are summoned.',

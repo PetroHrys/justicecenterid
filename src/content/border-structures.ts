@@ -327,7 +327,7 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
       },
     },
     asymmetryNote:
-      'Three of the seven questions are unknown here, and that is a statement about this wave rather than about the Netherlands. The two that the Dutch arrangement answers in a way the frame did not anticipate are customsBody \u2014 where the answer is a designated official rather than a body \u2014 and the statutory carve-out of a single named seaport, which no column asks about at all.',
+      'Three of the seven questions are unknown here, and that is a statement about what this platform has read rather than about the Netherlands. The two that the Dutch arrangement answers in a way the frame did not anticipate are customsBody \u2014 where the answer is a designated official rather than a body \u2014 and the statutory carve-out of a single named seaport, which no column asks about at all.',
     factsVerifiedOn: '2026-09-19',
   },
 ];

@@ -88,8 +88,8 @@ export default function InstitutionsPage() {
           <div className="max-w-measure">
             <Callout variant="note" title="Why these have no page of their own">
               A page here needs enough researched instances to say something a reader could not
-              get from the summary. Wave 63 found them for border and customs authorities, which
-              now has a page; it did not find them for the coast guard, where this registry
+              get from the summary. That threshold was met for border and customs authorities,
+              which now has a page; it was not met for the coast guard, where this registry
               holds one force and one member is not a comparison. These stay short summaries
               until the research is done, which is more useful to a reader than a page that
               looks complete and is not.

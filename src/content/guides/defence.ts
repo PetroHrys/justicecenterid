@@ -57,7 +57,7 @@ export const DEFENCE_GUIDES: readonly Guide[] = [
     keyTerms: ['due-process', 'presumption-of-innocence'],
     uncertainty: [
       'This page explains why the right exists and what it is for. It establishes nothing about whether any system provides it adequately, and compares no country against another.',
-      'Only Germany, Brazil and France were reached from primary sources for this wave. Where a country is named, the statement is limited to what its own source establishes.',
+      'Only Germany, Brazil and France were reached from primary sources here. Where a country is named, the statement is limited to what its own source establishes.',
     ],
     definition: [
       {
@@ -246,7 +246,7 @@ export const DEFENCE_GUIDES: readonly Guide[] = [
     uncertainty: [
       'Only Germany, Brazil and France were reached from primary sources. Where a country is named the statement is limited to what its own source establishes, and the underlying procedural right to counsel in France and Brazil was not researched.',
       'This page describes what systems provide. It does not state what anyone is entitled to in any particular situation, and it is not a guide to obtaining representation.',
-      'The European Convention on Human Rights could not be read from an authoritative source for this wave, so no Convention provision is quoted or relied on.',
+      'The European Convention on Human Rights could not be read from an authoritative source here, so no Convention provision is quoted or relied on.',
     ],
     definition: [
       {
@@ -433,7 +433,7 @@ export const DEFENCE_GUIDES: readonly Guide[] = [
     readingTimeMinutes: 10,
     keyTerms: ['due-process'],
     uncertainty: [
-      'Three systems were reached from primary sources — Germany, Brazil and France. Canada, Australia, Ireland, Japan, Spain, Switzerland and the United States were not researched for this wave, and their arrangements are not described.',
+      'Three systems were reached from primary sources — Germany, Brazil and France. Canada, Australia, Ireland, Japan, Spain, Switzerland and the United States were not researched, and their arrangements are not described.',
       'This page describes how representation is organised and paid for. It states no eligibility rule, no financial threshold and no application procedure, and it is not a guide to obtaining representation.',
       'Nothing here establishes that any arrangement works well, is adequately funded, or produces better outcomes than another.',
     ],
@@ -498,7 +498,7 @@ export const DEFENCE_GUIDES: readonly Guide[] = [
           {
             term: 'Locally organised and locally varied — the United States',
             description:
-              'This corpus establishes for prosecution that the United States organises the function separately in each state, with titles and selection methods varying by state and no national standard. The same caution applies to defence: there is no single national model, and this wave did not research any state’s arrangements. The public defender office is one American arrangement among several, not a description of the country.',
+              'This corpus establishes for prosecution that the United States organises the function separately in each state, with titles and selection methods varying by state and no national standard. The same caution applies to defence: there is no single national model, and this platform did not research any state’s arrangements. The public defender office is one American arrangement among several, not a description of the country.',
           },
         ],
       },
@@ -540,7 +540,7 @@ export const DEFENCE_GUIDES: readonly Guide[] = [
       {
         claim: 'Publicly funded defence means the state controls the defence.',
         reality:
-          'Nothing in the provisions reached here supports that, and the arrangements cut against it: two of the three systems pay or appoint private practitioners, and the third gives its defenders irremovability and forbids them other employment. Whether funding affects independence in practice is an empirical question this wave did not research and does not answer.',
+          'Nothing in the provisions reached here supports that, and the arrangements cut against it: two of the three systems pay or appoint private practitioners, and the third gives its defenders irremovability and forbids them other employment. Whether funding affects independence in practice is an empirical question this platform did not research and does not answer.',
       },
       {
         claim: 'Every country has a public defence institution.',
@@ -1027,7 +1027,7 @@ export const DEFENCE_GUIDES: readonly Guide[] = [
       {
         claim: 'These rules are broadly the same everywhere.',
         reality:
-          'Only Germany was researched for this wave. Nothing here describes any other system, and the German structure is not offered as a model that others follow.',
+          'Only Germany was researched here. Nothing here describes any other system, and the German structure is not offered as a model that others follow.',
       },
     ],
     variation: [
@@ -1178,7 +1178,7 @@ export const DEFENCE_GUIDES: readonly Guide[] = [
     variation: [
       {
         kind: 'paragraph',
-        text: 'Three questions distinguish systems, and this wave answers them only for Germany.',
+        text: 'Three questions distinguish systems, and this platform answers them only for Germany.',
       },
       {
         kind: 'list',

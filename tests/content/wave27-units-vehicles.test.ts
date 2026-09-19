@@ -511,12 +511,12 @@ describe('the units and vehicles layer does not drift into procedural law', () =
  * Three of the eleven were this wave's own. The other eight predated it and had rendered to
  * readers since the waves that wrote them. All eleven now name the page they mean instead.
  *
- * CARVE-OUT, deliberate and narrow: `Source.note` is not walked here. Those notes are research
- * provenance — "WAVE 23 ADDITION", "re-verified for Wave 25.5" — recording when and why a source
- * entered the registry, and they render as secondary text on the source list rather than as
- * explanatory prose. Rewriting 369 of them is its own maintenance task, and rewording verified
- * provenance carries a real risk of damaging an attribution. It is recorded as debt rather than
- * silently included in this wave's scope.
+ * CARVE-OUT, PAID. `Source.note` was not walked here, because those notes are research provenance
+ * — "WAVE 23 ADDITION", "re-verified for Wave 25.5" — and rewording verified provenance carries a
+ * real risk of damaging an attribution. That debt was recorded rather than hidden, and it has now
+ * been settled: every such marker was classified, rewritten to keep its evidential substance, and
+ * the notes are walked by the complete guard in `wave122-reader-vocabulary.test.ts`, which walks
+ * every public registry rather than a hand-maintained list of six.
  */
 describe('the corpus does not address readers in its own build vocabulary', () => {
   const collectStrings = (
@@ -562,16 +562,15 @@ describe('the corpus does not address readers in its own build vocabulary', () =
   });
 
   /*
-   * SECOND CARVE-OUT, also recorded rather than silently fixed. The phrase "this wave" appears in
-   * 63 reader-facing strings, nearly all of them scope statements of the form "only Germany,
-   * Brazil and France were reached from primary sources for this wave". It is still jargon. It is
-   * not, however, in the same class as the eleven strings fixed above: those pointed at a
-   * DIFFERENT numbered unit of work the reader cannot resolve to anything, while this one is
-   * self-referential and reads approximately as "this round of research".
+   * SECOND CARVE-OUT, ALSO PAID. The phrase "this wave" was left in reader-facing strings — by the
+   * end it was 339 occurrences, not the 63 counted here — because these are the corpus's most
+   * safety-relevant sentences: they state what was NOT researched, and rewording one is how a
+   * scope statement quietly stops being accurate.
    *
-   * It is left alone because these are the corpus's most safety-relevant sentences — they state
-   * what was NOT researched — and rewording 63 of them as a side effect of a wave about police
-   * vehicles is how a scope statement quietly stops being accurate. Recorded as debt.
+   * The rewrite was done as its own subject rather than as a side effect. No scope claim was
+   * deleted; each was repointed from a unit of work the reader cannot resolve to something they
+   * can — this platform, this page, or nothing at all where the phrase carried no meaning. The
+   * ceiling below is now a floor of zero, held by the complete guard.
    */
   it('nor to the process nouns that have no reader-facing meaning at all', () => {
     const offenders = READER_FACING.filter((s) =>
@@ -582,13 +581,13 @@ describe('the corpus does not address readers in its own build vocabulary', () =
     expect(offenders).toEqual([]);
   });
 
-  it('records the "this wave" debt honestly rather than pretending it is absent', () => {
-    const thisWave = READER_FACING.filter((s) => /\bthis wave\b/i.test(s.text));
-    expect(thisWave.length).toBeGreaterThan(0);
-    /*
-     * A ceiling, not a target. If a later wave adds many more, this fails and the debt gets paid
-     * instead of growing quietly.
-     */
-    expect(thisWave.length).toBeLessThanOrEqual(70);
+  it('no longer carries the "this wave" debt it once recorded', () => {
+    const offenders = READER_FACING.filter((s) => /\bwaves?\b/i.test(s.text)).map(
+      (s) => `${s.where}: ${s.text.slice(0, 120)}`,
+    );
+    expect(
+      offenders,
+      `reader-facing strings still in build vocabulary: ${offenders.slice(0, 3).join('; ')}`,
+    ).toEqual([]);
   });
 });
