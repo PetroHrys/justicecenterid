@@ -61,7 +61,17 @@ function textOf(s: PolicingStructure): string {
  *                     police law through Korea's statute portal, which serves but whose search
  *                     endpoint refused the request made.
  */
-const COMPARISON_ABSENTEES = ['northern-ireland', 'south-korea'] as const;
+/*
+ * WAVE 101 REMOVED SOUTH KOREA FROM THIS LIST, which is the outcome the list was built to make
+ * possible. Wave 93 put it here because its structural claims had just been withdrawn for resting
+ * on a constitution that does not mention the police agency, and said what would bring it back:
+ * reaching the organic law through Korea's statute index. That is what happened.
+ *
+ * Northern Ireland stays. Section 32 of the Police (Northern Ireland) Act 2000 states the general
+ * duty of a constable and nothing about how the service is constituted, so all five cells would
+ * still read "unknown".
+ */
+const COMPARISON_ABSENTEES = ['northern-ireland'] as const;
 
 describe('Wave 38 — the comparison is structurally sound', () => {
   it('covers many systems', () => {

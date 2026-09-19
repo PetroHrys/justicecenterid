@@ -1479,6 +1479,55 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
     institutionSlugs: [],
     factsVerifiedOn: '2026-09-18',
   },
+  /*
+   * Wave 101. South Korea was a NAMED ABSENTEE from Wave 93, because that wave withdrew the
+   * structural claims this row would have restated — they rested on a constitution that does not
+   * mention the police agency. The organic law has since been located and read, so the row rests on
+   * a source the dossier itself publishes, which is what the comparison gate requires.
+   *
+   * `subNationalForces` is 'different-function' rather than 'present', and that is the whole
+   * carefulness of this row. The Act creates City/Do police AGENCIES "taking partial charge of
+   * police duties in regional areas", and separately a COMMITTEE on City/Do autonomous police. A
+   * committee that deliberates is not a force that polices, and 'present' would have said it was.
+   */
+  {
+    countrySlug: 'south-korea',
+    countryCode: 'KR',
+    countryName: 'South Korea',
+    summary:
+      'One national police agency under a minister, with a commission inside that ministry, regional police agencies for each City and Do, and a committee structure for autonomous policing rather than separate local forces.',
+    answers: {
+      nationalForce: {
+        state: 'present',
+        note: 'Article 12 of the Act on the Organization and Operation of National Police and Autonomous Police provides that the "National Police Agency shall be established under the control of the Minister … to administer affairs concerning public security". Article 7 establishes a Korean National Police Commission in the Ministry, of seven members including one chairperson.',
+        sources: ['kr-police-organisation-act'],
+      },
+      federalForce: {
+        state: 'absent',
+        note: 'South Korea is a unitary state — Article 3 of the Constitution gives the territory as the Korean peninsula and its adjacent islands, with no constituent units holding powers of their own — and the police agency is constituted by national statute under a national minister.',
+        sources: ['kr-constitution', 'kr-police-organisation-act'],
+      },
+      subNationalForces: {
+        state: 'different-function',
+        note: 'Each Special Metropolitan City, Metropolitan City, Do and Special Self-Governing Province "shall have a City/Do police agency, and police stations shall be established under the authority of the commissioner of the City/Do police agency" (Art. 13, headed "Agencies taking partial charge of police duties in regional areas"). These are regional agencies of the police. Autonomous policing appears in the Act as a COMMITTEE on City/Do Autonomous Police, in its own chapter — not as a separate body of constables. Whether the arrangement amounts to more than administrative decentralisation is not established by the provisions read.',
+        sources: ['kr-police-organisation-act'],
+      },
+      municipalForces: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED this wave.',
+        sources: [],
+      },
+      gendarmerie: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED this wave.',
+        sources: [],
+      },
+    },
+    asymmetryNote:
+      'Every cell here rests on an English translation whose publisher states that translations "are for reference only, and are neither official nor legally effective"; the Korean text governs. The cells describe what the Act constitutes, not how any body operates. The commencement date of the wholly amending Act of 22 December 2020 was not established, so nothing in this row dates the arrangement to a particular year.',
+    institutionSlugs: [],
+    factsVerifiedOn: '2026-09-19',
+  },
 ];
 
 export function getPolicingStructure(countryCode: string): PolicingStructure | undefined {

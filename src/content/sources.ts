@@ -9872,6 +9872,51 @@ export const SOURCES: readonly SourceRecord[] = [
    * different axes: Austria's is a federal central office serving the Länder, Italy's is a
    * territorial hierarchy inside a single national force.
    */
+  /* ==================================================================== */
+  /* Wave 101 — South Korea's organic police law, located and read          */
+  /* ==================================================================== */
+  /*
+   * Wave 93 withdrew the claims that the Korean National Police Agency exists, sits under a
+   * ministry, and was reorganised in 2021, because the page cited only the Constitution — which
+   * establishes none of those things and does not mention the agency. This is the source that does.
+   *
+   * FINDING IT WAS THE WORK. The Korea Law Information Center is a client-rendered application:
+   * its English search answers "LAW 0 Result" with the correct parameters, and its canonical
+   * Korean permalink returns a 1.3 KB shell. The Korea Legislation Research Institute's search
+   * endpoint answers HTTP 500. What serves is KLRI's browsable index — ordered by KOREAN title,
+   * 3,059 statutes over 306 pages — and a bounded BINARY SEARCH over that ordering found the Act
+   * in six requests. Crawling 306 pages would have found it too; six is the considerate way, and
+   * the ordering is the publisher's own.
+   *
+   * TRANSLATION STATUS IS NOT A FOOTNOTE HERE. The service states: "Translations provided here are
+   * for reference only, and are neither official nor legally effective." The Korean text is
+   * authoritative. This record is used for what the Act constitutes, never as the authentic text.
+   */
+  {
+    id: 'kr-police-organisation-act',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Act on the Organization and Operation of National Police and Autonomous Police (국가경찰과 자치경찰의 조직 및 운영에 관한 법률), Act No. 20727 — English translation',
+    publisher: 'Korea Legislation Research Institute — Korea Law Translation Center',
+    url: 'https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73561&lang=ENG',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'ko',
+    jurisdiction: 'KR',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'National Police Agency shall be established under the control of the Minister',
+        'Agencies taking partial charge of police duties in regional areas',
+      ],
+    },
+    note: 'SCOPE: what this Act constitutes — which bodies exist, where they sit, and how police work is organised regionally. NOT what any of them does, and nothing about policing practice. TRANSLATION STATUS: the publisher states that "Translations provided here are for reference only, and are neither official nor legally effective"; the KOREAN TEXT IS AUTHORITATIVE, and this record is cited for institutional structure rather than as the authentic instrument. Legal currency as shown on the document: "Act No. 20727, Jan. 31, 2025", "Wholly Amended by Act No. 17689, Dec. 22, 2020", then amended by Act No. 17990 (Mar. 30, 2021), Act No. 19023 (Nov. 15, 2022) and Act No. 20727 (Jan. 31, 2025); the competent body is shown as 경찰청, the National Police Agency. Supports Art. 12, that the "National Police Agency shall be established under the control of the Minister … to administer affairs concerning public security". Supports Art. 7, that "The Korean National Police Commission shall be established in the Ministry … to deliberate and resolve on matters concerning national police administration", comprising seven members including one chairperson. Supports Art. 13, headed "Agencies taking partial charge of police duties in regional areas", that a Special Metropolitan City, Metropolitan City, Do or Special Self-Governing Province "shall have a City/Do police agency, and police stations shall be established under the authority of the commissioner of the City/Do police agency". Supports the chapter structure: Chapter II the National Police Commission, Chapter III the National Police Agency, Chapter IV the COMMITTEE on City/Do Autonomous Police, Chapter V City/Do police agencies and police stations. WHAT THIS DOES NOT SUPPORT, AND THE DISTINCTION MATTERS: the Act creates regional AGENCIES of the police and a COMMITTEE structure for autonomous police matters. It does not, on the provisions read, create separate territorial police forces, and this record must not be cited for that. A TRANSLATION INCONSISTENCY, RECORDED RATHER THAN RESOLVED: the same ministry is rendered "Minister of Public Administration and Security" four times and "Minister of the Interior and Safety" five times in this one translation, so the ministry\u2019s English name is not settled by this document and is not asserted anywhere. COMMENCEMENT WAS NOT ESTABLISHED: the wholly amending Act is dated 22 December 2020 and nothing read gives its commencement date, so no "2021 reform" claim rests on this record.',
+  },
   {
     id: 'at-bk-aufgaben',
     monitored: true,

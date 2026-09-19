@@ -62,7 +62,8 @@ describe('Wave 93 — the comparison is closed in both directions', () => {
      * The assertion the corpus did not have. Membership, not a floor — and stated as an exact set
      * so that adding a dossier without a row fails, and quietly dropping a row fails too.
      */
-    const ABSENT = ['northern-ireland', 'south-korea'];
+    /* Wave 101 restored South Korea on the organic law it could not reach in Wave 93. */
+    const ABSENT = ['northern-ireland'];
     const missing = PUBLISHED_DOSSIERS.filter(
       (d) =>
         d.modules.some((m) => m.moduleId === 'law-enforcement' && m.status === 'published') &&
@@ -233,16 +234,25 @@ describe('Wave 93 — South Korea, and a claim that outran its source', () => {
     );
   });
 
-  it('the page says what was withdrawn, and what would restore it', () => {
+  it('the restored page still says what it will not claim, and why', () => {
     /*
-     * A reader who saw the earlier version needs to know the claim was withdrawn rather than
-     * quietly edited away, and a later wave needs to know which routes were already tried. The
-     * second is the lesson this programme keeps relearning: Ukraine was published where Russia and
-     * China were declined, because somebody looked for the route rather than recording the failure.
+     * SUPERSEDED DELIBERATELY. This used to require the page to record the routes that had failed,
+     * because the claims were withdrawn and a later wave needed to know where to start. Wave 101
+     * started there and finished: the organic law was found through KLRI's browsable index by a
+     * bounded binary search, so the route record moved from the page to the wave document where a
+     * reader is not served by it.
+     *
+     * What survives is the half that still protects a reader. The page is restored on a source
+     * that supports it, and it still refuses the two things that source does not carry: a date for
+     * the reorganisation, and a settled English name for the ministry.
      */
     const prose = proseOf('south-korea');
-    expect(prose, 'the withdrawal is no longer stated').toMatch(/withdrawn/i);
-    expect(prose, 'the routes tried are no longer recorded').toMatch(/elaw\.klri\.re\.kr/);
+    expect(prose, 'the page stopped refusing to date the reorganisation').toMatch(
+      /nothing read gives that amendment’s commencement date|no claim about a reform taking effect/i,
+    );
+    expect(prose, 'the page stopped recording the unsettled ministry name').toMatch(
+      /renders the same ministry/i,
+    );
     expect(prose, 'the refusal to bypass is gone').toMatch(/No bot protection was bypassed/i);
   });
 

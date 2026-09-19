@@ -1845,6 +1845,18 @@
       "sourceId": "ke-nps-act-cap84-iau",
       "url": "https://new.kenyalaw.org/akn/ke/act/2011/11a/eng@2023-09-15"
     },
+    "kr-police-organisation-act": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "2f93cb786ed6e845c57cb8fb6a2d9dadc379534286d312d60ca531ee6b55b39a",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T17:09:38.374Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Agencies taking partial charge of police duties in regional areas\u001fNational Police Agency shall be established under the control of the Minister",
+      "sourceId": "kr-police-organisation-act",
+      "url": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73561&lang=ENG"
+    },
     "li-landespolizei-organisation": {
       "acceptedOn": "2026-09-17",
       "contentType": "text/html",
