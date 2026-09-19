@@ -176,6 +176,42 @@
       "sourceId": "au-biosecurity-act-2015",
       "url": "https://www.legislation.gov.au/C2015A00061/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html"
     },
+    "au-customs-act-1901-officer": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "58a28f1947e4fef202fa4771d9ff318d69e49ade43d9f5638dc8e9ca5eca2641",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:57:22.824Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Australian Border Force Commissioner\u001fofficer of Customs means",
+      "sourceId": "au-customs-act-1901-officer",
+      "url": "https://www.legislation.gov.au/C1901A00006/2026-08-27/2026-08-27/text/original/epub/OEBPS/document_1/document_1.html"
+    },
+    "au-maritime-powers-act-2013-s104": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "54dc7e20e3c074cc708ae5b9858c67461bc3784ffcf6502d0efd9bfec28555a1",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:57:25.716Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Each of the following is a maritime officer\u001fofficer of Customs",
+      "sourceId": "au-maritime-powers-act-2013-s104",
+      "url": "https://www.legislation.gov.au/C2013A00015/2025-11-08/2025-11-08/text/original/epub/OEBPS/document_1/document_1.html"
+    },
+    "au-migration-act-1958-officer": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "349ccd09677526ac1f2df75656c0f5431a7185d2dd7166b249f322dd0dc0d2e2",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T16:57:25.127Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/clearance authority means\u001fprotective service officer",
+      "sourceId": "au-migration-act-1958-officer",
+      "url": "https://www.legislation.gov.au/C1958A00062/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+    },
     "au-nacc-act-2022": {
       "acceptedOn": "2026-09-18",
       "contentType": "text/html",

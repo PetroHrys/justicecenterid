@@ -9386,6 +9386,95 @@ export const SOURCES: readonly SourceRecord[] = [
    * the Swiss fedlex filestore, the Japanese e-Gov lawdata API and the Ukrainian zakon.rada
    * /print route as a static document behind a rendered front.
    */
+  /* ==================================================================== */
+  /* Wave 99 — the three Australian Acts named on the border page, now read */
+  /* ==================================================================== */
+  /*
+   * Wave 95 named these three as the source of the Australian Border Force's powers and said
+   * plainly that none of them had been read, so what those powers are was not established. That
+   * limitation is now replaced by evidence — and the evidence is not what a reader would guess.
+   *
+   * NONE OF THE THREE DEFINES ITS ACTOR AS "A MEMBER OF THE AUSTRALIAN BORDER FORCE." The Maritime
+   * Powers Act lists Defence members, officers of Customs, AFP members and ministerial appointees.
+   * The Customs Act defines an officer of Customs by reference to the Department and named
+   * office-holders. The Migration Act defines an officer as an officer of the Department, a Customs
+   * Act officer, or an AFP protective service officer — each subject to ministerial exclusion.
+   *
+   * So the Force exercises powers under these Acts, as its own Act says; the Acts themselves draw
+   * their categories differently, and the two are not the same set. That distinction is the whole
+   * value of having read them.
+   *
+   * ROUTE: the Federal Register of Legislation's static EPUB document, with the compilation
+   * identifier and date taken from the publisher's own record page and the static link taken from
+   * the shell rather than constructed. The register id for each Act came from the Register's own
+   * OData index, not from a guess.
+   */
+  {
+    id: 'au-customs-act-1901-officer',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Customs Act 1901 (Cth), s. 4(1) — the definition of "officer of Customs" (compilation C2026C00378, 27 August 2026)',
+    publisher: 'Federal Register of Legislation (Australia)',
+    url: 'https://www.legislation.gov.au/C1901A00006/2026-08-27/2026-08-27/text/original/epub/OEBPS/document_1/document_1.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'en',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['officer of Customs means', 'Australian Border Force Commissioner'],
+    },
+    note: 'SCOPE: who the Customs Act treats as an officer of Customs — not what any such officer may do, and not customs procedure. The current compilation, read directly through the Register\u2019s static EPUB route. Supports that "officer of Customs means: (a) the Secretary of the Department; or (b) the Australian Border Force Commissioner (including in his or her capacity as the Comptroller-General of Customs); or (c) an APS employee in the Department; or (d) a person authorised under subsection (1B) to exercise all the powers and perform all the functions of an officer of Customs; or (e) a person who from time to time holds, occupies, or performs the duties of an office or position … specified under subsection (1C)", and that paragraph (f) provides for authorisation in relation to a particular provision. THE CATEGORY IS DEPARTMENTAL AND BY OFFICE, NOT BY MEMBERSHIP OF THE BORDER FORCE: the ABF Commissioner is named expressly, and the general class is "an APS employee in the Department" — which includes departmental staff who are not in the Force and is therefore not co-extensive with it. Paragraphs (d) and (f) also mean an authorisation may be general or provision-specific, so being an officer of Customs does not imply holding every power. Establishes nothing about what any power is, nothing about its exercise, and nothing about goods procedure.',
+  },
+  {
+    id: 'au-migration-act-1958-officer',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Migration Act 1958 (Cth), s. 5(1) — the definitions of "officer", "clearance officer" and "clearance authority" (compilation C2026C00232, 4 June 2026)',
+    publisher: 'Federal Register of Legislation (Australia)',
+    url: 'https://www.legislation.gov.au/C1958A00062/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'en',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['clearance authority means', 'protective service officer'],
+    },
+    note: 'SCOPE: who the Migration Act treats as an officer for its purposes, and who performs clearance — not migration procedure, not visa criteria, not detention, and not any decision. The current compilation, read directly through the Register\u2019s static EPUB route. Supports that "officer means: (a) an officer of the Department, other than an officer specified by the Minister in writing …; or (b) a person who is an officer for the purposes of the Customs Act 1901, other than such an officer specified by the Minister …; or (c) a person who is a protective service officer for the purposes of the Australian Federal Police Act 1979, other than such a person specified by the Minister …". AGAIN THE CATEGORY IS NOT THE BORDER FORCE, and each limb carries a ministerial power to exclude named people from it. Supports that "clearance officer means an officer, or other person, authorised by the Minister to perform duties for the purposes of this Division", and that "clearance authority means: (a) a clearance officer; or (b) an authorised system" — the Act contemplates clearance by a SYSTEM as well as by a person, which is an institutional fact no agency page states. A CAUTION CARRIED FROM THE READING: the Act also defines "officer" separately for Environment Protection and Biodiversity Conservation Act purposes, so a search for the word finds definitions that are not this one. Establishes nothing about what an officer may do.',
+  },
+  {
+    id: 'au-maritime-powers-act-2013-s104',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Maritime Powers Act 2013 (Cth), ss. 104 and 105 — who is a maritime officer (compilation C2025C00632, 8 November 2025)',
+    publisher: 'Federal Register of Legislation (Australia)',
+    url: 'https://www.legislation.gov.au/C2013A00015/2025-11-08/2025-11-08/text/original/epub/OEBPS/document_1/document_1.html',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    authoritativeLanguage: 'en',
+    jurisdiction: 'AU',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Each of the following is a maritime officer', 'officer of Customs'],
+    },
+    note: 'SCOPE: who may act as a maritime officer, and on what terms — not what a maritime power is, not when it may be used, and nothing about any operation at sea. The current compilation, read directly through the Register\u2019s static EPUB route. Supports s. 104(1), that "Each of the following is a maritime officer: (a) a member of the Australian Defence Force; (b) an officer of Customs (within the meaning of the Customs Act 1901); (c) a member or special member of the Australian Federal Police; (d) a person appointed as a maritime officer by the Minister." THE AUSTRALIAN BORDER FORCE IS NOT IN THAT LIST. Its connection is indirect and runs through limb (b) and the Customs Act definition, which is itself departmental rather than Force-based. Supports s. 104(2) and (3), that a ministerial appointment may be limited to a specified law or international agreement, may carry other conditions, and "may limit the exercise of powers by the person as a maritime officer" — so maritime officers do not all hold the same powers. Supports s. 105(1), that a maritime officer authorised to carry arms in another capacity may do so as a maritime officer, with the same conditions. Establishes nothing about the powers in Parts 2 to 6, nothing about authorisation to exercise them in a particular case, and nothing about practice.',
+  },
   {
     id: 'au-abf-act-2015',
     monitored: true,

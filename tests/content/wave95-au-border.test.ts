@@ -187,19 +187,28 @@ describe('Wave 95 — what the page refuses to claim', () => {
     );
   });
 
-  it('names the three Acts it did not read, having named them as the source of the powers', () => {
+  it('still refuses to say what the three Acts’ powers are, now that they have been read', () => {
     /*
-     * The specific way this page could mislead while every sentence on it stayed true. It names
-     * three statutes; it read none of them. Saying what a power IS on that basis would be resting
-     * on documents nobody opened.
+     * SUPERSEDED DELIBERATELY, and this is the note the previous version earned.
+     *
+     * It used to assert that the page said the Customs Act 1901, the Migration Act 1958 and the
+     * Maritime Powers Act 2013 "were NOT read". They have since been read — for WHO may exercise
+     * powers under them, which is a different question from what the powers are.
+     *
+     * So the admission changed shape rather than disappearing, and the half that matters is the
+     * half that survives: the page still does not say what any power IS. Deleting this test when
+     * the Acts were read would have removed the only guard standing between "we have read the
+     * statute" and "we may therefore describe enforcement", which is the step this platform does
+     * not take.
      */
     const { uncertainty } = surfaces();
-    expect(uncertainty, 'the admission about the three Acts is gone').toMatch(
-      /were NOT read|was not read/i,
-    );
     expect(uncertainty, 'the page stopped saying the powers are unestablished').toMatch(
-      /what those powers are is not established/i,
+      /what the powers under those three acts are is still not established/i,
     );
+    expect(
+      uncertainty,
+      'the page stopped distinguishing reading an Act from describing its powers',
+    ).toMatch(/read for who may exercise powers under it, not for what the powers do/i);
   });
 
   it('establishes the portfolios and not the officeholders', () => {
