@@ -85,12 +85,42 @@ const BATCH_FOUR = ['canada', 'australia'];
  */
 const BATCH_FIVE = ['austria', 'italy'];
 
+/*
+ * Batch six: one country out of eight researched, which is the batch doing its job rather than
+ * failing at it. Norway is the first provider in the set whose national forensic laboratory is a
+ * DEPARTMENT of a national police unit rather than an institute, a central body supporting other
+ * bodies, or a territorial hierarchy — a fourth arrangement, and the reason it earns a page.
+ *
+ * The other seven produced no module and each has a recorded reason, stated at the precision the
+ * evidence actually supports:
+ *
+ *   - BELGIUM: the forensic institute refuses an automated request at its own host root, and both
+ *     Greek police hosts do the same. Nothing was read, so nothing is claimed.
+ *   - GREECE: as above — both hosts refuse at their own roots.
+ *   - FINLAND: reachable, and its official English site index contains no forensic page at all.
+ *     The national bureau's own page describes the unit without naming a forensic provider.
+ *   - CZECHIA: the institute page is served from a site that labels itself an archived copy which
+ *     "nemusí být aktuální", and the current site it points to assembles its navigation in the
+ *     browser, exposing no forensic path to a direct request.
+ *   - DENMARK and SWITZERLAND: NOT EXHAUSTED. Both host roots serve, and the organisation paths
+ *     tried were not found. No path was derived from their own navigation before the batch closed,
+ *     so these two are unfinished work rather than a wall — and saying otherwise would excuse
+ *     research that was not done.
+ *   - FRANCE: refused on the same ground as every wave before this one.
+ *
+ * Norway is the counter-example that makes the method visible: two guessed paths to its national
+ * unit both returned HTTP 200 while serving an empty shell, and only the path taken from the
+ * police service's own organisation page carried content.
+ */
+const BATCH_SIX = ['norway'];
+
 const PUBLISHED_FORENSICS = [
   ...BATCH_ONE,
   ...BATCH_TWO,
   ...BATCH_THREE,
   ...BATCH_FOUR,
   ...BATCH_FIVE,
+  ...BATCH_SIX,
 ];
 
 const forensics = (slug: string) =>

@@ -37,7 +37,14 @@ describe('Norway dossier', () => {
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['forensics', 'border-and-customs', 'history', 'timeline']) {
+    /*
+     * `forensics` moved out of this list in Wave 109. Kripos states its own position — a national
+     * unit under the police directorate — and names the national forensic laboratory as one of its
+     * own departments, so the provider describes itself rather than being described by someone
+     * else. Forensic medicine is a separate question the pages read do not touch, and the module
+     * says so rather than filling the gap.
+     */
+    for (const d of ['border-and-customs', 'history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });

@@ -320,6 +320,6 @@ describe('Wave 100 — nothing about technique, and nothing borrowed', () => {
     expect(published, 'batch five grew beyond Austria and Italy').toEqual(
       expect.arrayContaining([...BATCH_FIVE]),
     );
-    expect(published.length, 'a forensics module was published without a batch').toBe(13);
+    expect(published.length, 'a forensics module was published without a batch').toBe(14);
   });
 });

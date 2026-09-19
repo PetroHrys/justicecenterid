@@ -2276,6 +2276,30 @@
       "sourceId": "no-kripos",
       "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos/"
     },
+    "no-kripos-hovedarbeidsomrader": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "ce9e07002ad626fad202ceb4f71e572efbdcad76adad7778fc2b08ff83b8b173",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:17:47.457Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "body/1/Nasjonalt kriminalteknisk laboratorium (NKL)\u001fnasjonalt kriminalteknisk laboratorium",
+      "sourceId": "no-kripos-hovedarbeidsomrader",
+      "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos/kripos-hovedarbeidsomrader"
+    },
+    "no-kripos-om-oss": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "93951c7b1b5e8e58a20a42122f491aea2669ca0a9491ca898e7f0b0ef2db2cdc",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T19:17:47.143Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "body/1/fikk påtalemyndighet i 2005\u001funderlagt Politidirektoratet",
+      "sourceId": "no-kripos-om-oss",
+      "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos"
+    },
     "no-nasjonalt-id-senter": {
       "acceptedOn": "2026-09-18",
       "contentType": "text/html",

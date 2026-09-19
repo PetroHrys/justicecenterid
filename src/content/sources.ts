@@ -6312,6 +6312,55 @@ export const SOURCES: readonly SourceRecord[] = [
     volatility: 'structural',
     note: 'SCOPE: one named training institution, on its own about page. Supports its self-description "Politihøgskolen er politiets utdanningsinstitusjon" and its stated mandate "Vårt samfunnsoppdrag er å sikre rettssikkerhet, trygghet, lov og orden gjennom utdanning, forskning og formidling". Supports the STUDENT DISTRIBUTION, which is the point of the citation: approximately 5,190 students in total, of whom roughly 3,600 are in post- and continuing education, 1,490 in bachelor studies and 100 in master’s programmes. Supports that the institution traces its origins to 1920, when a first cohort of 24 students enrolled at Statens politiskole. IMPORTANT LIMIT: the page does NOT describe the institution as a "høgskole" in its self-description, so no degree-awarding or university-status claim rests on this record beyond the named bachelor and master programmes it reports. Establishes nothing about admission, cost or outcomes, and supports no comparison with any other institution.',
   },
+  {
+    id: 'no-kripos-om-oss',
+    monitored: true,
+    type: 'government',
+    title:
+      'Kripos — Politiet.no (the national unit, its establishment and its place in the police)',
+    publisher: 'Politidirektoratet (Norway)',
+    url: 'https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'no',
+    jurisdiction: 'NO',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'body',
+      version: 1,
+      anchors: ['fikk p\u00e5talemyndighet i 2005', 'underlagt Politidirektoratet'],
+    },
+    note: 'SCOPE: what Kripos is and where it sits \u2014 nothing about any investigation, nothing about any power, and nothing about what any examination can show. The police service\u2019s own organisation page for the unit, reached from the national organisation page that lists it among the s\u00e6rorganer, read directly. Supports that Kripos is "den nasjonale enhet for bekjempelse av organisert og annen alvorlig kriminalitet", that it "ble etablert i 1959 og FIKK P\u00c5TALEMYNDIGHET I 2005", and that it "er UNDERLAGT POLITIDIREKTORATET". A STAFFING FIGURE AND THE UNIT\u2019S LEADERSHIP APPEAR ON THE PAGE AND ARE NOT PUBLISHED HERE, following the same rule applied to the Austrian federal office. Establishes nothing about the unit\u2019s internal departments, which are taken from a separate page, and nothing about forensic work.',
+  },
+  {
+    id: 'no-kripos-hovedarbeidsomrader',
+    monitored: true,
+    type: 'government',
+    title:
+      'Hovedarbeidsomr\u00e5der — Kripos, Politiet.no (what Kripos is besides an investigation unit, and its departments)',
+    publisher: 'Politidirektoratet (Norway)',
+    url: 'https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos/kripos-hovedarbeidsomrader',
+    accessedOn: '2026-09-19',
+    verifiedOn: '2026-09-19',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'no',
+    jurisdiction: 'NO',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'body',
+      version: 1,
+      anchors: [
+        'nasjonalt kriminalteknisk laboratorium',
+        'Nasjonalt kriminalteknisk laboratorium (NKL)',
+      ],
+    },
+    note: 'SCOPE: which national roles Kripos holds and which departments it is divided into. Nothing about what any department does in a case, nothing about technique, and nothing about what an examination can establish. The unit\u2019s own page, reached from its organisation page, read directly. Supports that Kripos is also "NASJONALT KRIMINALTEKNISK LABORATORIUM" \u2014 the national forensic laboratory \u2014 alongside being "nasjonalt kompetansesenter for norsk politi", "nasjonalt kontakt- og koordineringspunkt for internasjonalt politisamarbeid", "nasjonal etterretningsproduksjonsansvarlig", "nasjonalt cyberkrimsenter (NC3)" and "behandlingsansvarlig for sentrale registre i politiet". Supports that its departments are Avdeling for etterforskning og etterretning (AEE), Avdeling for internasjonalt politisamarbeid og operative tjenester (IOT), NASJONALT KRIMINALTEKNISK LABORATORIUM (NKL), Nasjonalt cyberkrimsenter (NC3), Retts- og p\u00e5taleavdelingen (RPA), Avdeling for styring og sentrale tjenester (SST), Strategisk stab (STRAT) and Kommunikasjonsstab (KOM) \u2014 SO THE NATIONAL FORENSIC LABORATORY IS A DEPARTMENT OF THE UNIT rather than a separate institute. Establishes nothing about forensic medicine, which this page does not mention, and nothing about any regional arrangement.',
+  },
   /* ------------------------------------------------------------------ */
   /* Wave 36 — named police institutions                                 */
   /* ------------------------------------------------------------------ */

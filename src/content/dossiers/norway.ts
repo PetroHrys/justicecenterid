@@ -447,17 +447,58 @@ export const NORWAY: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Norway',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      title: 'Forensic science in Norway',
+      summary:
+        'The national forensic laboratory is not an institute beside the police. It is one department of the national criminal investigation unit, which is itself subordinate to the police directorate — and that unit holds prosecuting authority of its own.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-19',
+      reviewedOn: '2026-09-19',
+      factsVerifiedOn: '2026-09-19',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'The organisation of forensic science in Norway (the forensic institutes and their relationship to the police and prosecution) has not been read to the standard required, and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
+      sources: ['no-kripos-om-oss', 'no-kripos-hovedarbeidsomrader'],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'What this page describes, and what it will not',
+          text: 'Which body performs forensic examination for the Norwegian police, and where it sits. Nothing here describes a technique, says what any examination can or cannot show, or bears on whether a court may use a result. Those are claims about evidence in criminal cases, they need a different kind of source, and this platform does not make them.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Norway does not place its police forensic work in a separate institute. Kripos describes itself as "den nasjonale enhet for bekjempelse av organisert og annen alvorlig kriminalitet" — the national unit for combating organised and other serious crime — and states that it "ble etablert i 1959 og fikk påtalemyndighet i 2005", and that it is "underlagt Politidirektoratet". So the body is a national police unit under the police directorate, and it acquired prosecuting authority forty-six years after it was set up.',
+          claim: 'fact',
+          sources: ['no-kripos-om-oss'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The forensic function is one of several national roles the same unit holds. Kripos lists itself as "nasjonalt kompetansesenter for norsk politi", "nasjonalt kriminalteknisk laboratorium", "nasjonalt kontakt- og koordineringspunkt for internasjonalt politisamarbeid", "nasjonal etterretningsproduksjonsansvarlig", "nasjonalt cyberkrimsenter (NC3)" and "behandlingsansvarlig for sentrale registre i politiet". The national forensic laboratory is therefore a ROLE OF THE UNIT rather than a separate organisation with its own name in the structure.',
+          claim: 'fact',
+          sources: ['no-kripos-hovedarbeidsomrader'],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'A department, not an institute',
+          text: 'The same page settles the question a reader would otherwise have to guess at. Kripos lists its departments, and one of them is "Nasjonalt kriminalteknisk laboratorium (NKL)" — alongside the investigation and intelligence department, the international police cooperation department, the national cyber crime centre, the legal and prosecution department, and three staff functions. So the national forensic laboratory is a DEPARTMENT INSIDE the national criminal investigation unit. That is a different arrangement from a country whose forensic institute is a separate legal body, and it is worth stating plainly because "national forensic laboratory" is a name that sounds like an institution in its own right.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'What this does not settle is how the work is divided. Nothing read says what the district police forces do for themselves, whether any examination is performed outside Kripos, or how a court-appointed or defence examination is obtained. Forensic medicine is not mentioned on either page and is not described here — a medico-legal service is a different thing from a police forensic laboratory, and nothing read establishes where Norway places it.',
+          claim: 'fact',
+          sources: ['no-kripos-hovedarbeidsomrader'],
+        },
+      ],
+      uncertainty: [
+        'FORENSIC MEDICINE IS NOT DESCRIBED. Neither page read mentions it, and a medico-legal service is a different thing from a police forensic laboratory. Where Norway places it, and under whose authority, was not established.',
+        'How forensic work is divided between Kripos and the twelve police districts was not researched. Nothing read says what a district does for itself, or what must go to the national laboratory.',
+        'What the Nasjonalt kriminalteknisk laboratorium actually examines was not established. It is named here as a department and by its role; the disciplines it covers are not listed on either page read.',
+        'Accreditation and quality standards are not established. Neither page states any, and none is claimed — which is a different thing from there being none.',
+        'How a defendant obtains an independent forensic examination in Norway was not researched.',
+        'The unit publishes a staffing figure and names its leadership. Neither is published here, following the same rule applied to the Austrian federal office.',
+        'Nothing on this page says anything about what a forensic technique can establish, how well it works, or whether a court may use a result. Those are claims about evidence in criminal cases and need a different kind of source.',
+      ],
     },
     {
       moduleId: 'border-and-customs',
