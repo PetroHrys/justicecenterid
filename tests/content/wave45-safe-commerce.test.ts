@@ -252,7 +252,14 @@ describe('Wave 45 — the restricted categories stay restricted', () => {
 /* ---------------------------------------------------------------------- */
 
 describe('Wave 45 — a disclosure never appears without a relationship', () => {
-  it('no disclosure label appears in the factual corpus', () => {
+  /*
+   * TIMEOUT RAISED, NOT THE ASSERTION WEAKENED. This scans every asserted sentence in the corpus
+   * against every disclosure label, and the corpus has grown: it took 5,496 ms in one gate run
+   * against the 5-second default and passed at about 1,800 ms on a quiet machine. A guard that
+   * fails only when the machine is busy teaches everyone to re-run it, which is how a real failure
+   * gets waved through. The work it does is unchanged.
+   */
+  it('no disclosure label appears in the factual corpus', { timeout: 30_000 }, () => {
     const text = corpusText();
     for (const label of DISCLOSURE_LABELS) {
       for (const sentence of assertedSentences(text)) {
@@ -300,7 +307,7 @@ describe('Wave 45 — a disclosure never appears without a relationship', () => 
 /* ---------------------------------------------------------------------- */
 
 describe('Wave 45 — nothing commercial is invented', () => {
-  it('no price appears anywhere in the corpus', () => {
+  it('no price appears anywhere in the corpus', { timeout: 30_000 }, () => {
     /*
      * A PRICE, not a currency amount. The corpus legitimately quotes public funding — a source
      * note records "$3 million in Budget 2024" for a museum's transition, from the government's

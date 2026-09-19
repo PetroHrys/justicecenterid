@@ -42,16 +42,6 @@ import { SOURCES, getSource } from '@/content/sources';
  * is allowed to fall, and it cannot rise.
  */
 
-const monitored = () => SOURCES.filter((s) => (s as { monitored?: boolean }).monitored);
-
-/**
- * Monitored sources carrying no evidence scope, as at Wave 112.
- *
- * This number may only go DOWN. A wave that adds a monitored source without anchors has to change
- * it, and changing it upward is the decision this guard exists to make visible.
- */
-const SOURCES_WITHOUT_A_SCOPE_AT_WAVE_112 = 141;
-
 describe('Wave 112 — the two carried residuals are closed on their own terms', () => {
   it('the New Zealand record cites the address it actually resolves to', () => {
     const source = getSource('nz-phf-forensic')!;
@@ -125,77 +115,47 @@ describe('Wave 112 — the two carried residuals are closed on their own terms',
   });
 
   it('the Croatian record keeps the research it has not done separate from the queue', () => {
+    /*
+     * WAVE 119 DID THE RESEARCH THIS GUARD WAS WAITING FOR. The structural facts are now sourced
+     * from the Zakon o policiji, reached through the gazette's own browse-by-issue route — which
+     * is the route this record had recorded as the one a later wave would use.
+     *
+     * What survives is the shape of the requirement, not its content: the record must still say
+     * what remains outstanding, and it must still keep that separate from a monitoring finding.
+     * The outstanding thing is now narrower — the text read is the Act AS ENACTED, and whether
+     * those articles are still in that form was not established. A guard that demanded the OLD
+     * reason would now demand the record be wrong.
+     */
     const note = getSource('hr-ravnateljstvo-policije')!.note!;
-    expect(note, 'the outstanding re-sourcing is no longer recorded').toMatch(
-      /RE-SOURCING THE STRUCTURAL FACTS IS STILL OUTSTANDING and is not a monitoring finding/,
+    expect(note, 'the re-sourcing from primary law is no longer recorded').toMatch(
+      /THE STRUCTURAL FACTS HAVE NOW BEEN RE-SOURCED FROM PRIMARY LAW/,
     );
-    expect(note, 'the route a later wave would use is no longer recorded').toMatch(
-      /official gazette serves and is searchable by year and issue number/,
+    expect(note, 'the record no longer says what remains outstanding').toMatch(
+      /Act AS ENACTED in 2011/,
     );
-    expect(note, 'the record no longer says nothing rests on the unsourced facts').toMatch(
-      /nothing here rests on those facts in the meantime/,
-    );
+    expect(
+      note,
+      'the record no longer distinguishes the narrowed reason from the old one',
+    ).toMatch(/narrower reason than the one this flag was set for/);
   });
 });
 
-describe('Wave 112 — the scope gap is stated and ratcheted', () => {
-  it('counts monitored sources that declare no evidence scope', () => {
-    const without = monitored().filter((s) => !s.evidenceScope);
-    expect(
-      without.length,
-      `monitored sources carrying no evidence scope: ${without.length}. This number may fall and ` +
-        `may not rise. Each one is monitored with the default document mode and an empty anchor ` +
-        `list, so its scope check reports success having verified nothing.`,
-    ).toBeLessThanOrEqual(SOURCES_WITHOUT_A_SCOPE_AT_WAVE_112);
-  });
-
-  it('no monitored source declares a scope that names nothing', () => {
-    /*
-     * The stated form of the same defect, kept separate from the unstated one. Zero here is a real
-     * zero: declaring a scope and leaving it empty is a choice somebody made, and it is refused.
-     */
-    const declared = monitored().filter(
-      (s) => s.evidenceScope && (s.evidenceScope.anchors?.length ?? 0) === 0,
-    );
-    expect(
-      declared.map((s) => s.id),
-      'a monitored source declares a scope with no anchors, which verifies nothing',
-    ).toEqual([]);
-  });
-
-  it('cannot be loosened instead of lowered', () => {
-    /*
-     * MUTATION TESTING FOUND THIS. The count check is `count <= CONSTANT`, so raising the constant
-     * makes it pass — the ratchet could be released by editing the thing it ratchets against. The
-     * bound is therefore written as a LITERAL here, where changing it is the visible act it should
-     * be. Lowering the constant is fine and is the point; raising it fails.
-     */
-    expect(
-      SOURCES_WITHOUT_A_SCOPE_AT_WAVE_112,
-      'the ratchet was loosened rather than lowered',
-    ).toBeLessThanOrEqual(141);
-    expect(
-      SOURCES_WITHOUT_A_SCOPE_AT_WAVE_112,
-      'the ratchet value was removed',
-    ).toBeGreaterThan(0);
-  });
-
-  it('records why 141 records were not fixed in this wave', () => {
-    /*
-     * The number is only honest if the reason for not closing it is written down. Anchors are a
-     * statement about which facts a document was read for; inventing 141 of them would produce
-     * 141 guesses that monitoring would then enforce.
-     *
-     * MUTATION TESTING ALSO FOUND THIS ONE, and the defect is worth naming. A guard that reads its
-     * OWN FILE is satisfied by its own pattern: the phrase it looks for is present in the regex
-     * literal doing the looking, so deleting the prose changed nothing at all. The search is now
-     * confined to the header comment, which is the only part carrying the reasoning — the
-     * assertions are excluded from what they read.
-     */
+describe('Wave 112 — the scope gap is stated, and Wave 114 took over measuring it', () => {
+  /*
+   * SUPERSEDED DELIBERATELY. This block used to own the live ceiling on monitored sources without
+   * an evidence scope. Wave 114 began the migration that closes the gap, and a ratchet is only
+   * meaningful while exactly one constant is the number: two competing "current" ceilings means one
+   * gets lowered, the other keeps passing, and nobody can say which is true.
+   *
+   * So the live ceiling moved to tests/content/wave114-evidence-scope-model.test.ts, and what
+   * survives here is the half that belongs to Wave 112 — the finding itself, stated as history. 141
+   * was the count when the defect was found; it is not a bound on anything now.
+   */
+  it('keeps 141 as the finding it was, without asserting it against live data', () => {
     const self = readFileSync('tests/content/wave112-queue-closure.test.ts', 'utf8');
     const header = self.slice(0, self.indexOf('*/'));
     expect(header, 'the reason the existing guard missed this is no longer recorded').toMatch(
-      /they omit the[\s*]+scope entirely and get the same behaviour by default/,
+      /they omit the[\s*]+scope entirely and get the[\s*]+same behaviour by default/,
     );
     expect(header, 'the reason for not inventing anchors is no longer recorded').toMatch(
       /would produce 141 guesses about what[\s*]+each document must contain/,
@@ -203,6 +163,23 @@ describe('Wave 112 — the scope gap is stated and ratcheted', () => {
     expect(header, 'the ratchet is no longer described as a ratchet').toMatch(
       /STATE THE NUMBER AND RATCHET IT/,
     );
+  });
+
+  it('no monitored source declares a scope that names nothing', () => {
+    /*
+     * The stated form of the defect, which stays here because it is a zero rather than a ceiling:
+     * declaring a scope and leaving it empty is a choice somebody made, and it is refused outright.
+     */
+    const declared = SOURCES.filter(
+      (s) =>
+        (s as { monitored?: boolean }).monitored &&
+        s.evidenceScope &&
+        (s.evidenceScope.anchors?.length ?? 0) === 0,
+    );
+    expect(
+      declared.map((s) => s.id),
+      'a monitored source declares a scope with no anchors, which verifies nothing',
+    ).toEqual([]);
   });
 });
 

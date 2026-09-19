@@ -457,7 +457,7 @@ export const DENMARK: CountryDossier = {
       sources: [],
       blocks: [],
       deferredReason:
-        'The organisation of forensic science in Denmark (the forensic institutes and their relationship to the police and prosecution) has not been read to the standard required, and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
+        'THE OFFICIAL NAVIGATION HAS NOW BEEN FOLLOWED TO ITS END, AND THIS MODULE IS STILL DECLINED. An earlier attempt was recorded as unfinished rather than refused, because the addresses tried then had been guessed and a guessed address that fails proves nothing. This time the national police service was read from its own root and through its own organisation index: the structure it publishes names its districts, its college, its museum, its national unit for special crime and its national commissioner \u2014 and no forensic provider. The University of Copenhagen\u2019s Department of Forensic Medicine serves, and what it serves is a university department page that mentions neither the police nor the Ministry of Justice and states no national role. Presenting one university\u2019s institute as the forensic system of Denmark is the error this platform refuses; forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
     },
     {
       moduleId: 'border-and-customs',

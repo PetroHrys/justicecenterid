@@ -53,7 +53,15 @@ describe('Spain dossier', () => {
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['border-and-customs', 'history', 'timeline']) {
+    /*
+     * `border-and-customs` moved out of this list in Wave 117. The deferral reason had named the
+     * difficulty exactly — the Guardia Civil, the Policía Nacional, the customs service and the EU
+     * external-border framework including Ceuta and Melilla — and one statute answers most of it:
+     * article 12 of the Ley Orgánica 2/1986 divides the border between the two forces by subject,
+     * and the Union Customs Code excludes the two cities in its own words. What the statute does
+     * NOT name — the customs administration — the page declines rather than approximates.
+     */
+    for (const d of ['history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });

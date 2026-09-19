@@ -51,6 +51,7 @@ describe('Wave 113 — the seams hold', () => {
       'canada',
       'germany',
       'netherlands',
+      'spain',
       'united-states',
     ]);
     expect(BORDER_STRUCTURES.map((r) => r.countrySlug).sort()).toEqual(published);
@@ -232,24 +233,38 @@ describe('Wave 113 — the programme record keeps its load-bearing parts', () =>
     );
   });
 
-  it('states the corpus numbers this programme actually produced', () => {
+  it('keeps the numbers it reported, as the record of a finished programme', () => {
     /*
-     * Derived here and compared with the record, so the table cannot drift from the corpus it
-     * describes. A record that reports numbers nobody recomputes is a brochure.
+     * SUPERSEDED DELIBERATELY. This used to recompute the corpus and assert it still matched the
+     * numbers in the Wave 113 record — which was right while Wave 113 was the head of the line and
+     * became wrong the moment a later programme published anything. A record describes the state at
+     * the time it was written; asserting it against live data turns every future wave into a
+     * correction of history.
+     *
+     * What survives is that the record still REPORTS those numbers, so the Wave 113 state remains
+     * recoverable, and that the corpus has not gone backwards from it. Waves 114–120 carry the live
+     * figures in their own record.
      */
     const record = readFileSync(RECORD, 'utf8');
+    for (const n of ['312', '601', '243', '51', '753']) {
+      expect(record, `the Wave 113 record no longer reports ${n}`).toContain(n);
+    }
     const published = COUNTRY_DOSSIERS.flatMap((d) =>
       d.modules.filter((m) => m.status === 'published'),
     ).length;
-    const monitored = SOURCES.filter((s) => (s as { monitored?: boolean }).monitored).length;
-    expect(published, 'the published-module count changed').toBe(312);
-    expect(SOURCES.length, 'the source count changed').toBe(601);
-    expect(monitored, 'the monitored count changed').toBe(243);
-    expect(POLICING_STRUCTURES.length, 'the policing row count changed').toBe(51);
-    expect(BORDER_STRUCTURES.length, 'the border row count changed').toBe(5);
-    for (const n of ['312', '601', '243', '51', '753']) {
-      expect(record, `the record no longer reports ${n}`).toContain(n);
-    }
+    expect(published, 'the corpus fell below the Wave 113 state').toBeGreaterThanOrEqual(312);
+    expect(
+      SOURCES.length,
+      'the source count fell below the Wave 113 state',
+    ).toBeGreaterThanOrEqual(601);
+    expect(
+      POLICING_STRUCTURES.length,
+      'the policing comparison lost rows since Wave 113',
+    ).toBeGreaterThanOrEqual(51);
+    expect(
+      BORDER_STRUCTURES.length,
+      'the border comparison lost rows since Wave 113',
+    ).toBeGreaterThanOrEqual(5);
   });
 });
 

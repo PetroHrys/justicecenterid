@@ -90,13 +90,19 @@ export const COMPARISONS: readonly Comparison[] = [
         'every jurisdiction whose policing structure this platform has established from primary sources — which is more than the jurisdictions that have a dossier here',
       against:
         'roughly two hundred states, of which this platform describes a fraction; a row means the structure was researched, not that the system is important',
-      absentees: [
-        {
-          slug: 'northern-ireland',
-          reason:
-            'Section 32 of the Police (Northern Ireland) Act 2000 states the general duty of a constable and nothing about how the service is constituted, so all five answers would read "unknown" — which presents a question as asked and answered when it was neither.',
-        },
-      ],
+      /*
+       * EMPTY, AND THE EMPTINESS IS A RESULT RATHER THAN A DEFAULT. Northern Ireland was the one
+       * declared absentee, on the ground that section 32 of the Police (Northern Ireland) Act 2000
+       * states a constable's general duty and nothing about how the service is constituted. That
+       * was true of section 32 and stopped being the whole picture when sections 1, 2, 3 and 33
+       * were read: the jurisdiction now has a row resting on what constitutes the body.
+       *
+       * The entry was left here after the row was added, so the coverage disclosure told readers a
+       * jurisdiction was absent while the table showed it. A comparison whose declared universe
+       * contradicts its own rows is the exact failure condition 6 exists to prevent, and it was
+       * found by auditing the six conditions against live data rather than by a guard.
+       */
+      absentees: [],
     },
   },
   {
@@ -175,9 +181,9 @@ export const COMPARISONS: readonly Comparison[] = [
     factsVerifiedOn: '2026-09-19',
     universe: {
       declared:
-        'every country dossier that publishes a border-and-customs module — the four whose border arrangements this platform has established from primary sources',
+        'every country dossier that publishes a border-and-customs module — those whose border arrangements this platform has established from primary sources',
       against:
-        'the thirty-six dossiers published here, of which thirty-one still defer this module, and roughly two hundred states beyond them; this many rows is a statement about what has been researched, not about which borders matter',
+        'the thirty-six dossiers published here, of which thirty still defer this module, and roughly two hundred states beyond them; this many rows is a statement about what has been researched, not about which borders matter',
       absentees: [
         {
           slug: 'france',
@@ -198,11 +204,6 @@ export const COMPARISONS: readonly Comparison[] = [
           slug: 'italy',
           reason:
             'Reachable and unfinished. The official resolver serves the founding statute of the Polizia di Stato, but the customs, maritime and immigration allocations were not read, and a row built on part of the arrangement would have implied the rest.',
-        },
-        {
-          slug: 'spain',
-          reason:
-            'Reachable and unfinished, for the same reason as Italy. The official gazette serves consolidated texts, and the allocation of border and customs functions between the two national forces was not carried far enough to answer seven questions honestly.',
         },
       ],
     },

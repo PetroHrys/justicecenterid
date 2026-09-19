@@ -116,14 +116,15 @@
       "url": "https://www.bmi.gv.at/208/start.html"
     },
     "at-sicherheitsakademie": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "finalUrl": "https://www.bmi.gv.at/104/start.html",
       "fingerprint": "33657621a43f3b704d54868082479b1dc48e8e4fdc3fd84b82c4af0e3266771a",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:37.688Z",
+      "observedAt": "2026-09-19T20:21:40.103Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Die Sicherheitsakademie ist gemäß Sicherheitspolizeigesetz die Bildungs- und Forschungseinrichtung",
       "sourceId": "at-sicherheitsakademie",
       "url": "https://www.bmi.gv.at/104/start.aspx"
     },
@@ -158,7 +159,7 @@
       "url": "https://www.legislation.gov.au/C2004A02068/latest/text"
     },
     "au-afp-actpolicing": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "finalUrl": "https://www.afp.gov.au/about-us/our-agency/act-policing",
       "fingerprint": "6ee21a3be5b1b6538808e74b0601110c6a3033964836cc239b6eaf66d43c4a8f",
@@ -171,8 +172,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:19.376Z",
+      "observedAt": "2026-09-19T20:09:53.133Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Our job is to provide high-quality and effective policing services to the Australian Capital Territory (ACT) on behalf of the ACT Government to keep t",
       "sourceId": "au-afp-actpolicing",
       "url": "https://www.afp.gov.au/about-us/our-organisation/act-policing"
     },
@@ -261,7 +263,7 @@
       "url": "https://www.legislation.gov.au/C2022A00088/latest/text"
     },
     "au-nt-police": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "fb8611e2b4e8b7fc2c564e8f929798e007722caedf94439e4dae6a6cfd052c43",
       "history": [
@@ -273,8 +275,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:21.638Z",
+      "observedAt": "2026-09-19T20:18:41.790Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Maintaining a safer Northern Territory through our Police Force",
       "sourceId": "au-nt-police",
       "url": "https://pfes.nt.gov.au/police"
     },
@@ -303,8 +306,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:07.400Z",
+      "observedAt": "2026-09-19T20:10:10.700Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Tasmania Police is an operational arm of the Department of Police, Fire and Emergency Management.",
       "sourceId": "au-tasmania-police-about",
       "url": "https://www.police.tas.gov.au/about-us/"
     },
@@ -356,7 +360,7 @@
       "url": "https://comitep.be/index.html"
     },
     "be-police-law-1998": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "bb831f63ee9a60f9bc2ab1ef66b92402f66c52853c3639a7e134448ece20a6ef",
       "history": [
@@ -368,19 +372,21 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:22.444Z",
+      "observedAt": "2026-09-19T20:11:35.259Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Loi organisant un service de police",
       "sourceId": "be-police-law-1998",
       "url": "https://www.ejustice.just.fgov.be/eli/loi/1998/12/07/1998021488/justel"
     },
     "br-anp-institucional": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "00837decb51fc589a394b4d3443f0d3da22e2dccd0431bfe4d100118f144f139",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:43.525Z",
+      "observedAt": "2026-09-19T20:21:42.736Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/A Academia Nacional de Polícia é a porta de entrada para a Polícia Federal",
       "sourceId": "br-anp-institucional",
       "url": "https://www.gov.br/pf/pt-br/assuntos/academia-nacional-de-policia-anp/institucional"
     },
@@ -397,7 +403,7 @@
       "url": "https://www.cnmp.mp.br/portal/resultados-de-busca/841-textos-retrateis/12059-sobre-o-cnmp"
     },
     "br-pf-competencias": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "46b277d13a31be338d28b5ef014aaa954e876e3d69577510038ad2dbcf2e5cec",
       "history": [
@@ -409,13 +415,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:22.344Z",
+      "observedAt": "2026-09-19T20:09:51.514Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/III - exercer as funções de polícia marítima, aeroportuária e de fronteiras;",
       "sourceId": "br-pf-competencias",
       "url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/institucional/competencias"
     },
     "br-prf-competencias": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "8820a32b2a217de1bbdd7e79ca589449d79d49b543a3bba675f675e93ed2bc41",
       "history": [
@@ -427,41 +434,45 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:23.112Z",
+      "observedAt": "2026-09-19T20:09:52.900Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/1° À Polícia Rodoviária Federal, órgão permanente, integrante da estrutura regimental do Ministério da Justiça, no âmbito das rodovias federais, compe",
       "sourceId": "br-prf-competencias",
       "url": "https://www.gov.br/prf/pt-br/acesso-a-informacao/institucional/competencias"
     },
     "bt-royal-bhutan-police-home": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "f4c18068b51742495cfa3ab878670dbd63e03a2c9acdcd4289b56770e862e46c",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:28.072Z",
+      "observedAt": "2026-09-19T20:06:00.040Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Maintaining law and order, prevention of crime and protection of life & property",
       "sourceId": "bt-royal-bhutan-police-home",
       "url": "https://rbp.gov.bt/"
     },
     "bw-police-gov": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "cfbe44dcbfa20de8168457e166e4cb27b744d777e2c7cd1cd3da924bc6b4c17c",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T23:05:00.337Z",
+      "observedAt": "2026-09-19T20:12:52.262Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/to protect life and property, prevent and detect crime, repress internal disturbances",
       "sourceId": "bw-police-gov",
       "url": "https://www.gov.bw/ministries/botswana-police-service"
     },
     "ca-cbsa-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "f356469729eb17d3fcd66667f9548bbdd418d7dd8e0a27da60df30c0ce45cac8",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:18.027Z",
+      "observedAt": "2026-09-19T20:10:08.772Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Canada Border Services Agency (CBSA) keeps communities safe and the economy moving.",
       "sourceId": "ca-cbsa-about",
       "url": "https://www.canada.ca/en/border-services-agency.html"
     },
@@ -490,13 +501,14 @@
       "url": "https://www.canada.ca/en/canadian-coast-guard.html"
     },
     "ca-ircc-mandate": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "1f8f5ae6df4ebc4d154f1b28a87817e3d293e05c9b035ecbf126521510c77f91",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T08:54:40.917Z",
+      "observedAt": "2026-09-19T20:06:01.338Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/facilitates the entry of temporary residents, manages the selection, settlement and integration of newcomers, grants citizenship and issues passports",
       "sourceId": "ca-ircc-mandate",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate.html"
     },
@@ -524,10 +536,16 @@
       "url": "https://www.opp.ca/index.php?id=123"
     },
     "ca-rcmp-act": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "4059e9119e71958f50b818a8e72acc62e7099f985a99b7bc3cd498af98029dca",
+      "fingerprint": "99d4ab0f4468f331ca7d951caa702c51d56b8fed25559b5b3ae4b37758c72467",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "4059e9119e71958f50b818a8e72acc62e7099f985a99b7bc3cd498af98029dca",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:23.051Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "7eb53b9a63d28108547a3596ea414647b24bcb443e04920e641eed8ed24168c0",
@@ -536,10 +554,11 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:23.051Z",
+      "observedAt": "2026-09-19T20:01:36.399Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/There shall continue to be a police force for Canada\u001fhas the control and management of the Force",
       "sourceId": "ca-rcmp-act",
-      "url": "https://laws-lois.justice.gc.ca/eng/acts/R-10/"
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/R-10/page-1.html"
     },
     "ca-rcmp-act-part-vi-crcc": {
       "acceptedOn": "2026-09-18",
@@ -566,7 +585,7 @@
       "url": "https://rcmp.ca/en/federal-policing/border-integrity/border-integrity-defined"
     },
     "ca-rcmp-contract": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "33718c6e9eb50de7ebbb3f94c64959ecb8e791eca4f6de17b9f453cfaf7e26b5",
       "history": [
@@ -578,8 +597,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:23.257Z",
+      "observedAt": "2026-09-19T20:05:53.589Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Provinces and territories pay 70% of RCMP costs and the federal government pays 30%\u001fs national police force, the RCMP maintains national standards and policies across contract policing jurisdictions",
       "sourceId": "ca-rcmp-contract",
       "url": "https://rcmp.ca/en/contract-policing/about"
     },
@@ -626,7 +646,7 @@
       "url": "https://rcmp.ca/en/forensic-science-and-identification-services/national-forensic-laboratory-services"
     },
     "ch-fedpol": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "01488e8ae13f275ce92d3f96a6024343b6b5d236fc85625cb75b1e31c77e5dd4",
       "history": [
@@ -638,13 +658,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:23.177Z",
+      "observedAt": "2026-09-19T20:05:53.867Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Fedpol is not a superordinate authority, but works alongside these police forces to safeguard internal and external security\u001fInstead, responsibility for maintaining public order lies with the police forces of its communes, cities and cantons",
       "sourceId": "ch-fedpol",
       "url": "https://www.fedpol.admin.ch/en/polizeikooperation-en"
     },
     "ch-institut-suisse-police-organisation": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "ad76ae9b7f90a58eb0eeb5456a6ab747350028417384fb0188e8f299d0b4e279",
       "history": [
@@ -656,8 +677,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:30:41.220Z",
+      "observedAt": "2026-09-19T20:21:43.238Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Structuré sous forme de processus opérationnels, de conduite et de soutien",
       "sourceId": "ch-institut-suisse-police-organisation",
       "url": "https://www.institut-police.ch/fr/institut/organisation"
     },
@@ -686,7 +708,7 @@
       "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2010/444/20240101/de/html/fedlex-data-admin-ch-eli-cc-2010-444-20240101-de-html.html"
     },
     "cz-muzeum-policie-historie": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "ec8ccccf894431ecfa89f95a1597b5cca79335ee5431d6b4518353645c35ecca",
       "history": [
@@ -698,13 +720,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:23.189Z",
+      "observedAt": "2026-09-19T20:10:02.696Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Muzeum Policie České republiky je umístěno v areálu pražského Karlova, který byl založen roku 1350 českým králem a pozdějším římským císařem",
       "sourceId": "cz-muzeum-policie-historie",
       "url": "https://www.muzeumpolicie.cz/Podstranky/historie/"
     },
     "cz-police": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "795ae8a9991e835c92281f3f5665d5af69d7bc3002b179374487a39aaedb752d",
       "history": [
@@ -716,13 +739,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:23.233Z",
+      "observedAt": "2026-09-19T20:05:54.339Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Tvoří ji policejní prezidium, útvary s celostátní působností, krajská ředitelství policie a útvary zřízené v rámci krajských ředitelství",
       "sourceId": "cz-police",
       "url": "https://policie.gov.cz/o-policii-cr"
     },
     "cz-police-recruitment-requirements": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "7e942f291b6c34d3f8de67c7b96dc4004104524f9b8708b3268da6dcc766a4ce",
       "history": [
@@ -734,8 +758,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:23.237Z",
+      "observedAt": "2026-09-19T20:09:57.869Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Pro naprostou většinu policejních míst je vyžadována alespoň maturita.",
       "sourceId": "cz-police-recruitment-requirements",
       "url": "https://nabor.policie.gov.cz/pozadujeme-2"
     },
@@ -752,18 +777,19 @@
       "url": "https://www.gesetze-im-internet.de/aufenthg_2004/__71.html"
     },
     "de-bayerische-polizei-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "06ae5ee31913bfe2862c65beda9510c613c504b76c6be01b37f851c3e12de62e",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:23.734Z",
+      "observedAt": "2026-09-19T20:10:12.563Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Das Bayerische Staatsministerium des Innern ist Oberste Dienstbehörde der Polizei.",
       "sourceId": "de-bayerische-polizei-about",
       "url": "https://www.polizei.bayern.de/wir-ueber-uns/index.html"
     },
     "de-bayern-polizei-ausbildung": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "d173140da1f60e7a3ea6198ca11148f2482b28d7aaaa5958553ad4ec13c82424",
       "history": [
@@ -775,8 +801,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:24.096Z",
+      "observedAt": "2026-09-19T20:18:42.709Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Wir bilden Dich 2,5 Jahre in den unterschiedlichsten Disziplinen aus",
       "sourceId": "de-bayern-polizei-ausbildung",
       "url": "https://team.polizei.bayern.de/deine-ausbildung/"
     },
@@ -807,8 +834,14 @@
     "de-berlin-polizei-ausbildung": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "346a7a78c9f2572588784dccb1c70110cc33a82d2bb0bc26afeea5ad888943b9",
+      "fingerprint": "440ea62cc8afa50a944f3caca48fe53a8948b4f1267ba7f00502790e09f426f5",
       "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "346a7a78c9f2572588784dccb1c70110cc33a82d2bb0bc26afeea5ad888943b9",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T17:32:07.724Z"
+        },
         {
           "acceptedOn": "2026-09-18",
           "fingerprint": "e5e5fb3347aae31c3c2e42e04091a660bff22049ba209732879c667df8ebb7bc",
@@ -829,16 +862,23 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:07.724Z",
+      "observedAt": "2026-09-19T20:18:38.738Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/zum Polizeimeister im Beamtenverhältnis auf Probe ernannt werden",
       "sourceId": "de-berlin-polizei-ausbildung",
       "url": "https://110prozent.berlin.de/einstiegsmoeglichkeiten/ausbildung-polizist-in/"
     },
     "de-berlin-polizei-studium": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "d2ba018e56e6bdb4e0adf15c2929b6cd86d91ce7599395bbd5d8c115d374da67",
+      "fingerprint": "0705c8ad7108215d386af38118d7285df4b4faf15862fe9b809d77fd9208c698",
       "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "d2ba018e56e6bdb4e0adf15c2929b6cd86d91ce7599395bbd5d8c115d374da67",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T17:32:07.993Z"
+        },
         {
           "acceptedOn": "2026-09-18",
           "fingerprint": "fdf4413a47e112c135653ae14db36f5b409678c294dabf6af0f33c6244ed7d2a",
@@ -859,13 +899,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:07.993Z",
+      "observedAt": "2026-09-19T20:09:57.679Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Das Studium dauert 3 Jahre und ist in 15 abgeschlossene Module gegliedert.",
       "sourceId": "de-berlin-polizei-studium",
       "url": "https://110prozent.berlin.de/einstiegsmoeglichkeiten/studium-polizist-in/"
     },
     "de-bka-home": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "cbbd70d35526b3b0acd53af10845e9dcf996c4b5f73e6ee8b2daca4245ca83f0",
       "history": [
@@ -877,8 +918,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:23.450Z",
+      "observedAt": "2026-09-19T20:05:56.084Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/übernimmt Ermittlungen im Auftrag des Generalbundesanwalts",
       "sourceId": "de-bka-home",
       "url": "https://www.bka.de/DE/Home/home_node.html"
     },
@@ -919,7 +961,7 @@
       "url": "https://www.gesetze-im-internet.de/bpolzollv/__1.html"
     },
     "de-bundespolizei-home": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "finalUrl": "https://bundespolizei.de/",
       "fingerprint": "eef909f4578c5c82c9c97e259d4f5fc46ec114f5caec6324e021d449706a0f16",
@@ -932,19 +974,21 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.074Z",
+      "observedAt": "2026-09-19T20:01:35.453Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Wir sorgen für Sicherheit in Zügen und Bahnanlagen",
       "sourceId": "de-bundespolizei-home",
       "url": "https://www.bundespolizei.de/Web/DE/_Home/home_node.html"
     },
     "de-dhpol-die-hochschule": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "77b41595e896b786c240207150a09936a838e15ab5efdf5ef7e2bff847bb2b70",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:34.737Z",
+      "observedAt": "2026-09-19T20:10:17.297Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Zentrale Aufgabe der Deutschen Hochschule der Polizei in Münster ist die Durchführung des akkreditierten zweijährigen Masterstudiengangs \"Öffentliche",
       "sourceId": "de-dhpol-die-hochschule",
       "url": "https://www.dhpol.de/die_hochschule/index.php"
     },
@@ -973,7 +1017,7 @@
       "url": "https://www.gesetze-im-internet.de/gg/art_45c.html"
     },
     "de-polizei-berlin-dienststellen": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "4f6f0d9532efe2325f1f724aeb032db164e392c97591fa4e98d2d3d3d794e4cf",
       "history": [
@@ -985,13 +1029,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:23.526Z",
+      "observedAt": "2026-09-19T20:09:59.256Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Das LKA ist das Bindeglied der Polizei Berlin und dem Bundeskriminalamt.",
       "sourceId": "de-polizei-berlin-dienststellen",
       "url": "https://www.berlin.de/polizei/dienststellen/"
     },
     "de-polizeihistorische-sammlung-berlin": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "5c3a5349f5d1ea22af8352b9d977abbfef073ea0a1e3f769fc93c54d059068ef",
       "history": [
@@ -1003,8 +1048,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:23.556Z",
+      "observedAt": "2026-09-19T20:10:05.371Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Die Polizeihistorische Sammlung ist das Museum der Berliner Polizei.",
       "sourceId": "de-polizeihistorische-sammlung-berlin",
       "url": "https://www.berlin.de/polizei/verschiedenes/polizeihistorische-sammlung/"
     },
@@ -1045,13 +1091,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:08.500Z",
+      "observedAt": "2026-09-19T20:09:54.099Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Denmark is divided into 12 geographical police districts, while Faroe Islands Police and Greenland Police each form a police district.",
       "sourceId": "dk-politi",
       "url": "https://politi.dk/en/"
     },
     "dk-politimuseet-historie": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "93508ee058d601b25ac30004dede76131d571f94add40cb3003e88684ed10893",
       "history": [
@@ -1063,8 +1110,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:24.066Z",
+      "observedAt": "2026-09-19T20:20:06.769Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/at overføre Politihistorisk Museum",
       "sourceId": "dk-politimuseet-historie",
       "url": "https://politi.dk/politimuseet/om-politimuseet/politimuseets-historie"
     },
@@ -1080,7 +1128,7 @@
       "url": "https://politi.dk/om-politiet/politiskolen"
     },
     "ee-politsei-piirivalveamet": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "3da3fb80444e92d382141f8bae14efd5e6f65f7104e842d196a071b8e88c508e",
       "history": [
@@ -1092,8 +1140,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:24.389Z",
+      "observedAt": "2026-09-19T20:11:48.714Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/preserving law and order, investigating and preventing crimes and misdemeanours, guarding the border, rescue at sea",
       "sourceId": "ee-politsei-piirivalveamet",
       "url": "https://www.politsei.ee/en/the-story-and-values"
     },
@@ -1159,7 +1208,7 @@
       "url": "https://www.ertzaintza.euskadi.eus/"
     },
     "es-guardia-civil-naturaleza-militar": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "2463cda59e4a167f420f79fd919064b1267ef648040222f4ef20fd61207c7fb9",
       "history": [
@@ -1171,8 +1220,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:24.418Z",
+      "observedAt": "2026-09-19T20:05:56.305Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/el Instituto responde a su tradicional doble dependencia de los Ministerios de Defensa e Interior",
       "sourceId": "es-guardia-civil-naturaleza-militar",
       "url": "https://web.guardiacivil.es/es/institucional/conocenos/idcorporativa/naturalezami-00001/"
     },
@@ -1200,8 +1250,20 @@
       "sourceId": "es-lo-3-1981-defensor",
       "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1981-10325"
     },
+    "es-lo-4-2000-extranjeria": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "d8907319ffd53b2f54cf2289c7e0850add035a133476765062aa38a51baa6f81",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T20:25:51.187Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Convenio de aplicación del Acuerdo de Schengen de 14 de junio de 1990",
+      "sourceId": "es-lo-4-2000-extranjeria",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-544"
+    },
     "es-lo-9-2015-regimen-personal": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "6596597ae0dd1fe5f2e96725b3b4f710afbb7304411530fd14d4176e3aa5b743",
       "history": [
@@ -1213,13 +1275,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:24.741Z",
+      "observedAt": "2026-09-19T20:10:02.393Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Son causas de pérdida de la condición de funcionario de carrera de la Policía Nacional:",
       "sourceId": "es-lo-9-2015-regimen-personal",
       "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-8468"
     },
     "es-lofcs": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "ced614dbe90ec0b7c496dc477d1c509f27d88f68ce34aa869a885d546eda224b",
       "history": [
@@ -1231,13 +1294,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:24.886Z",
+      "observedAt": "2026-09-19T20:01:34.055Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/El Cuerpo Nacional de Policía, que es un Instituto Armado de naturaleza civil",
       "sourceId": "es-lofcs",
       "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1986-6859"
     },
     "es-mossos-desquadra": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "f12a9729367eee803bca7855734a92360c1cac90c604c1b8ae9871392e331e4d",
       "history": [
@@ -1249,8 +1313,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:24.980Z",
+      "observedAt": "2026-09-19T20:20:06.054Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Mossos d'Esquadra és la policia pròpia de Catalunya",
       "sourceId": "es-mossos-desquadra",
       "url": "https://mossos.gencat.cat/ca/els_mossos_desquadra/"
     },
@@ -1292,13 +1357,14 @@
       "url": "https://www.policia.es/_es/index.php"
     },
     "eu-cepol-mission": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "76fe963aad927ad8305608886e10a28599977f6fac6227b27878a4ce506e5ad7",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:37.448Z",
+      "observedAt": "2026-09-19T20:21:39.884Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/CEPOL's mission is making Europe a safer place through law enforcement training and learning",
       "sourceId": "eu-cepol-mission",
       "url": "https://www.cepol.europa.eu/about/mission-vision-and-values"
     },
@@ -1394,7 +1460,7 @@
       "url": "https://www.policeconduct.gov.uk/about-us"
     },
     "ew-joining-police-entry-routes": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "adc236fb0b9f2df297e8820326917d2171a13a76805f2602e3f335e8e6640e6e",
       "history": [
@@ -1406,8 +1472,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:25.300Z",
+      "observedAt": "2026-09-19T20:09:56.817Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/at the end of three years, you’ll gain a Level 6 Degree in Professional Policing Practice.",
       "sourceId": "ew-joining-police-entry-routes",
       "url": "https://www.joiningthepolice.co.uk/application-process/ways-in-to-policing/apprenticeship-pcda-entry-route"
     },
@@ -1474,7 +1541,7 @@
       "url": "https://www.legislation.gov.uk/ukpga/1996/16/section/1"
     },
     "ew-police-eligibility-criteria": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "aa49508ad4629a3f7af84ef9805e545ddf584cd7e8b3103a7d2894d56d60aa81",
       "history": [
@@ -1486,8 +1553,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:25.649Z",
+      "observedAt": "2026-09-19T20:18:39.395Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/the 43 police forces across England and Wales recruit directly",
       "sourceId": "ew-police-eligibility-criteria",
       "url": "https://www.joiningthepolice.co.uk/is-policing-right-for-me/common-questions"
     },
@@ -1504,7 +1572,7 @@
       "url": "https://www.legislation.gov.uk/ukpga/1985/23/section/3"
     },
     "fi-intermin-police": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "6c7735c4a710e5d907afb276b85a1c91e5ba7bd0758610aa46c6324b54eb787d",
       "history": [
@@ -1516,13 +1584,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:25.506Z",
+      "observedAt": "2026-09-19T20:09:55.102Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The National Police Board guides and directs operational police activities.",
       "sourceId": "fi-intermin-police",
       "url": "https://intermin.fi/en/police"
     },
     "fi-polamk-bachelor": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "a30d0c518a4e737532cec093e919ba6569089fa622ee3b99c3557b8a7b124b6d",
       "history": [
@@ -1534,13 +1603,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:25.380Z",
+      "observedAt": "2026-09-19T20:10:05.886Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/There is no upper age limit in the Police University College's student selection process.",
       "sourceId": "fi-polamk-bachelor",
       "url": "https://polamk.fi/en/bachelor-of-police-services"
     },
     "fi-polamk-in-brief": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "ace3b445b791aaf9696b668e7c747c3310071e9418c9d5897531515e3471fdea",
       "history": [
@@ -1552,8 +1622,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:25.423Z",
+      "observedAt": "2026-09-19T20:10:05.585Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Driver Training Centre, located in Pieksämäki, is also part of the Police University College.",
       "sourceId": "fi-polamk-in-brief",
       "url": "https://polamk.fi/en/the-police-university-college-in-brief"
     },
@@ -1569,13 +1640,14 @@
       "url": "https://polamk.fi/en/information-about-the-website"
     },
     "fi-poliisi-tasks-and-activities": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "a4b93bf5d55d1f0afe602daab69f3d3901223f1a6487875dceeb700c19e33819",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:38.525Z",
+      "observedAt": "2026-09-19T20:10:17.518Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The national units of the police include the National Bureau of Investigation and the Police University College .",
       "sourceId": "fi-poliisi-tasks-and-activities",
       "url": "https://poliisi.fi/en/tasks-and-activities"
     },
@@ -1598,13 +1670,14 @@
       "url": "https://poliisimuseo.fi/en/the-museum-in-brief"
     },
     "gi-royal-gibraltar-police-organisation": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "19e9b815e67b13fcae05696460ae0943bb30e5453d40ab146a44e273ff5d2e6d",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:23.148Z",
+      "observedAt": "2026-09-19T20:10:12.336Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/On the 12th June 1992, Her Majesty Queen Elizabeth II graciously conferred the prefix \"Royal\" to the Gibraltar Police.",
       "sourceId": "gi-royal-gibraltar-police-organisation",
       "url": "https://www.police.gi/about-us/our-organisation"
     },
@@ -1633,8 +1706,20 @@
       "sourceId": "hr-ravnateljstvo-policije",
       "url": "https://policija.gov.hr/"
     },
+    "hr-zakon-o-policiji-2011": {
+      "acceptedOn": "2026-09-19",
+      "contentType": "text/html",
+      "fingerprint": "32440b5570148b0f64228943c9586f3c488613580b6d3e59652efecd66bc66e2",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-19T20:37:35.359Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Policija je jedinstveno organizirana u tri hijerarhijske razine\u001fRavnateljstvo policije kao upravna organizacija u sastavu Ministarstva",
+      "sourceId": "hr-zakon-o-policiji-2011",
+      "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2011_03_34_762.html"
+    },
     "hu-rendorseg-feladata": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "63a271e6c90f1f4eb4f4e09ced421d876ebd9769c4a5923a6ac42e356112738f",
       "history": [
@@ -1646,13 +1731,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:25.574Z",
+      "observedAt": "2026-09-19T20:05:58.258Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/a határforgalom ellenőrzése, a terrorizmus elleni küzdelem",
       "sourceId": "hu-rendorseg-feladata",
       "url": "https://www.police.hu/hu/a-rendorsegrol/testulet/altalanosan/a-rendorseg-feladata"
     },
     "hu-rendorseg-szervezete": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "f1a50356fc46b8afe86987e4412fdf1375f8aeaea1c373e323de78c86946b669",
       "history": [
@@ -1664,13 +1750,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:25.607Z",
+      "observedAt": "2026-09-19T20:11:33.924Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Egyes kiemelt feladatok ellátására létrehozott szervei a Készenléti Rendőrség",
       "sourceId": "hu-rendorseg-szervezete",
       "url": "https://www.police.hu/hu/a-rendorsegrol/testulet/altalanosan/a-rendorseg-szervezete"
     },
     "id-bnn-profil": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "12ec0ff19cf169fc8d2bc8a19ea4fd70ca35e7145959648a7e149903450b07ae",
       "history": [
@@ -1682,8 +1769,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T10:30:44.223Z",
+      "observedAt": "2026-09-19T20:20:07.743Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/BKNN diganti dengan Badan Narkotika Nasional",
       "sourceId": "id-bnn-profil",
       "url": "https://bnn.go.id/profil/"
     },
@@ -1719,10 +1807,16 @@
       "url": "https://www.garda.ie/en/about-us/"
     },
     "ie-garda-act-2005": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
-      "fingerprint": "8876e36349dd63d99b266aff680d6f2f6396ddaf35654d356f9603e0fd621bcc",
+      "fingerprint": "a1eb93d8fefd5b913a5fb7a2cb68a314413e1d94aa69cf7ed5094979401c67f2",
       "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "8876e36349dd63d99b266aff680d6f2f6396ddaf35654d356f9603e0fd621bcc",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T18:44:25.796Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "5d975a6b56df0c5903da300c77d178aa789491101b1f541921961e32210dd405",
@@ -1731,13 +1825,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:25.796Z",
+      "observedAt": "2026-09-19T20:01:37.179Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The function of the Garda Síochána is to provide\u001fcontinues in being under this Act as a police service",
       "sourceId": "ie-garda-act-2005",
-      "url": "https://www.irishstatutebook.ie/eli/2005/act/20/enacted/en/html"
+      "url": "https://revisedacts.lawreform.ie/eli/2005/act/20/revised/en/html"
     },
     "ie-garda-educational-requirements": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "60f638bdce70db1301ec645bae00a36287935a2008e2a14c5a480b295eac0bc3",
       "history": [
@@ -1749,8 +1844,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:26.054Z",
+      "observedAt": "2026-09-19T20:09:57.428Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/In certain cases, a Pass in the Applied Leaving Certificate may be deemed equivalent to an Ordinary Leaving Certificate.",
       "sourceId": "ie-garda-educational-requirements",
       "url": "https://www.garda.ie/en/careers/career-faqs/what-are-the-educational-requirements-.html"
     },
@@ -1764,7 +1860,7 @@
       "url": "https://www.garda.ie/en/careers/garda-trainee-recruitment-2024-it-s-a-job-worth-doing-campaign/information-booklet-garda-trainee-2024.pdf"
     },
     "ie-garda-museum-dublin-castle": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "73b2906250fdb82c173d7dbe75d866a93f2c2d6a046e56f2b148b2bea5c67f6f",
       "history": [
@@ -1776,13 +1872,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:26.289Z",
+      "observedAt": "2026-09-19T20:10:03.365Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Garda museum is located at the Treasury Building, Dublin Castle The Garda Museum and Archives are located at Treasury Building, Dublin Castle.",
       "sourceId": "ie-garda-museum-dublin-castle",
       "url": "https://www.garda.ie/en/about-us/our-history/the-garda-museum-at-dublin-castle/"
     },
     "ie-garda-organisational-structure": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "072716bf772f427274eddc2e4276ef8e54112eb07237c7db85eff2488beaf4f2",
       "history": [
@@ -1794,8 +1891,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:26.218Z",
+      "observedAt": "2026-09-19T20:10:00.402Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Commissioner is assisted by two Deputy Commissioners and a Chief Corporate Officer.",
       "sourceId": "ie-garda-organisational-structure",
       "url": "https://www.garda.ie/en/about-us/organisational-structure/"
     },
@@ -1809,7 +1907,7 @@
       "url": "https://www.garda.ie/en/careers/garda-trainee-recruitment-2024-it-s-a-job-worth-doing-campaign/information-booklet-garda-trainee-2024.pdf"
     },
     "it-carabinieri-compiti-funzioni-dipendenze": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "24b24f687a9f5bdc3b398f46d61c2190c98d2d72698b79c76aa40f24903e23b9",
       "history": [
@@ -1821,13 +1919,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:26.785Z",
+      "observedAt": "2026-09-19T20:01:34.974Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/in servizio permanente di pubblica sicurezza",
       "sourceId": "it-carabinieri-compiti-funzioni-dipendenze",
       "url": "https://www.carabinieri.it/chi-siamo/oggi/organizzazione/in-generale/compiti-funzioni-e-dipendenze"
     },
     "it-interno-pubblica-sicurezza": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "ab665d90a7484621824877eee9e6eda0219ffead811e1e95e27e638bc35482d7",
       "history": [
@@ -1839,8 +1938,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:26.278Z",
+      "observedAt": "2026-09-19T20:11:33.523Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/al coordinamento tecnico-operativo delle Forze di polizia",
       "sourceId": "it-interno-pubblica-sicurezza",
       "url": "https://www.interno.gov.it/it/ministero/dipartimenti/dipartimento-pubblica-sicurezza"
     },
@@ -1890,19 +1990,21 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:10.803Z",
+      "observedAt": "2026-09-19T20:20:07.961Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Al Dipartimento della Pubblica Sicurezza è preposto un prefetto con le funzioni di Capo della Polizia",
       "sourceId": "it-poliziadistato-organizzazione",
       "url": "https://www.poliziadistato.it/articolo/organizzazione-1"
     },
     "jm-jcf-home": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "c2acde3480c57d6ad9511865928a4549303b1e41ff670de9324fa8b91641d9ad",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:29.106Z",
+      "observedAt": "2026-09-19T20:12:50.778Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/is committed to protecting lives and property, preventing crime, and strengthening public confidence",
       "sourceId": "jm-jcf-home",
       "url": "https://jcf.gov.jm/"
     },
@@ -1934,8 +2036,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:11.525Z",
+      "observedAt": "2026-09-19T20:09:56.281Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/(11) The Unit shall not be subject to the control, direction or command of the Kenya Police, Administration Police or the Directorate .",
       "sourceId": "ke-nps-act-cap84-iau",
       "url": "https://new.kenyalaw.org/akn/ke/act/2011/11a/eng@2023-09-15"
     },
@@ -1952,13 +2055,14 @@
       "url": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73561&lang=ENG"
     },
     "li-landespolizei-organisation": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "0c3d0d4e823e21b7d2f6e661b4c52e29933ccec2db7c998ab96615d6e82cb80a",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:22.925Z",
+      "observedAt": "2026-09-19T20:12:51.273Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/den Auftrag, die öffentliche Sicherheit und Ordnung zu gewährleisten",
       "sourceId": "li-landespolizei-organisation",
       "url": "https://www.landespolizei.li/ueber-uns/organisation"
     },
@@ -1985,13 +2089,14 @@
       "url": "https://www.policijas.koledza.gov.lv/lv/par-mums"
     },
     "lv-valsts-policija-mission": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "e69296ffdd26330cd00d414068a8d401bb372457c47aba5c6b9b99a9aa2c792c",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:22.261Z",
+      "observedAt": "2026-09-19T20:12:52.645Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Novērš un atklāj noziedzīgus nodarījumus, kā arī citus likumpārkāpumus",
       "sourceId": "lv-valsts-policija-mission",
       "url": "https://www.vp.gov.lv/lv/misija-vizija-vertibas"
     },
@@ -2139,18 +2244,19 @@
       "url": "https://wetten.overheid.nl/BWBR0023746"
     },
     "nl-fiod-what": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "7fd3423ce193875b970188f1d4070126c0ccfb62f7ec3798c8048f786957a8d1",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:23.513Z",
+      "observedAt": "2026-09-19T20:20:08.348Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Wij zijn de opsporingsdienst van het ministerie van Financiën",
       "sourceId": "nl-fiod-what",
       "url": "https://www.fiod.nl/wat-doet-de-fiod/"
     },
     "nl-gov-police": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "finalUrl": "https://www.government.nl/themes/government-and-democracy/police/organisation-of-the-dutch-police",
       "fingerprint": "875f3ed844fbcbbc21516c31cb70a61dcc6d2574b846e4854fe2fde065cf2d78",
@@ -2163,13 +2269,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:26.878Z",
+      "observedAt": "2026-09-19T20:09:53.480Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Dutch national police force consists of 10 Regional Units, the Central Unit and the Police Services Centre.",
       "sourceId": "nl-gov-police",
       "url": "https://www.government.nl/topics/police/organisation-of-the-dutch-police"
     },
     "nl-marechaussee-defensie": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "397f394ec0e636849e1e955ac3df775e4135e64b0fd9b450faa7d5f2f187f3f3",
       "history": [
@@ -2181,8 +2288,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:26.914Z",
+      "observedAt": "2026-09-19T20:11:33.708Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/de militaire taken van de Koninklijke Marechaussee als krijgsmachtdeel van Defensie",
       "sourceId": "nl-marechaussee-defensie",
       "url": "https://www.defensie.nl/organisatie/marechaussee"
     },
@@ -2199,7 +2307,7 @@
       "url": "https://www.forensischinstituut.nl/over-het-nfi"
     },
     "nl-politie-opleidingsoverzicht": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "f2ae788031944c2233eaeaf413e1971884e7ea7cc4cdaa5706738d66ae430a6d",
       "history": [
@@ -2211,13 +2319,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:26.931Z",
+      "observedAt": "2026-09-19T20:18:39.807Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/politieopleiding mbo 4-niveau",
       "sourceId": "nl-politie-opleidingsoverzicht",
       "url": "https://kombijde.politie.nl/agent-worden/overzicht-opleidingen/intro"
     },
     "nl-politie-toelatingseisen": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "305a5de7e56146b2706282bc15645acdb4958462eedc59bc11e7a6b4abe5cc1e",
       "history": [
@@ -2229,13 +2338,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:26.968Z",
+      "observedAt": "2026-09-19T20:18:39.614Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/de Nederlandse nationaliteit moet hebben",
       "sourceId": "nl-politie-toelatingseisen",
       "url": "https://kombijde.politie.nl/agent-worden/toelatingseisen/toelatingseisen"
     },
     "nl-politieacademie-basisopleidingen": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "924ffc8e6656cf821e0caacaa9c9551ae121234feca71477ca8bc3e8715444dc",
       "history": [
@@ -2247,13 +2357,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:27.018Z",
+      "observedAt": "2026-09-19T20:18:37.963Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/De basispolitieopleiding op niveau 4 duurt twee jaar",
       "sourceId": "nl-politieacademie-basisopleidingen",
       "url": "https://www.politieacademie.nl/opleidingen/ik-wil-bij-de-politie/basispolitieopleidingen"
     },
     "nl-politieacademie-organisatiestructuur": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "65308ee14cb43f908f2dbca5080b2dce2f02dd52fb2384f20717806a7d3d5f0f",
       "history": [
@@ -2265,19 +2376,21 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:27.112Z",
+      "observedAt": "2026-09-19T20:09:58.629Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Politieacademie en de politie De Politieacademie is sinds 2017 onderdeel van de politie.",
       "sourceId": "nl-politieacademie-organisatiestructuur",
       "url": "https://www.politieacademie.nl/over-ons/organisatiestructuur"
     },
     "nl-politieacademie-over-ons": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "e924f8fcc4cc34cf1b4b958b747f9cc028c66079f63b3c58cddfc8871fe14f0b",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:44.165Z",
+      "observedAt": "2026-09-19T20:21:43.497Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/zodat politiecollega's hun werk goed, bekwaam en veilig kunnen doen",
       "sourceId": "nl-politieacademie-over-ons",
       "url": "https://www.politieacademie.nl/over-ons"
     },
@@ -2417,7 +2530,7 @@
       "url": "https://www.politiet.no/globalassets/tall-og-fakta/bemanning-ressurser-og-dekningsgrad/ressursanalyser/ressursanalysen-2024.pdf"
     },
     "no-politihogskolen-om-oss": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "fcdc1751de4cab3ce9380966dd6da5fd5d88702e5fc447d6c7500d4f7e0208d9",
       "history": [
@@ -2429,24 +2542,26 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:27.425Z",
+      "observedAt": "2026-09-19T20:09:59.016Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Vårt samfunnsoppdrag er å sikre rettssikkerhet, trygghet, lov og orden gjennom utdanning, forskning og formidling.",
       "sourceId": "no-politihogskolen-om-oss",
       "url": "https://www.politihogskolen.no/om-oss/"
     },
     "no-politihogskolen-om-oss-2026": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "fcdc1751de4cab3ce9380966dd6da5fd5d88702e5fc447d6c7500d4f7e0208d9",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:34.479Z",
+      "observedAt": "2026-09-19T20:20:06.379Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Politihøgskolen er politiets utdanningsinstitusjon",
       "sourceId": "no-politihogskolen-om-oss-2026",
       "url": "https://www.politihogskolen.no/om-oss/"
     },
     "no-politihogskolen-opptakskrav": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "5bd7902dc15c7bf1e63b2c5f8aa77eda41ac57e7648a219deca5597b4c73971d",
       "history": [
@@ -2458,8 +2573,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:27.497Z",
+      "observedAt": "2026-09-19T20:18:43.096Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/er du nødt til å dekke alle opptakskravene, inkludert bestå opptaksprøver",
       "sourceId": "no-politihogskolen-opptakskrav",
       "url": "https://www.politihogskolen.no/studier/politiutdanning/soknad-og-opptak/opptakskrav/"
     },
@@ -2481,13 +2597,14 @@
       "url": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/utrykningspolitiet/"
     },
     "nz-customs-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "2acab9b898f7027dc3e83afcc5cfad76007752d87b0b3d20d63013ba9d857de5",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:31.897Z",
+      "observedAt": "2026-09-19T20:10:16.460Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The New Zealand Customs Service protects and promotes New Zealand through world class border management.",
       "sourceId": "nz-customs-about",
       "url": "https://www.customs.govt.nz/about-us"
     },
@@ -2540,7 +2657,7 @@
       "url": "https://www.newcops.govt.nz/can-i-be-a-cop/what-do-i-need"
     },
     "nz-police-insignia-history": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "bef79246d7ba00b8006f9a1705742fe90c138156bea0eedbf7881cd4bfc1433a",
       "history": [
@@ -2552,13 +2669,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:28.503Z",
+      "observedAt": "2026-09-19T20:20:38.909Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The insignia of rank worn by New Zealand police officers have their origins in our colonial past",
       "sourceId": "nz-police-insignia-history",
       "url": "https://www.police.govt.nz/about-us/history/insignia"
     },
     "nz-police-museum-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "8bb866673a8ea7f4e6022bcb95ef15c11b5e8907633518e2fbbc00556ee97f92",
       "history": [
@@ -2570,13 +2688,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.459Z",
+      "observedAt": "2026-09-19T20:10:04.574Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Located on the campus of the Royal New Zealand Police College in Porirua the Museum is in perfect context.",
       "sourceId": "nz-police-museum-about",
       "url": "https://www.police.govt.nz/about-us/history-museum/museum/about-museum"
     },
     "nz-police-structure": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "233cee97f469316b87a4b1d452cc6118daf14de71c78862417911442aada0e3f",
       "history": [
@@ -2588,13 +2707,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:28.866Z",
+      "observedAt": "2026-09-19T20:05:55.505Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/New Zealand Police is divided into 12 districts, 9 in the North Island and 3 in the South",
       "sourceId": "nz-police-structure",
       "url": "https://www.police.govt.nz/about-us/structure"
     },
     "nz-police-whats-in-a-rank": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "fc085cda5132752fc37c41f5bc105e2056717cb2cbe147926429ce57fdeb5b75",
       "history": [
@@ -2606,8 +2726,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:28.907Z",
+      "observedAt": "2026-09-19T20:10:01.583Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The sergeant’s rank in New Zealand Police is signified by three chevrons.",
       "sourceId": "nz-police-whats-in-a-rank",
       "url": "https://www.police.govt.nz/news/ten-one-magazine/whats-rank"
     },
@@ -2621,13 +2742,14 @@
       "url": "https://policehumanrightsresources.org/content/uploads/2016/07/Policing-Act-New-Zealand-2008.pdf"
     },
     "pg-rpngc-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "92fcb776f90eab5b77ca08f1bb9620aaca9b3eec9fc532af20d8ff454606c5cd",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:21.590Z",
+      "observedAt": "2026-09-19T20:10:12.083Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Royal Papua New Guinea Constabulary is the national Police Force of Papua New Guinea.",
       "sourceId": "pg-rpngc-about",
       "url": "https://rpngc.gov.pg/about-rpngc/"
     },
@@ -2645,7 +2767,7 @@
       "url": "https://clkp.policja.pl/clk/clkp/historia"
     },
     "pl-police": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "0272b9173dd1dc0bf7b5047da16b603c17287cd42d763162487f7d9081946e60",
       "history": [
@@ -2657,13 +2779,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.444Z",
+      "observedAt": "2026-09-19T20:20:37.709Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Tworzy się Policję, jako umundurowaną i uzbrojoną formację przeznaczoną do ochrony bezpieczeństwa obywateli",
       "sourceId": "pl-police",
       "url": "https://api.sejm.gov.pl/eli/acts/DU/1990/179/text.html"
     },
     "pt-gnr-missao": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "ed4f7ef50f05f9e5a9726eb1abdccf35a39f6cda64737400f9b1cb1d2291781d",
       "history": [
@@ -2675,8 +2798,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.460Z",
+      "observedAt": "2026-09-19T20:05:56.820Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/assegurar a legalidade democrática, garantir a segurança interna e os direitos dos cidadãos, bem como colaborar na execução da política de defesa nacional\u001fuma força de segurança de natureza militar, constituída por militares organizados num corpo especial de tropas",
       "sourceId": "pt-gnr-missao",
       "url": "https://www.gnr.pt/missao.aspx"
     },
@@ -2716,7 +2840,7 @@
       "url": "https://www.policiajudiciaria.pt/wp-content/uploads/2021/12/Lei-49.2008-Lei-de-Organizacao-de-Investigacao-Criminal-DRE.pdf"
     },
     "pt-policia-judiciaria-missao": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "6acdeb83242bbb80843e1057fd660651e06997878a1865f0faf18882fae4dee1",
       "history": [
@@ -2728,8 +2852,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.882Z",
+      "observedAt": "2026-09-19T20:20:08.981Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Realizar, enquanto entidade oficial, perícias e exames",
       "sourceId": "pt-policia-judiciaria-missao",
       "url": "https://www.policiajudiciaria.pt/missao/"
     },
@@ -2845,7 +2970,7 @@
       "url": "https://polisen.se/jobb-och-utbildning/jobba-hos-polisen/nationellt-forensiskt-centrum/"
     },
     "se-polisen": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "d089bc80aa9d33b094644c1371b58380e0426ab4a038675427cb917bb30e3b4a",
       "history": [
@@ -2857,13 +2982,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.602Z",
+      "observedAt": "2026-09-19T20:05:54.161Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/led by National Police Commissioner Petra Lundh",
       "sourceId": "se-polisen",
       "url": "https://polisen.se/en/the-swedish-police/the-swedish-police-authority/"
     },
     "se-polismuseet-om": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "8aa559d435e12b4369d27c1bd016932e948d0d3f879c03a023f45d4f8317348d",
       "history": [
@@ -2875,8 +3001,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.774Z",
+      "observedAt": "2026-09-19T20:20:05.811Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Vi är en del av polisen och har i uppdrag att förmedla kunskap om polisens arbete",
       "sourceId": "se-polismuseet-om",
       "url": "https://polismuseet.se/om-polismuseet/"
     },
@@ -2899,13 +3026,14 @@
       "url": "https://polismuseet.se/veta-mer/polismuseets-samlingar/"
     },
     "sg-home-team-academy-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "c326fabd04ea115dbacb2a3ebd1b4cc2eb3466aeede1726c91d81cad87f0c0bf",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:40.007Z",
+      "observedAt": "2026-09-19T20:21:40.298Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/the Home Team Academy (HTA) is a department of the Ministry of Home Affairs",
       "sourceId": "sg-home-team-academy-about",
       "url": "https://www.hta.gov.sg/about-hta/"
     },
@@ -2941,8 +3069,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:12.083Z",
+      "observedAt": "2026-09-19T20:20:39.119Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Under the unified Police scheme, non-graduate officers can look forward to a rewarding career",
       "sourceId": "sg-police-career-roadmap",
       "url": "https://www.police.gov.sg/Join-Us/Police-Officer/Career-Roadmap"
     },
@@ -2950,8 +3079,14 @@
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "finalUrl": "https://www.police.gov.sg/",
-      "fingerprint": "22481776360f1ea35041329a32c9d0a8da8a98a43202562923669ea37cd3dc4c",
+      "fingerprint": "dab97d5d6d2236bb06e751970956ac6e1533cd91afb107e967b88359710d29c9",
       "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "22481776360f1ea35041329a32c9d0a8da8a98a43202562923669ea37cd3dc4c",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T17:32:12.259Z"
+        },
         {
           "acceptedOn": "2026-09-18",
           "fingerprint": "6310b58e9c25bb598f2c525c8916162d635492002fc2a9d649dd2dce3282241a",
@@ -2972,13 +3107,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:12.259Z",
+      "observedAt": "2026-09-19T20:11:34.118Z",
       "outcome": "content-observed",
+      "scopeIdentity": "body/1/is a uniformed organisation under the purview of the Ministry of Home Affairs",
       "sourceId": "sg-spf",
       "url": "https://www.police.gov.sg"
     },
     "tna-police-records": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "e461fc9674d252abc3a2a433f6fafc7fffc64d89d0c8d3d136a6dc03c9cd9b13",
       "history": [
@@ -2990,19 +3126,21 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.690Z",
+      "observedAt": "2026-09-19T20:09:55.483Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Only the records of the Metropolitan Police, the Royal Irish Constabulary, Palestine Police and transport police are held at The National Archives.",
       "sourceId": "tna-police-records",
       "url": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/police/"
     },
     "tt-ttps-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "6d231ae2dada15ac8b01be802cb47e35dcfcd5b3019e9ae11a2f112c2841d4c0",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:34.051Z",
+      "observedAt": "2026-09-19T20:10:17.034Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Trinidad and Tobago Police Service is committed to delivering professional law enforcement services to safeguard the residents",
       "sourceId": "tt-ttps-about",
       "url": "https://ttps.gov.tt/about/"
     },
@@ -3130,18 +3268,19 @@
       "url": "https://supreme.court.gov.ua/supreme/pro_sud/"
     },
     "ug-police-history": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "68987bdebcd94022d0816a336f6434497fd7b0d3703c2e577f9d01d340ff31ef",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:25.553Z",
+      "observedAt": "2026-09-19T20:10:13.425Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/At the same time, the Uganda Police introduced mechanised transport, formal traffic units and more structured training.",
       "sourceId": "ug-police-history",
       "url": "https://upf.go.ug/history-of-upf/"
     },
     "uk-btp-what-makes-us-different": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "707bc3311622d5ee91d842f63672b400e19d0aff571357e7f989ed4449c7254d",
       "history": [
@@ -3153,8 +3292,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.864Z",
+      "observedAt": "2026-09-19T20:09:58.192Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/BTP is uniquely positioned under the Department for Transport rather than the Home Office, and we are primarily funded by the rail industry, not direc",
       "sourceId": "uk-btp-what-makes-us-different",
       "url": "https://careers.btp.police.uk/about-us/what-makes-us-different/"
     },
@@ -3225,7 +3365,7 @@
       "url": "https://www.legislation.gov.uk/ukpga/2004/20/section/56"
     },
     "uk-nca-who-we-are": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "35ee9f0d544a99bc38537544b2d1e51876f4f6c194e294b8bbae524a061fd8eb",
       "history": [
@@ -3237,8 +3377,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.934Z",
+      "observedAt": "2026-09-19T20:09:59.699Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The National Crime Agency leads the UK’s fight to cut serious and organised crime, protecting the public by targeting and pursuing those criminals who",
       "sourceId": "uk-nca-who-we-are",
       "url": "https://www.nationalcrimeagency.gov.uk/who-we-are"
     },
@@ -3261,7 +3402,7 @@
       "url": "https://www.nipolicingboard.org.uk/psni-recruitment"
     },
     "uk-police-scotland-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "6f8037814bbadc2d0941f2551dedb1b4bc0a27fc3f7aec3f63d3c944983f164d",
       "history": [
@@ -3273,13 +3414,14 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.988Z",
+      "observedAt": "2026-09-19T20:05:55.815Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Scottish Police Authority (SPA) was established at the same time as Police Scotland\u001fthe whole of Scotland, some 28,168 square miles, covering a third of the United Kingdom",
       "sourceId": "uk-police-scotland-about",
       "url": "https://www.scotland.police.uk/about-us/"
     },
     "uk-police-scotland-pay-grading": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "83b2b61f13534f166e395144ae6cd1b38fcb4d96172bbc334f29c83ca5fce9ad",
       "history": [
@@ -3291,8 +3433,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:30.008Z",
+      "observedAt": "2026-09-19T20:10:01.910Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/All officers move to this salary point on completion of one years’ service as a constable.",
       "sourceId": "uk-police-scotland-pay-grading",
       "url": "https://www.scotland.police.uk/about-us/finance/pay-and-grading-structure/"
     },
@@ -3345,8 +3488,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:16.714Z",
+      "observedAt": "2026-09-19T20:11:33.322Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/a total of 17,541 state and local agencies performed law enforcement functions in the United States",
       "sourceId": "us-bjs-csllea-2018",
       "url": "https://bjs.ojp.gov/library/publications/census-state-and-local-law-enforcement-agencies-2018-statistical-tables"
     },
@@ -3360,24 +3504,26 @@
       "url": "https://bjs.ojp.gov/document/slletatti22st.pdf"
     },
     "us-capitol-police-mission": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "ce5e3290c614a98e0536797fb16b3a74adae0f87c7df42b407748cf9f14c5ca3",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:14.555Z",
+      "observedAt": "2026-09-19T20:10:06.524Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/In 1873, the Capitol Police Board was established, and the Architect of the Capitol was added to the Board.",
       "sourceId": "us-capitol-police-mission",
       "url": "https://www.uscp.gov/the-department/our-mission"
     },
     "us-cbp-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "8417d3cc3f2ddb45dc78d1fa75d07ccd6a1ee0afd4301802f008ff413d069170",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:13.998Z",
+      "observedAt": "2026-09-19T20:10:06.280Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Customs and Border Protection (CBP) is one of the world’s largest law enforcement organizations and the largest federal law enforcement agency within",
       "sourceId": "us-cbp-about",
       "url": "https://www.cbp.gov/about"
     },
@@ -3424,24 +3570,26 @@
       "url": "https://oig.justice.gov/about"
     },
     "us-fletc-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "31901ae4dfde41d9555c2935af1e24f5743bfc8ee02098806ede33affd46ef76",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:40.242Z",
+      "observedAt": "2026-09-19T20:21:40.683Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/provides career-long training to law enforcement professionals to help them fulfill their responsibilities",
       "sourceId": "us-fletc-about",
       "url": "https://www.fletc.gov/about"
     },
     "us-fletc-history": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "936b2742ba3b6a3192284cefa26f7a899ca0550b7de340004d02d42e2b3c63fc",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:42.444Z",
+      "observedAt": "2026-09-19T20:10:17.873Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/On March 1, 2003, the FLETC formally transferred from the Treasury Department to the newly created Department of Homeland Security, along with some 20",
       "sourceId": "us-fletc-history",
       "url": "https://www.fletc.gov/fletc-history"
     },
@@ -3458,7 +3606,7 @@
       "url": "https://www.ice.gov/about-ice"
     },
     "us-nleomf-museum-collections": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "c48fc05ab2d9258ffa47c8c3c9d2bc15be21210913821a377e27494e276ceb0d",
       "history": [
@@ -3470,8 +3618,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:30.371Z",
+      "observedAt": "2026-09-19T20:10:05.011Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Museum's collection is accessible for research and study by appointment.",
       "sourceId": "us-nleomf-museum-collections",
       "url": "https://nleomf.org/museum/collections/"
     },
@@ -3494,7 +3643,7 @@
       "url": "https://troopers.ny.gov/about-new-york-state-police"
     },
     "us-nypd-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "fdd677d0224599c269eec4079ad64918d49d0dda2ee2b9652dd6e6af9dd7cfad",
       "history": [
@@ -3506,8 +3655,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:30.220Z",
+      "observedAt": "2026-09-19T20:05:57.089Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/an 8.5-million-person city, by performing a wide variety of public safety, law enforcement, traffic management, counterterror, and emergency response roles\u001fthe largest and one of the oldest municipal police departments in the United States",
       "sourceId": "us-nypd-about",
       "url": "https://www.nyc.gov/site/nypd/about/about-nypd/about-nypd-landing.page"
     },
@@ -3605,7 +3755,7 @@
       "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title6/html/USCODE-2024-title6-chap1-subchapIV-partE-sec271.htm"
     },
     "za-gov-police-portfolio": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "9d5c66b14473ccddd3e5fda01c32cbf0a462e13e255b8ae6d5181bee35dc874e",
       "history": [
@@ -3617,19 +3767,21 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:30.999Z",
+      "observedAt": "2026-09-19T20:05:58.034Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/responsible for law-enforcement services, policy determination, direction and overall execution of the department",
       "sourceId": "za-gov-police-portfolio",
       "url": "https://www.gov.za/about-sa/police-defence-and-intelligence"
     },
     "zm-police-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-19",
       "contentType": "text/html",
       "fingerprint": "13c16455e77321107961114d5d97bdc319af81c2c2f4e4d20ed9c21a1677842f",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:26.814Z",
+      "observedAt": "2026-09-19T20:10:14.039Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Its establishment and functions are governed by the Constitution of Zambia and the Zambia Police Act, Chapter 107 of the Laws of Zambia.",
       "sourceId": "zm-police-about",
       "url": "https://zambiapolice.gov.zm/about-the-zambia-police-service/"
     }
