@@ -1718,6 +1718,18 @@
       "sourceId": "hr-zakon-o-policiji-2011",
       "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2011_03_34_762.html"
     },
+    "hr-zakon-o-policiji-izmjene-2019": {
+      "acceptedOn": "2026-09-20",
+      "contentType": "text/html",
+      "fingerprint": "b5a317ba4fc5a91fdcbd0720948b3f15ebfe5195af80dad5a56c384f0a845267",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-20T08:00:27.898Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/U članku 8. stavku 2. riječi:\u001fZAKON O IZMJENAMA I DOPUNAMA ZAKONA O POLICIJI",
+      "sourceId": "hr-zakon-o-policiji-izmjene-2019",
+      "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2019_07_66_1296.html"
+    },
     "hu-rendorseg-feladata": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",

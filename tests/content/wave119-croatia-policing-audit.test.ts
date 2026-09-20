@@ -112,7 +112,7 @@ describe('Wave 119 — the Croatian structure rests on primary law', () => {
       /THE STRUCTURAL FACTS HAVE NOW BEEN RE-SOURCED FROM PRIMARY LAW/,
     );
     expect(source.note!, 'the record no longer says why the flag is still held').toMatch(
-      /narrower reason than the one this flag was set for/,
+      /narrowed twice rather than gone/,
     );
   });
 

@@ -2168,7 +2168,11 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
       'A Police Academy and a forensic centre were previously described as units of the Directorate. The Act read does not name them, and the body’s own site served navigation rather than a statement, so neither is asserted here.',
       'Croatia has no country dossier on this platform.',
     ],
-    sources: ['hr-ravnateljstvo-policije', 'hr-zakon-o-policiji-2011'],
+    sources: [
+      'hr-ravnateljstvo-policije',
+      'hr-zakon-o-policiji-2011',
+      'hr-zakon-o-policiji-izmjene-2019',
+    ],
     contentStatus: 'published',
     review: 'fact-checked',
     updatedOn: '2026-09-13',
