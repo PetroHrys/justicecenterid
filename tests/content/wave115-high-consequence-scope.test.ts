@@ -102,8 +102,6 @@ const RESIDUAL: Record<string, string> = {
     'the served region carries navigation blurbs, not the functional groups cited',
   'es-ertzaintza-home':
     'the served region is portal navigation; the force’s own statements are not in it',
-  'lu-police-about':
-    'the served region carries the motto, not the national-service statement cited',
 };
 
 describe('Wave 115 — nothing consequential is watched by a check that verifies nothing', () => {

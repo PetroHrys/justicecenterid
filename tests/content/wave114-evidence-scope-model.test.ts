@@ -73,14 +73,18 @@ const unscoped = () => monitored().filter((s) => !s.evidenceScope);
  * real residual count. There is exactly one of these constants in the corpus.
  */
 /*
- * LOWERED TO 36 BY WAVE 127, which resolved seven content residuals. Six of them needed only a
- * scope — their pages serve the claim as prose and the recorded blocker was either wrong when
- * written or has been overtaken — and the seventh needed the route the Register itself links to.
+ * LOWERED TO 23 BY WAVE 128, which resolved thirteen more. Wave 127 had taken it to 36 by closing
+ * the client-rendered family; this wave closed the claim/address family the same way, by re-reading
+ * every page rather than by weakening what a residual has to say.
+ *
+ * Twelve of the thirteen had a blocker that was simply not true of the page today, and the
+ * thirteenth — ca-opp-who-we-are — was carried because a host did not answer during an earlier
+ * programme and answers now. Both are facts with dates on them, which is why they were re-read.
  *
  * The number is the ledger's open rows, not a target chosen to fit. The guard below is what makes
  * that true: a ceiling above the ledger is a ceiling that was loosened rather than lowered.
  */
-export const UNSCOPED_MONITORED_CEILING = 36;
+export const UNSCOPED_MONITORED_CEILING = 23;
 
 describe('Wave 114 — the ratchet measures the real thing', () => {
   it('counts monitored sources carrying no evidence scope', () => {

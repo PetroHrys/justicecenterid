@@ -6971,7 +6971,14 @@ export const SOURCES: readonly SourceRecord[] = [
     verificationMethod: 'content-confirmed',
     jurisdiction: 'US',
     volatility: 'structural',
-    note: 'SCOPE: the California Highway Patrol only. The agency’s own page, read directly. Supports the official name "California Highway Patrol (CHP)", that it was established in 1929 "to provide uniform traffic law enforcement throughout the state", that its remit runs statewide, and its stated mission "to provide the highest level of Safety, Service, and Security". The page did NOT name the state department it sits within, and none is asserted from it. Establishes nothing about municipal or county agencies in California.',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'created in 1929 to provide uniform traffic law enforcement throughout the state',
+      ],
+    },
+    note: 'SCOPE: the California Highway Patrol only. The agency’s own page, read directly. Supports the official name "California Highway Patrol (CHP)", that it was established in 1929 "to provide uniform traffic law enforcement throughout the state", that its remit runs statewide, and its stated mission "to provide the highest level of Safety, Service, and Security". The page did NOT name the state department it sits within, and none is asserted from it. Establishes nothing about municipal or county agencies in California. THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as serving a road-safety campaign statement rather than the institutional description; a direct request returns the purpose sentence, and the scope anchors on it.',
   },
   {
     id: 'au-victoria-police-about',
@@ -7392,7 +7399,12 @@ export const SOURCES: readonly SourceRecord[] = [
     verificationMethod: 'content-confirmed',
     jurisdiction: 'AU',
     volatility: 'structural',
-    note: 'SCOPE: the Victoria Police Museum only. The force’s own page, read directly. Supports the official name Victoria Police Museum; that it is operated by Victoria Police; that it holds "300+ historical police objects, including: Australia’s largest collection of Kelly Gang armour" together with uniforms, equipment, forensic evidence and technology; that it is at 313 Spencer Street, Docklands; and that "Entry is free." Establishes nothing about any other Australian force’s collection.',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Australia’s largest collection of Kelly Gang armour'],
+    },
+    note: 'SCOPE: the Victoria Police Museum only. The force’s own page, read directly. Supports the official name Victoria Police Museum; that it is operated by Victoria Police; that it holds "300+ historical police objects, including: Australia’s largest collection of Kelly Gang armour" together with uniforms, equipment, forensic evidence and technology; that it is at 313 Spencer Street, Docklands; and that "Entry is free." Establishes nothing about any other Australian force’s collection. THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as pointing at a separate museum site; a direct request returns the museum\'s own holdings sentence, and the scope anchors on it.',
   },
   {
     id: 'ca-rcmp-heritage-centre-national-museum',
@@ -7408,7 +7420,12 @@ export const SOURCES: readonly SourceRecord[] = [
     verificationMethod: 'content-confirmed',
     jurisdiction: 'CA',
     volatility: 'structural',
-    note: 'SCOPE: the RCMP Heritage Centre. An official Government of Canada news release, read directly. Supports, and this is the load-bearing fact: the Centre is "a non-profit organization, not owned, operated, or funded by the RCMP". Also supports that it was established in 2007 on the grounds of the RCMP Academy in Regina; that the Government is "supporting the RCMP Heritage Centre’s transition to a national museum", with $3 million in Budget 2024 and $12 million in the 2024 Fall Economic Statement; that as part of the transition "the museum will work to better reflect the full breadth of the RCMP’s history, including its complex relationship with Indigenous Peoples and its evolving role in reconciliation efforts"; and the visitor and student figures the release gives as the Centre’s own. The transition is a stated intention as at March 2025 and is NOT reported here as completed.',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['a non-profit organization, not owned, operated, or funded by the RCMP'],
+    },
+    note: 'SCOPE: the RCMP Heritage Centre. An official Government of Canada news release, read directly. Supports, and this is the load-bearing fact: the Centre is "a non-profit organization, not owned, operated, or funded by the RCMP". Also supports that it was established in 2007 on the grounds of the RCMP Academy in Regina; that the Government is "supporting the RCMP Heritage Centre’s transition to a national museum", with $3 million in Budget 2024 and $12 million in the 2024 Fall Economic Statement; that as part of the transition "the museum will work to better reflect the full breadth of the RCMP’s history, including its complex relationship with Indigenous Peoples and its evolving role in reconciliation efforts"; and the visitor and student figures the release gives as the Centre’s own. The transition is a stated intention as at March 2025 and is NOT reported here as completed. THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as carrying a funding statement rather than the institutional description. It carries both, and the scope anchors on the load-bearing one \u2014 that the Centre is not owned, operated or funded by the force whose name it bears.',
   },
   {
     id: 'dk-politimuseet-historie',
@@ -7446,7 +7463,12 @@ export const SOURCES: readonly SourceRecord[] = [
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'es',
     volatility: 'structural',
-    note: 'SCOPE: the Museo de la Guardia Civil only. The Corps’ own page, read directly. Supports the official name Museo de la Guardia Civil; that it is operated by the Guardia Civil at the Dirección General on Calle Guzmán el Bueno in Madrid; that it was inaugurated on 12 October 1982; and its stated mission as "una institución sin ánimo de lucro, permanente y al servicio de la sociedad, que investiga, colecciona, conserva, interpreta y exhibe el patrimonio material e inmaterial". Establishes nothing about the Policía Nacional or any autonomous-community force.',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['fue inaugurado el 12 de octubre de 1982'],
+    },
+    note: 'SCOPE: the Museo de la Guardia Civil only. The Corps’ own page, read directly. Supports the official name Museo de la Guardia Civil; that it is operated by the Guardia Civil at the Dirección General on Calle Guzmán el Bueno in Madrid; that it was inaugurated on 12 October 1982; and its stated mission as "una institución sin ánimo de lucro, permanente y al servicio de la sociedad, que investiga, colecciona, conserva, interpreta y exhibe el patrimonio material e inmaterial". Establishes nothing about the Policía Nacional or any autonomous-community force. THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as offering only a statement about a future project; the page also carries the museum\'s own history, and the scope anchors on the inauguration date the record cites.',
   },
   {
     id: 'es-centro-fotografia-historica-guardia-civil',
@@ -7509,7 +7531,12 @@ export const SOURCES: readonly SourceRecord[] = [
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'sv',
     volatility: 'structural',
-    note: 'SCOPE: the Polismuseet collections only. The museum’s own page, read directly. Supports that the collections contain "mer än 10 000 föremål och omkring 6 000 fotografier"; that "Vissa föremål är flera hundra år gamla, andra är från vår tid"; that they divide into material from criminal investigations and police equipment; that the investigative material covers "förfalskning av pengar och konst, stöld, bedrägeri, mord och andra våldsbrott"; and — the historically interesting fact — that the collections were originally a STUDY COLLECTION for police officers, which is why so much of the material comes from old investigations.',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Vissa föremål är flera hundra år gamla, andra är från vår tid'],
+    },
+    note: 'SCOPE: the Polismuseet collections only. The museum’s own page, read directly. Supports that the collections contain "mer än 10 000 föremål och omkring 6 000 fotografier"; that "Vissa föremål är flera hundra år gamla, andra är från vår tid"; that they divide into material from criminal investigations and police equipment; that the investigative material covers "förfalskning av pengar och konst, stöld, bedrägeri, mord och andra våldsbrott"; and — the historically interesting fact — that the collections were originally a STUDY COLLECTION for police officers, which is why so much of the material comes from old investigations. THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as offering only mutable collection counts, which was a fair objection to anchoring on the counts and not a reason to anchor on nothing. The sentence beside them does not change with the collection, and that is what the scope anchors on.',
   },
   {
     id: 'fi-poliisimuseo-in-brief',
@@ -7523,7 +7550,12 @@ export const SOURCES: readonly SourceRecord[] = [
     verificationMethod: 'content-confirmed',
     jurisdiction: 'FI',
     volatility: 'structural',
-    note: 'SCOPE: the Finnish Police Museum only. The museum’s own English page, read directly. Supports that it was established in 2004 and opened in its own facilities in 2008; that it is part of the Police University College; that it is in the Hervanta district of Tampere, in the College’s premises; that the collections hold "approximately 24,000 objects, 142,000 photographs, 4,000 films or multimedia presentations and 2,500 books"; and that the museum is "open to the public without an admission fee".',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['The Police Museum was established in 2004'],
+    },
+    note: 'SCOPE: the Finnish Police Museum only. The museum’s own English page, read directly. Supports that it was established in 2004 and opened in its own facilities in 2008; that it is part of the Police University College; that it is in the Hervanta district of Tampere, in the College’s premises; that the collections hold "approximately 24,000 objects, 142,000 photographs, 4,000 films or multimedia presentations and 2,500 books"; and that the museum is "open to the public without an admission fee". THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as offering only mutable collection counts; the page also states the museum\'s founding year in a sentence, and the scope anchors on that rather than on any count.',
   },
   {
     id: 'nl-politie-geschiedenis',
@@ -7578,7 +7610,12 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'GB-NIR',
     volatility: 'procedural',
     health: 'healthy',
-    note: 'SCOPE: Northern Ireland policing governance and the route to PSNI recruitment. The Policing Board’s own page, read directly on 2026-09-13. Supports that the Board "has a duty within legislation to assess the effectiveness of measures taken to ensure that the membership of the police and the police support staff is representative of the community", and that it directs applicants to a dedicated PSNI recruitment site rather than to any England-and-Wales process: "If you are interested in a career in the Police Service of Northern Ireland visit the dedicated recruitment site". IT SETS OUT NO eligibility requirement, and none is claimed here — psni.police.uk returns HTTP 403 to automated requests and the dedicated site could not be content-confirmed for requirements.',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['has a duty within legislation to assess the effectiveness of measures taken'],
+    },
+    note: 'SCOPE: Northern Ireland policing governance and the route to PSNI recruitment. The Policing Board’s own page, read directly on 2026-09-13. Supports that the Board "has a duty within legislation to assess the effectiveness of measures taken to ensure that the membership of the police and the police support staff is representative of the community", and that it directs applicants to a dedicated PSNI recruitment site rather than to any England-and-Wales process: "If you are interested in a career in the Police Service of Northern Ireland visit the dedicated recruitment site". IT SETS OUT NO eligibility requirement, and none is claimed here — psni.police.uk returns HTTP 403 to automated requests and the dedicated site could not be content-confirmed for requirements. THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as a referral blurb pointing at a separate recruitment site. The blurb is there, and so is the Board\'s own statement of its statutory duty, which is what the record cites and what the scope anchors on.',
   },
   /* ------------------------------------------------------------------ */
   /* Wave 42 — institution scale                                         */
@@ -7740,7 +7777,12 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'US',
     volatility: 'structural',
     health: 'healthy',
-    note: 'SCOPE: the New York State Police only. The agency’s own page, read directly. Supports the official name "New York State Police"; that it serves New York State; and its own account of its functions — it "works to ensure the safety of the state’s roadways, prevent and investigate crime, prepare for and respond to emergencies and disasters and provide support to other law enforcement agencies". The support formulation matters: it assists other agencies rather than commanding them. Establishes nothing about any municipal or county agency in New York.',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['works to ensure the safety of the state'],
+    },
+    note: 'SCOPE: the New York State Police only. The agency’s own page, read directly. Supports the official name "New York State Police"; that it serves New York State; and its own account of its functions — it "works to ensure the safety of the state’s roadways, prevent and investigate crime, prepare for and respond to emergencies and disasters and provide support to other law enforcement agencies". The support formulation matters: it assists other agencies rather than commanding them. Establishes nothing about any municipal or county agency in New York. THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as offering only the current Superintendent\'s name and a staffing figure \u2014 both of which would have been poor anchors. The agency\'s own mission sentence is also served, and the scope anchors on that instead.',
   },
   {
     id: 'ee-politsei-piirivalveamet',
@@ -7933,7 +7975,12 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'US',
     volatility: 'structural',
     health: 'healthy',
-    note: "SCOPE: the United States Secret Service only. The agency's own overview page, read directly. Supports the official name and the service's own description of an integrated mission of protection and investigations, and its citation of 18 U.S.C. 3056 as the source of its law-enforcement authority. The statutory text itself was NOT fetched; the section number rests on the agency's own citation of it.",
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['We have an integrated mission of protection and investigations'],
+    },
+    note: "SCOPE: the United States Secret Service only. The agency's own overview page, read directly. Supports the official name and the service's own description of an integrated mission of protection and investigations, and its citation of 18 U.S.C. 3056 as the source of its law-enforcement authority. The statutory text itself was NOT fetched; the section number rests on the agency's own citation of it. THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as offering only a statute heading; the service's own description of its integrated mission is served as prose, and the scope anchors on it.",
   },
   {
     id: 'us-capitol-police-mission',
@@ -7971,7 +8018,12 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'US',
     volatility: 'structural',
     health: 'healthy',
-    note: "SCOPE: the United States Postal Inspection Service only. The service's own about page, read directly. Supports the official name and the service's own statement of mission: supporting and protecting the U.S. Postal Service, its employees, infrastructure and customers, enforcing the laws that defend the mail system, and investigating crime that involves the mail. The page states a number of federal laws enforced and a workforce figure; neither is published as a fact about the present.",
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['Our mission is to support and protect the U.S. Postal Service'],
+    },
+    note: "SCOPE: the United States Postal Inspection Service only. The service's own about page, read directly. Supports the official name and the service's own statement of mission: supporting and protecting the U.S. Postal Service, its employees, infrastructure and customers, enforcing the laws that defend the mail system, and investigating crime that involves the mail. The page states a number of federal laws enforced and a workforce figure; neither is published as a fact about the present. THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as yielding only a sentence fragment beginning \u2018and\u2019; the full mission sentence is served, and the scope anchors on its opening.",
   },
   {
     id: 'us-park-police-about',
@@ -7986,7 +8038,14 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'US',
     volatility: 'structural',
     health: 'healthy',
-    note: "SCOPE: the United States Park Police only. The National Park Service's own page for the force, read directly. Supports the official name, the force's status as a unit of the National Park Service, its jurisdiction in federal parks, and the three metropolitan areas in which its officers are stated to be located. Establishes nothing about the National Park Service's other law-enforcement functions.",
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'The United States Park Police was created by President George Washington in 1791',
+      ],
+    },
+    note: "SCOPE: the United States Park Police only. The National Park Service's own page for the force, read directly. Supports the official name, the force's status as a unit of the National Park Service, its jurisdiction in federal parks, and the three metropolitan areas in which its officers are stated to be located. Establishes nothing about the National Park Service's other law-enforcement functions. THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as offering only an image caption; the founding sentence is served as prose, and the scope anchors on it.",
   },
   {
     id: 'uk-cnc-about',
@@ -8024,7 +8083,12 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'CA',
     volatility: 'structural',
     health: 'healthy',
-    note: "SCOPE: the Ontario Provincial Police only. The force's own 'Who we are' page, read directly. Supports the official name, the OPP's position as a division of Ontario's Ministry of the Solicitor General, its stated mission of serving the province by protecting its citizens, upholding the law and preserving public safety, and its four commands plus a Corporate Services Division. The page makes comparative size claims about other police services; those are NOT published, because a ranking is not a fact this platform publishes.",
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['The OPP is a division of the Ministry of the Solicitor General'],
+    },
+    note: "SCOPE: the Ontario Provincial Police only. The force's own 'Who we are' page, read directly. Supports the official name, the OPP's position as a division of Ontario's Ministry of the Solicitor General, its stated mission of serving the province by protecting its citizens, upholding the law and preserving public safety, and its four commands plus a Corporate Services Division. The page makes comparative size claims about other police services; those are NOT published, because a ranking is not a fact this platform publishes. THE HOST NOW ANSWERS. This record was carried as a residual because the host did not answer a direct request during an earlier programme. It answers now, serves the division statement as prose, and the scope anchors on it \u2014 so the blocker was an access fact with a date on it rather than a property of the publisher.",
   },
   {
     id: 'ca-cbsa-about',
@@ -8108,7 +8172,12 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'LU',
     volatility: 'structural',
     health: 'healthy',
-    note: "SCOPE: the Police Grand-Ducale only. The force's own 'Votre Police' page in French, read directly. Supports the official French name, the Luxembourgish motto ZESUMME FIR IECH, and the force's own statement that it is a national service charged with ensuring internal security, that it contributes to the protection of individual freedoms and rights, and that it acts through preventive, proactive, dissuasive and repressive action. Site and station counts on the page describe an arrangement that changes and are not published.",
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: ['ZESUMME FIR IECH'],
+    },
+    note: "SCOPE: the Police Grand-Ducale only. The force's own 'Votre Police' page in French, read directly. Supports the official French name, the Luxembourgish motto ZESUMME FIR IECH, and the force's own statement that it is a national service charged with ensuring internal security, that it contributes to the protection of individual freedoms and rights, and that it acts through preventive, proactive, dissuasive and repressive action. Site and station counts on the page describe an arrangement that changes and are not published. THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as carrying the motto rather than the national-service statement. The motto is there, in a sentence that says what it translates and where it is displayed, and the scope anchors on it.",
   },
   {
     id: 'lv-valsts-policija-mission',
@@ -8368,7 +8437,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'BE',
     volatility: 'structural',
     health: 'healthy',
-    note: "SCOPE: the Belgian Comité P only. The committee's own site, read directly. Supports the body's names in Dutch, French, German and English as the site itself presents them, and its own statement that it is the external oversight body for the police services. The site does not state the committee's governing statute on the page read, and none is claimed here. Establishes nothing about the Belgian federal or local police.",
+    note: "SCOPE: the Belgian Comité P only. The committee's own site, read directly. Supports the body's names in Dutch, French, German and English as the site itself presents them, and its own statement that it is the external oversight body for the police services. The site does not state the committee's governing statute on the page read, and none is claimed here. Establishes nothing about the Belgian federal or local police. ACCESS LIMITATION, stated because a reader has a claim to know it: comitep.be answers HTTP 403 to an automated request, so this record cannot be checked by this platform\u2019s monitor and nothing was attempted to get around the refusal. What is recorded here was read by a person, and re-reading it means a person reading it again.",
   },
   {
     id: 'ro-politia-de-frontiera-atributii',

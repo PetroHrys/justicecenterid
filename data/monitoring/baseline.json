@@ -338,7 +338,7 @@
       "url": "https://www.police.vic.gov.au/about-victoria-police"
     },
     "au-victoria-police-museum": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-20",
       "contentType": "text/html",
       "fingerprint": "7020ae445f73e2020db46cfd5d376664299bcce7e0580f5231366344e19526f7",
       "history": [
@@ -350,8 +350,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:22.893Z",
+      "observedAt": "2026-09-20T10:27:51.884Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Australia’s largest collection of Kelly Gang armour",
       "sourceId": "au-victoria-police-museum",
       "url": "https://www.police.vic.gov.au/victoria-police-museum"
     },
@@ -532,13 +533,14 @@
       "url": "https://laws-lois.justice.gc.ca/eng/acts/i-2.5/section-4.html"
     },
     "ca-opp-who-we-are": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-20",
       "contentType": "text/html",
       "fingerprint": "bb2e7c63c1f620d79384a679d11196afefa01d5aa822e8511926306130253b40",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:16.578Z",
+      "observedAt": "2026-09-20T10:27:59.983Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The OPP is a division of the Ministry of the Solicitor General",
       "sourceId": "ca-opp-who-we-are",
       "url": "https://www.opp.ca/index.php?id=123"
     },
@@ -623,7 +625,7 @@
       "url": "https://rcmp.ca/en/specialized-policing-services/forensic-science-and-identification-services"
     },
     "ca-rcmp-heritage-centre-national-museum": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-20",
       "contentType": "text/html",
       "fingerprint": "98c27046a89224730e93f73f0f571659c6015fcb1267eb7636b5f0f204341b8d",
       "history": [
@@ -635,8 +637,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:24.971Z",
+      "observedAt": "2026-09-20T10:27:53.142Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/a non-profit organization, not owned, operated, or funded by the RCMP",
       "sourceId": "ca-rcmp-heritage-centre-national-museum",
       "url": "https://www.canada.ca/en/prairies-economic-development/news/2025/03/government-of-canada-reaffirms-commitment-to-a-national-rcmp-museum.html"
     },
@@ -1328,7 +1331,7 @@
       "url": "https://mossos.gencat.cat/ca/els_mossos_desquadra/"
     },
     "es-museo-guardia-civil": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-20",
       "contentType": "text/html",
       "fingerprint": "9287655a29f01fb639c8e51200ff9c71738d8fe9d8163fb6cb8a45e56fc468d9",
       "history": [
@@ -1340,8 +1343,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:24.994Z",
+      "observedAt": "2026-09-20T10:27:53.393Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/fue inaugurado el 12 de octubre de 1982",
       "sourceId": "es-museo-guardia-civil",
       "url": "https://web.guardiacivil.es/es/institucional/conocenos/museoguacivil/"
     },
@@ -1660,7 +1664,7 @@
       "url": "https://poliisi.fi/en/tasks-and-activities"
     },
     "fi-poliisimuseo-in-brief": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-20",
       "contentType": "text/html",
       "fingerprint": "0a2cfc1a359ce3edd66e8d6387f1a2c89a52bc04297cf80b8e644288f174cad1",
       "history": [
@@ -1672,8 +1676,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:25.479Z",
+      "observedAt": "2026-09-20T10:27:54.596Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Police Museum was established in 2004",
       "sourceId": "fi-poliisimuseo-in-brief",
       "url": "https://poliisimuseo.fi/en/the-museum-in-brief"
     },
@@ -2147,13 +2152,14 @@
       "url": "https://www.landespolizei.li/ueber-uns/organisation"
     },
     "lu-police-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-20",
       "contentType": "text/html",
       "fingerprint": "6a66e5ab696d4ae59d41cf99309dc74aa4b855d86d2e255a47add953a9f0a477",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:21.878Z",
+      "observedAt": "2026-09-20T10:27:59.166Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/ZESUMME FIR IECH",
       "sourceId": "lu-police-about",
       "url": "https://police.public.lu/fr/votre-police.html"
     },
@@ -3105,7 +3111,7 @@
       "url": "https://polismuseet.se/om-polismuseet/"
     },
     "se-polismuseet-samlingar": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-20",
       "contentType": "text/html",
       "fingerprint": "a385a71a030276848d41e0cfb9569862a0b2c16b001d8aaba8a95999368ffbf0",
       "history": [
@@ -3117,8 +3123,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.787Z",
+      "observedAt": "2026-09-20T10:27:53.819Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Vissa föremål är flera hundra år gamla, andra är från vår tid",
       "sourceId": "se-polismuseet-samlingar",
       "url": "https://polismuseet.se/veta-mer/polismuseets-samlingar/"
     },
@@ -3482,7 +3489,7 @@
       "url": "https://www.nationalcrimeagency.gov.uk/who-we-are"
     },
     "uk-ni-policing-board-psni-recruitment": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-20",
       "contentType": "text/html",
       "fingerprint": "29377dae905b58f2bb9b9865e0a953c92ce5965c3366f2999a937c1711b48ec1",
       "history": [
@@ -3494,8 +3501,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:29.842Z",
+      "observedAt": "2026-09-20T10:27:54.838Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/has a duty within legislation to assess the effectiveness of measures taken",
       "sourceId": "uk-ni-policing-board-psni-recruitment",
       "url": "https://www.nipolicingboard.org.uk/psni-recruitment"
     },
@@ -3627,7 +3635,7 @@
       "url": "https://www.cbp.gov/about"
     },
     "us-chp-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-20",
       "contentType": "text/html",
       "fingerprint": "acc7ba65677d1ba4ba9d904385a2d71da71c2d984b5d6b240e27d54ce7f71ae6",
       "history": [
@@ -3639,8 +3647,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:30.696Z",
+      "observedAt": "2026-09-20T10:27:47.643Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/created in 1929 to provide uniform traffic law enforcement throughout the state",
       "sourceId": "us-chp-about",
       "url": "https://www.chp.ca.gov/about-us"
     },
@@ -3724,7 +3733,7 @@
       "url": "https://nleomf.org/museum/collections/"
     },
     "us-ny-state-police": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-20",
       "contentType": "text/html",
       "fingerprint": "9995e1a4a844eb0e52cc870b7ab2e47e62ff2801a18634ff98c8b51a522100a1",
       "history": [
@@ -3736,8 +3745,9 @@
         }
       ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T18:44:30.159Z",
+      "observedAt": "2026-09-20T10:27:55.178Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/works to ensure the safety of the state",
       "sourceId": "us-ny-state-police",
       "url": "https://troopers.ny.gov/about-new-york-state-police"
     },
@@ -3761,35 +3771,38 @@
       "url": "https://www.nyc.gov/site/nypd/about/about-nypd/about-nypd-landing.page"
     },
     "us-park-police-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-20",
       "contentType": "text/html",
       "fingerprint": "c0cdac08d53263fec0b741901dc7bdfb68107af230cb7e5b3ec77f501c114fce",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:15.496Z",
+      "observedAt": "2026-09-20T10:27:56.465Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/The United States Park Police was created by President George Washington in 1791",
       "sourceId": "us-park-police-about",
       "url": "https://www.nps.gov/subjects/uspp/index.htm"
     },
     "us-postal-inspection-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-20",
       "contentType": "text/html",
       "fingerprint": "03a757af2ae42fdc1a3394dfdf9b505d9c4f6b0e85de69999323e5a70de2e43c",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:15.290Z",
+      "observedAt": "2026-09-20T10:27:56.212Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Our mission is to support and protect the U.S. Postal Service",
       "sourceId": "us-postal-inspection-about",
       "url": "https://www.uspis.gov/about"
     },
     "us-secret-service-about": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-09-20",
       "contentType": "text/html",
       "fingerprint": "4906fb0f28b410b090b0daeb1d8a4876601a3dcd44a8358b20776b2d9047230b",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:14.239Z",
+      "observedAt": "2026-09-20T10:27:55.435Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/We have an integrated mission of protection and investigations",
       "sourceId": "us-secret-service-about",
       "url": "https://www.secretservice.gov/about/overview"
     },
