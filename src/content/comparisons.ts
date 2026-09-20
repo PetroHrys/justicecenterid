@@ -200,11 +200,6 @@ export const COMPARISONS: readonly Comparison[] = [
           reason:
             'Both routes refused on that reading — the consolidated-legislation service with a server error and the police portal with a refusal. No Belgian body could be described from its own primary source.',
         },
-        {
-          slug: 'italy',
-          reason:
-            'Reachable and unfinished. The official resolver serves the founding statute of the Polizia di Stato, but the customs, maritime and immigration allocations were not read, and a row built on part of the arrangement would have implied the rest.',
-        },
       ],
     },
   },

@@ -330,6 +330,59 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
       'Three of the seven questions are unknown here, and that is a statement about what this platform has read rather than about the Netherlands. The two that the Dutch arrangement answers in a way the frame did not anticipate are customsBody \u2014 where the answer is a designated official rather than a body \u2014 and the statutory carve-out of a single named seaport, which no column asks about at all.',
     factsVerifiedOn: '2026-09-19',
   },
+  {
+    countrySlug: 'italy',
+    countryCode: 'IT',
+    countryName: 'Italy',
+    summary:
+      'No single body at the border and no statute that gathers them: a border-police directorate inside the public-security department, a public-law customs agency, a financial-police corps holding the frontier duties, and a sea where the statute empowers ships in police service rather than a named coast guard.',
+    answers: {
+      legalForm: {
+        state: 'different-function',
+        note: 'Four different legal natures, and the statutes that create them do not refer to one another. The border-police authority is a DIRECTORATE inside a ministerial department: legge 189/2002 art. 35(1) establishes the Direzione centrale dell’immigrazione e della polizia delle frontiere "presso il Dipartimento della pubblica sicurezza del Ministero dell’interno", headed by a prefetto. The customs body is a PUBLIC-LAW LEGAL PERSON: d.lgs. 300/1999 art. 61(1) gives the fiscal agencies "personalità giuridica di diritto pubblico" with their own regulatory, organisational and financial autonomy. The Guardia di finanza is a CORPS with statutory functions of its own. Nothing read establishes a single border agency, and no statute read here purports to create one.',
+        sources: ['it-legge-189-2002-art35', 'it-dlgs-300-1999-dogane', 'it-dlgs-68-2001-gdf'],
+      },
+      customsBody: {
+        state: 'present',
+        note: 'A named agency, separate from any police force. D.lgs. 300/1999 art. 63(1) makes the Agenzia delle dogane e dei monopoli competent for the administration, collection and litigation of customs duties and of internal taxation on international trade, "operando in stretto collegamento con gli organi dell’Unione europea", and transfers to it the functions formerly of the finance ministry’s customs department "incluse quelle esercitate in base ai trattati dell’Unione europea". Its legal form is the public-law personality of art. 61(1), not a police status.',
+        sources: ['it-dlgs-300-1999-dogane'],
+      },
+      immigrationAdministration: {
+        state: 'present',
+        note: 'Inside the police department, and named as such. Legge 189/2002 art. 35(1) gives the Direzione centrale dell’immigrazione e della polizia delle frontiere the tasks of "impulso e di coordinamento delle attività di polizia di frontiera e di contrasto dell’immigrazione clandestina, nonché delle attività demandate alle autorità di pubblica sicurezza in materia di ingresso e soggiorno degli stranieri" — border policing and the entry-and-stay functions in one directorate. Above it, d.lgs. 286/1998 art. 11(1-bis) puts "il coordinamento unificato dei controlli sulla frontiera marittima e terrestre italiana" with the Minister of the Interior.',
+        sources: ['it-legge-189-2002-art35', 'it-tui-286-1998-frontiere'],
+      },
+      betweenPorts: {
+        state: 'different-function',
+        note: 'Allocated to territorial coordination rather than to a force. D.lgs. 286/1998 art. 11(3) makes the prefects of the land-border provinces, and the prefects of the capitals of the maritime-frontier regions, promote the measures needed to coordinate border controls and "la vigilanza marittima e terrestre" — hearing the questori and "i dirigenti delle zone di polizia di frontiera" as well as the maritime and military authorities. The statute therefore names a coordinating OFFICE-HOLDER for the ground between crossings and confirms that border-police zones exist, while giving no force a general surveillance mandate of the kind other systems in this comparison state. WHAT ANY FORCE DOES between crossings was not established.',
+        sources: ['it-tui-286-1998-frontiere'],
+      },
+      maritime: {
+        state: 'different-function',
+        note: 'A power given to ships rather than to a service. D.lgs. 286/1998 art. 12(9-bis) lets "la nave italiana in servizio di polizia" stop, inspect and seize a vessel reasonably believed to be carrying migrants unlawfully, in the territorial sea or the contiguous zone; art. 12(9-ter) allows navy ships to assist; art. 12(9-quater) extends the powers beyond territorial waters. Art. 12(9-quinquies) leaves the manner of naval intervention to an interministerial decree of FOUR ministers — Interior, Defence, Economy and Finance, and Infrastructure and Transport. NO MARITIME BODY IS NAMED in what was read, and that interministerial decree was not read.',
+        sources: ['it-tui-286-1998-frontiere'],
+      },
+      biosecurity: {
+        state: 'different-function',
+        note: 'Split between two ministries and a devolved health administration. D.lgs. 27/2021 art. 2(1) designates the Ministero della salute, the regions, the autonomous provinces and the local health authorities as the competent authorities under art. 4 of Regulation (EU) 2017/625 for food and food safety, feed, animal health, animal by-products, animal welfare and plant protection products; art. 2(3) gives the agriculture ministry "misure di protezione contro gli organismi nocivi per le piante"; art. 2(5) makes the health ministry the single authority coordinating with the Commission. WHAT HAPPENS AT A CROSSING is a different question and is NOT ESTABLISHED: nothing read names a border control post or says which office is present at any frontier.',
+        sources: ['it-dlgs-27-2021-controlli'],
+      },
+      unionDimension: {
+        state: 'present',
+        note: 'Cited inside the Italian statutes themselves, on both sides of the border. For persons, d.lgs. 286/1998 art. 11(1-bis) has the Interior Minister promote coordination with the European authorities competent for immigration control "ai sensi dell’Accordo di Schengen, ratificato ai sensi della legge 30 settembre 1993, n. 388". For goods, d.lgs. 300/1999 art. 63(1) has the customs agency operate in close connection with the organs of the European Union and hold functions exercised "in base ai trattati dell’Unione europea", while d.lgs. 68/2001 art. 2(2)(b) charges the Guardia di finanza with violations concerning "diritti doganali, di confine e altre risorse proprie nonché uscite del bilancio dell’Unione europea".',
+        sources: [
+          'it-tui-286-1998-frontiere',
+          'it-dlgs-300-1999-dogane',
+          'it-dlgs-68-2001-gdf',
+          'eu-sbc-2016-399-consolidated',
+          'eu-ucc-952-2013-consolidated',
+        ],
+      },
+    },
+    asymmetryNote:
+      'Two columns fit Italy worse than they fit the others, and in opposite directions. "Maritime" asks which body holds the sea, and the Italian statute answers with a CAPACITY — a ship in police service — leaving which service crews it to an interministerial decree this platform has not read. "Between ports" asks which force watches the ground between crossings, and the statute answers with a PREFECT coordinating others. Neither is an absence; both are allocations this comparison has no column shaped for.',
+    factsVerifiedOn: '2026-09-20',
+  },
 ];
 
 export function getBorderStructure(countrySlug: string): BorderStructure | undefined {

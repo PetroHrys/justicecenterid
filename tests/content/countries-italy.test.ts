@@ -39,9 +39,18 @@ describe('Italy dossier', () => {
     }
     /*
      * Wave 100 published forensics from the provider's own official page, after batch five
-     * added Austria and Italy. The rest stay deferred.
+     * added Austria and Italy.
+     *
+     * BORDER-AND-CUSTOMS LEFT THIS LIST IN WAVE 125, on the third attempt and by a different
+     * route: consolidated primary law on the state portal of law in force, reached through each
+     * act's own NIR URN, after two earlier attempts had failed to reach the principal body
+     * through the Polizia di Stato's browser-assembled navigation. The gate conditions it met
+     * are written out in wave73-border-gate.test.ts.
      */
-    for (const d of ['border-and-customs', 'history', 'timeline']) {
+    expect(ids, 'the Italian border module is no longer published').toContain(
+      'border-and-customs',
+    );
+    for (const d of ['history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });

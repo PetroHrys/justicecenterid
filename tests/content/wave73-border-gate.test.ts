@@ -196,6 +196,39 @@ const prose = () => readFileSync(RECORD, 'utf8').replace(/\s+/g, ' ');
  * principal body was missing is precisely what condition 3 forbids. The candidate stays REACHABLE
  * AND UNFINISHED rather than refused.
  */
+/*
+ * ---------------------------------------------------------------------------
+ * ITALY, AND WHY IT PASSED ON THE THIRD ATTEMPT
+ * ---------------------------------------------------------------------------
+ * Twice declined, both times on condition 1 and both times for the same reason: the principal
+ * body could not be read. The Polizia di Stato assembles its navigation in the browser and
+ * exposes no path to the frontier police, so the earlier attempts reached the customs agency and
+ * the Guardia di Finanza and stopped — building an Italian border from those two with its
+ * principal body missing is exactly what condition 3 forbids.
+ *
+ * What changed is the ROUTE, not the persistence. Italy was read from consolidated primary law on
+ * the state portal of law in force, reached through each act's own NIR URN, instead of from any
+ * agency's website.
+ *
+ *   1. Every body states its own role, from the statute that constitutes it. The border-police
+ *      authority from legge 189/2002 art. 35, which establishes it inside the Department of
+ *      Public Security and says what it is for. The customs agency from d.lgs. 300/1999 artt. 61
+ *      and 63 — its legal personality and its competence. The Guardia di Finanza from d.lgs.
+ *      68/2001 art. 2, which names frontier duties among its own functions. The coordinating
+ *      duties from d.lgs. 286/1998 art. 11, and the powers at sea from art. 12.
+ *   2. The union dimension, cited inside the Italian statutes themselves on both sides of the
+ *      border: the Schengen Agreement by ratifying statute for persons, the Union treaties and
+ *      Union own resources for goods.
+ *   3. No body described from another body's page. Every one is described from primary law, which
+ *      is a stronger form of the same rule.
+ *   4. Nothing material left unread, with two limits recorded rather than papered over: the
+ *      interministerial decree governing naval intervention was not read, so no maritime body is
+ *      named; and nothing read names a border control post, so the biosecurity answer allocates a
+ *      function between ministries without reaching any crossing.
+ *
+ * The two questions the comparison's frame fits worst — maritime and between-ports — are carried
+ * in the row's asymmetry note rather than forced into a yes or a no.
+ */
 const COUNTRIES_MEETING_THE_GATE: readonly string[] = [
   'canada',
   'united-states',
@@ -203,6 +236,7 @@ const COUNTRIES_MEETING_THE_GATE: readonly string[] = [
   'germany',
   'netherlands',
   'spain',
+  'italy',
 ];
 
 describe('Wave 73 — the gate is a condition, not a prohibition', () => {

@@ -215,9 +215,34 @@ describe('Wave 63 - the border and customs decisions', () => {
      * guessed path). A French module would have described the border with its principal body taken
      * from somebody else's account, which is the thing condition 3 exists to forbid.
      *
+     * WAVE 125 — a seventh country, and the first admitted after being refused twice.
+     *
+     * Italy. Wave 117 and Wave 120 both declined it on condition 1, both times because the
+     * principal body could not be read: the Polizia di Stato assembles its navigation in the
+     * browser and exposes no path to the frontier police, so both attempts reached the customs
+     * agency and the Guardia di Finanza and stopped. Wave 120 recorded that plainly — "building an
+     * Italian border from those two with its principal body missing is what condition 3 forbids".
+     *
+     * What changed is the route, for the sixth time in this programme and by now unmistakably the
+     * pattern: the fact was never behind the agency site. Italy is written entirely from
+     * consolidated primary law on the state portal of law in force, each act reached through its
+     * own NIR URN. Legge 189/2002 art. 35 establishes the Direzione centrale dell'immigrazione e
+     * della polizia delle frontiere inside the Department of Public Security and says what it is
+     * for — the principal body, stated by the statute that creates it rather than by a homepage.
+     *
+     * Condition 4 is where this wave had to be careful, and two limits are recorded rather than
+     * closed. No maritime BODY is named anywhere in what was read: art. 12 of the consolidated
+     * immigration act gives the power to "an Italian ship in police service" and leaves the manner
+     * of naval intervention to a decree of four ministers that was not read. And nothing read
+     * names a border control post, so the biosecurity answer allocates a function between two
+     * ministries and a devolved health administration without reaching any crossing. Both are in
+     * the row, in the module, and in the asymmetry note — not rounded to a yes or a no.
+     *
      * What is NOT superseded is the thing the Wave 63 decision was protecting: that a border page
      * must not collapse several authorities into a single "border force". That is now enforced by
      * the gate rather than by an absence, which is a stronger guarantee than this test ever was.
+     * Italy is the clearest case for it yet: four bodies, four statutes, and no Italian instrument
+     * that joins them.
      */
     const modules = PUBLIC_ROUTE_PATHS.filter((p) =>
       /^\/countries\/[^/]+\/(border|customs|immigration)/.test(p),
@@ -226,6 +251,7 @@ describe('Wave 63 - the border and customs decisions', () => {
       '/countries/australia/border-and-customs',
       '/countries/canada/border-and-customs',
       '/countries/germany/border-and-customs',
+      '/countries/italy/border-and-customs',
       '/countries/netherlands/border-and-customs',
       '/countries/spain/border-and-customs',
       '/countries/united-states/border-and-customs',

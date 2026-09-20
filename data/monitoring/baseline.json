@@ -1925,6 +1925,42 @@
       "sourceId": "it-carabinieri-compiti-funzioni-dipendenze",
       "url": "https://www.carabinieri.it/chi-siamo/oggi/organizzazione/in-generale/compiti-funzioni-e-dipendenze"
     },
+    "it-dlgs-27-2021-controlli": {
+      "acceptedOn": "2026-09-20",
+      "contentType": "text/html",
+      "fingerprint": "904474b36c1b11e37ddec515cccc5d55301cbc715a7d39dbe6f2755364ebec0d",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-20T07:28:30.407Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/DECRETO LEGISLATIVO 2 febbraio 2021, n. 27\u001fadeguamento della normativa nazionale alle disposizioni del regolamento (UE) 2017/625",
+      "sourceId": "it-dlgs-27-2021-controlli",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2021-02-02;27"
+    },
+    "it-dlgs-300-1999-dogane": {
+      "acceptedOn": "2026-09-20",
+      "contentType": "text/html",
+      "fingerprint": "ed23fe58704008f33d2c863fbf67d76600596df4f7db0b324e79ed70bc547306",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-20T07:28:29.213Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/DECRETO LEGISLATIVO 30 luglio 1999, n. 300\u001fRiforma dell'organizzazione del Governo",
+      "sourceId": "it-dlgs-300-1999-dogane",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1999-07-30;300"
+    },
+    "it-dlgs-68-2001-gdf": {
+      "acceptedOn": "2026-09-20",
+      "contentType": "text/html",
+      "fingerprint": "bd94f3dacc0b717c494b5d60ddd5990056384fa5236f92856cd4d22c3e965da5",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-20T07:28:29.832Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Adeguamento dei compiti del Corpo della Guardia di finanza\u001fDECRETO LEGISLATIVO 19 marzo 2001, n. 68",
+      "sourceId": "it-dlgs-68-2001-gdf",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2001-03-19;68"
+    },
     "it-interno-pubblica-sicurezza": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",
@@ -1952,6 +1988,18 @@
       "outcome": "availability-observed",
       "sourceId": "it-legge-121-1981",
       "url": "https://presidenza.governo.it/USRI/ufficio_studi/normativa/Legge_121_1_Aprile_1981.pdf"
+    },
+    "it-legge-189-2002-art35": {
+      "acceptedOn": "2026-09-20",
+      "contentType": "text/html",
+      "fingerprint": "3e3e74fa70faa9691d407d6b89afe8f420b923b636a0d43cff81d5dc17a113ba",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-20T07:28:28.068Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/LEGGE 30 luglio 2002, n. 189\u001fModifica alla normativa in materia di immigrazione e di asilo",
+      "sourceId": "it-legge-189-2002-art35",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2002-07-30;189"
     },
     "it-polizia-scientifica": {
       "acceptedOn": "2026-09-19",
@@ -1995,6 +2043,18 @@
       "scopeIdentity": "document/1/Al Dipartimento della Pubblica Sicurezza è preposto un prefetto con le funzioni di Capo della Polizia",
       "sourceId": "it-poliziadistato-organizzazione",
       "url": "https://www.poliziadistato.it/articolo/organizzazione-1"
+    },
+    "it-tui-286-1998-frontiere": {
+      "acceptedOn": "2026-09-20",
+      "contentType": "text/html",
+      "fingerprint": "1492ab037c444a18bcb25360d4057b521cae8fbede4f995de85753b1eca55fcc",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-09-20T07:28:27.667Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/CONTROLLO DELLE FRONTIERE\u001fTesto unico delle disposizioni concernenti la disciplina dell'immigrazione",
+      "sourceId": "it-tui-286-1998-frontiere",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1998-07-25;286"
     },
     "jm-jcf-home": {
       "acceptedOn": "2026-09-19",
@@ -3801,5 +3861,5 @@
     }
   },
   "schema": 1,
-  "updatedOn": "2026-09-19"
+  "updatedOn": "2026-09-20"
 }
