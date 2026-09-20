@@ -72,7 +72,15 @@ const unscoped = () => monitored().filter((s) => !s.evidenceScope);
  * MAY FALL. MAY NOT RISE. Wave 112 set it at 141; each wave that re-reads sources lowers it to the
  * real residual count. There is exactly one of these constants in the corpus.
  */
-export const UNSCOPED_MONITORED_CEILING = 43;
+/*
+ * LOWERED TO 36 BY WAVE 127, which resolved seven content residuals. Six of them needed only a
+ * scope — their pages serve the claim as prose and the recorded blocker was either wrong when
+ * written or has been overtaken — and the seventh needed the route the Register itself links to.
+ *
+ * The number is the ledger's open rows, not a target chosen to fit. The guard below is what makes
+ * that true: a ceiling above the ledger is a ceiling that was loosened rather than lowered.
+ */
+export const UNSCOPED_MONITORED_CEILING = 36;
 
 describe('Wave 114 — the ratchet measures the real thing', () => {
   it('counts monitored sources carrying no evidence scope', () => {

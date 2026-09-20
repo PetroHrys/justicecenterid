@@ -1279,13 +1279,21 @@ export const SOURCES: readonly SourceRecord[] = [
     type: 'legislation',
     title: 'Australian Federal Police Act 1979 (Cth)',
     publisher: 'Federal Register of Legislation (legislation.gov.au)',
-    url: 'https://www.legislation.gov.au/C2004A02068/latest/text',
+    url: 'https://www.legislation.gov.au/C2004A02068/2025-11-08/2025-11-08/text/original/epub/OEBPS/document_1/document_1.html',
     publishedOn: '1979',
     verifiedOn: '2026-07-26',
     verificationMethod: 'content-confirmed',
     jurisdiction: 'AU',
     volatility: 'structural',
-    note: "The statute constituting the Australian Federal Police as the Commonwealth police. Supports that a function of the AFP under s.8(1)(a) is 'the provision of police services in relation to the Australian Capital Territory', subject to s.8(1A), which lets the Commonwealth Minister and the ACT arrange for that provision — the statutory hook for the AFP delivering ACT community policing. The register serves the section text through a single-page application; the section wording was obtained by search retrieval of the official page, and the arrangement itself is quoted from the AFP's own ACT-Policing page (read directly). No verbatim quotation of the Act is asserted from a page not read in full.",
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'the provision of police services in relation to the Australian Capital Territory',
+        'Australian Federal Police Act 1979',
+      ],
+    },
+    note: "The statute constituting the Australian Federal Police as the Commonwealth police. Supports that a function of the AFP under s.8(1)(a) is 'the provision of police services in relation to the Australian Capital Territory', subject to s.8(1A), which lets the Commonwealth Minister and the ACT arrange for that provision — the statutory hook for the AFP delivering ACT community policing. The register serves the section text through a single-page application; the section wording was obtained by search retrieval of the official page, and the arrangement itself is quoted from the AFP's own ACT-Policing page (read directly). No verbatim quotation of the Act is asserted from a page not read in full. ROUTE CHANGED, and the change is the whole of what was fixed here. The address cited before, /latest/text, serves the Register\u2019s metadata panel and table of contents and assembles the enacted text in the browser, so no observation of it could ever reach a word of the Act. This address is the one the Register ITSELF links to from that page \u2014 the static text of the compilation registered on 8 November 2025 \u2014 and it is the same route two other Australian Acts in this corpus already cite. It pins a COMPILATION rather than the latest text: what is read here is the Act as it stood on that date, and a later compilation will have a different address.",
   },
   {
     id: 'au-afp-actpolicing',
@@ -5756,7 +5764,14 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'NZ',
     volatility: 'procedural',
     health: 'healthy',
-    note: 'SCOPE: New Zealand Police, nationally. Reached by following a 307 redirect from /eligibility; the destination is what is recorded, and it was re-checked to serve HTTPS 200. Supports the citizenship-or-residency formulation, the age rule including the explicit statement "There\u2019s no upper age limit", the restricted-licence-to-apply and full-licence-before-college rule, the English language requirement, and the existence of fitness, eyesight, conviction-disclosure, overseas police-clearance and medical-history requirements. NOT campaign-specific. No fitness standard or medical criterion is taken from it.',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'You must be at least 17 years old to apply and 18 when you start at Police College',
+      ],
+    },
+    note: 'SCOPE: New Zealand Police, nationally. Reached by following a 307 redirect from /eligibility; the destination is what is recorded, and it was re-checked to serve HTTPS 200. Supports the citizenship-or-residency formulation, the age rule including the explicit statement "There\u2019s no upper age limit", the restricted-licence-to-apply and full-licence-before-college rule, the English language requirement, and the existence of fitness, eyesight, conviction-disclosure, overseas police-clearance and medical-history requirements. NOT campaign-specific. No fitness standard or medical criterion is taken from it. THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as serving navigation only; a direct request returns the eligibility conditions as sentences, and the scope anchors on the first of them.',
   },
   {
     id: 'nl-politie-toelatingseisen',
@@ -7447,7 +7462,14 @@ export const SOURCES: readonly SourceRecord[] = [
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'es',
     volatility: 'structural',
-    note: 'SCOPE: the Guardia Civil’s historical photography centre only. The Corps’ own page, read directly. Supports that the centre was established on 23 March 2023 in Burgos; that it holds more than 200,000 photographs drawn from publications, public records, Guardia Civil units, private collections and members of the public, of which 16,000 have been digitised; that the oldest image it holds dates from 1857; and that its stated purpose is to build "un fondo documental y gráfico de la Guardia Civil, para ponerlo a disposición de investigadores y del público en general". CRITICALLY, the page carries NO statement of reuse rights or licensing for any image, so nothing in this holding may be reproduced by this platform.',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'El Centro de Fotografía Histórica de la Guardia Civil se creó el 23 de marzo de 2023 en Burgos',
+      ],
+    },
+    note: 'SCOPE: the Guardia Civil’s historical photography centre only. The Corps’ own page, read directly. Supports that the centre was established on 23 March 2023 in Burgos; that it holds more than 200,000 photographs drawn from publications, public records, Guardia Civil units, private collections and members of the public, of which 16,000 have been digitised; that the oldest image it holds dates from 1857; and that its stated purpose is to build "un fondo documental y gráfico de la Guardia Civil, para ponerlo a disposición de investigadores y del público en general". CRITICALLY, the page carries NO statement of reuse rights or licensing for any image, so nothing in this holding may be reproduced by this platform. THE EARLIER READING MISTOOK WHERE THE PLACEHOLDERS WERE. Unresolved localisation placeholders do appear on this page \u2014 in its NAVIGATION \u2014 but the institutional paragraph itself is served as ordinary Spanish prose, and the scope anchors on it.',
   },
   {
     id: 'se-polismuseet-om',
@@ -7534,7 +7556,14 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'GB-SCT',
     volatility: 'procedural',
     health: 'healthy',
-    note: 'SCOPE: Police Scotland only. The service’s own recruitment landing page, read directly on 2026-09-13. Supports that Police Scotland runs its own police-officer recruitment, separate from any England-and-Wales process, and that applicants must have "lived in the UK for at least three years". IT DOES NOT set out the qualification, age, nationality or fitness requirements — those sit on further pages that could not be content-confirmed — and none is claimed here. Establishes nothing about England, Wales or Northern Ireland.',
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'Police officer eligibility is governed under the Police Service of Scotland Regulations 2013',
+      ],
+    },
+    note: 'SCOPE: Police Scotland only. The service’s own recruitment landing page, read directly on 2026-09-13. Supports that Police Scotland runs its own police-officer recruitment, separate from any England-and-Wales process, and that applicants must have "lived in the UK for at least three years". IT DOES NOT set out the qualification, age, nationality or fitness requirements — those sit on further pages that could not be content-confirmed — and none is claimed here. Establishes nothing about England, Wales or Northern Ireland. THE EARLIER READING LOOKED AT THE WRONG THING. The criteria are indeed served as an unpunctuated fragment list, which is why no anchor was found; the sentence that follows them names the regulations they are governed under, and that is what the scope anchors on.',
   },
   {
     id: 'uk-ni-policing-board-psni-recruitment',
@@ -7972,7 +8001,15 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'GB',
     volatility: 'structural',
     health: 'healthy',
-    note: "SCOPE: the Civil Nuclear Constabulary only. The constabulary's own about page on GOV.UK, which is its official web presence, read directly. Supports the official name, the protection of civil nuclear sites and nuclear materials in England and Scotland, the policing of other non-nuclear critical national infrastructure, and governance by the Civil Nuclear Police Authority. The page states a workforce figure, which is not published. The Energy Act 2004, under which the force is constituted, was NOT fetched and no statutory claim rests on this source. The page uses the abbreviation CNC for the force throughout.",
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'armed protection of civil nuclear facilities and materials',
+        'non-nuclear critical national infrastructure',
+      ],
+    },
+    note: "SCOPE: the Civil Nuclear Constabulary only. The constabulary's own about page on GOV.UK, which is its official web presence, read directly. Supports the official name, the protection of civil nuclear sites and nuclear materials in England and Scotland, the policing of other non-nuclear critical national infrastructure, and governance by the Civil Nuclear Police Authority. The page states a workforce figure, which is not published. The Energy Act 2004, under which the force is constituted, was NOT fetched and no statutory claim rests on this source. The page uses the abbreviation CNC for the force throughout. THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as serving the page's own table of contents; a direct request returns the responsibilities sentence as prose, and the scope anchors on it.",
   },
   {
     id: 'ca-opp-who-we-are',
@@ -8346,7 +8383,14 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'RO',
     volatility: 'structural',
     health: 'healthy',
-    note: "SCOPE: the Romanian Border Police only. The institution's own responsibilities page in Romanian, read directly. Supports the official Romanian name and its own statement that it is the specialised institution of the state responsible for the surveillance and control of the crossing of the state border. The page cites Government Emergency Ordinance 104 of 27 June 2001 on the organisation and functioning of the Romanian Border Police; that text was NOT fetched and the reference rests on the institution's own citation.",
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'institutia specializata a statului care se ocupa de supravegherea si controlul trecerii frontierei de stat',
+      ],
+    },
+    note: "SCOPE: the Romanian Border Police only. The institution's own responsibilities page in Romanian, read directly. Supports the official Romanian name and its own statement that it is the specialised institution of the state responsible for the surveillance and control of the crossing of the state border. The page cites Government Emergency Ordinance 104 of 27 June 2001 on the organisation and functioning of the Romanian Border Police; that text was NOT fetched and the reference rests on the institution's own citation. THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as serving navigation with the duties assembled in the browser; a direct request now returns the institutional sentence as prose, unaccented, and the scope anchors on it.",
   },
   {
     id: 'tt-ttps-about',
@@ -8437,7 +8481,15 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'LV',
     volatility: 'structural',
     health: 'healthy',
-    note: "SCOPE: the Valsts policijas koledža only. The college's own 'about us' page in Latvian, read directly. Supports the official name, that it began work in 1991 as a training centre of the Interior Ministry's Police Department, and that in 2006 the Cabinet of Ministers founded it as a higher education institution subordinate to the State Police. Supports that in 2022 it entered a consortium agreement with Rīga Stradiņš University, the University of Latvia and the Ministry of the Interior establishing an Internal Security Academy, and — the part that matters — that the consortium is a cooperation format sharing resources WITHOUT creating a new legal person. The page is dated 14.08.2021 by its own publication stamp.",
+    evidenceScope: {
+      mode: 'document',
+      version: 1,
+      anchors: [
+        'Valsts policijas koledža ir izglītības iestāde, kas savu darbu uzsāka 1991.gadā',
+        '2006. gadā Ministru kabinets dibināja',
+      ],
+    },
+    note: "SCOPE: the Valsts policijas koledža only. The college's own 'about us' page in Latvian, read directly. Supports the official name, that it began work in 1991 as a training centre of the Interior Ministry's Police Department, and that in 2006 the Cabinet of Ministers founded it as a higher education institution subordinate to the State Police. Supports that in 2022 it entered a consortium agreement with Rīga Stradiņš University, the University of Latvia and the Ministry of the Interior establishing an Internal Security Academy, and — the part that matters — that the consortium is a cooperation format sharing resources WITHOUT creating a new legal person. The page is dated 14.08.2021 by its own publication stamp. THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as serving navigation and budget indexes; a direct request returns the founding sentence in full, and the scope anchors on both dates the record cites.",
   },
   {
     id: 'ch-institut-suisse-police-organisation',

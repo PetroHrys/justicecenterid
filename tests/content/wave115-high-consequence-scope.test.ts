@@ -85,9 +85,14 @@ const AVAILABILITY_ONLY = [
  * High-consequence sources whose served page does not carry the claim their record makes.
  * Each is a residual with a stated blocker, not an exemption.
  */
+/*
+ * WAVE 127 REMOVED au-afp-act FROM THIS LIST, and the removal is the finding rather than the list
+ * shrinking. Its blocker was true of the ADDRESS, not of the publisher: /latest/text serves the
+ * Register's metadata panel and assembles the Act in the browser. The Register itself links, from
+ * that same page, to the static text of the compilation — the route two other Australian Acts in
+ * this corpus already cite. The residual was a fact about a route, and a route was available.
+ */
 const RESIDUAL: Record<string, string> = {
-  'au-afp-act':
-    'the address serves the Act’s metadata panel; the enacted text is assembled in the browser',
   'ar-forces':
     'the page is assembled in the browser and serves 307 characters to a direct request',
   'es-policia-nacional-home':

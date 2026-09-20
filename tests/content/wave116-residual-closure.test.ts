@@ -62,12 +62,8 @@ const AVAILABILITY_ONLY = [
 
 /** Content-observed sources whose served document does not carry the claim, with the blocker. */
 const CONTENT_RESIDUAL: Record<string, string> = {
-  'au-afp-act':
-    'the address serves the Act’s metadata panel and table of contents; the enacted text is assembled in the browser',
   'ar-forces':
     'the page is assembled in the browser and serves 307 characters of navigation to a direct request',
-  'nz-police-eligibility':
-    'the served region is entirely navigation; the eligibility content is assembled in the browser',
   'ie-garda-about-us':
     'the served region is a cookie notice and navigation; the designations the record cites are not in it',
   'es-policia-nacional-home':
@@ -86,12 +82,8 @@ const CONTENT_RESIDUAL: Record<string, string> = {
     'the served region carries a funding statement, not the institutional description the record cites',
   'es-museo-guardia-civil':
     'the only candidate statement describes a future project rather than the present institution',
-  'es-centro-fotografia-historica-guardia-civil':
-    'the served region contains unresolved localisation placeholders in place of its text',
   'se-polismuseet-samlingar': 'the only candidate statements are mutable collection counts',
   'fi-poliisimuseo-in-brief': 'the only candidate statements are mutable collection counts',
-  'uk-scotland-police-recruitment-portal':
-    'the criteria are served as an unpunctuated fragment list with no sentence to anchor',
   'uk-ni-policing-board-psni-recruitment':
     'the served region is a referral blurb pointing at a separate recruitment site',
   'us-ny-state-police':
@@ -101,15 +93,10 @@ const CONTENT_RESIDUAL: Record<string, string> = {
   'us-postal-inspection-about':
     'the served region yields only a sentence fragment beginning "and"',
   'us-park-police-about': 'the only candidate statement is an image caption',
-  'uk-cnc-about': 'the served region is the page’s own table of contents',
   'ca-opp-who-we-are': 'the host did not answer a direct request during this programme',
   'lu-police-about':
     'the served region carries the force’s motto, not the national-service statement the record cites',
   'be-comite-p-home': 'the host answers HTTP 403 to an automated request',
-  'ro-politia-de-frontiera-atributii':
-    'the served region is navigation; the duties the record cites are assembled in the browser',
-  'lv-policijas-koledza-par-mums':
-    'the served region is navigation and budget indexes; the institutional description is not in it',
   'fi-polamk-site':
     'the served region is a slogan and navigation; the only other candidate was postal-address boilerplate',
   'dk-politiskolen':

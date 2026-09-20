@@ -30,7 +30,7 @@ Status: RESOLVED · CORRECTED · RECLASSIFIED · WITHDRAWN · RESIDUAL · PENDIN
 | #   | Source ID                                      | J      | Type                       | Vol        | C   | R   | Host                           | Re-read                   | Status       |
 | --- | ---------------------------------------------- | ------ | -------------------------- | ---------- | --- | --- | ------------------------------ | ------------------------- | ------------ |
 | 1   | `ar-forces`                                    | AR     | government                 | structural | Y   |     | www.argentina.gob.ar           | NOTE-CARRIES-NO-QUOTATION | RESIDUAL     |
-| 2   | `au-afp-act`                                   | AU     | legislation                | structural | Y   |     | www.legislation.gov.au         | QUOTATIONS-ABSENT         | RESIDUAL     |
+| 2   | `au-afp-act`                                   | AU     | legislation                | structural | Y   |     | www.legislation.gov.au         | QUOTATIONS-ABSENT         | RESOLVED     |
 | 3   | `au-nt-police`                                 | AU     | institutional              | structural | Y   |     | pfes.nt.gov.au                 | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
 | 4   | `au-victoria-police-about`                     | AU     | institutional              | structural | Y   |     | www.police.vic.gov.au          | NOTE-CARRIES-NO-QUOTATION | RESIDUAL     |
 | 5   | `be-police-law-1998`                           | BE     | legislation                | structural | Y   |     | www.ejustice.just.fgov.be      | QUOTATIONS-ABSENT         | RESOLVED     |
@@ -106,7 +106,7 @@ Status: RESOLVED · CORRECTED · RECLASSIFIED · WITHDRAWN · RESIDUAL · PENDIN
 | 75  | `de-polizeihistorische-sammlung-berlin`        | DE     | museum                     | structural |     |     | www.berlin.de                  | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 76  | `dk-politimuseet-historie`                     | DK     | museum                     | structural |     |     | politi.dk                      | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 77  | `dk-politiskolen`                              | DK     | government                 | structural |     |     | politi.dk                      | QUOTATIONS-ABSENT         | RESIDUAL     |
-| 78  | `es-centro-fotografia-historica-guardia-civil` | ES     | archive                    | structural |     |     | web.guardiacivil.es            | CANDIDATE-IN-DOCUMENT     | RESIDUAL     |
+| 78  | `es-centro-fotografia-historica-guardia-civil` | ES     | archive                    | structural |     |     | web.guardiacivil.es            | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 79  | `es-lo-9-2015-regimen-personal`                | ES     | legislation                | structural |     |     | www.boe.es                     | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 80  | `es-mossos-desquadra`                          | ES     | institutional              | structural |     |     | mossos.gencat.cat              | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 81  | `es-museo-guardia-civil`                       | ES     | museum                     | structural |     |     | web.guardiacivil.es            | CANDIDATE-IN-DOCUMENT     | RESIDUAL     |
@@ -120,18 +120,18 @@ Status: RESOLVED · CORRECTED · RECLASSIFIED · WITHDRAWN · RESIDUAL · PENDIN
 | 89  | `ew-police-eligibility-criteria`               | GB     | government                 | procedural |     |     | www.joiningthepolice.co.uk     | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 90  | `tna-police-records`                           | GB     | archive                    | structural |     |     | www.nationalarchives.gov.uk    | QUOTATIONS-ABSENT         | RESOLVED     |
 | 91  | `uk-btp-what-makes-us-different`               | GB     | government                 | structural |     |     | careers.btp.police.uk          | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
-| 92  | `uk-cnc-about`                                 | GB     | institutional              | structural |     |     | www.gov.uk                     | NOTE-CARRIES-NO-QUOTATION | RESIDUAL     |
+| 92  | `uk-cnc-about`                                 | GB     | institutional              | structural |     |     | www.gov.uk                     | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
 | 93  | `uk-nca-who-we-are`                            | GB     | institutional              | structural |     |     | www.nationalcrimeagency.gov.uk | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 94  | `uk-ni-policing-board-psni-recruitment`        | GB-NIR | government                 | procedural |     |     | www.nipolicingboard.org.uk     | CANDIDATE-IN-DOCUMENT     | RESIDUAL     |
 | 95  | `uk-police-scotland-pay-grading`               | GB-SCT | institutional              | procedural |     |     | www.scotland.police.uk         | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
-| 96  | `uk-scotland-police-recruitment-portal`        | GB-SCT | institutional              | procedural |     |     | www.scotland.police.uk         | CANDIDATE-IN-DOCUMENT     | RESIDUAL     |
+| 96  | `uk-scotland-police-recruitment-portal`        | GB-SCT | institutional              | procedural |     |     | www.scotland.police.uk         | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 97  | `id-bnn-profil`                                | ID     | institutional              | structural |     |     | bnn.go.id                      | QUOTATIONS-ABSENT         | RESOLVED     |
 | 98  | `ie-garda-educational-requirements`            | IE     | government                 | procedural |     |     | www.garda.ie                   | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
 | 99  | `ie-garda-eligibility-regulations`             | IE     | government                 | campaign   |     |     | www.garda.ie                   | QUOTATIONS-ABSENT         | RECLASSIFIED |
 | 100 | `ie-garda-museum-dublin-castle`                | IE     | museum                     | structural |     |     | www.garda.ie                   | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 101 | `ie-garda-trainee-booklet-2024`                | IE     | government                 | campaign   |     |     | www.garda.ie                   | NOTE-CARRIES-NO-QUOTATION | RECLASSIFIED |
 | 102 | `it-poliziadistato-organizzazione`             | IT     | institutional              | structural |     |     | www.poliziadistato.it          | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
-| 103 | `lv-policijas-koledza-par-mums`                | LV     | government                 | structural |     |     | www.policijas.koledza.gov.lv   | QUOTATIONS-ABSENT         | RESIDUAL     |
+| 103 | `lv-policijas-koledza-par-mums`                | LV     | government                 | structural |     |     | www.policijas.koledza.gov.lv   | QUOTATIONS-ABSENT         | RESOLVED     |
 | 104 | `nl-fiod-what`                                 | NL     | institutional              | structural |     |     | www.fiod.nl                    | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
 | 105 | `nl-politie-opleidingsoverzicht`               | NL     | government                 | procedural |     |     | kombijde.politie.nl            | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
 | 106 | `nl-politie-toelatingseisen`                   | NL     | government                 | procedural |     |     | kombijde.politie.nl            | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
@@ -148,12 +148,12 @@ Status: RESOLVED · CORRECTED · RECLASSIFIED · WITHDRAWN · RESIDUAL · PENDIN
 | 117 | `no-utrykningspolitiet`                        | NO     | institutional              | structural |     |     | www.politiet.no                | CANDIDATE-IN-BODY-ONLY    | RECLASSIFIED |
 | 118 | `nz-customs-about`                             | NZ     | institutional              | structural |     |     | www.customs.govt.nz            | QUOTATIONS-ABSENT         | RESOLVED     |
 | 119 | `nz-police-about-us`                           | NZ     | institutional              | structural |     |     | www.police.govt.nz             | CANDIDATE-IN-BODY-ONLY    | RESIDUAL     |
-| 120 | `nz-police-eligibility`                        | NZ     | government                 | procedural |     |     | www.newcops.govt.nz            | NOTE-CARRIES-NO-QUOTATION | RESIDUAL     |
+| 120 | `nz-police-eligibility`                        | NZ     | government                 | procedural |     |     | www.newcops.govt.nz            | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
 | 121 | `nz-police-insignia-history`                   | NZ     | institutional              | structural |     |     | www.police.govt.nz             | QUOTATIONS-ABSENT         | RESOLVED     |
 | 122 | `nz-police-museum-about`                       | NZ     | museum                     | structural |     |     | www.police.govt.nz             | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 123 | `nz-police-whats-in-a-rank`                    | NZ     | institutional              | structural |     |     | www.police.govt.nz             | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 124 | `pt-policia-judiciaria-missao`                 | PT     | institutional              | structural |     |     | www.policiajudiciaria.pt       | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
-| 125 | `ro-politia-de-frontiera-atributii`            | RO     | institutional              | structural |     |     | www.politiadefrontiera.ro      | NOTE-CARRIES-NO-QUOTATION | RESIDUAL     |
+| 125 | `ro-politia-de-frontiera-atributii`            | RO     | institutional              | structural |     |     | www.politiadefrontiera.ro      | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
 | 126 | `se-polismuseet-om`                            | SE     | museum                     | structural |     |     | polismuseet.se                 | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 127 | `se-polismuseet-samlingar`                     | SE     | museum                     | structural |     |     | polismuseet.se                 | CANDIDATE-IN-DOCUMENT     | RESIDUAL     |
 | 128 | `sg-home-team-academy-about`                   | SG     | government                 | structural |     |     | www.hta.gov.sg                 | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
