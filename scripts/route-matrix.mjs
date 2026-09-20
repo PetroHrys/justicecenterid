@@ -60,9 +60,18 @@ const MUST_404 = [
   // Routes assessed and deliberately not created.
   '/ecosystem',
   '/cookie-policy',
-  // Wave 2 reference records that are published SUMMARIES but not routed pages: the
-  // source registry holds no border, customs, coast-guard or maritime source.
-  '/institutions/border-and-customs-authority',
+  /*
+   * Wave 2 reference records that are published SUMMARIES but not routed pages, because the
+   * source registry held no border, customs, coast-guard or maritime source.
+   *
+   * BORDER-AND-CUSTOMS-AUTHORITY LEFT THIS LIST IN WAVE 129, and the staleness is the finding.
+   * The reason above stopped being true some waves ago: that record is `fact-checked` and cites
+   * five border and customs sources of its own, so the corpus routes it deliberately — while this
+   * list went on asserting the page must not exist. Nothing caught it, because this matrix runs
+   * only against a live origin and nothing in the deterministic gate reaches it.
+   *
+   * `coast-guard` stays. It is still `editorial-review`, for the reason originally given.
+   */
   '/institutions/coast-guard',
   // Wave 2 candidates merged, aliased or rejected by the cannibalization matrix.
   '/institutions/police',
