@@ -312,6 +312,22 @@ describe('Wave 87 — the observation round, recorded honestly', () => {
        */
       'dk-politiskolen',
     ]);
+    /*
+     * EXTENDED IN WAVES 156–158, the third queue closure — the scheduled monitor's reported
+     * differences, reconciled into a ledger. Every source accepted in it was re-read first (anchors,
+     * every quotation and a claim phrase for each paraphrased claim), and seven had their notes and
+     * consumers corrected before acceptance. The names are read from the ledger itself rather than
+     * copied here, so the list and the record cannot drift: only rows whose disposition says the
+     * page was read and accepted count.
+     */
+    const ledger = readFileSync('docs/research/wave-156-158-review-ledger.md', 'utf8')
+      .split('## 3. The review ledger')[1]!
+      .split('\n## ')[0]!;
+    for (const m of ledger.matchAll(
+      /^\|\s*`([a-z0-9-]+)`\s*\|[^|]*\|[^|]*\|[^|]*\|[^|]*\|\s*(re-read, unchanged claims|corrected|moved)\s*\|/gm,
+    )) {
+      REVIEWED.add(m[1]!);
+    }
     const unreviewed = publisherCaused.filter((id) => !REVIEWED.has(id));
     expect(
       unreviewed,

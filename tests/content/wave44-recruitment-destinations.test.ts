@@ -208,7 +208,12 @@ describe('Wave 44 — a destination is exactly as verified as its source', () =>
        * The date is a snapshot of when the check was last made, not a rule about evidence, so
        * moving it forward is maintenance rather than a weakening — the assertion is unchanged.
        */
-      const assessment = reviewPriority(source, '2026-09-19');
+      /*
+       * ADVANCED TO 2026-10-10 IN WAVE 158, for the reason above: the review of the scheduled
+       * monitor's backlog re-read de-berlin-polizei-studium, whose wording had changed, and moved
+       * its verification date past the frozen as-of.
+       */
+      const assessment = reviewPriority(source, '2026-10-10');
       expect(
         assessment.tier,
         `${destination.id} rests on a source already overdue on the day it was published`,

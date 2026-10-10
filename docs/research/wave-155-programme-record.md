@@ -135,6 +135,8 @@ other encoding is versioned `html-text-2+<encoding>`, so its old baseline is rep
 
 - Each of the ten was fetched once. The bytes it had been accepted from were rebuilt, and the old
   fingerprint reproduced, so the decoder's effect was **separated** from any publisher change.
+  _Correction (Wave 156): a reproduced fingerprint shows equal normalized, scoped text, not
+  byte-identical responses; see `wave-149-evidence-migration.md`, section 3._
 - **`be-police-law-1998`** was the one source that had also changed at the publisher. It was re-read
   in full before acceptance.
 - **Two anchors** that had been chosen to avoid accents now carry the claim.
