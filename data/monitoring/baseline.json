@@ -779,6 +779,30 @@
       "sourceId": "ch-stbog-29-weisungen",
       "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2010/444/20240101/de/html/fedlex-data-admin-ch-eli-cc-2010-444-20240101-de-html.html"
     },
+    "cz-cai-1494": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "f303ae3178156b111dbc54841065ce25a5731e129a880739e1f71f8a2edad110",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T18:52:59.155Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Certificate No.: 370/2025 of 18. 7. 2025\u001fKriminalistický ústav Policie České republiky",
+      "sourceId": "cz-cai-1494",
+      "url": "https://www.cai.cz/en/?subjekt=1494-ministerstvo-vnitra-ceske-republiky"
+    },
+    "cz-kriminalisticky-ustav-o-nas": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "95261e51dc5243efa21d3d0cb79af8cce4dc432006be2e2c71bf198bc849fe6e",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T18:52:58.714Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/jedním z nejstarších útvarů Policie České republiky s celostátní působností\u001fzpracovává znalecké posudky a odborná vyjádření zejména pro orgány činné v trestním řízení",
+      "sourceId": "cz-kriminalisticky-ustav-o-nas",
+      "url": "https://policie.gov.cz/kriminalisticky-ustav/o-nas"
+    },
     "cz-muzeum-policie-historie": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",

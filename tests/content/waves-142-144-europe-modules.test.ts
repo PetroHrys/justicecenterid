@@ -35,6 +35,7 @@ const PROGRAMME: readonly Entry[] = [
   { slug: 'finland', moduleId: 'forensics', jurisdiction: 'FI' },
   { slug: 'belgium', moduleId: 'forensics', jurisdiction: 'BE' },
   { slug: 'belgium', moduleId: 'border-and-customs', jurisdiction: 'BE' },
+  { slug: 'czechia', moduleId: 'forensics', jurisdiction: 'CZ' },
 ];
 
 const moduleOf = (e: Entry) =>

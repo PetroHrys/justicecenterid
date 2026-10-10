@@ -34,10 +34,16 @@ describe('Czechia dossier', () => {
       'corrections',
       'oversight',
       'sources',
+      /*
+       * SUPERSEDED IN WAVE 151. forensics was deferred because the institute's page was reachable
+       * only on a site labelled as an archive. The current site serves it, and the autopsy statute
+       * was read in the official Collection of Laws.
+       */
+      'forensics',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['forensics', 'border-and-customs', 'history', 'timeline']) {
+    for (const d of ['border-and-customs', 'history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });

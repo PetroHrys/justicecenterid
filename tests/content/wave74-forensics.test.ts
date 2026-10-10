@@ -130,6 +130,16 @@ const BATCH_SIX = ['norway'];
  */
 const BATCH_SEVEN = ['finland', 'belgium'];
 
+/*
+ * Batch eight (Wave 151): Czechia, held READY by the Wave 141 matrix and verified again rather than
+ * assumed. Its institute is a national unit of the police, and its own page names a coordinating
+ * role towards other specialised police workplaces, so the page describes it as one part of the
+ * police's forensic work rather than all of it. Forensic medicine is placed outside the police
+ * from the Health Services Act, read in the official Collection of Laws — the unofficial
+ * consolidation the matrix had to use is not cited.
+ */
+const BATCH_EIGHT = ['czechia'];
+
 export const PUBLISHED_FORENSICS = [
   ...BATCH_ONE,
   ...BATCH_TWO,
@@ -138,6 +148,7 @@ export const PUBLISHED_FORENSICS = [
   ...BATCH_FIVE,
   ...BATCH_SIX,
   ...BATCH_SEVEN,
+  ...BATCH_EIGHT,
 ];
 
 const forensics = (slug: string) =>

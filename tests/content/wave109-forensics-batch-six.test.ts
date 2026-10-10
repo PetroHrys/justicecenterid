@@ -239,7 +239,8 @@ describe('Wave 109 — the forensics set grew by exactly one', () => {
       d.modules.some((m) => m.moduleId === 'forensics' && m.status === 'published'),
     ).map((d) => d.slug);
     expect(published, 'norway is missing from the published forensics set').toContain('norway');
-    for (const slug of ['denmark', 'switzerland', 'france', 'greece', 'czechia']) {
+    /* WAVE 151 published Czechia in its own recorded batch (batch eight), so it left this list. */
+    for (const slug of ['denmark', 'switzerland', 'france', 'greece']) {
       expect(published, `${slug} entered the set without a batch`).not.toContain(slug);
     }
     expect([...published].sort(), 'the published set is not the batch registry').toEqual(

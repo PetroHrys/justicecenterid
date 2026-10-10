@@ -157,6 +157,9 @@ aktuální". What would publish it: an official text route, or current pages for
 
 ### Czechia — forensics: READY, HELD
 
+> **Wave 151:** re-verified and published; the autopsy statute was read in the official Collection
+> of Laws. See `wave-151-czechia-forensics.md`. The text below is the Wave 141 record, unchanged.
+
 The gap behind the earlier decline is closed. The police site now serves a current page for the
 Kriminalistický ústav, reached through its own navigation, stating that it is a police unit with
 nationwide competence, listing its disciplines, and stating its accreditation as testing laboratory
