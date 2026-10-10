@@ -6,6 +6,8 @@ import { ROUTED_POLICE_INSTITUTIONS } from '@/content/police-institutions';
 import { getInstitutionType, ROUTED_INSTITUTION_TYPES } from '@/content/institutions';
 import { PUBLIC_ROUTE_PATHS } from '@/content/public-routes';
 import { POLICING_STRUCTURES } from '@/content/policing-structures';
+import { BORDER_STRUCTURES } from '@/content/border-structures';
+import { COUNTRY_DOSSIERS } from '@/content/dossiers';
 
 /**
  * Waves 61-65 - the legal, taxonomy and scope decisions, held to their evidence.
@@ -247,15 +249,36 @@ describe('Wave 63 - the border and customs decisions', () => {
     const modules = PUBLIC_ROUTE_PATHS.filter((p) =>
       /^\/countries\/[^/]+\/(border|customs|immigration)/.test(p),
     );
-    expect(modules.sort(), 'a country border module appeared below its own gate').toEqual([
-      '/countries/australia/border-and-customs',
-      '/countries/canada/border-and-customs',
-      '/countries/germany/border-and-customs',
-      '/countries/italy/border-and-customs',
-      '/countries/netherlands/border-and-customs',
-      '/countries/spain/border-and-customs',
-      '/countries/united-states/border-and-customs',
-    ]);
+    /*
+     * WAVE 142 replaced a literal list with the property it stood for. The list had to be edited by
+     * hand each time a country passed the gate, which made it a record of the last edit rather than a
+     * guard. The property is that nothing is routed except a published module that also carries a
+     * comparison row — the row is what the gate list in wave73-border-gate.test.ts vouches for — and
+     * that none of the countries already through the gate has quietly dropped out.
+     */
+    const published = COUNTRY_DOSSIERS.filter((d) =>
+      d.modules.some((m) => m.moduleId === 'border-and-customs' && m.status === 'published'),
+    ).map((d) => `/countries/${d.slug}/border-and-customs`);
+    expect(modules.sort(), 'a country border module appeared below its own gate').toEqual(
+      published.sort(),
+    );
+    const rows = new Set(
+      BORDER_STRUCTURES.map((r) => `/countries/${r.countrySlug}/border-and-customs`),
+    );
+    for (const path of modules) {
+      expect(rows.has(path), `${path} is routed without a comparison row`).toBe(true);
+    }
+    expect(modules).toEqual(
+      expect.arrayContaining([
+        '/countries/australia/border-and-customs',
+        '/countries/canada/border-and-customs',
+        '/countries/germany/border-and-customs',
+        '/countries/italy/border-and-customs',
+        '/countries/netherlands/border-and-customs',
+        '/countries/spain/border-and-customs',
+        '/countries/united-states/border-and-customs',
+      ]),
+    );
   });
 
   it('the decision record keeps both verdicts', () => {

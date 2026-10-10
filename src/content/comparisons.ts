@@ -174,16 +174,16 @@ export const COMPARISONS: readonly Comparison[] = [
     question:
       'What kind of body guards a border — and who decides who may stay once it is crossed?',
     summary:
-      'Five systems against seven structural questions. A body corporate, an agency established in a department, a force within a department, a federal police force, and a component of the armed forces — five different things wearing one English phrase, with the immigration function in a different place in each.',
+      'Seven structural questions about who guards a border, asked of every system whose border module is published. A body corporate, an agency established in a department, a force within a department, a federal police force, a component of the armed forces, a formation constituted by its own act and an authority of the central administration — different things wearing one English phrase, with the immigration function in a different place in each.',
     status: 'published',
     review: 'fact-checked',
-    updatedOn: '2026-09-19',
-    factsVerifiedOn: '2026-09-19',
+    updatedOn: '2026-10-10',
+    factsVerifiedOn: '2026-10-10',
     universe: {
       declared:
         'every country dossier that publishes a border-and-customs module — those whose border arrangements this platform has established from primary sources',
       against:
-        'the thirty-six dossiers published here, of which thirty still defer this module, and roughly two hundred states beyond them; this many rows is a statement about what has been researched, not about which borders matter',
+        'the thirty-six dossiers published here, most of which still defer this module, and three of which — England and Wales, Scotland and Northern Ireland — carry none, because the border is the United Kingdom’s rather than theirs; and roughly two hundred states beyond them; this many rows is a statement about what has been researched, not about which borders matter',
       absentees: [
         {
           slug: 'france',

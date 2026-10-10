@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { getDossier } from '@/content/dossiers';
+import { COUNTRY_DOSSIERS, getDossier } from '@/content/dossiers';
 import { BORDER_STRUCTURES, getBorderStructure } from '@/content/border-structures';
 import { COMPARISONS } from '@/content/comparisons';
 import { getSource } from '@/content/sources';
@@ -63,10 +63,20 @@ describe('Wave 125 — Italy is published, and the row is the one that was evide
     ).toBeFalsy();
   });
 
-  it('the row exists exactly once and the set grew by one', () => {
+  it('the row exists exactly once and the set is the published set', () => {
     const italy = BORDER_STRUCTURES.filter((r) => r.countrySlug === 'italy');
     expect(italy.length, 'Italy appears other than once in the border set').toBe(1);
-    expect(BORDER_STRUCTURES.length, 'the border set is not the seven Wave 125 left').toBe(7);
+    /*
+     * WAVE 142: Wave 125 left seven rows and pinned the number. The property it stood for is that
+     * every row is a published module and every published module is a row, so later rows do not
+     * have to edit this file to keep it true.
+     */
+    const published = COUNTRY_DOSSIERS.filter((d) =>
+      d.modules.some((m) => m.moduleId === 'border-and-customs' && m.status === 'published'),
+    ).map((d) => d.slug);
+    expect(BORDER_STRUCTURES.length, 'the border rows and the published modules differ').toBe(
+      published.length,
+    );
   });
 
   it('Italy is a row and is no longer a declared absentee', () => {
@@ -78,11 +88,20 @@ describe('Wave 125 — Italy is published, and the row is the one that was evide
     const comparison = COMPARISONS.find((c) => c.slug === 'who-guards-the-border')!;
     const absentees = (comparison.universe.absentees ?? []).map((a) => a.slug);
     expect(absentees, 'Italy is declared absent while showing a row').not.toContain('italy');
-    expect(absentees.sort(), 'the absentee set changed without this guard changing').toEqual([
-      'austria',
-      'belgium',
-      'france',
-    ]);
+    /*
+     * WAVE 142: invariants rather than a snapshot. A declared absentee must be a dossier whose border
+     * module is unpublished, and none may also be a row; France, declined on access every time it
+     * has been tried, stays declared.
+     */
+    const rows = new Set(BORDER_STRUCTURES.map((r) => r.countrySlug));
+    for (const slug of absentees) {
+      expect(rows.has(slug), `${slug} is declared absent while showing a row`).toBe(false);
+      const draft = getDossier(slug)?.modules.find((m) => m.moduleId === 'border-and-customs');
+      expect(draft?.status, `${slug} is declared absent without an unpublished module`).toBe(
+        'draft',
+      );
+    }
+    expect(absentees, 'France stopped being declared').toContain('france');
   });
 
   it('every answer that claims something cites a source, and every source is Italian primary law', () => {

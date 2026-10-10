@@ -3008,6 +3008,19 @@
       "sourceId": "pl-police",
       "url": "https://api.sejm.gov.pl/eli/acts/DU/1990/179/text.html"
     },
+    "pl-strazgraniczna-etr": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "finalUrl": "https://strazgraniczna.pl/pl/dostepnosc/informacja-etr/13948,dok.html",
+      "fingerprint": "6d987a1f2be9a368b5b2a707e646d4d39a18cf2b2b5dcf2739b2cfe0eb4b4938",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T16:50:03.935Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/W Morskim Oddziale SG działają także dwa dywizjony jednostek pływających, które patrolują i ochraniają polskie morze\u001fZałogi placówek pełnią służbę na przejściach granicznych i patrolują linię granicy",
+      "sourceId": "pl-strazgraniczna-etr",
+      "url": "https://strazgraniczna.pl/pl/dostepnosc/informacja-etr/13948,Komenda-Glowna-Strazy-Granicznej.html"
+    },
     "pt-gnr-missao": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",

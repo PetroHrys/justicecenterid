@@ -34,10 +34,16 @@ describe('Finland dossier', () => {
       'corrections',
       'oversight',
       'sources',
+      /*
+       * SUPERSEDED IN WAVE 142. border-and-customs was deferred here until the Border Guard's, Customs'
+       * and the Immigration Service's statutes were read in their consolidated texts. The agencies'
+       * own sites refused an automated request, and the module says so.
+       */
+      'border-and-customs',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['forensics', 'border-and-customs', 'history', 'timeline']) {
+    for (const d of ['forensics', 'history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });

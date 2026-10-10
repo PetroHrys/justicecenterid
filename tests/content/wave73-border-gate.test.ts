@@ -228,6 +228,19 @@ const prose = () => readFileSync(RECORD, 'utf8').replace(/\s+/g, ' ');
  *
  * The two questions the comparison's frame fits worst — maritime and between-ports — are carried
  * in the row's asymmetry note rather than forced into a yes or a no.
+ *
+ * Poland — PASSES (Wave 142). Condition 1: the Border Guard from its consolidated Act and its own
+ * headquarters page; customs from the KAS Act and the administration's own page; immigration from
+ * the Act on Foreigners and the Office for Foreigners' own page; veterinary border control from the
+ * Veterinary Inspection Act. Condition 2: the Border Guard Act and the Act on Foreigners both cite
+ * Union law. Conditions 3 and 4: no body is described from another's page; plant-health and
+ * sanitary control are named as not researched.
+ *
+ * Finland — PASSES (Wave 142), and the way it passes is worth recording. The Border Guard's,
+ * Customs' and the Immigration Service's own sites all refused an automated request, so condition 1
+ * is met from each body's own STATUTE, read in Finlex's consolidated texts — which is what the
+ * condition asks for, and which Wave 95 established as sufficient for Australia. The module says
+ * the agencies' own accounts were not read.
  */
 const COUNTRIES_MEETING_THE_GATE: readonly string[] = [
   'canada',
@@ -237,6 +250,8 @@ const COUNTRIES_MEETING_THE_GATE: readonly string[] = [
   'netherlands',
   'spain',
   'italy',
+  'poland',
+  'finland',
 ];
 
 describe('Wave 73 — the gate is a condition, not a prohibition', () => {

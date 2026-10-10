@@ -48,10 +48,16 @@ describe('Poland dossier', () => {
       'oversight',
       'sources',
       'forensics',
+      /*
+       * SUPERSEDED IN WAVE 142. border-and-customs was deferred here until the Border Guard Act, the
+       * Act on Foreigners, the KAS Act and the Veterinary Inspection Act were read in their
+       * consolidated texts, beside the Border Guard's and the Office for Foreigners' own pages.
+       */
+      'border-and-customs',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['border-and-customs', 'history', 'timeline']) {
+    for (const d of ['history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });
