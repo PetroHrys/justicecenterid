@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { PUBLISHED_FORENSICS } from './wave74-forensics.test';
 import { COUNTRY_DOSSIERS, getDossier } from '@/content/dossiers';
 import { getSource } from '@/content/sources';
 import { PUBLIC_ROUTE_PATHS } from '@/content/public-routes';
@@ -320,6 +321,13 @@ describe('Wave 100 — nothing about technique, and nothing borrowed', () => {
     expect(published, 'batch five grew beyond Austria and Italy').toEqual(
       expect.arrayContaining([...BATCH_FIVE]),
     );
-    expect(published.length, 'a forensics module was published without a batch').toBe(14);
+    /*
+     * WAVE 144: compared with the batch registry in wave74-forensics.test.ts rather than with a
+     * number. A module published without a batch still fails; a batch that is recorded does not have
+     * to edit every file that once counted the set.
+     */
+    expect([...published].sort(), 'a forensics module was published without a batch').toEqual(
+      [...PUBLISHED_FORENSICS].sort(),
+    );
   });
 });

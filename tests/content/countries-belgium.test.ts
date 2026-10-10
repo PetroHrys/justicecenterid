@@ -34,10 +34,15 @@ describe('Belgium dossier', () => {
       'corrections',
       'oversight',
       'sources',
+      /*
+       * SUPERSEDED IN WAVE 144. forensics was deferred because the institute's host refused. It
+       * served on 2026-10-10, and the decree establishing the institute was read on Justel.
+       */
+      'forensics',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['forensics', 'border-and-customs', 'history', 'timeline']) {
+    for (const d of ['border-and-customs', 'history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });

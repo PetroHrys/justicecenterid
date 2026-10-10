@@ -55,7 +55,7 @@ export const FINLAND: CountryDossier = {
   uncertainty: [
     'On Åland, only the competence allocation is modelled (policing is a regional competence; courts, prosecution and corrections are State). The name and administration of a distinct Åland police organisation were not confirmed from a primary source.',
     'A dedicated standalone police-complaints body was not established from the sources; complaints of unlawful police conduct fall to the two guardians of legality, and suspected police offences are prosecutor-led investigations.',
-    'The forensic system and institutional history have not been researched and are not described.',
+    'Institutional history has not been researched and is not described.',
   ],
   blocks: [
     {
@@ -449,17 +449,69 @@ export const FINLAND: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Finland',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      title: 'Forensic science in Finland',
+      summary:
+        'The national forensic laboratory belongs to the National Bureau of Investigation, a national unit under the National Police Board, and a decree charges the Bureau with the forensic examinations investigators, prosecutors and courts request. Forensic autopsy is the responsibility of the national health and welfare institute, not of the police.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-10-10',
+      reviewedOn: '2026-10-10',
+      factsVerifiedOn: '2026-10-10',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        "The organisation of forensic science in Finland (the National Bureau of Investigation's forensic laboratory and the forensic-medicine arrangements) has not been read to the standard required, and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.",
+      sources: [
+        'fi-poliisin-hallinto-110-1992',
+        'fi-poliisin-hallinto-asetus-158-1996',
+        'fi-finas-t079-scope',
+        'fi-kuolemansyy-459-1973',
+        'fi-thl-668-2008',
+      ],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'What this page describes, and what it will not',
+          text: 'Which bodies perform forensic examination and forensic medicine in Finland, and where they sit. Nothing here describes a technique, says what any examination can or cannot show, or bears on whether a court may use a result. Those are claims about evidence in criminal cases, they need a different kind of source, and this platform does not make them.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Finland places its national forensic laboratory inside the police. The Police Administration Act makes the National Police Board the central authority under the Ministry of the Interior, and names the National Bureau of Investigation — Keskusrikospoliisi — as one of the Board’s national units: "Poliisihallituksen alaisia valtakunnallisia yksikköjä ovat keskusrikospoliisi ja Poliisiammattikorkeakoulu".',
+          claim: 'fact',
+          sources: ['fi-poliisin-hallinto-110-1992'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The forensic function is the Bureau’s by decree. The Government Decree on Police Administration requires it to "suorittaa tai hankkia esitutkinta-, syyttäjä- tai oikeusviranomaisen pyytämät rikostekniset tutkimukset" — to perform or procure the forensic examinations that investigating, prosecuting or judicial authorities request — together with the forensic examinations the police and other authorities need for police investigation, statutory supervision or accident investigation, and to maintain the reference collections those examinations require. Perform or procure: the decree does not say that the Bureau performs every examination itself.',
+          claim: 'fact',
+          sources: ['fi-poliisin-hallinto-asetus-158-1996'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The laboratory is named in the national accreditation service’s record rather than in the decree: "KESKUSRIKOSPOLIISI RIKOSTEKNINEN LABORATORIO NATIONAL BUREAU OF INVESTIGATION FORENSIC LABORATORY", accredited testing laboratory T079. The scope FINAS records is under SFS-EN ISO/IEC 17025:2017, with a decision dated 18 December 2025 and an expiry date of 13 December 2028, and its headings include drugs analysis, explosives analysis and DNA analysis among others. An accreditation covers the activities its scope lists and nothing beyond them.',
+          claim: 'fact',
+          sources: ['fi-finas-t079-scope'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'Forensic medicine sits outside the police. The Act on the Investigation of Cause of Death requires the police to investigate the cause of death in the cases it lists, and provides that "Terveyden ja hyvinvoinnin laitos vastaa oikeuslääketieteellisestä ruumiinavaustoiminnasta" — the Finnish Institute for Health and Welfare is responsible for forensic autopsy activity. That institute is under the Ministry of Social Affairs and Health, and its own Act gives it the tasks of forensic medicine and forensic psychiatry as separately provided.',
+          claim: 'fact',
+          sources: ['fi-kuolemansyy-459-1973', 'fi-thl-668-2008'],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'A laboratory named by its accreditation',
+          text: 'The decree that gives Finland’s police their forensic function names the National Bureau of Investigation, not a laboratory; the laboratory appears by name in its accreditation record. That makes Finland a police-laboratory system like [Norway](/countries/norway/forensics), whose national laboratory is likewise a department of a national police unit, and unlike [Belgium](/countries/belgium/forensics), where a scientific institute under the justice ministry holds the function instead.',
+        },
+      ],
+      uncertainty: [
+        'THE LABORATORY’S OWN PAGE WAS NOT READ. poliisi.fi answered HTTP 403 to an automated request on 2026-10-10, so the laboratory’s own account of what it examines is not described; the headings above are those of its accreditation scope.',
+        'Accreditation is described only as the national accreditation service records it, for the scope that record lists. Nothing here says anything about an examination outside that scope, or about any result.',
+        'How forensic work is divided between the Bureau and the police departments, and what the decree’s "procure" covers in practice, were not researched.',
+        'The Institute for Health and Welfare’s own page was not read (thl.fi answered HTTP 403); its responsibility for forensic autopsy rests on the two statutes.',
+        'How a defendant obtains an independent forensic examination in Finland was not researched.',
+        'Nothing on this page says anything about what a forensic technique can establish, how well it works, or whether a court may use a result.',
+      ],
     },
     {
       moduleId: 'border-and-customs',

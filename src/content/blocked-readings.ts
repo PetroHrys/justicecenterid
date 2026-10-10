@@ -200,20 +200,12 @@ export const BLOCKED_READINGS: readonly BlockedReading[] = [
     ],
     permittedRoute: 'person-in-browser',
   },
-  {
-    id: 'be-incc',
-    host: 'incc.fgov.be',
-    behaviour: 'Returns HTTP 403 to an automated request.',
-    observedOn: '2026-09-17',
-    readingNeeded:
-      'The Institut National de Criminalistique et de Criminologie’s own account of its institutional position and its relationship to the police and the prosecution.',
-    unblocks: ['belgium/forensics'],
-    attempted: ['Direct request to the institute’s own site, which answered 403.'],
-    alternativesConsidered: [
-      'The law establishing the institute, which was not located on a Belgian official portal; that is a reading nobody has done rather than a blocked one.',
-    ],
-    permittedRoute: 'person-in-browser',
-  },
+  /*
+   * be-incc LEFT THE REGISTER IN WAVE 144. incc.fgov.be, which answered 403 on 2026-09-17, served its
+   * pages to an ordinary automated request on 2026-10-10; and the reading this entry said nobody had
+   * done — the decree establishing the institute — was found on Justel and read. Belgium’s forensics
+   * module rests on that decree, the justice ministry’s page and the institute’s own pages.
+   */
   {
     id: 'gr-astynomia-forensics',
     host: 'astynomia.gr',

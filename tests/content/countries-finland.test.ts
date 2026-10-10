@@ -40,10 +40,16 @@ describe('Finland dossier', () => {
        * own sites refused an automated request, and the module says so.
        */
       'border-and-customs',
+      /*
+       * SUPERSEDED IN WAVE 144. forensics was deferred here because the English site index named no
+       * forensic page. The decree on police administration and the accreditation service's record
+       * named it, and the health-and-welfare statutes allocate forensic autopsy.
+       */
+      'forensics',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['forensics', 'history', 'timeline']) {
+    for (const d of ['history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });

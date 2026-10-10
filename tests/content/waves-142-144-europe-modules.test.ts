@@ -3,6 +3,7 @@ import { getDossier } from '@/content/dossiers';
 import { getSource } from '@/content/sources';
 import { getBorderStructure } from '@/content/border-structures';
 import { COMPARISONS } from '@/content/comparisons';
+import { BLOCKED_READINGS } from '@/content/blocked-readings';
 import { BORDER_STRUCTURE_QUESTIONS } from '@/content/types';
 
 /**
@@ -30,6 +31,8 @@ const PROGRAMME: readonly Entry[] = [
   { slug: 'finland', moduleId: 'border-and-customs', jurisdiction: 'FI' },
   { slug: 'sweden', moduleId: 'border-and-customs', jurisdiction: 'SE' },
   { slug: 'austria', moduleId: 'border-and-customs', jurisdiction: 'AT' },
+  { slug: 'finland', moduleId: 'forensics', jurisdiction: 'FI' },
+  { slug: 'belgium', moduleId: 'forensics', jurisdiction: 'BE' },
 ];
 
 const moduleOf = (e: Entry) =>
@@ -208,6 +211,63 @@ describe('Wave 143 — two police borders, and no cloned answers', () => {
 
   it('the federal office page is cited with the limit it states about itself', () => {
     expect(getSource('at-bfa-aufgaben')!.note).toMatch(/Rechtslage vor dem 12\. Juni 2026/);
+  });
+});
+
+describe('Wave 144 — two forensic systems, on opposite sides of the line', () => {
+  const prose = (slug: string) => {
+    const m = moduleOf({ slug, moduleId: 'forensics', jurisdiction: '' });
+    return [...m.blocks.map((b) => b.text ?? ''), ...(m.uncertainty ?? [])].join(' ');
+  };
+
+  it('Finland places the laboratory inside the police, and forensic autopsy outside it', () => {
+    expect(prose('finland')).toMatch(/inside the police/);
+    expect(prose('finland')).toMatch(
+      /Terveyden ja hyvinvoinnin laitos vastaa oikeuslääketieteellisestä ruumiinavaustoiminnasta/,
+    );
+    expect(prose('finland'), 'the decree is read as more than it says').toMatch(
+      /does not say that the Bureau performs every examination itself/,
+    );
+  });
+
+  it('Belgium places the institute under justice, and the police laboratories beside it', () => {
+    expect(prose('belgium')).toMatch(/not part of the police/);
+    expect(prose('belgium')).toMatch(/sans préjudice des attributions/);
+  });
+
+  it('no accreditation is claimed as current that the documents do not show to be current', () => {
+    const be = prose('belgium');
+    expect(be).toMatch(/ACCREDITATION IS NOT CLAIMED AS CURRENT/);
+    expect(be).toMatch(/28 September 2026/);
+    expect(be).not.toMatch(/\bis accredited for\b/i);
+    expect(prose('finland')).not.toMatch(/\bis accredited for\b/i);
+  });
+
+  it('claims no capability, accuracy, monopoly or nationwide coverage', () => {
+    for (const slug of ['finland', 'belgium']) {
+      const text = prose(slug);
+      for (const forbidden of [
+        /\baccurate\b/i,
+        /\breliab/i,
+        /\bconclusive/i,
+        /\bproves\b/i,
+        /\berror rate\b/i,
+        /\bmatch probability\b/i,
+        /\badmissib/i,
+        /scientifically proven/i,
+        /state-of-the-art/i,
+        /world-class/i,
+        /\bthe only\b/i,
+        /\bindependent of\b/i,
+        /\bnationwide coverage\b/i,
+      ]) {
+        expect(forbidden.test(text), `${slug} forensics says ${forbidden}`).toBe(false);
+      }
+    }
+  });
+
+  it('the blocked reading that named Belgian forensics left the register', () => {
+    expect(BLOCKED_READINGS.map((r) => r.id)).not.toContain('be-incc');
   });
 });
 

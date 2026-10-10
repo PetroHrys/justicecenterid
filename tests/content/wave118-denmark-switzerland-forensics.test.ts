@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { PUBLISHED_FORENSICS } from './wave74-forensics.test';
 import { COUNTRY_DOSSIERS, getDossier } from '@/content/dossiers';
 
 /**
@@ -68,7 +69,14 @@ describe('Wave 118 — both candidates stay deferred, on evidence', () => {
         slug,
       );
     }
-    expect(published.length, 'the forensics set changed without this guard changing').toBe(14);
+    /*
+     * WAVE 144: compared with the batch registry in wave74-forensics.test.ts rather than with a
+     * number. A module published without a batch still fails; a batch that is recorded does not have
+     * to edit every file that once counted the set.
+     */
+    expect([...published].sort(), 'a forensics module was published without a batch').toEqual(
+      [...PUBLISHED_FORENSICS].sort(),
+    );
   });
 
   it('records that the navigation was exhausted this time, not guessed', () => {

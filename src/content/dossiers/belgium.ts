@@ -48,7 +48,7 @@ export const BELGIUM: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-26',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-26',
   factsVerifiedOn: '2026-07-26',
   jurisdictionIds: ['be'],
@@ -56,7 +56,7 @@ export const BELGIUM: CountryDossier = {
   uncertainty: [
     "The internal directorates of the Federal Police were not described: the force's own website was unreachable and belgium.be refused automated requests.",
     'Youth-justice competence has partly moved to the Communities under successive state reforms; the current allocation was not researched.',
-    'The dedicated police-oversight committee and the federal ombudsman are named in general terms but were not confirmed from a primary source; the forensic system, border and customs, and institutional history were not researched.',
+    'The dedicated police-oversight committee and the federal ombudsman are named in general terms but were not confirmed from a primary source. The border-and-customs page has not been written, and institutional history was not researched.',
   ],
   blocks: [
     {
@@ -448,17 +448,78 @@ export const BELGIUM: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Belgium',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      title: 'Forensic science in Belgium',
+      summary:
+        'Belgium places its forensic institute under justice rather than the police: a State scientific establishment attached to the Ministry of Justice, working at the request of the judicial authorities — beside the federal judicial police’s own technical and scientific police, with a central laboratory and five regional ones.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-10-10',
+      reviewedOn: '2026-10-10',
+      factsVerifiedOn: '2026-10-10',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'The organisation of forensic science in Belgium (the National Institute for Criminalistics and Criminology and its relationship to the police and the magistracy) has not been read to the standard required, and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
+      sources: [
+        'be-ar-1971-incc',
+        'be-justice-incc',
+        'be-police-law-1998',
+        'be-ar-2006-police-federale',
+        'be-incc-qualite',
+        'be-belac-241-test',
+        'be-code-instruction-criminelle',
+      ],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'What this page describes, and what it will not',
+          text: 'Which bodies perform forensic examination and forensic medicine in Belgium, and where they sit. Nothing here describes a technique, says what any examination can or cannot show, or bears on whether a court may use a result. Those are claims about evidence in criminal cases, they need a different kind of source, and this platform does not make them.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'The Institut national de criminalistique et de criminologie is a State scientific establishment, not part of the police. The royal decree of 5 November 1971 provides that "Il est créé un établissement scientifique de l\'Etat" under that name and that "L\'Institut est rattaché au Ministère de la Justice". The justice ministry describes it as a federal scientific establishment with separate management, directly under the Minister of Justice.',
+          claim: 'fact',
+          sources: ['be-ar-1971-incc', 'be-justice-incc'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'Its missions are set by the same decree, and they begin with the judiciary: "d\'analyser, à la demande des autorités judiciaires compétentes, les données matérielles rassemblées à l\'occasion de la constatation des infractions" — to analyse, at the request of the competent judicial authorities, the material evidence gathered when offences are established. The decree also has it act "en tant que laboratoire de référence dans le domaine de la criminalistique" and, on terms the King sets, "d\'exercer les fonctions de laboratoire central de police technique et scientifique". The justice ministry adds that it creates and maintains forensic databases and takes part in the scientific coordination of the federal police’s technical and scientific laboratories.',
+          claim: 'fact',
+          sources: ['be-ar-1971-incc', 'be-justice-incc'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The police have forensic laboratories of their own, and the law places them beside the institute rather than over it. The 1998 law organising the integrated police gives the federal judicial police "la police technique et scientifique, sans préjudice des attributions de l\'Institut National de Criminalistique et de Criminologie". The royal decree of 14 November 2006 assigns "les missions de police technique et scientifique" to the federal judicial police, with a central directorate whose laboratory must be accredited for fingerprint work, and laboratories in the judicial directorates "d\'Anvers, de Bruxelles, de Charleroi, de Flandre Orientale et de Liège" that must be accredited for DNA-profile and fingerprint work. That is a legal requirement; whether each laboratory meets it was not established.',
+          claim: 'fact',
+          sources: ['be-police-law-1998', 'be-ar-2006-police-federale'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'On the institute’s accreditation, what can be said is what its own documents state. Its page says that ISO/IEC 17025:2017 "s’applique à la majorité des activités de laboratoire", and it publishes certificate 241-TEST from the Belgian accreditation body, under EN ISO/IEC 17025:2017, whose stated period of validity runs from 16 December 2021 to 28 September 2026. That date had passed when this page was researched, and whether the accreditation was renewed was not established.',
+          claim: 'fact',
+          sources: ['be-incc-qualite', 'be-belac-241-test'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'Forensic medicine is set out in the Code of Criminal Procedure rather than in either body’s texts. In a violent death, or one whose cause is unknown and suspicious, the public prosecutor "se fera assister d\'un ou de deux" doctors, "qui feront leur rapport sur les causes de la mort et sur l\'état du cadavre". No forensic-medicine institute is named in what was read.',
+          claim: 'fact',
+          sources: ['be-code-instruction-criminelle'],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'An institute under justice, laboratories in the police',
+          text: 'Belgium holds both shapes at once: a scientific institute attached to the justice ministry and working for the judicial authorities, and laboratories inside the federal judicial police whose function is exercised without prejudice to the institute’s. [Finland](/countries/finland/forensics) keeps its national laboratory inside the police instead; [the Netherlands](/countries/netherlands/forensics) places its forensic institute outside the police altogether.',
+        },
+      ],
+      uncertainty: [
+        'ACCREDITATION IS NOT CLAIMED AS CURRENT. The certificate the institute publishes states a validity ending on 28 September 2026, before this page was researched; whether it was renewed was not established, and the accreditation body’s own register assembles its list in the browser and could not be read.',
+        'The federal police laboratories are required by decree to be accredited for named activities. Whether each is accredited was not established, and nothing here says it is.',
+        'The federal police’s own site answered HTTP 403 to an automated request, so its laboratories are described from the decree that organises them rather than from their own account.',
+        'How work is divided between the institute and the police laboratories in practice was not researched.',
+        'Which doctors perform forensic examinations, and under what organisation, was not researched beyond the Code’s provision.',
+        'How a defendant obtains an independent forensic examination in Belgium was not researched.',
+        'Nothing on this page says anything about what a forensic technique can establish, how well it works, or whether a court may use a result.',
+      ],
     },
     {
       moduleId: 'border-and-customs',

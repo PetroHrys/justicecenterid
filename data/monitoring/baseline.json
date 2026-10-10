@@ -368,6 +368,18 @@
       "sourceId": "au-victoria-police-museum",
       "url": "https://www.police.vic.gov.au/victoria-police-museum"
     },
+    "be-ar-1971-incc": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "7c8f7dacccfc1635ad3b76321214a6f6b031cc65c8ac7229bd32b3a89212543e",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T17:04:42.776Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/L'Institut a comme missions essentielles les\u001fd'exercer les fonctions de laboratoire central de police technique et scientifique",
+      "sourceId": "be-ar-1971-incc",
+      "url": "https://www.ejustice.just.fgov.be/eli/arrete/1971/11/05/1971110524/justel"
+    },
     "be-comite-p-home": {
       "acceptedOn": "2026-10-10",
       "contentType": "text/html",
