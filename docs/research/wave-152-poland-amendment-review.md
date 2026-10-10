@@ -38,28 +38,36 @@ provision and corrects the one claim that had changed.
 
 ## 2. The amending acts
 
-| Act amended               | Amending act         | Act dated   | In force    | What it changes in the Act                                                                           | Touches a cited provision   |
-| ------------------------- | -------------------- | ----------- | ----------- | ---------------------------------------------------------------------------------------------------- | --------------------------- |
-| Border Guard Act          | Dz.U. 2026 poz. 187  | 23 Jan 2026 | 19 May 2028 | arts. 31, 39b                                                                                        | no                          |
-| Border Guard Act          | Dz.U. 2026 poz. 646  | 17 Apr 2026 | 1 Jun 2026  | art. 41i                                                                                             | no                          |
-| Border Guard Act          | Dz.U. 2026 poz. 815  | 29 May 2026 | 4 Jul 2026  | arts. 10e(1), 23(1)                                                                                  | no                          |
-| Border Guard Act          | Dz.U. 2026 poz. 821  | 29 May 2026 | 23 Jun 2026 | arts. 37b, 37c, 55(1), 90a                                                                           | no                          |
-| Border Guard Act          | Dz.U. 2026 poz. 864  | 29 May 2026 | 1 Oct 2026  | inserts after art. 20; replaces art. 30; inserts after art. 30                                       | no                          |
-| Border Guard Act          | Dz.U. 2026 poz. 1123 | 31 Jul 2026 | 1 Jan 2028  | arts. 125b(2), 125e(8)                                                                               | no                          |
-| Border Guard Act          | Dz.U. 2026 poz. 1281 | 4 Sep 2026  | 31 Oct 2026 | art. 9e                                                                                              | no                          |
-| Act on Foreigners         | Dz.U. 2025 poz. 1794 | 21 Nov 2025 | 1 Jan 2026  | 63 items, among them art. 104 (from 27 Apr 2026), arts. 105–106a, 202–203 and a new Division VIA     | **yes: art. 104(1)**        |
-| Act on Foreigners         | Dz.U. 2026 poz. 203  | 23 Jan 2026 | 5 Mar 2026  | 13 items: arts. 60, 299, 334, 449–451, and insertions after arts. 25, 77c, 87, 113b, 120b, 207a, 223 | no                          |
-| KAS Act                   | Dz.U. 2023 poz. 1598 | 16 Jun 2023 | 1 Feb 2026  | arts. 35a, 35b, 35e                                                                                  | no                          |
-| KAS Act                   | Dz.U. 2025 poz. 894  | 24 Jun 2025 | 1 Oct 2025  | arts. 62, 82, 83                                                                                     | no                          |
-| KAS Act                   | Dz.U. 2025 poz. 1423 | 26 Sep 2025 | 1 Jan 2026  | a new art. 188a                                                                                      | no                          |
-| KAS Act                   | Dz.U. 2025 poz. 1820 | 21 Nov 2025 | 1 Jan 2026  | art. 150(8a)                                                                                         | no                          |
-| KAS Act                   | Dz.U. 2025 poz. 1863 | 21 Nov 2025 | 13 Jan 2026 | art. 2(1) gains pkt 20b; art. 25(1)                                                                  | no (art. 2(1) pkt 3 stands) |
-| KAS Act                   | Dz.U. 2026 poz. 415  | 27 Mar 2026 | 29 Mar 2026 | arts. 54(2), 62(5), 84(1) pkt 3                                                                      | no                          |
-| KAS Act                   | Dz.U. 2026 poz. 483  | 13 Mar 2026 | 16 Apr 2026 | art. 33(1) pkt 10(h)                                                                                 | no                          |
-| KAS Act                   | Dz.U. 2026 poz. 846  | 29 May 2026 | 1 Oct 2026  | arts. 35, 35b, 49a(1) pkt 1; inserts after art. 52c                                                  | no                          |
-| KAS Act                   | Dz.U. 2026 poz. 1098 | 3 Jul 2026  | 1 Jan 2027  | art. 35b(6) pkt 5; inserts after art. 35c                                                            | no                          |
-| KAS Act                   | Dz.U. 2026 poz. 1281 | 4 Sep 2026  | 31 Oct 2026 | arts. 118, 122(4), 123                                                                               | no                          |
-| Veterinary Inspection Act | Dz.U. 2025 poz. 1795 | 21 Nov 2025 | 18 Mar 2026 | 28 items, from art. 1 pkt 4 to an insertion after art. 37a                                           | no                          |
+| Act amended               | Amending act         | Act dated   | Published   | In force    | What it changes in the Act                                                                           | Touches a cited provision   |
+| ------------------------- | -------------------- | ----------- | ----------- | ----------- | ---------------------------------------------------------------------------------------------------- | --------------------------- |
+| Border Guard Act          | Dz.U. 2026 poz. 187  | 23 Jan 2026 | 18 Feb 2026 | 19 May 2028 | arts. 31, 39b                                                                                        | no                          |
+| Border Guard Act          | Dz.U. 2026 poz. 646  | 17 Apr 2026 | 14 May 2026 | 1 Jun 2026  | art. 41i                                                                                             | no                          |
+| Border Guard Act          | Dz.U. 2026 poz. 815  | 29 May 2026 | 19 Jun 2026 | 4 Jul 2026  | arts. 10e(1), 23(1)                                                                                  | no                          |
+| Border Guard Act          | Dz.U. 2026 poz. 821  | 29 May 2026 | 22 Jun 2026 | 23 Jun 2026 | arts. 37b, 37c, 55(1), 90a                                                                           | no                          |
+| Border Guard Act          | Dz.U. 2026 poz. 864  | 29 May 2026 | 30 Jun 2026 | 1 Oct 2026  | inserts after art. 20; replaces art. 30; inserts after art. 30                                       | no                          |
+| Border Guard Act          | Dz.U. 2026 poz. 1123 | 31 Jul 2026 | 25 Aug 2026 | 1 Jan 2028  | arts. 125b(2), 125e(8)                                                                               | no                          |
+| Border Guard Act          | Dz.U. 2026 poz. 1281 | 4 Sep 2026  | 30 Sep 2026 | 31 Oct 2026 | art. 9e                                                                                              | no                          |
+| Act on Foreigners         | Dz.U. 2025 poz. 1794 | 21 Nov 2025 | 17 Dec 2025 | 1 Jan 2026  | 63 items, among them art. 104 (from 27 Apr 2026), arts. 105–106a, 202–203 and a new Division VIA     | **yes: art. 104(1)**        |
+| Act on Foreigners         | Dz.U. 2026 poz. 203  | 23 Jan 2026 | 24 Feb 2026 | 5 Mar 2026  | 13 items: arts. 60, 299, 334, 449–451, and insertions after arts. 25, 77c, 87, 113b, 120b, 207a, 223 | no                          |
+| KAS Act                   | Dz.U. 2023 poz. 1598 | 16 Jun 2023 | 11 Aug 2023 | 1 Feb 2026  | arts. 35a, 35b, 35e                                                                                  | no                          |
+| KAS Act                   | Dz.U. 2025 poz. 894  | 24 Jun 2025 | 7 Jul 2025  | 1 Oct 2025  | arts. 62, 82, 83                                                                                     | no                          |
+| KAS Act                   | Dz.U. 2025 poz. 1423 | 26 Sep 2025 | 21 Oct 2025 | 1 Jan 2026  | a new art. 188a                                                                                      | no                          |
+| KAS Act                   | Dz.U. 2025 poz. 1820 | 21 Nov 2025 | 18 Dec 2025 | 1 Jan 2026  | art. 150(8a)                                                                                         | no                          |
+| KAS Act                   | Dz.U. 2025 poz. 1863 | 21 Nov 2025 | 29 Dec 2025 | 13 Jan 2026 | art. 2(1) gains pkt 20b; art. 25(1)                                                                  | no (art. 2(1) pkt 3 stands) |
+| KAS Act                   | Dz.U. 2026 poz. 415  | 27 Mar 2026 | 28 Mar 2026 | 29 Mar 2026 | arts. 54(2), 62(5), 84(1) pkt 3                                                                      | no                          |
+| KAS Act                   | Dz.U. 2026 poz. 483  | 13 Mar 2026 | 8 Apr 2026  | 16 Apr 2026 | art. 33(1) pkt 10(h)                                                                                 | no                          |
+| KAS Act                   | Dz.U. 2026 poz. 846  | 29 May 2026 | 25 Jun 2026 | 1 Oct 2026  | arts. 35, 35b, 49a(1) pkt 1; inserts after art. 52c                                                  | no                          |
+| KAS Act                   | Dz.U. 2026 poz. 1098 | 3 Jul 2026  | 18 Aug 2026 | 1 Jan 2027  | art. 35b(6) pkt 5; inserts after art. 35c                                                            | no                          |
+| KAS Act                   | Dz.U. 2026 poz. 1281 | 4 Sep 2026  | 30 Sep 2026 | 31 Oct 2026 | arts. 118, 122(4), 123                                                                               | no                          |
+| Veterinary Inspection Act | Dz.U. 2025 poz. 1795 | 21 Nov 2025 | 17 Dec 2025 | 18 Mar 2026 | 28 items, from art. 1 pkt 4 to an insertion after art. 37a                                           | no                          |
+
+**Dates.** "Act dated" is the date the Sejm passed the act. "Published" is its promulgation in the
+Dziennik Ustaw. "In force" is the date the Sejm service records for the change **to this Act**,
+which can differ from the act's general commencement. Dz.U. 2026 poz. 646 commences generally on
+29 May 2026, but its Border Guard article applies from 1 June, under its "pierwszego dnia miesiąca
+następującego po miesiącu ogłoszenia" rule. Dz.U. 2025 poz. 1794 commences generally on 1 January
+2026, but art. 1 pkt 10, the art. 104 change, applies from 27 April 2026 under the communiqué
+(section 4).
 
 There are twenty rows and nineteen distinct acts: Dz.U. 2026 poz. 1281 amends both the Border Guard
 Act and the KAS Act. Five rows, four distinct acts, are not yet in force: poz. 187, 1123 and 1281 for

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { COUNTRY_DOSSIERS } from '@/content/dossiers';
+import { ALL_GUIDES } from '@/content/guides';
 
 /**
  * Wave 155 — the site audit's one systematic finding, held.
@@ -52,5 +53,35 @@ describe('Wave 155 — a dossier never calls a published section unresearched', 
       'The forensic system, border and customs arrangements, and institutional history have not been researched and are not described.';
     expect(TOPICS[0].said.test(old)).toBe(true);
     expect(TOPICS[1].said.test(old)).toBe(true);
+  });
+});
+
+describe('Wave 155 — the forensics guide reaches the pages published in this programme', () => {
+  it('links Czechia and Denmark where it describes them, and cites what each sentence rests on', () => {
+    const guide = ALL_GUIDES.find((g) => g.slug === 'what-forensic-laboratories-do')!;
+    for (const [path, ids] of [
+      ['/countries/czechia/forensics', ['cz-kriminalisticky-ustav-o-nas']],
+      [
+        '/countries/denmark/forensics',
+        ['dk-politi-kriminaltekniker', 'dk-ku-retsmedicin-about'],
+      ],
+    ] as const) {
+      const blocks = [
+        ...guide.definition,
+        ...guide.whyItExists,
+        ...guide.howItWorks,
+        ...guide.variation,
+        ...guide.rightsAndAccountability,
+        ...(guide.furtherReading ?? []),
+      ];
+      const block = blocks.find(
+        (b) => 'text' in b && (b as { text: string }).text.includes(`](${path})`),
+      ) as { sources?: string[] } | undefined;
+      expect(block, `the guide does not link ${path}`).toBeDefined();
+      for (const id of ids) {
+        expect(block!.sources, `${path} paragraph does not cite ${id}`).toContain(id);
+        expect(guide.sources).toContain(id);
+      }
+    }
   });
 });
