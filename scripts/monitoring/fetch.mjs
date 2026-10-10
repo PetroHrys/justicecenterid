@@ -24,6 +24,7 @@
  * and the integration tests drive this code against a local server.
  */
 import { lookup } from 'node:dns/promises';
+import { decodeTextBody, textFamily } from '../../src/monitoring/decode.ts';
 
 export const USER_AGENT =
   'JusticeCenterID-SourceMonitor/1.0 (+https://justicecenterid.com/methodology; source-freshness monitoring; contact via site)';
@@ -55,9 +56,11 @@ async function assertResolvableAndPublic(hostname, assessAddress) {
 /**
  * Read a response body up to a hard ceiling, counting DECODED bytes, and return the BYTES.
  *
- * For a PDF, which is binary: decoding it as UTF-8 would replace every invalid sequence with
- * U+FFFD and hand the extractor a different file. The same ceiling applies, so a decompression
- * bomb is refused here, before any parser sees a byte of it.
+ * Every body is read this way. A PDF is binary and goes to the extractor as bytes; a text body is
+ * decoded afterwards, once, by the rules of its declared encoding — never inside the read loop,
+ * so a multi-byte character split across two network chunks is decoded whole. The ceiling counts
+ * the bytes after content decoding, so a decompression bomb is refused here, before any decoder
+ * or parser sees a byte of it.
  */
 async function readBoundedBytes(response, maxBytes) {
   if (!response.body) return { bytes: new Uint8Array(0), truncated: false };
@@ -86,42 +89,6 @@ async function readBoundedBytes(response, maxBytes) {
     offset += chunk.byteLength;
   }
   return { bytes: merged, truncated: false };
-}
-
-/** Read a response body up to a hard ceiling, counting DECODED bytes. */
-async function readBounded(response, maxBytes) {
-  if (!response.body) return { text: '', truncated: false };
-  const reader = response.body.getReader();
-  const chunks = [];
-  let total = 0;
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      total += value.byteLength;
-      if (total > maxBytes) {
-        await reader.cancel().catch(() => {});
-        return { text: '', truncated: true };
-      }
-      chunks.push(value);
-    }
-  } catch {
-    await reader.cancel().catch(() => {});
-    return { text: '', truncated: false, decodeError: true };
-  }
-  const merged = new Uint8Array(total);
-  let offset = 0;
-  for (const chunk of chunks) {
-    merged.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-  try {
-    /* `fatal: false` so a stray invalid byte yields U+FFFD rather than throwing; a document
-       that is mostly readable is still comparable, and the replacement characters are stable. */
-    return { text: new TextDecoder('utf-8').decode(merged), truncated: false };
-  } catch {
-    return { text: '', truncated: false, decodeError: true };
-  }
 }
 
 /**
@@ -237,9 +204,38 @@ export async function observeUrl(url, policy, deps) {
       return { ...base, bodyBytes: read.bytes };
     }
 
-    const read = await readBounded(response, policy.maxBytes);
+    /*
+     * Text: bytes first, under the same ceiling, then decoded by the rules of the media type the
+     * server declared (Wave 148). A body in a type this system reads as none of HTML, XML or plain
+     * text is not decoded at all — the pure layer reports the type, and guessing an encoding for
+     * bytes it will never normalize would be decoding for its own sake.
+     *
+     * A declared encoding that cannot be honoured, or bytes that are not legal in it, are a
+     * `decode` failure carrying the reason. They are never decoded as something else, and never
+     * repaired: a failure has no fingerprint, so it cannot become accepted evidence.
+     */
+    const family = textFamily(contentType);
+    if (!family) {
+      await response.body?.cancel().catch(() => {});
+      return base;
+    }
+    const read = await readBoundedBytes(response, policy.maxBytes);
     if (read.truncated) return { ...base, failure: 'too-large', truncated: true };
-    if (read.decodeError) return { ...base, failure: 'decode' };
-    return { ...base, body: read.text };
+    if (read.decodeError) return { ...base, failure: 'decode', decodeReason: 'stream' };
+    const decoded = decodeTextBody(read.bytes, contentType);
+    if (!decoded.ok) {
+      return {
+        ...base,
+        failure: 'decode',
+        decodeReason: `${decoded.reason}:${decoded.encoding}`,
+        encodingSource: decoded.source,
+      };
+    }
+    return {
+      ...base,
+      body: decoded.text,
+      encoding: decoded.encoding,
+      encodingSource: decoded.source,
+    };
   }
 }

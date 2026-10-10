@@ -633,7 +633,10 @@ export function readProvisionDocument(raw: string, citationUrl: string): Provisi
  * The evidence fingerprint: edition, extent, status facts and text, under the model version.
  * The unapplied effects are NOT in it. They are the currency signal below.
  */
-export function provisionFingerprint(reading: ProvisionReading): string {
+export function provisionFingerprint(
+  reading: ProvisionReading,
+  version: string = CLML_MODEL_VERSION,
+): string {
   const canonical = [
     `edition=${reading.edition ?? ''}`,
     `extent=${reading.extent ?? ''}`,
@@ -642,17 +645,16 @@ export function provisionFingerprint(reading: ProvisionReading): string {
     `repealed=${reading.repealed}`,
     reading.text,
   ].join('\u001F');
-  return createHash('sha256')
-    .update(CLML_MODEL_VERSION)
-    .update('\n')
-    .update(canonical)
-    .digest('hex');
+  return createHash('sha256').update(version).update('\n').update(canonical).digest('hex');
 }
 
 /** The currency signal: a digest of the effects that concern the provision, and how many. */
-export function currencyDigest(reading: ProvisionReading): string {
+export function currencyDigest(
+  reading: ProvisionReading,
+  version: string = CLML_MODEL_VERSION,
+): string {
   return createHash('sha256')
-    .update(`${CLML_MODEL_VERSION}/currency`)
+    .update(`${version}/currency`)
     .update('\n')
     .update(reading.currencyEffects.join('\n'))
     .digest('hex');
