@@ -97,6 +97,13 @@ its stated rate of one call per 10 seconds, after it answered HTTP 429 to a fast
 meant crawling the legal-data service, which this programme does not do. So forensic autopsy rests
 on the authority's page and the department's page, and the module's uncertainty says why.
 
+> **Correction, Wave 161 (2026-10-10).** The "end date" was misread. The legislation service still
+> marks LBK 275/2025 valid, and its own timeline lists it as the Act's current consolidation. The
+> date is the day the record last changed: every valid record sampled carried the date of its own
+> latest change in the service's change feed, while a consolidation marked historic carried its
+> real end. The Act is now cited for §§ 184–186 (`wave-161-denmark-health-act.md`). The paragraph
+> above is left as it was written.
+
 **The lesson that kept Denmark out still holds.** The page does not present one university's
 institute as Denmark's forensic system. It names the three institutes, puts the crime scene with
 the police, and keeps every function in its own paragraph with its own source. The Wave 118 tests

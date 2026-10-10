@@ -228,6 +228,8 @@ was added.
   unofficial consolidation. The official route found in Wave 151 can replace it once its claims are
   re-read.
 - **Denmark.** The Health Act consolidation in force now was not identified, so it is not cited.
+  > **Correction, Wave 161 (2026-10-10).** The consolidation was current; the "end date" was the
+  > date its record last changed. See `wave-161-denmark-health-act.md`.
 - **Monitoring backlog.** The scheduled monitor's own queue on 2026-10-05 held 58 `content-differs`
   results, none of them accepted. Reading them is the monitoring backlog, and this programme did not
   clear it.
