@@ -864,8 +864,8 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
       },
       federalForce: {
         state: 'present',
-        note: 'The Policía Federal Argentina, the Gendarmería Nacional, the Prefectura Naval and the Policía de Seguridad Aeroportuaria all sit under the national Ministry of Security.',
-        sources: ['ar-forces'],
+        note: 'The Policía Federal Argentina, the Gendarmería Nacional, the Prefectura Naval and the Policía de Seguridad Aeroportuaria all sit under the national Ministry of National Security, so named since Decree DNU 58/2025.',
+        sources: ['ar-forces', 'ar-dnu-58-2025'],
       },
       subNationalForces: {
         state: 'present',

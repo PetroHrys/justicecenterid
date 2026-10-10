@@ -293,6 +293,13 @@ describe('Wave 87 — the observation round, recorded honestly', () => {
        */
       'ni-police-act-1998-s51',
       'ni-police-act-1998-s55',
+      /*
+       * EXTENDED IN WAVE 146. dk-politiskolen was a residual given a scope, and accepting the
+       * scope also accepted a fingerprint that had changed since 2026-09-17. The page was read
+       * first: its default region names both education centres the record cites, and the record's
+       * other propositions are on it. Recorded in docs/research/wave-146-residuals-and-currency.md.
+       */
+      'dk-politiskolen',
     ]);
     const unreviewed = publisherCaused.filter((id) => !REVIEWED.has(id));
     expect(

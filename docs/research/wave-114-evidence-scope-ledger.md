@@ -93,7 +93,7 @@ misstated the edition they cite. See `docs/research/wave-132-pdf-evidence-migrat
 | 58  | `au-afp-actpolicing`                           | AU     | institutional              | structural |     | Y   | www.afp.gov.au                 | QUOTATIONS-ABSENT         | RESOLVED     |
 | 59  | `au-tasmania-police-about`                     | AU     | institutional              | structural |     |     | www.police.tas.gov.au          | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
 | 60  | `au-victoria-police-museum`                    | AU     | museum                     | structural |     |     | www.police.vic.gov.au          | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
-| 61  | `be-comite-p-home`                             | BE     | institutional              | structural |     |     | comitep.be                     | HTTP-403                  | RESIDUAL     |
+| 61  | `be-comite-p-home`                             | BE     | institutional              | structural |     |     | comitep.be                     | HTTP-403                  | RESOLVED     |
 | 62  | `br-anp-institucional`                         | BR     | government                 | structural |     |     | www.gov.br                     | QUOTATIONS-ABSENT         | RESOLVED     |
 | 63  | `ca-cbsa-about`                                | CA     | government                 | structural |     |     | www.canada.ca                  | QUOTATIONS-ABSENT         | RESOLVED     |
 | 64  | `ca-ircc-mandate`                              | CA     | government                 | structural |     |     | www.canada.ca                  | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
@@ -109,7 +109,7 @@ misstated the edition they cite. See `docs/research/wave-132-pdf-evidence-migrat
 | 74  | `de-dhpol-die-hochschule`                      | DE     | government                 | structural |     |     | www.dhpol.de                   | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 75  | `de-polizeihistorische-sammlung-berlin`        | DE     | museum                     | structural |     |     | www.berlin.de                  | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 76  | `dk-politimuseet-historie`                     | DK     | museum                     | structural |     |     | politi.dk                      | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
-| 77  | `dk-politiskolen`                              | DK     | government                 | structural |     |     | politi.dk                      | QUOTATIONS-ABSENT         | RESIDUAL     |
+| 77  | `dk-politiskolen`                              | DK     | government                 | structural |     |     | politi.dk                      | QUOTATIONS-ABSENT         | RESOLVED     |
 | 78  | `es-centro-fotografia-historica-guardia-civil` | ES     | archive                    | structural |     |     | web.guardiacivil.es            | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 79  | `es-lo-9-2015-regimen-personal`                | ES     | legislation                | structural |     |     | www.boe.es                     | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 80  | `es-mossos-desquadra`                          | ES     | institutional              | structural |     |     | mossos.gencat.cat              | CANDIDATE-IN-DOCUMENT     | RESOLVED     |

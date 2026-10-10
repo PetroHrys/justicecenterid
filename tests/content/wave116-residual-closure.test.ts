@@ -74,11 +74,15 @@ const CONTENT_RESIDUAL: Record<string, string> = {
     'the served region is portal chrome in Basque; the force’s own statements are assembled in the browser',
   'nz-police-about-us':
     'the served region carries navigation teasers rather than the structural statements the record cites',
-  'be-comite-p-home': 'the host answers HTTP 403 to an automated request',
+  /*
+   * WAVE 146: be-comite-p-home and dk-politiskolen left this list. Comité P had been recorded as
+   * refusing, while the monitor's own accepted observation had been served the page all along; it
+   * states its role in two languages;
+   * Politiskolen's default region names both of its education centres. Both carry a scope now.
+   * fi-polamk-site stays, on a different blocker than the one first recorded for it.
+   */
   'fi-polamk-site':
-    'the served region is a slogan and navigation; the only other candidate was postal-address boilerplate',
-  'dk-politiskolen':
-    'the served region carries recruitment encouragement, not an institutional statement',
+    'the host answered HTTP 403 to an automated request at this page and at its root on 2026-10-10; before that, the served region was a slogan and navigation',
 };
 
 describe('Wave 116 — every starting offender ended in exactly one state', () => {
