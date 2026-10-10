@@ -590,6 +590,61 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
       '"Maritime" has no Austrian answer, and the row says so rather than offering a river as a nearest equivalent. "Between ports" fits unusually literally: the Act itself says border control includes the ground between crossing points.',
     factsVerifiedOn: '2026-10-10',
   },
+  {
+    countrySlug: 'belgium',
+    countryCode: 'BE',
+    countryName: 'Belgium',
+    summary:
+      'No border agency: border control is a mission of the federal level of a single integrated police, which also holds the sea under a provincial governor; customs is a finance-ministry administration, entry and removal are decided for the interior minister, and animal and food controls belong to the food-safety agency.',
+    answers: {
+      legalForm: {
+        state: 'different-function',
+        note: 'NO border agency: a mission of one level of an integrated police. The police are "structurés à deux niveaux : le niveau fédéral et le niveau local" (Act of 7 December 1998, art. 3), and the federal police\'s directorate-general of administrative police holds "les missions de police administrative spécialisées et l\'appui à ces missions en matière de contrôle aux frontières" (royal decree of 14 November 2006). For those missions "la police fédérale est placée sous l\'autorité du ministre de l\'Intérieur".',
+        sources: ['be-police-law-1998', 'be-ar-2006-police-federale'],
+      },
+      customsBody: {
+        state: 'different-function',
+        note: 'An administration of the finance ministry: "administration ou douane" is the Administration générale des douanes et accises, or the Federal Public Service Finances "auquel elle appartient" (General Law on Customs and Excise, art. 1).',
+        sources: ['be-lgda-1977', 'be-finances-douanes-missions'],
+      },
+      immigrationAdministration: {
+        state: 'different-function',
+        note: 'Decided for the interior minister, with a part left at the border. Refusal of entry: "La décision est prise par le ministre ou, sauf dans le cas visé à l\'alinéa 1er, 6°, par son délégué." — but "Les autorités chargées du contrôle aux frontières peuvent prendre la décision elles-mêmes dans les cas visés à l\'alinéa 1er, 1° ou 2°". Refugee status: "Le Commissaire général aux réfugiés et aux apatrides est compétent". The Immigration Office says "the IO is responsible for the application of the Law of 15 December 1980".',
+        sources: ['be-loi-etrangers-1980', 'be-dofi-about'],
+      },
+      betweenPorts: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED to a conclusion. The decree states the federal police’s border-control mission in general terms, and nothing read allocates the land border between crossing points to any body.',
+        sources: [],
+      },
+      maritime: {
+        state: 'present',
+        note: 'The same police: "(La police fédérale) est chargée d\'exercer les missions de police maritime et de police de la navigation" (Police Function Act, art. 16bis), through a navigation police "qui se compose de services centraux et déconcentrés"; at sea its administrative-police missions run "sous l\'autorité du gouverneur de la province de Flandre occidentale".',
+        sources: [
+          'be-loi-fonction-police-1992',
+          'be-ar-2006-police-federale',
+          'be-police-law-1998',
+        ],
+      },
+      biosecurity: {
+        state: 'different-function',
+        note: 'The food-safety agency, in its own words: regulated animals and goods "doivent obligatoirement être soumis à des contrôles officiels dans un poste de contrôle frontalier (PCF)", and "En Belgique, l’autorité compétente est l’AFSCA." Plant-health control was NOT RESEARCHED from the responsible authority’s own source.',
+        sources: ['be-afsca-pays-tiers'],
+      },
+      unionDimension: {
+        state: 'present',
+        note: 'In the statute and in the Immigration Office’s own account: the 1980 Act refers to the "Code frontières Schengen", and the Office gives the legal basis of a refusal of entry as "Article 14 of the Schengen Borders Code" with "Chapter II of the Belgian Immigration law of 15.12.1980".',
+        sources: [
+          'be-loi-etrangers-1980',
+          'be-dofi-refusal-entry',
+          'eu-sbc-2016-399-consolidated',
+        ],
+      },
+    },
+    asymmetryNote:
+      '"Maritime" fits unusually literally, and in an unexpected place: the federal police hold the sea, but under a provincial governor rather than a minister for their administrative-police missions there. "Between ports" is left unanswered because nothing read draws the line the column asks about.',
+    factsVerifiedOn: '2026-10-10',
+  },
 ];
 
 export function getBorderStructure(countrySlug: string): BorderStructure | undefined {

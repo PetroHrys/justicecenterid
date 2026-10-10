@@ -399,6 +399,30 @@
       "sourceId": "be-comite-p-home",
       "url": "https://comitep.be/index.html"
     },
+    "be-dofi-about": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "3356bdffc3f073dd6cf10c81d246779867b6a2dbcc9af6048e15cd8a764f107f",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T18:42:12.999Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/It combats illegal immigration and ensures the return or forced removal of illegal residents\u001fthe IO is responsible for the application of the Law of 15 December 1980",
+      "sourceId": "be-dofi-about",
+      "url": "https://dofi.ibz.be/en/about-io"
+    },
+    "be-loi-etrangers-1980": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "d5abca938af9ffeb219e26f15d48b32a7b8dfe7e1a51fdc8f9b5617e60658ffe",
+      "history": [],
+      "normalizerVersion": "html-text-2+windows-1252",
+      "observedAt": "2026-10-10T18:42:12.695Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Les autorités chargées du contrôle aux frontières peuvent prendre la décision elles-mêmes dans les cas visés à l'alinéa 1er, 1° ou 2°\u001fpour octroyer ou refuser d'octroyer le statut de réfugié",
+      "sourceId": "be-loi-etrangers-1980",
+      "url": "https://www.ejustice.just.fgov.be/eli/loi/1980/12/15/1980121550/justel"
+    },
     "be-police-law-1998": {
       "acceptedOn": "2026-10-10",
       "contentType": "text/html",

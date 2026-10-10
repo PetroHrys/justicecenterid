@@ -134,6 +134,9 @@ weaker evidence to reach it, and none of the six depends on another body's accou
 
 ### Belgium — border and customs: READY, HELD
 
+> **Wave 150:** re-verified and published. See `wave-150-belgium-border.md`. The text below is the
+> Wave 141 record, unchanged.
+
 Justel now serves text, and the Federal Police (1998 and 1992 Acts; royal decree of 14 November
 2006), the customs administration (1977 Act; FPS Finances page) and the Immigration Office (1980
 Act; its own page) were each read from their own source. The police portal still answers

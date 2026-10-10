@@ -39,10 +39,16 @@ describe('Belgium dossier', () => {
        * served on 2026-10-10, and the decree establishing the institute was read on Justel.
        */
       'forensics',
+      /*
+       * SUPERSEDED IN WAVE 150. border-and-customs was deferred, and then declared a comparison
+       * absentee, because the legislation service and the police portal refused. The legislation
+       * service serves again and every body was read from its own source.
+       */
+      'border-and-customs',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['border-and-customs', 'history', 'timeline']) {
+    for (const d of ['history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });

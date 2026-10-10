@@ -49,9 +49,10 @@ describe('Wave 149 — the migration record matches the baseline exactly', () =>
     expect(rows()).toHaveLength(10);
   });
 
-  it('every baseline entry decoded in a legacy encoding is in the record, and no other entry is', () => {
+  it('every legacy-encoded entry that superseded an html-text-2 state is in the record, and no other entry is', () => {
     const migrated = Object.entries(entries)
       .filter(([, e]) => (e.normalizerVersion ?? '').includes('+'))
+      .filter(([, e]) => (e.history ?? []).some((h) => h.normalizerVersion === 'html-text-2'))
       .map(([id]) => id)
       .sort();
     expect(migrated).toEqual(
@@ -80,6 +81,19 @@ describe('Wave 149 — the migration record matches the baseline exactly', () =>
         `${row.id} lost its superseded state`,
       ).toBe(true);
       expect(previous?.normalizerVersion, `${row.id} superseded version`).toBe('html-text-2');
+    }
+  });
+
+  it('a legacy-encoded entry with no earlier state was first accepted under the corrected decoder', () => {
+    /*
+     * Sources added after Wave 148 (Belgium's Aliens Act in Wave 150, for one) were never read by
+     * the old decoder, so they have nothing to migrate. They must not be able to hide a migration:
+     * an entry with no history and a legacy version cannot predate the decoder change.
+     */
+    for (const [id, e] of Object.entries(entries)) {
+      if (!(e.normalizerVersion ?? '').includes('+')) continue;
+      if ((e.history ?? []).length > 0) continue;
+      expect((e as { acceptedOn?: string }).acceptedOn! >= '2026-10-10', id).toBe(true);
     }
   });
 

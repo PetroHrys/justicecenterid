@@ -250,6 +250,14 @@ const prose = () => readFileSync(RECORD, 'utf8').replace(/\s+/g, ' ');
  * a server error throughout an earlier reading. It answers now. The Border Control Act gives border
  * control to the Land police directorates; customs, asylum, residence and animal and plant health are
  * each read from their own statutes. The country is landlocked and the maritime answer says so.
+ *
+ * Belgium — PASSES (Wave 150), the second former absentee to do so. The consolidated-legislation
+ * service that had answered a server error serves again, and the federal police (the 1998 and 1992
+ * Acts and the 2006 royal decree), the customs administration (the 1977 Act and its own page), the
+ * Immigration Office (the 1980 Act and its own page) and the food-safety agency (its own page) are
+ * each read from their own source. The federal police's portal still refuses, and the page says the
+ * police are described from the texts that constitute them. Who holds the land border between
+ * crossings is not established, and the row says NOT RESEARCHED rather than guessing.
  */
 const COUNTRIES_MEETING_THE_GATE: readonly string[] = [
   'canada',
@@ -263,6 +271,7 @@ const COUNTRIES_MEETING_THE_GATE: readonly string[] = [
   'finland',
   'sweden',
   'austria',
+  'belgium',
 ];
 
 describe('Wave 73 — the gate is a condition, not a prohibition', () => {
