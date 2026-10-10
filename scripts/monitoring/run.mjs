@@ -46,6 +46,10 @@ const { assessUrl, assessRedirect, assessAddress } = await import(
 const { observationAddress } = await import(pathToFileURL('./src/monitoring/surface.ts').href);
 const { observeUrl } = await import('./fetch.mjs');
 const { extractPdf } = await import('./pdf-extract.mjs');
+const { observeStatute } = await import('./esbirka-observe.mjs');
+const { readsStatuteFragments } = await import(
+  pathToFileURL('./src/monitoring/esbirka.ts').href
+);
 const { PDF_LIMITS } = await import(pathToFileURL('./src/monitoring/pdf.ts').href);
 const {
   acceptObservation,
@@ -272,18 +276,37 @@ try {
 
 const RETRYABLE = new Set(['timeout', 'connection']);
 
+/* One request, retried on the transient failures only, exactly as every source has always been. */
+async function requestWithRetry(url, policy) {
+  let result = await transport(url, policy);
+  if (!fixtureDir && result.failure && RETRYABLE.has(result.failure)) {
+    for (let attempt = 0; attempt < LIMITS.maxRetries; attempt += 1) {
+      await new Promise((r) => setTimeout(r, LIMITS.retryDelayMs));
+      result = await transport(url, policy);
+      if (!result.failure || !RETRYABLE.has(result.failure)) break;
+    }
+  }
+  return result;
+}
+
 async function observeOne(entry) {
   const { source, policy } = entry;
   /* Where monitoring is meant to look: the resolved target, else the citation (Wave 133). */
   const address = observationAddress(policy, source.url);
-  let result = await transport(address, policy);
-  if (!fixtureDir && result.failure && RETRYABLE.has(result.failure)) {
-    for (let attempt = 0; attempt < LIMITS.maxRetries; attempt += 1) {
-      await new Promise((r) => setTimeout(r, LIMITS.retryDelayMs));
-      result = await transport(address, policy);
-      if (!result.failure || !RETRYABLE.has(result.failure)) break;
-    }
+  /*
+   * An official Czech statute edition (Wave 159): several bounded requests, judged together by the
+   * statute reader. The clock is read here, in the shell, as for every other source.
+   */
+  if (readsStatuteFragments(policy.evidenceScope)) {
+    return observeStatute(
+      address,
+      policy,
+      requestWithRetry,
+      new Date().toISOString(),
+      Date.now,
+    );
   }
+  let result = await requestWithRetry(address, policy);
   /*
    * A PDF the server said was a PDF: its bytes go to the sandboxed extractor and nowhere else, and
    * are dropped as soon as it answers. What reaches the pure layer is the extractor's outcome and,

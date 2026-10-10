@@ -52,11 +52,17 @@ export type DecodeResult =
     };
 
 /** The text families this decoder reads. Anything else is not decoded at all. */
-export type TextFamily = 'html' | 'xml' | 'text';
+export type TextFamily = 'html' | 'xml' | 'text' | 'json';
 
 const HTML_TYPES = ['text/html'];
 const XML_TYPES = ['application/xml', 'text/xml', 'application/xhtml+xml'];
 const TEXT_TYPES = ['text/plain'];
+/*
+ * JSON (Wave 159), and only for the official statute-fragment reader: no other source expects it,
+ * so a server that starts answering JSON to an HTML source is still a wrong media type there.
+ * RFC 8259 §8.1 requires UTF-8 between systems, so UTF-8 is the only encoding read as JSON.
+ */
+const JSON_TYPES = ['application/json'];
 
 /** XML processors must read UTF-8 and UTF-16; this one reads nothing else as XML. */
 const XML_ENCODINGS = new Set(['utf-8', 'utf-16le', 'utf-16be']);
@@ -74,6 +80,7 @@ export function textFamily(contentType: string | undefined): TextFamily | undefi
   if (HTML_TYPES.includes(media)) return 'html';
   if (XML_TYPES.includes(media)) return 'xml';
   if (TEXT_TYPES.includes(media)) return 'text';
+  if (JSON_TYPES.includes(media)) return 'json';
   return undefined;
 }
 
@@ -314,7 +321,8 @@ export function decodeTextBody(
   contentType: string | undefined,
 ): DecodeResult {
   const family = textFamily(contentType) ?? 'text';
-  const permitted = (encoding: string) => family !== 'xml' || XML_ENCODINGS.has(encoding);
+  const permitted = (encoding: string) =>
+    family === 'json' ? encoding === 'utf-8' : family !== 'xml' || XML_ENCODINGS.has(encoding);
 
   const bom = sniffBom(bytes);
   if (bom) {
