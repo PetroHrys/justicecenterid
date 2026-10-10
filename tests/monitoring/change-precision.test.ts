@@ -141,6 +141,10 @@ describe('Wave 70 — the review queue distinguishes what it must', () => {
         baseline(),
         observed({ outcome: 'evidence-scope-missing', fingerprint: undefined }),
       ).class,
+      classifyChange(
+        baseline(),
+        observed({ outcome: 'extraction-failed', fingerprint: undefined }),
+      ).class,
     ]);
     for (const value of CHANGE_CLASSES) {
       expect(reached, `${value} is declared but unreachable`).toContain(value);

@@ -44,6 +44,8 @@ const { assessUrl, assessRedirect, assessAddress } = await import(
   pathToFileURL('./src/monitoring/url-safety.ts').href
 );
 const { observeUrl } = await import('./fetch.mjs');
+const { extractPdf } = await import('./pdf-extract.mjs');
+const { PDF_LIMITS } = await import(pathToFileURL('./src/monitoring/pdf.ts').href);
 const {
   acceptObservation,
   classifyChange,
@@ -278,6 +280,18 @@ async function observeOne(entry) {
       result = await transport(source.url, policy);
       if (!result.failure || !RETRYABLE.has(result.failure)) break;
     }
+  }
+  /*
+   * A PDF the server said was a PDF: its bytes go to the sandboxed extractor and nowhere else, and
+   * are dropped as soon as it answers. What reaches the pure layer is the extractor's outcome and,
+   * for a successful reading, the page texts — in memory, for one normalization, then gone.
+   */
+  if (result.bodyBytes) {
+    const bytes = result.bodyBytes;
+    delete result.bodyBytes;
+    result.pdf = await extractPdf(bytes, {
+      limits: { ...PDF_LIMITS, maxBytes: LIMITS.maxBytes },
+    });
   }
   /* The clock is read HERE, in the outer shell, and passed in. Nothing below this line. */
   return buildObservation(policy, source.url, result, new Date().toISOString());

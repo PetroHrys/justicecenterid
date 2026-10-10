@@ -80,13 +80,19 @@ describe('eligibility', () => {
     expect(policy.mode).toBe('availability');
     expect(policy.eligible).toBe(true);
     expect(policy.expectedContentTypes).toEqual(['application/pdf']);
+    /*
+     * Wave 131 built a sandboxed PDF reader, so "no PDF reader" is no longer the reason. The reason
+     * that survives is the one that never depended on it: without a declared scope there is
+     * nothing the text is required to contain.
+     */
     expect(
       policy.limitation,
       'the limitation no longer says why there is nothing to read',
-    ).toMatch(/no PDF reader/);
-    expect(policy.limitation, 'the limitation no longer rules out an anchor').toMatch(
-      /no anchor that could be declared/,
-    );
+    ).toMatch(/no declared evidence scope/);
+    expect(
+      policy.limitation,
+      'the limitation no longer says what reading would require',
+    ).toMatch(/names the passages it must contain/);
     expect(
       policy.limitation,
       'the limitation no longer says what a byte fingerprint would be worth',

@@ -409,27 +409,48 @@ function nfc(value: string): string {
  */
 export function normalizeScoped(raw: string, scope?: EvidenceScope): ScopedEvidence {
   const mode = scope?.mode ?? DEFAULT_SCOPE_MODE;
+  if (!(SCOPE_MODES as readonly string[]).includes(mode)) return unsupportedScope(scope);
+  const document = normalizeHtml(raw, mode);
+  return resolveScope(document.text, document.signals, scope);
+}
+
+/** The outcome for a declared mode this build does not know. Data can be newer than code. */
+export function unsupportedScope(scope?: EvidenceScope): ScopedEvidence {
+  const mode = scope?.mode ?? DEFAULT_SCOPE_MODE;
   const identity = scopeIdentity(scope);
   const empty: ObservationSignals = { textLength: 0, headingCount: 0, linkCount: 0 };
+  return {
+    outcome: 'unsupported-scope',
+    text: '',
+    signals: empty,
+    diagnostics: {
+      mode: String(mode),
+      scopeIdentity: identity,
+      evidenceLength: 0,
+      anchorsDeclared: scope?.anchors?.length ?? 0,
+      anchorsFound: 0,
+      anchorsDuplicated: 0,
+    },
+  };
+}
 
-  if (!(SCOPE_MODES as readonly string[]).includes(mode)) {
-    return {
-      outcome: 'unsupported-scope',
-      text: '',
-      signals: empty,
-      diagnostics: {
-        mode: String(mode),
-        scopeIdentity: identity,
-        evidenceLength: 0,
-        anchorsDeclared: scope?.anchors?.length ?? 0,
-        anchorsFound: 0,
-        anchorsDuplicated: 0,
-      },
-    };
-  }
-
-  const document = normalizeHtml(raw, mode);
-  const text = document.text;
+/**
+ * Check an already-normalized region against a declared scope.
+ *
+ * Shared by every format: the HTML normalizer and the PDF normalizer each produce text, and the
+ * same two rules then apply to both — an empty region is not a short document, and every declared
+ * anchor must be present. A PDF that extracted perfectly and lacks an anchor is `anchor-missing`,
+ * exactly as an HTML page would be: extraction proves the bytes held text, not that the text is
+ * the provision.
+ */
+export function resolveScope(
+  text: string,
+  signals: ObservationSignals,
+  scope?: EvidenceScope,
+): ScopedEvidence {
+  const mode = scope?.mode ?? DEFAULT_SCOPE_MODE;
+  const identity = scopeIdentity(scope);
+  const document = { text, signals };
   const declared = scope?.anchors ?? [];
 
   const base = {

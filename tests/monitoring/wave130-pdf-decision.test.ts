@@ -256,4 +256,33 @@ describe('the dependency set is exactly what was inherited plus what was approve
       ).toBeUndefined();
     }
   });
+
+  it('what the approval brought into the lockfile is exactly what §8 names, and none of it installs anything', () => {
+    if (!granted || !(granted.name in pkg.devDependencies)) return;
+    const lock = JSON.parse(readFileSync('package-lock.json', 'utf8')) as {
+      packages: Record<
+        string,
+        { version?: string; dev?: boolean; optional?: boolean; hasInstallScript?: boolean }
+      >;
+    };
+    const canvas = /`@napi-rs\/canvas`\s+(\d+\.\d+\.\d+)/.exec(
+      section('8. What this decision does not do'),
+    );
+    expect(canvas, '§8 must name the optional canvas package and its version').not.toBeNull();
+    const brought = Object.entries(lock.packages).filter(
+      ([path]) =>
+        path === `node_modules/${granted.name}` ||
+        path.startsWith('node_modules/@napi-rs/canvas'),
+    );
+    expect(brought.length, 'pdf.js, the canvas package and its eleven platform binaries').toBe(
+      13,
+    );
+    for (const [path, entry] of brought) {
+      expect(entry.dev, `${path} is not a development dependency`).toBe(true);
+      expect(entry.hasInstallScript, `${path} runs an install script`).toBeUndefined();
+      if (path === `node_modules/${granted.name}`) continue;
+      expect(entry.optional, `${path} is not optional`).toBe(true);
+      expect(entry.version, path).toBe(canvas![1]);
+    }
+  });
 });

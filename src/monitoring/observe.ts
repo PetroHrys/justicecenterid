@@ -1,5 +1,22 @@
-import { fingerprint, isNormalizable, normalizeScoped, NORMALIZER_VERSION } from './normalize';
-import { scopeIdentity } from './surface';
+import {
+  fingerprint,
+  isNormalizable,
+  normalizeScoped,
+  NORMALIZER_VERSION,
+  resolveScope,
+  unsupportedScope,
+  type ScopedEvidence,
+} from './normalize';
+import {
+  fingerprintPdf,
+  normalizePdfText,
+  PDF_MEDIA_TYPE,
+  pdfNormalizerVersion,
+  pdfObservationOutcome,
+  readsPdf,
+  type PdfExtraction,
+} from './pdf';
+import { DEFAULT_SCOPE_MODE, scopeIdentity, type EvidenceScope } from './surface';
 import type { MonitoringPolicy, Observation, ObservationOutcome } from './types';
 
 /**
@@ -30,6 +47,12 @@ export interface TransportResult {
   contentType?: string;
   /** Decoded body. Absent when the policy asked only for availability, or on failure. */
   body?: string;
+  /**
+   * Raw bytes of a PDF the server said was a PDF, held only between the transport and the
+   * extractor. The runner removes them before this layer classifies anything; they are never
+   * stored, never logged, and never part of an observation.
+   */
+  bodyBytes?: Uint8Array;
   /** Whether the byte ceiling stopped the read before the body ended. */
   truncated?: boolean;
   /** Where the request ended after redirects. */
@@ -44,6 +67,11 @@ export interface TransportResult {
   failure?: 'timeout' | 'dns' | 'connection' | 'decode' | 'unsafe-url' | 'too-large';
   /** The safety reason, when `failure` is `unsafe-url`. */
   unsafeReason?: string;
+  /**
+   * What the sandboxed PDF extractor returned, when the policy reads PDF text. The runner fills
+   * this in; the pure layer only interprets it. The bytes themselves never reach this layer.
+   */
+  pdf?: PdfExtraction;
 }
 
 /**
@@ -139,6 +167,23 @@ export function classifyOutcome(
     return { outcome: 'availability-observed' };
   }
 
+  /*
+   * A source content-monitored through its PDF text. The media type is checked here, before
+   * anything the extractor said is believed: a `.pdf` address that starts answering with an HTML
+   * page is a fact about the document, and reading that page as the PDF's evidence would be the
+   * soft-404 failure in a new form.
+   */
+  if (readsPdf(policy.expectedContentTypes, policy.mode)) {
+    if (media !== PDF_MEDIA_TYPE) {
+      return {
+        outcome: 'extraction-failed',
+        diagnostic: `pdf:wrong-media-type:${media ?? 'none'}`,
+      };
+    }
+    if (!result.pdf) return { outcome: 'extractor-error', diagnostic: 'pdf:not-run' };
+    return pdfObservationOutcome(result.pdf);
+  }
+
   if (!isNormalizable(result.contentType)) {
     return { outcome: 'unsupported-content', diagnostic: media ?? 'no-content-type' };
   }
@@ -179,7 +224,23 @@ export function buildObservation(
   if (media) observation.contentType = media;
   if (diagnostic) observation.diagnostic = diagnostic;
 
-  if (outcome === 'content-observed' && result.body !== undefined) {
+  if (outcome === 'content-observed' && result.pdf?.outcome === 'text-extracted') {
+    const extractor = result.pdf.extractor ?? 'unknown';
+    const scoped = scopePdf(result.pdf, policy.evidenceScope);
+    observation.scopeIdentity = scoped.diagnostics.scopeIdentity;
+    observation.scopeOutcome = scoped.outcome;
+    observation.signals = scoped.signals;
+    if (scoped.outcome === 'scope-found') {
+      observation.fingerprint = fingerprintPdf(scoped.text, extractor);
+      observation.normalizerVersion = pdfNormalizerVersion(extractor);
+    } else {
+      /* Extracted is not anchored: text without the declared anchors is not the evidence. */
+      observation.outcome = 'evidence-scope-missing';
+      observation.diagnostic = scoped.diagnostics.missingAnchor
+        ? `${scoped.outcome}:anchor`
+        : scoped.outcome;
+    }
+  } else if (outcome === 'content-observed' && result.body !== undefined) {
     const scoped = normalizeScoped(result.body, policy.evidenceScope);
     observation.scopeIdentity = scoped.diagnostics.scopeIdentity;
     observation.scopeOutcome = scoped.outcome;
@@ -205,6 +266,22 @@ export function buildObservation(
   }
 
   return observation;
+}
+
+/**
+ * The evidence region of a PDF: the whole extracted text, under the `document` mode.
+ *
+ * `body` is refused rather than reinterpreted. It means "ignore <main> and read the page chrome",
+ * which has no meaning for a PDF, and a scope that means nothing must stop rather than be guessed.
+ */
+function scopePdf(extraction: PdfExtraction, scope?: EvidenceScope): ScopedEvidence {
+  if ((scope?.mode ?? DEFAULT_SCOPE_MODE) !== 'document') return unsupportedScope(scope);
+  const text = normalizePdfText(extraction.pageTexts ?? []);
+  return resolveScope(
+    text,
+    { textLength: text.length, headingCount: 0, linkCount: 0, pageCount: extraction.pages },
+    scope,
+  );
 }
 
 /** Whether an outcome says anything at all about the document. */

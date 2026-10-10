@@ -274,6 +274,39 @@ if (missingAssets.size === 0) {
 }
 
 /* -------------------------------------------------------------------------- */
+/* The monitor's PDF parser never reaches a browser (Wave 131)                  */
+/* -------------------------------------------------------------------------- */
+/*
+ * The extractor is a development dependency run in a sandboxed child process by the monitoring
+ * scripts. If anything under src/ ever imported it, the bundler would ship megabytes of parser to
+ * every reader. A source-level guard in the unit tests watches the imports; this checks what was
+ * actually BUILT, because a guard over imports cannot see a path it was not written for.
+ */
+const CLIENT_PDF_MARKERS = [
+  'pdfjs-dist',
+  'PDFDocumentProxy',
+  'GlobalWorkerOptions',
+  'pdf.worker',
+];
+function clientScripts(dir, found = []) {
+  if (!existsSync(dir)) return found;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) clientScripts(path, found);
+    else if (entry.name.endsWith('.js')) found.push(path);
+  }
+  return found;
+}
+const shippedScripts = clientScripts(join(OUT, '_next'));
+for (const file of shippedScripts) {
+  const code = readFileSync(file, 'utf8');
+  const marker = CLIENT_PDF_MARKERS.find((needle) => code.includes(needle));
+  if (marker)
+    fail(`${relative(ROOT, file)} ships PDF parser code to the browser ("${marker}")`);
+}
+notes.push(`no PDF parser code in ${shippedScripts.length} shipped client script(s)`);
+
+/* -------------------------------------------------------------------------- */
 
 console.log(
   `Checked ${expectedRoutes.length} routes and ${exportedHtml.length} exported pages.`,

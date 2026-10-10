@@ -218,6 +218,18 @@ export const CHANGE_CLASSES = [
    * ordinary expiry path, loudly and in front of an editor, without a robot deciding anything.
    */
   'evidence-scope-missing',
+  /**
+   * The document answered and could not be read as text: a PDF that is now encrypted, scanned,
+   * malformed, over a limit, or not a PDF at all.
+   *
+   * Treated exactly like `evidence-scope-missing`, and for the same reasons. It is not
+   * `unchanged` — nothing was read. It is not `content-differs` — nothing was compared, and a
+   * document the parser could not open is not a fact that the citation changed, so it does not
+   * revoke. It is not `inconclusive` — the request succeeded and the finding is about the file.
+   * It enters the review queue, and it can never renew a lease, so trust decays on the ordinary
+   * expiry path in front of an editor.
+   */
+  'evidence-unreadable',
   /** The observation established nothing about the document. */
   'inconclusive',
 ] as const;
@@ -275,6 +287,15 @@ export function classifyChange(
       class: 'evidence-scope-missing',
       reason:
         'the document answered, but the region that supports the citation was not found in it; nothing is claimed about whether the fact changed, and no lease may be renewed on this',
+    };
+  }
+
+  if (observation.outcome === 'extraction-failed') {
+    return {
+      ...base,
+      class: 'evidence-unreadable',
+      reason:
+        'the document answered, but it could not be read as text; nothing is claimed about whether the fact changed, and no lease may be renewed on this',
     };
   }
 
@@ -384,7 +405,9 @@ export function needsReview(change: ChangeClass): boolean {
      * it out and a vanished evidence region becomes exactly the silent state this wave exists
      * to abolish, just with a different name on it.
      */
-    change === 'evidence-scope-missing'
+    change === 'evidence-scope-missing' ||
+    /* The same reasoning, for a document that can no longer be read at all. */
+    change === 'evidence-unreadable'
   );
 }
 

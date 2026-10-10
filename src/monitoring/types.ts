@@ -61,6 +61,22 @@ export const OBSERVATION_OUTCOMES = [
    * reporting exactly that, over a fingerprint of the empty string.
    */
   'evidence-scope-missing',
+  /**
+   * The document arrived and could not be turned into text: a PDF that is now encrypted, scanned
+   * with no text layer, malformed, over a parsing limit, or served as something that is not a PDF.
+   *
+   * A statement about the DOCUMENT, and `attention` for that reason. It carries no fingerprint, so
+   * it can never be compared, never read as `unchanged`, and never renew a lease. See
+   * src/monitoring/pdf.ts and docs/research/wave-130-pdf-extraction-decision.md.
+   */
+  'extraction-failed',
+  /**
+   * Our extractor could not finish: the child process missed its deadline and was killed, crashed,
+   * or this Node has no permission model to run it under. A statement about OUR TOOLING, so
+   * `inconclusive` — and, like every inconclusive outcome, it never changes recorded health and
+   * never renews anything.
+   */
+  'extractor-error',
 ] as const;
 export type ObservationOutcome = (typeof OBSERVATION_OUTCOMES)[number];
 
@@ -93,6 +109,8 @@ export const OUTCOME_SEVERITY: Record<ObservationOutcome, 'ok' | 'attention' | '
      * inconclusive pile, which is the pile nobody acts on.
      */
     'evidence-scope-missing': 'attention',
+    'extraction-failed': 'attention',
+    'extractor-error': 'inconclusive',
   };
 
 /**
@@ -202,6 +220,8 @@ export interface ObservationSignals {
   linkCount: number;
   /** The document title, truncated. A citation already stores a title; this is the same class of fact. */
   title?: string;
+  /** Pages in a PDF. Never present for HTML. PDF metadata titles are deliberately NOT recorded. */
+  pageCount?: number;
 }
 
 export const MONITORING_EXIT = {

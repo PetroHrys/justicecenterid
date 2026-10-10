@@ -122,6 +122,19 @@ for (const source of SOURCES) {
     if (scope.mode !== DEFAULT_SCOPE_MODE && (!scope.anchors || scope.anchors.length === 0)) {
       fail(id, `uses the ${scope.mode} region without naming anything that must be present`);
     }
+    /*
+     * A PDF read as text (Wave 131). Extraction proves the bytes held text, not that the text is
+     * the cited provision, so a PDF scope must name what the text has to contain — and only the
+     * whole-document region means anything for a PDF.
+     */
+    if (policy.expectedContentTypes.includes('application/pdf')) {
+      if (!scope.anchors || scope.anchors.length === 0) {
+        fail(id, 'reads a PDF as text without naming anything the text must contain');
+      }
+      if (scope.mode !== DEFAULT_SCOPE_MODE) {
+        fail(id, `reads a PDF under the ${scope.mode} region, which has no meaning for a PDF`);
+      }
+    }
   }
 
   /* ---------------------------------------------------------------- */
