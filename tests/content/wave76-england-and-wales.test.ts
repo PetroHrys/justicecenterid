@@ -141,11 +141,18 @@ describe('Wave 76 — every statute is cited by provision, with its extent', () 
       'ew-pace-1984-s24': 'E+W',
       'ew-cra-2005-s3': 'U.K.',
     };
+    /*
+     * Wave 134: these sections are read by the provision model, whose scope declares the extent
+     * in the publisher's own data notation ("U.K." on the page is "E+W+S+N.I." in the data) and
+     * fails when the provision is read with any other. An HTML-anchored scope still counts.
+     */
     for (const [id, marker] of Object.entries(expected)) {
-      expect(
-        getSource(id)!.evidenceScope?.anchors ?? [],
-        `${id} no longer watches the extent it relies on`,
-      ).toContain(marker);
+      const scope = getSource(id)!.evidenceScope;
+      const watched =
+        scope?.mode === 'provision'
+          ? scope.extent === (marker === 'U.K.' ? 'E+W+S+N.I.' : marker)
+          : (scope?.anchors ?? []).includes(marker);
+      expect(watched, `${id} no longer watches the extent it relies on`).toBe(true);
     }
   });
 

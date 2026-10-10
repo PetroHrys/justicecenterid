@@ -212,10 +212,17 @@ describe('Wave 129 — no mechanics and no internals reach a reader', () => {
 
 describe('Wave 129 — the disproved claims stay disproved', () => {
   it('the PDF justification is the measured one, everywhere it appears', () => {
-    const limitation =
-      policyFor(SOURCES.find((s) => s.id === 'ng-constitution')!).limitation ?? '';
+    /*
+     * The measured reason was "no PDF reader" until Wave 130 approved one and Wave 131 built it.
+     * What remains true, and is asserted, is that an anchor-less PDF names nothing. Since Wave 132
+     * every monitored PDF declares a scope, so the reason is read from a record with it removed.
+     */
+    const { evidenceScope: _scope, ...unscoped } = SOURCES.find(
+      (s) => s.id === 'ng-constitution',
+    )!;
+    const limitation = policyFor(unscoped).limitation ?? '';
     expect(limitation, 'the policy no longer gives the measured reason').toMatch(
-      /no PDF reader/,
+      /no declared evidence scope/,
     );
     expect(limitation, 'the disproved claim is back in the policy').not.toMatch(
       /generation timestamp/,

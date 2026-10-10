@@ -25,6 +25,10 @@ feed a comparison row directly.
 ## Ledger
 
 Status: RESOLVED · CORRECTED · RECLASSIFIED · WITHDRAWN · RESIDUAL · PENDING.
+
+Wave 132 closed the nine PDFs that Wave 124 had reclassified as availability-only: each now has an
+evidence scope read against its extracted text. Three are CORRECTED because their records
+misstated the edition they cite. See `docs/research/wave-132-pdf-evidence-migration.md`.
 `C` marks a source feeding a comparison row. `R` marks a redirect observed on re-read.
 
 | #   | Source ID                                      | J      | Type                       | Vol        | C   | R   | Host                           | Re-read                   | Status       |
@@ -61,22 +65,22 @@ Status: RESOLVED · CORRECTED · RECLASSIFIED · WITHDRAWN · RESIDUAL · PENDIN
 | 30  | `ie-garda-organisational-structure`            | IE     | institutional              | structural | Y   |     | www.garda.ie                   | QUOTATIONS-ABSENT         | RESOLVED     |
 | 31  | `it-carabinieri-compiti-funzioni-dipendenze`   | IT     | institutional              | structural | Y   |     | www.carabinieri.it             | QUOTATIONS-ABSENT         | RESOLVED     |
 | 32  | `it-interno-pubblica-sicurezza`                | IT     | government                 | structural | Y   |     | www.interno.gov.it             | QUOTATIONS-ABSENT         | RESOLVED     |
-| 33  | `it-legge-121-1981`                            | IT     | legislation                | structural | Y   |     | presidenza.governo.it          | QUOTATIONS-ABSENT         | RECLASSIFIED |
+| 33  | `it-legge-121-1981`                            | IT     | legislation                | structural | Y   |     | presidenza.governo.it          | QUOTATIONS-ABSENT         | RESOLVED     |
 | 34  | `jm-jcf-home`                                  | JM     | institutional              | structural | Y   |     | jcf.gov.jm                     | QUOTATIONS-ABSENT         | RESOLVED     |
-| 35  | `jp-npa-police-of-japan-2020`                  | JP     | government                 | structural | Y   |     | www.npa.go.jp                  | QUOTATIONS-ABSENT         | RECLASSIFIED |
+| 35  | `jp-npa-police-of-japan-2020`                  | JP     | government                 | structural | Y   |     | www.npa.go.jp                  | QUOTATIONS-ABSENT         | RESOLVED     |
 | 36  | `ke-nps-act-cap84-iau`                         | KE     | legislation                | structural | Y   |     | new.kenyalaw.org               | QUOTATIONS-ABSENT         | RESOLVED     |
 | 37  | `li-landespolizei-organisation`                | LI     | institutional              | structural | Y   |     | www.landespolizei.li           | QUOTATIONS-ABSENT         | RESOLVED     |
 | 38  | `lu-police-about`                              | LU     | institutional              | structural | Y   |     | police.public.lu               | QUOTATIONS-ABSENT         | RESOLVED     |
 | 39  | `lv-valsts-policija-mission`                   | LV     | institutional              | structural | Y   |     | www.vp.gov.lv                  | QUOTATIONS-ABSENT         | RESOLVED     |
-| 40  | `ng-constitution`                              | NG     | legislation                | structural | Y   |     | nigeriarights.gov.ng           | QUOTATIONS-ABSENT         | RECLASSIFIED |
+| 40  | `ng-constitution`                              | NG     | legislation                | structural | Y   |     | nigeriarights.gov.ng           | QUOTATIONS-ABSENT         | CORRECTED    |
 | 41  | `nl-gov-police`                                | NL     | government                 | structural | Y   | Y   | www.government.nl              | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
 | 42  | `nl-marechaussee-defensie`                     | NL     | government                 | structural | Y   |     | www.defensie.nl                | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
 | 43  | `nz-police-structure`                          | NZ     | government                 | structural | Y   |     | www.police.govt.nz             | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
-| 44  | `nz-policing-act`                              | NZ     | legislation                | structural | Y   |     | policehumanrightsresources.org | QUOTATIONS-ABSENT         | RECLASSIFIED |
+| 44  | `nz-policing-act`                              | NZ     | legislation                | structural | Y   |     | policehumanrightsresources.org | QUOTATIONS-ABSENT         | CORRECTED    |
 | 45  | `pg-rpngc-about`                               | PG     | institutional              | structural | Y   |     | rpngc.gov.pg                   | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
 | 46  | `pl-police`                                    | PL     | legislation                | structural | Y   |     | api.sejm.gov.pl                | QUOTATIONS-ABSENT         | RESOLVED     |
 | 47  | `pt-gnr-missao`                                | PT     | institutional              | structural | Y   |     | www.gnr.pt                     | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
-| 48  | `pt-loic`                                      | PT     | legislation                | structural | Y   |     | www.policiajudiciaria.pt       | QUOTATIONS-ABSENT         | RECLASSIFIED |
+| 48  | `pt-loic`                                      | PT     | legislation                | structural | Y   |     | www.policiajudiciaria.pt       | QUOTATIONS-ABSENT         | CORRECTED    |
 | 49  | `se-polisen`                                   | SE     | government                 | structural | Y   |     | polisen.se                     | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 50  | `sg-spf`                                       | SG     | government                 | structural | Y   |     | www.police.gov.sg              | QUOTATIONS-ABSENT         | RESOLVED     |
 | 51  | `tt-ttps-about`                                | TT     | institutional              | structural | Y   |     | ttps.gov.tt                    | QUOTATIONS-ABSENT         | RESOLVED     |
@@ -127,9 +131,9 @@ Status: RESOLVED · CORRECTED · RECLASSIFIED · WITHDRAWN · RESIDUAL · PENDIN
 | 96  | `uk-scotland-police-recruitment-portal`        | GB-SCT | institutional              | procedural |     |     | www.scotland.police.uk         | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 97  | `id-bnn-profil`                                | ID     | institutional              | structural |     |     | bnn.go.id                      | QUOTATIONS-ABSENT         | RESOLVED     |
 | 98  | `ie-garda-educational-requirements`            | IE     | government                 | procedural |     |     | www.garda.ie                   | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
-| 99  | `ie-garda-eligibility-regulations`             | IE     | government                 | campaign   |     |     | www.garda.ie                   | QUOTATIONS-ABSENT         | RECLASSIFIED |
+| 99  | `ie-garda-eligibility-regulations`             | IE     | government                 | campaign   |     |     | www.garda.ie                   | QUOTATIONS-ABSENT         | RESOLVED     |
 | 100 | `ie-garda-museum-dublin-castle`                | IE     | museum                     | structural |     |     | www.garda.ie                   | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
-| 101 | `ie-garda-trainee-booklet-2024`                | IE     | government                 | campaign   |     |     | www.garda.ie                   | NOTE-CARRIES-NO-QUOTATION | RECLASSIFIED |
+| 101 | `ie-garda-trainee-booklet-2024`                | IE     | government                 | campaign   |     |     | www.garda.ie                   | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
 | 102 | `it-poliziadistato-organizzazione`             | IT     | institutional              | structural |     |     | www.poliziadistato.it          | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 103 | `lv-policijas-koledza-par-mums`                | LV     | government                 | structural |     |     | www.policijas.koledza.gov.lv   | QUOTATIONS-ABSENT         | RESOLVED     |
 | 104 | `nl-fiod-what`                                 | NL     | institutional              | structural |     |     | www.fiod.nl                    | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
@@ -141,7 +145,7 @@ Status: RESOLVED · CORRECTED · RECLASSIFIED · WITHDRAWN · RESIDUAL · PENDIN
 | 110 | `no-kripos`                                    | NO     | institutional              | structural |     |     | www.politiet.no                | CANDIDATE-IN-BODY-ONLY    | RECLASSIFIED |
 | 111 | `no-nasjonalt-id-senter`                       | NO     | institutional              | structural |     |     | www.politiet.no                | CANDIDATE-IN-BODY-ONLY    | RECLASSIFIED |
 | 112 | `no-okokrim`                                   | NO     | institutional              | structural |     |     | www.politiet.no                | CANDIDATE-IN-BODY-ONLY    | RECLASSIFIED |
-| 113 | `no-politiet-ressursanalyse-2024`              | NO     | government                 | structural |     |     | www.politiet.no                | NOTE-CARRIES-NO-QUOTATION | RECLASSIFIED |
+| 113 | `no-politiet-ressursanalyse-2024`              | NO     | government                 | structural |     |     | www.politiet.no                | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
 | 114 | `no-politihogskolen-om-oss`                    | NO     | government                 | structural |     |     | www.politihogskolen.no         | CANDIDATE-IN-DOCUMENT     | RESOLVED     |
 | 115 | `no-politihogskolen-om-oss-2026`               | NO     | government                 | structural |     |     | www.politihogskolen.no         | QUOTATIONS-ABSENT         | RESOLVED     |
 | 116 | `no-politihogskolen-opptakskrav`               | NO     | government                 | campaign   |     |     | www.politihogskolen.no         | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
@@ -159,7 +163,7 @@ Status: RESOLVED · CORRECTED · RECLASSIFIED · WITHDRAWN · RESIDUAL · PENDIN
 | 128 | `sg-home-team-academy-about`                   | SG     | government                 | structural |     |     | www.hta.gov.sg                 | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
 | 129 | `sg-police-career-roadmap`                     | SG     | institutional              | procedural |     |     | www.police.gov.sg              | QUOTATIONS-ABSENT         | RESOLVED     |
 | 130 | `ua-supreme-court-about`                       | UA     | government                 | structural |     |     | supreme.court.gov.ua           | NOTE-CARRIES-NO-QUOTATION | RECLASSIFIED |
-| 131 | `us-bjs-training-academies-2022`               | US     | government                 | structural |     |     | bjs.ojp.gov                    | NOTE-CARRIES-NO-QUOTATION | RECLASSIFIED |
+| 131 | `us-bjs-training-academies-2022`               | US     | government                 | structural |     |     | bjs.ojp.gov                    | NOTE-CARRIES-NO-QUOTATION | RESOLVED     |
 | 132 | `us-capitol-police-mission`                    | US     | institutional              | structural |     |     | www.uscp.gov                   | QUOTATIONS-ABSENT         | RESOLVED     |
 | 133 | `us-cbp-about`                                 | US     | institutional              | structural |     |     | www.cbp.gov                    | QUOTATIONS-ABSENT         | RESOLVED     |
 | 134 | `us-chp-about`                                 | US     | institutional              | structural |     |     | www.chp.ca.gov                 | CANDIDATE-IN-DOCUMENT     | RESOLVED     |

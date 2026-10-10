@@ -104,6 +104,12 @@ consolidated text — `eu-sbc-2016-399-consolidated`, `eu-ucc-952-2013-consolida
 That is the paragraph above applied rather than restated. What is new is that the authentic act is
 now cited beside the maintained one, so a reader can see which warranty each carries.
 
+**Added in Wave 132** — `ng-constitution-third-alteration-2010` and
+`ng-constitution-fifth-alteration-15-2023`, two altering Acts of the Nigerian Constitution as
+enacted. An enacted altering Act does not change; a later alteration is a new Act, not a revision
+of this one. They were added because the constitution copy the Nigeria dossier cites predates
+both, and two of its claims had been altered by them.
+
 **Judgments and decisions** — `pl-cjeu-c204-21`, `nz-ellis-v-r`, `nz-borrowdale-2020`,
 `cz-usoud-nouzovy-stav`, `es-tc-estados-excepcionales`, `fr-cc-etats-exception`.
 

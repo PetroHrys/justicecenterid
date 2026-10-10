@@ -3,6 +3,8 @@ import { SOURCES } from '../content/sources';
 import { assessUrl } from './url-safety';
 import { resolveTarget } from './surface';
 import { NORMALIZABLE_TYPES } from './normalize';
+import { PDF_MEDIA_TYPE } from './pdf';
+import { CLML_MEDIA_TYPES, readsProvision } from './clml';
 import type { AccessLimitation, MonitoringMode, MonitoringPolicy } from './types';
 
 /**
@@ -168,12 +170,11 @@ export const LIMITS = {
 } as const;
 
 /**
- * Media types a PDF-bearing source is checked for. PDFs are `availability` mode: many official
- * PDFs embed a generation or modification timestamp, so their bytes differ on every fetch while
- * the document is word-for-word identical. Fingerprinting them would manufacture a change every
- * run, and a monitor that is wrong every night is one nobody reads.
+ * The media type a PDF-bearing source is expected to serve, in either mode. Availability mode
+ * checks that the address still answers with a PDF; content mode reads the PDF's text in a
+ * sandboxed extractor and requires the declared anchors in it.
  */
-const PDF_TYPES = ['application/pdf'] as const;
+const PDF_TYPES = [PDF_MEDIA_TYPE] as const;
 
 /**
  * Publishers who answer 200 and send no document (Wave 68).
@@ -240,7 +241,29 @@ function modeFor(
   if (source.verificationMethod === 'offline') {
     return { mode: 'manual-only', limitation: 'Verified offline; there is nothing to fetch.' };
   }
+  /*
+   * CONTENT, read through the provision model (Wave 133), when the record says so. The scope's
+   * mode decides this, never the host: the model reads any CLML document whose root says it is
+   * one, and the record must also declare where that document is served — the observation target
+   * the route-equivalence gate checks. See docs/research/wave-133-legislation-evidence-model.md.
+   */
+  if (readsProvision(source.evidenceScope)) {
+    return { mode: 'content', expectedContentTypes: CLML_MEDIA_TYPES };
+  }
   if (/\.pdf($|\?)/i.test(url.pathname + url.search)) {
+    /*
+     * CONTENT, when and only when the record declares what the text must contain (Wave 131).
+     *
+     * The extractor approved in docs/research/wave-130-pdf-extraction-decision.md turns a PDF into
+     * text in a sandboxed child process. Text is not evidence until an author has said which
+     * sentences it must carry, so a PDF is content-monitored only under a declared evidence scope,
+     * and the observation-surface audit refuses a PDF scope that declares no anchors. A PDF with
+     * no scope stays availability-only, which is still true of it: nobody has said what its text
+     * is supposed to prove.
+     */
+    if (source.evidenceScope) {
+      return { mode: 'content', expectedContentTypes: PDF_TYPES };
+    }
     /*
      * The limitation here used to say that official PDFs commonly embed a generation timestamp
      * which changes the bytes without changing the document. That was a claim about PDFs in
@@ -249,22 +272,21 @@ function modeFor(
      * byte-identical across successive fetches, eight serve an ETag, and all nine serve a
      * Last-Modified — one of them dated 2015. They are static files.
      *
-     * The mode is still right, for reasons that survive the correction. There is no PDF reader
-     * here: NORMALIZABLE_TYPES has no entry for it, so there is no text to normalize and no
-     * anchor a record could declare. Fingerprinting the bytes instead would compare reliably
-     * while naming nothing — the shape the observation-surface audit refuses everywhere else,
-     * and the shape that once let five sources share the hash of an empty document. And a byte
-     * difference on a five-megabyte PDF reports that something changed without being able to say
-     * what, so the only response available is the one this mode already asks for: a person reads
-     * the document.
+     * Wave 124 kept the mode because there was then no PDF reader here. Wave 130 approved one in
+     * writing and Wave 131 built it, so that reason has been retired rather than left standing.
+     * The part of the argument that never depended on the reader still holds for a PDF with no
+     * scope: nothing has been named that its text must contain, and fingerprinting the bytes
+     * instead would compare reliably while naming nothing — the shape the observation-surface
+     * audit refuses everywhere else, and the shape that once let five sources share the hash of
+     * an empty document.
      *
-     * The measurements, and the six options refused, are in
-     * docs/research/wave-124-binary-monitoring-decision.md.
+     * The measurements are in docs/research/wave-124-binary-monitoring-decision.md, and the
+     * extractor decision in docs/research/wave-130-pdf-extraction-decision.md.
      */
     return {
       mode: 'availability',
       limitation:
-        'PDF. Checked for availability only: this monitor has no PDF reader, so there is no text to normalize, no anchor that could be declared, and a fingerprint of the bytes would compare reliably while asserting nothing about the document.',
+        'PDF. Checked for availability only: there is no declared evidence scope, its text is read only when the record names the passages it must contain, and a fingerprint of the bytes would compare reliably while asserting nothing about the document.',
     };
   }
   /*

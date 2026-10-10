@@ -1,0 +1,10 @@
+{
+  "sourceId": "us-bjs-training-academies-2022",
+  "transport": {
+    "status": 200,
+    "contentType": "application/pdf",
+    "finalUrl": "https://bjs.ojp.gov/document/slletatti22st.pdf",
+    "redirects": 0,
+    "pdf": { "outcome": "encrypted", "extractor": "pdfjs-dist@6.4.299" }
+  }
+}

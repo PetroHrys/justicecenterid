@@ -52,6 +52,42 @@ async function assertResolvableAndPublic(hostname, assessAddress) {
   return { ok: true };
 }
 
+/**
+ * Read a response body up to a hard ceiling, counting DECODED bytes, and return the BYTES.
+ *
+ * For a PDF, which is binary: decoding it as UTF-8 would replace every invalid sequence with
+ * U+FFFD and hand the extractor a different file. The same ceiling applies, so a decompression
+ * bomb is refused here, before any parser sees a byte of it.
+ */
+async function readBoundedBytes(response, maxBytes) {
+  if (!response.body) return { bytes: new Uint8Array(0), truncated: false };
+  const reader = response.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => {});
+        return { truncated: true };
+      }
+      chunks.push(value);
+    }
+  } catch {
+    await reader.cancel().catch(() => {});
+    return { decodeError: true };
+  }
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    merged.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return { bytes: merged, truncated: false };
+}
+
 /** Read a response body up to a hard ceiling, counting DECODED bytes. */
 async function readBounded(response, maxBytes) {
   if (!response.body) return { text: '', truncated: false };
@@ -180,6 +216,25 @@ export async function observeUrl(url, policy, deps) {
          and keeps a 4xx error page from counting against the byte budget. */
       await response.body?.cancel().catch(() => {});
       return base;
+    }
+
+    /*
+     * A source content-monitored through its PDF text. The bytes are read ONLY when the server
+     * says they are a PDF; anything else is left unread, and the pure layer reports the wrong
+     * media type as a fact about the document. The bytes go back to the runner, which hands them
+     * to the sandboxed extractor and drops them.
+     */
+    const expectsPdf = policy.expectedContentTypes?.includes('application/pdf');
+    if (expectsPdf) {
+      const media = contentType?.split(';')[0]?.trim().toLowerCase();
+      if (media !== 'application/pdf') {
+        await response.body?.cancel().catch(() => {});
+        return base;
+      }
+      const read = await readBoundedBytes(response, policy.maxBytes);
+      if (read.truncated) return { ...base, failure: 'too-large', truncated: true };
+      if (read.decodeError) return { ...base, failure: 'decode' };
+      return { ...base, bodyBytes: read.bytes };
     }
 
     const read = await readBounded(response, policy.maxBytes);

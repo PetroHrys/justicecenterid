@@ -1,5 +1,31 @@
-import { fingerprint, isNormalizable, normalizeScoped, NORMALIZER_VERSION } from './normalize';
-import { scopeIdentity } from './surface';
+import {
+  fingerprint,
+  isNormalizable,
+  normalizeScoped,
+  NORMALIZER_VERSION,
+  resolveScope,
+  unsupportedScope,
+  type ScopedEvidence,
+} from './normalize';
+import {
+  fingerprintPdf,
+  normalizePdfText,
+  PDF_MEDIA_TYPE,
+  pdfNormalizerVersion,
+  pdfObservationOutcome,
+  readsPdf,
+  type PdfExtraction,
+} from './pdf';
+import {
+  CLML_MEDIA_TYPES,
+  CLML_MODEL_VERSION,
+  currencyDigest,
+  provisionFingerprint,
+  readProvisionDocument,
+  readsProvision,
+  type ProvisionReading,
+} from './clml';
+import { DEFAULT_SCOPE_MODE, scopeIdentity, type EvidenceScope } from './surface';
 import type { MonitoringPolicy, Observation, ObservationOutcome } from './types';
 
 /**
@@ -30,6 +56,12 @@ export interface TransportResult {
   contentType?: string;
   /** Decoded body. Absent when the policy asked only for availability, or on failure. */
   body?: string;
+  /**
+   * Raw bytes of a PDF the server said was a PDF, held only between the transport and the
+   * extractor. The runner removes them before this layer classifies anything; they are never
+   * stored, never logged, and never part of an observation.
+   */
+  bodyBytes?: Uint8Array;
   /** Whether the byte ceiling stopped the read before the body ended. */
   truncated?: boolean;
   /** Where the request ended after redirects. */
@@ -44,6 +76,11 @@ export interface TransportResult {
   failure?: 'timeout' | 'dns' | 'connection' | 'decode' | 'unsafe-url' | 'too-large';
   /** The safety reason, when `failure` is `unsafe-url`. */
   unsafeReason?: string;
+  /**
+   * What the sandboxed PDF extractor returned, when the policy reads PDF text. The runner fills
+   * this in; the pure layer only interprets it. The bytes themselves never reach this layer.
+   */
+  pdf?: PdfExtraction;
 }
 
 /**
@@ -139,6 +176,40 @@ export function classifyOutcome(
     return { outcome: 'availability-observed' };
   }
 
+  /*
+   * A source content-monitored through its PDF text. The media type is checked here, before
+   * anything the extractor said is believed: a `.pdf` address that starts answering with an HTML
+   * page is a fact about the document, and reading that page as the PDF's evidence would be the
+   * soft-404 failure in a new form.
+   */
+  if (readsPdf(policy.expectedContentTypes, policy.mode)) {
+    if (media !== PDF_MEDIA_TYPE) {
+      return {
+        outcome: 'extraction-failed',
+        diagnostic: `pdf:wrong-media-type:${media ?? 'none'}`,
+      };
+    }
+    if (!result.pdf) return { outcome: 'extractor-error', diagnostic: 'pdf:not-run' };
+    return pdfObservationOutcome(result.pdf);
+  }
+
+  /*
+   * A source read through the provision model (Wave 133). Only a document served as XML is read:
+   * an HTML page at the observation address is a fact about the route, reported as unreadable
+   * evidence, and is never put through the HTML normalizer under a scope written for a provision.
+   */
+  if (readsProvision(policy.evidenceScope)) {
+    if (!media || !(CLML_MEDIA_TYPES as readonly string[]).includes(media)) {
+      return {
+        outcome: 'extraction-failed',
+        diagnostic: `clml:wrong-media-type:${media ?? 'none'}`,
+      };
+    }
+    if (result.body === undefined)
+      return { outcome: 'malformed-response', diagnostic: 'no-body' };
+    return { outcome: 'content-observed' };
+  }
+
   if (!isNormalizable(result.contentType)) {
     return { outcome: 'unsupported-content', diagnostic: media ?? 'no-content-type' };
   }
@@ -179,7 +250,29 @@ export function buildObservation(
   if (media) observation.contentType = media;
   if (diagnostic) observation.diagnostic = diagnostic;
 
-  if (outcome === 'content-observed' && result.body !== undefined) {
+  if (outcome === 'content-observed' && result.pdf?.outcome === 'text-extracted') {
+    const extractor = result.pdf.extractor ?? 'unknown';
+    const scoped = scopePdf(result.pdf, policy.evidenceScope);
+    observation.scopeIdentity = scoped.diagnostics.scopeIdentity;
+    observation.scopeOutcome = scoped.outcome;
+    observation.signals = scoped.signals;
+    if (scoped.outcome === 'scope-found') {
+      observation.fingerprint = fingerprintPdf(scoped.text, extractor);
+      observation.normalizerVersion = pdfNormalizerVersion(extractor);
+    } else {
+      /* Extracted is not anchored: text without the declared anchors is not the evidence. */
+      observation.outcome = 'evidence-scope-missing';
+      observation.diagnostic = scoped.diagnostics.missingAnchor
+        ? `${scoped.outcome}:anchor`
+        : scoped.outcome;
+    }
+  } else if (
+    outcome === 'content-observed' &&
+    result.body !== undefined &&
+    readsProvision(policy.evidenceScope)
+  ) {
+    observeProvision(observation, result.body, policy, requestedUrl);
+  } else if (outcome === 'content-observed' && result.body !== undefined) {
     const scoped = normalizeScoped(result.body, policy.evidenceScope);
     observation.scopeIdentity = scoped.diagnostics.scopeIdentity;
     observation.scopeOutcome = scoped.outcome;
@@ -205,6 +298,98 @@ export function buildObservation(
   }
 
   return observation;
+}
+
+/**
+ * The evidence region of a PDF: the whole extracted text, under the `document` mode.
+ *
+ * `body` is refused rather than reinterpreted. It means "ignore <main> and read the page chrome",
+ * which has no meaning for a PDF, and a scope that means nothing must stop rather than be guessed.
+ */
+function scopePdf(extraction: PdfExtraction, scope?: EvidenceScope): ScopedEvidence {
+  if ((scope?.mode ?? DEFAULT_SCOPE_MODE) !== 'document') return unsupportedScope(scope);
+  const text = normalizePdfText(extraction.pageTexts ?? []);
+  return resolveScope(
+    text,
+    { textLength: text.length, headingCount: 0, linkCount: 0, pageCount: extraction.pages },
+    scope,
+  );
+}
+
+/**
+ * Read one cited provision out of its CLML and record evidence and currency separately.
+ *
+ * The provision is identified by the CITATION, not by the address that was fetched: the XML lives
+ * at an observation target, and the element read is the one whose DocumentURI is the page a reader
+ * is sent to. Every failure is explicit and carries no fingerprint.
+ */
+function observeProvision(
+  observation: Observation,
+  body: string,
+  policy: MonitoringPolicy,
+  requestedUrl: string,
+): void {
+  const scope = policy.evidenceScope;
+  observation.scopeIdentity = scopeIdentity(scope);
+  const citation = policy.target?.citationUrl ?? requestedUrl;
+  const read = readProvisionDocument(body, citation);
+
+  if (!read.ok && read.failure === 'provision-missing') {
+    /* The document answered and the cited provision is not in it: missing, never unchanged. */
+    observation.outcome = 'evidence-scope-missing';
+    observation.scopeOutcome = 'scope-missing';
+    observation.diagnostic = 'clml:provision-missing';
+    return;
+  }
+  if (!read.ok) {
+    /* Not a document this model can read. Unreadable evidence, never unchanged. */
+    observation.outcome = 'extraction-failed';
+    observation.diagnostic = `clml:${read.failure}`;
+    return;
+  }
+
+  const reading = read.reading;
+  const scoped = resolveScope(
+    reading.text,
+    { textLength: reading.text.length, headingCount: 0, linkCount: 0 },
+    scope,
+  );
+  observation.scopeOutcome = scoped.outcome;
+  observation.signals = scoped.signals;
+  if (scoped.outcome !== 'scope-found') {
+    observation.outcome = 'evidence-scope-missing';
+    observation.diagnostic = reading.repealed
+      ? 'clml:repealed'
+      : scoped.diagnostics.missingAnchor
+        ? `${scoped.outcome}:anchor`
+        : scoped.outcome;
+    return;
+  }
+
+  if (scope?.extent !== undefined && reading.extent !== scope.extent) {
+    /*
+     * The record states the extent its claim relies on, and the publisher's data now states
+     * another. Something the author declared is not there: a scope not found, for a person.
+     */
+    observation.outcome = 'evidence-scope-missing';
+    observation.scopeOutcome = 'anchor-missing';
+    observation.diagnostic = `clml:extent-differs:${reading.extent ?? 'none'}`;
+    return;
+  }
+
+  observation.fingerprint = provisionFingerprint(reading);
+  observation.normalizerVersion = CLML_MODEL_VERSION;
+  observation.currencyDigest = currencyDigest(reading);
+  observation.currencyEffects = reading.currencyEffects.length;
+  observation.otherEffects = reading.otherEffects;
+  observation.diagnostic = provisionSummary(reading);
+}
+
+/** A bounded summary for an editor: structural values and counts, never provision text. */
+function provisionSummary(reading: ProvisionReading): string {
+  const status =
+    reading.status ?? (reading.match === 'false' ? 'not-the-version-requested' : 'in-force');
+  return `clml:edition=${reading.edition ?? 'unknown'};extent=${reading.extent ?? 'unknown'};status=${status};pending=${reading.currencyEffects.length}`;
 }
 
 /** Whether an outcome says anything at all about the document. */

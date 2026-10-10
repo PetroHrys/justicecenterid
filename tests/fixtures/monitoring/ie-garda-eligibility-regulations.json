@@ -4,6 +4,7 @@
     "status": 200,
     "contentType": "application/pdf",
     "finalUrl": "https://www.garda.ie/en/careers/garda-trainee-recruitment-2024-it-s-a-job-worth-doing-campaign/information-booklet-garda-trainee-2024.pdf",
-    "redirects": 0
+    "redirects": 0,
+    "pdf": { "outcome": "timeout", "detail": "20000ms" }
   }
 }

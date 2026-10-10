@@ -31,6 +31,11 @@ import type { MonitoringPolicy } from '@/monitoring/types';
 let server: Server;
 let base = '';
 
+const PDF_BINARY = Buffer.concat([
+  Buffer.from('%PDF-1.7\n'),
+  Buffer.from(Array.from({ length: 256 }, (_, i) => i)),
+]);
+
 const html = (body: string) =>
   `<!doctype html><html><head><title>Fixture</title></head><body><main>${body}</main></body></html>`;
 
@@ -112,6 +117,22 @@ beforeAll(async () => {
     if (path === '/pdf') {
       res.writeHead(200, { 'content-type': 'application/pdf' });
       res.end('%PDF-1.4 fixture');
+      return;
+    }
+    if (path === '/pdf-binary') {
+      /* Every byte value, so a UTF-8 decode anywhere on the path would be caught changing it. */
+      res.writeHead(200, { 'content-type': 'application/pdf' });
+      res.end(PDF_BINARY);
+      return;
+    }
+    if (path === '/pdf-served-as-html') {
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      res.end(html('<p>Document not found</p>'));
+      return;
+    }
+    if (path === '/pdf-huge') {
+      res.writeHead(200, { 'content-type': 'application/pdf' });
+      res.end(Buffer.alloc(3 * 1024 * 1024, 0x25));
       return;
     }
     if (path === '/image') {
@@ -229,6 +250,33 @@ describe('transport — success paths', () => {
     );
     expect(o.outcome).toBe('availability-observed');
     expect(o.fingerprint).toBeUndefined();
+  });
+});
+
+describe('transport — a PDF read as content', () => {
+  const pdfPolicy = policy({ expectedContentTypes: ['application/pdf'] });
+
+  it('hands back the exact bytes, untouched by any text decoding', async () => {
+    const result = await observeUrl(`${base}/pdf-binary`, pdfPolicy, deps());
+    expect(result.body, 'a PDF must never be decoded as text').toBeUndefined();
+    expect(Buffer.from(result.bodyBytes!).equals(PDF_BINARY)).toBe(true);
+  });
+
+  it('leaves the body unread when the server says it is not a PDF, and reports the media type', async () => {
+    const result = await observeUrl(`${base}/pdf-served-as-html`, pdfPolicy, deps());
+    expect(result.bodyBytes).toBeUndefined();
+    const o = buildObservation(pdfPolicy, `${base}/pdf-served-as-html`, result, AT);
+    expect(o.outcome).toBe('extraction-failed');
+    expect(o.diagnostic).toBe('pdf:wrong-media-type:text/html');
+    expect(o.fingerprint).toBeUndefined();
+  });
+
+  it('refuses a PDF over the byte ceiling before any parser could see it', async () => {
+    const result = await observeUrl(`${base}/pdf-huge`, pdfPolicy, deps());
+    expect(result.bodyBytes).toBeUndefined();
+    const o = buildObservation(pdfPolicy, `${base}/pdf-huge`, result, AT);
+    expect(o.outcome).toBe('malformed-response');
+    expect(o.diagnostic).toBe('byte-ceiling');
   });
 });
 

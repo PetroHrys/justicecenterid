@@ -39,6 +39,16 @@ import { NORMALIZABLE_TYPES } from '@/monitoring/normalize';
  * the fourteen quietly drifting into a mode nothing measured supports. They do NOT forbid a future
  * PDF reader — the record says plainly what would reopen this, and a guard that blocked it would
  * be this wave overreaching past its own evidence.
+ *
+ * ---------------------------------------------------------------------------
+ * REOPENED, AS THE RECORD SAID IT COULD BE (Waves 130–132)
+ * ---------------------------------------------------------------------------
+ * Wave 130 approved a bounded PDF extractor in writing, Wave 131 built it, and Wave 132 read each of
+ * the nine PDFs and gave it an evidence scope anchored on passages found in its extracted text. The
+ * nine are content-monitored now; the five client-rendered sources are untouched and stay
+ * availability-only for exactly the reason measured here. The guards below hold both halves: the
+ * shells where this wave put them, the PDFs where Wave 132 put them, and the disproved timestamp
+ * claim out of the policy for good. See docs/research/wave-132-pdf-evidence-migration.md.
  */
 
 const RECORD = 'docs/research/wave-124-binary-monitoring-decision.md';
@@ -65,39 +75,58 @@ const SHELL_SOURCES = [
 ] as const;
 
 describe('Wave 124 — the fourteen are where the decision put them', () => {
-  it('every one of the fourteen is still availability-only', () => {
-    for (const id of [...PDF_SOURCES, ...SHELL_SOURCES]) {
+  it('the five client-rendered sources are still availability-only', () => {
+    for (const id of SHELL_SOURCES) {
       const source = getSource(id);
       expect(source, `${id} is no longer a source`).toBeDefined();
       expect(policyFor(source!).mode, `${id} left availability mode`).toBe('availability');
     }
   });
 
-  it('none of them acquired an evidence scope, which would mean an anchor nobody can check', () => {
+  it('the nine PDFs are read for content now, as PDFs, and nothing else changed mode', () => {
+    for (const id of PDF_SOURCES) {
+      const source = getSource(id);
+      expect(source, `${id} is no longer a source`).toBeDefined();
+      const policy = policyFor(source!);
+      expect(policy.mode, `${id} is not read for content`).toBe('content');
+      expect(policy.expectedContentTypes, `${id} is not read as a PDF`).toEqual([
+        'application/pdf',
+      ]);
+    }
+  });
+
+  it('no shell acquired an evidence scope, and every PDF has one that names passages', () => {
     /*
-     * The PDFs cannot carry one — the audit refuses a scope on an availability-only source. The
-     * client-rendered five CAN acquire one, and that is the documented escape hatch: declaring a
-     * scope moves a shell source into content mode. It would be wrong for these five, because
+     * The client-rendered five CAN acquire one, and that is the documented escape hatch: declaring
+     * a scope moves a shell source into content mode. It would be wrong for these five, because
      * what was measured is that four serve their words in a different order each request and the
      * fifth serves navigation instead of its claim.
+     *
+     * The PDFs are the opposite case since Wave 132: each carries a scope in document mode, and
+     * the scope names passages, because a PDF scope without anchors is refused by the audit.
      */
-    for (const id of [...PDF_SOURCES, ...SHELL_SOURCES]) {
+    for (const id of SHELL_SOURCES) {
       expect(
         getSource(id)?.evidenceScope,
         `${id} declares a scope on a document nothing can anchor against`,
       ).toBeUndefined();
     }
+    for (const id of PDF_SOURCES) {
+      const scope = getSource(id)?.evidenceScope;
+      expect(scope?.mode, `${id} has no document-mode scope`).toBe('document');
+      expect(scope?.anchors?.length ?? 0, `${id} names no passage`).toBeGreaterThan(0);
+    }
   });
 
   it('the reason each of the two groups is here is still the reason recorded for it', () => {
     /*
-     * Two different grounds reach the same mode, and conflating them is how a later wave would
-     * "fix" the wrong one. A PDF is here because nothing can read it; a shell source is here
-     * because of what its host serves.
+     * Two different grounds reached the same mode, and conflating them is how a later wave would
+     * "fix" the wrong one. A PDF was here because nothing named what its text must contain, and
+     * is read now that something does; a shell source is here because of what its host serves.
      */
     for (const id of PDF_SOURCES) {
-      expect(policyFor(getSource(id)!).limitation, `${id} is not here as a PDF`).toMatch(
-        /^PDF\./,
+      expect(policyFor(getSource(id)!).limitation, `${id} still carries a limitation`).toBe(
+        undefined,
       );
     }
     for (const id of SHELL_SOURCES) {
@@ -109,10 +138,31 @@ describe('Wave 124 — the fourteen are where the decision put them', () => {
   });
 
   it('the corrected justification is in the policy and the disproved one is not', () => {
-    const limitation = policyFor(getSource('ng-constitution')!).limitation ?? '';
-    expect(limitation, 'the policy no longer says there is no reader').toMatch(/no PDF reader/);
-    expect(limitation, 'the policy no longer rules out an anchor').toMatch(
-      /no anchor that could be declared/,
+    /*
+     * REVISITED IN WAVE 131, as this file said it should be. The Wave 124 sentence was "this monitor
+     * has no PDF reader", and Wave 130 approved one in writing before Wave 131 built it — so the
+     * sentence would now be false. What survives is the part of the argument that never depended on
+     * the reader: a PDF nobody has declared anchors for still has nothing named, and a fingerprint of
+     * it would still assert nothing. That is now the whole reason, and it is asserted as such.
+     */
+    /*
+     * Since Wave 132 every PDF in the corpus that is monitored declares a scope, so the reason is
+     * read from the same record with its scope taken away — the case the sentence is for.
+     */
+    const { evidenceScope: _scope, ...unscoped } = getSource('ng-constitution')!;
+    const limitation = policyFor(unscoped).limitation ?? '';
+    expect(policyFor(unscoped).mode, 'a PDF with no scope is no longer availability-only').toBe(
+      'availability',
+    );
+    expect(limitation, 'the reason no longer turns on the missing evidence scope').toMatch(
+      /no declared evidence scope/,
+    );
+    expect(
+      limitation,
+      'the reason no longer says what an anchor-less reading would need',
+    ).toMatch(/names the passages it must contain/);
+    expect(limitation, 'the retired premise is back in the policy').not.toMatch(
+      /no PDF reader/,
     );
     expect(
       limitation,
@@ -121,14 +171,23 @@ describe('Wave 124 — the fourteen are where the decision put them', () => {
     expect(limitation, 'the disproved claim is back').not.toMatch(/generation timestamp/);
   });
 
-  it('the premise the decision rests on is still true of the build', () => {
+  it('the premise was revisited in writing before it changed, and the HTML path never learned PDF', () => {
     /*
-     * The whole argument is "there is no PDF reader". If one is ever added, this fails — and it
-     * SHOULD, because the decision would then be due for revisiting rather than silently kept.
+     * This guard used to fail the moment a PDF reader appeared, so that the decision would be
+     * revisited rather than silently kept. It was revisited: Wave 130 recorded the security and
+     * maintenance decision, and Wave 131 built the reader behind a separate, sandboxed path. Two
+     * things are asserted now. The record exists, because a reader with no decision behind it is
+     * the failure this guard was for. And the HTML normalizer still does not claim PDF: PDF text is
+     * read by a different process, under different limits, and must never be fed to a normalizer
+     * that would treat its bytes as markup.
      */
     expect(
+      readFileSync('docs/research/wave-130-pdf-extraction-decision.md', 'utf8'),
+      'a PDF reader exists without the written decision that was the condition for one',
+    ).toMatch(/\*\*Decision: APPROVED/);
+    expect(
       NORMALIZABLE_TYPES as readonly string[],
-      'a PDF normalizer exists now, so the Wave 124 decision rests on a premise that has changed',
+      'the HTML normalizer now claims PDF, which would read a binary as markup',
     ).not.toContain('application/pdf');
   });
 
@@ -152,10 +211,18 @@ describe('Wave 124 — the fourteen are where the decision put them', () => {
     };
     const all = { ...pkg.dependencies, ...pkg.devDependencies };
     const pdfLibraries = Object.keys(all).filter((name) => /\bpdf/i.test(name));
+    /*
+     * Exactly the one Wave 130 approved, and only as a development dependency. Anything else with
+     * "pdf" in its name arrived without the written decision this guard exists to require.
+     */
     expect(
       pdfLibraries,
       `a PDF library was added without the written decision Wave 124 required: ${pdfLibraries.join(', ')}`,
-    ).toEqual([]);
+    ).toEqual(['pdfjs-dist']);
+    expect(
+      Object.keys(pkg.dependencies ?? {}),
+      'the PDF library reached the runtime dependencies',
+    ).not.toContain('pdfjs-dist');
     expect(
       Object.keys(pkg.dependencies ?? {}).length,
       'the runtime dependency budget this decision was weighed against has grown',
@@ -336,6 +403,7 @@ describe('Wave 124 — the record carries the measurement, not just the conclusi
     const record = readFileSync(RECORD, 'utf8');
     expect(record, 'the per-source table is gone').toMatch(/## 5\. Per-source final state/);
     for (const id of [...PDF_SOURCES, ...SHELL_SOURCES]) {
+      /* Wave 124's own table, which records the state this wave left them in. */
       expect(record, `${id} has no recorded final state`).toMatch(
         new RegExp(`\\|\\s*\`${id}\`\\s*\\|\\s*availability-only\\s*\\|`),
       );
@@ -373,7 +441,8 @@ describe('Wave 124 — the corpus did not drift while this was decided', () => {
     const availability = SOURCES.filter(
       (s) => (s as { monitored?: boolean }).monitored && policyFor(s).mode === 'availability',
     ).map((s) => s.id);
-    const known = new Set<string>([...PDF_SOURCES, ...SHELL_SOURCES]);
+    /* Wave 132 moved the nine PDFs to content mode; the five shells are the whole set now. */
+    const known = new Set<string>(SHELL_SOURCES);
     const unexpected = availability.filter((id) => !known.has(id));
     expect(
       unexpected,

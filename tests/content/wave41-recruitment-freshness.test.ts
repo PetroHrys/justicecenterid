@@ -104,6 +104,9 @@ describe('Wave 41 — a verification date means a person read something', () => 
      * a verification date later than the last day a person worked on this corpus.
      */
     /*
+     * Advanced to 2026-10-10 for Wave 132, which read two altering Acts of the Nigerian Constitution
+     * that day, in UTC, to correct two claims the cited constitution copy predates.
+     *
      * Advanced to 2026-09-20 for Wave 125, which read five Italian statutes on the state portal of
      * law in force that day. This is the deliberate edit the paragraph above describes, and it is
      * a UTC date: the five were read on 2026-09-20 UTC.
@@ -112,7 +115,7 @@ describe('Wave 41 — a verification date means a person read something', () => 
      * the guard: it is a date a PERSON moved, so a record dated later than any day this programme
      * actually ran cannot slip in from a copied template or a clock.
      */
-    const LAST_WORKING_DATE = '2026-09-20';
+    const LAST_WORKING_DATE = '2026-10-10';
     const future = SOURCES.filter((s) => (s.verifiedOn ?? '') > LAST_WORKING_DATE).map(
       (s) => s.id,
     );

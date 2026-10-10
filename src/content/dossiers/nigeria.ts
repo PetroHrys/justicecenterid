@@ -1,8 +1,8 @@
 import type { CountryDossier, RestrictedClaim } from '../types';
 
 /**
- * The Nigeria dossier — a federation whose police and prisons are federal, but whose courts,
- * prosecution and criminal law operate at both levels (Batch C, country 10 of 10).
+ * The Nigeria dossier — a federation whose police force and prison service are federal, but whose
+ * courts, prosecution and criminal law operate at both levels (Batch C, country 10 of 10).
  *
  * Research date: facts checked on 2026-07-27 against the Constitution of the Federal Republic of
  * Nigeria 1999 (as amended) — the full official PDF hosted by the National Human Rights Commission,
@@ -12,9 +12,17 @@ import type { CountryDossier, RestrictedClaim } from '../types';
  * re-verified in an adversarial pass, which confirmed every load-bearing constitutional quote, the
  * tier allocation, the prison figures and the twelve-state Sharia list exactly.
  *
- * The model result: Nigeria is a genuine federation, but a counter-intuitive one — the police and
- * prisons are constitutionally centralised at the federal level, while the states run their own
- * courts, prosecute state offences and legislate their own criminal law. Two illustrative state
+ * The model result: Nigeria is a genuine federation, but a counter-intuitive one — the police are
+ * constitutionally centralised at the federal level and the prisons are run by a federal service,
+ * while the states run their own courts, prosecute state offences and legislate their own criminal
+ * law.
+ *
+ * CORRECTED 2026-10-10 (Wave 132). The constitution copy cited here is the 1999 text as it stood
+ * before the 2010 alterations, and two of the claims read from it had been altered since. The Third
+ * Alteration Act 2010 added the National Industrial Court to the superior courts of record in
+ * s 6(5), and the Fifth Alteration (No. 15) Act 2023 deleted Exclusive List item 48 "Prisons" and
+ * made "Correctional Services" a Concurrent List matter. Both are now stated from the altering Acts
+ * themselves. See docs/research/wave-132-pdf-evidence-migration.md. Two illustrative state
  * records (Kano, Lagos) capture the inverse-federation split; the twelve northern Sharia-penal-code
  * states and the pending state-police reform are handled in prose by dated attribution.
  */
@@ -42,7 +50,7 @@ export const NIGERIA: CountryDossier = {
   officialName: 'the Federal Republic of Nigeria',
   independentBodyNoun: 'a Nigerian government body',
   summary:
-    'Nigeria is a federation of 36 states under the 1999 Constitution — but a counter-intuitive one. Its police and prisons are centralised at the federal level (the Constitution bars any other police force), while its courts, prosecution and criminal law operate at both levels: the states run their own high courts, prosecute state offences, and legislate their own criminal codes — the common-law Criminal Code in the south, the Penal Code in the north, and Sharia penal codes in twelve northern states. The apex is a single federal Supreme Court.',
+    'Nigeria is a federation of 36 states under the 1999 Constitution — but a counter-intuitive one. Its police force is federal (the Constitution bars any other police force) and its prisons are run by a federal service, while its courts, prosecution and criminal law operate at both levels: the states run their own high courts, prosecute state offences, and legislate their own criminal codes — the common-law Criminal Code in the south, the Penal Code in the north, and Sharia penal codes in twelve northern states. The apex is a single federal Supreme Court.',
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
@@ -57,6 +65,7 @@ export const NIGERIA: CountryDossier = {
     'The federal anti-corruption prosecutors (the EFCC and the ICPC), the Administration of Criminal Justice Act 2015, and the Nigerian Correctional Service Act 2019 are named from secondary sources; their establishing statutes were not re-fetched line by line, and the 2019 renaming is dated only to August 2019.',
     'The Public Complaints Commission (the statutory ombudsman) and the detailed membership of the police-oversight bodies are described at the level of the body and its function; their founding statutes were not re-fetched.',
     'The forensic system, border and customs arrangements, and institutional history have not been researched and are not described.',
+    "Since the Fifth Alteration (No. 15) Act 2023, the states may legislate for correctional services. Whether any state has used that power to establish its own correctional service has not been researched; the prison figures here are the federal service's.",
   ],
   blocks: [
     {
@@ -68,8 +77,8 @@ export const NIGERIA: CountryDossier = {
     {
       kind: 'callout',
       variant: 'analysis',
-      title: 'A federation with federal police and prisons',
-      text: 'Nigeria inverts the usual federal pattern. Its police and its prisons are constitutionally centralised at the federal level — the Constitution provides for a single Nigeria Police Force and bars any other, and lists "Prisons" as a matter for the Federation alone. But its courts, prosecution and criminal law operate at both levels: the states run their own high courts, their own attorneys-general prosecute state offences, and the states legislate their own criminal codes. So — unlike Mexico, Argentina, India or the United States, where the states or provinces run their own police and prisons — in Nigeria the sub-national tier does courts, prosecution and criminal law but not policing or corrections. Two illustrative state records (Kano and Lagos) capture that split.',
+      title: 'A federation with a federal police force and a federal prison service',
+      text: 'Nigeria inverts the usual federal pattern. Its police are constitutionally centralised at the federal level — the Constitution provides for a single Nigeria Police Force and bars any other — and its prisons are run by the federal Nigerian Correctional Service. Until March 2023 the Constitution also listed "Prisons" as a matter for the Federation alone; an alteration that month made correctional services a matter on which the states may legislate too. But its courts, prosecution and criminal law operate at both levels: the states run their own high courts, their own attorneys-general prosecute state offences, and the states legislate their own criminal codes. So — unlike Mexico, Argentina, India or the United States, where the states or provinces run their own police and prisons — in Nigeria the sub-national tier does courts, prosecution and criminal law but not policing, and the prison system described here is the federal one. Two illustrative state records (Kano and Lagos) capture that split.',
     },
     {
       kind: 'paragraph',
@@ -86,7 +95,7 @@ export const NIGERIA: CountryDossier = {
       moduleId: 'justice-system',
       title: 'The justice system of Nigeria',
       summary:
-        'A federation whose police and prisons are federal, but whose courts, prosecution and criminal law run at both levels — with three substantive criminal-law traditions.',
+        'A federation whose police force and prison service are federal, but whose courts, prosecution and criminal law run at both levels — with three substantive criminal-law traditions.',
       status: 'published',
       review: 'fact-checked',
       safetyReview: 'not-required',
@@ -184,14 +193,14 @@ export const NIGERIA: CountryDossier = {
       reviewedOn: '2026-07-27',
       factsVerifiedOn: '2026-07-27',
       temporalScope: 'current',
-      sources: ['ng-constitution'],
+      sources: ['ng-constitution', 'ng-constitution-third-alteration-2010'],
       relatedGuides: ['what-do-courts-do', 'what-is-due-process'],
       blocks: [
         {
           kind: 'paragraph',
-          text: 'The superior courts of record (section 6(5)) are, at the federal level, the Supreme Court, the Court of Appeal, the Federal High Court and the High Court of the Federal Capital Territory; and, at the state level, the State High Courts, the Sharia Courts of Appeal and the Customary Courts of Appeal. At the apex is the Supreme Court of Nigeria (section 230), whose determinations are final: "no appeal shall lie to any other body or person from any determination of the Supreme Court" (section 235). The Court of Appeal (section 237) hears appeals from the high courts and the state courts of appeal.',
+          text: 'The superior courts of record (section 6(5)) are, at the federal level, the Supreme Court, the Court of Appeal, the Federal High Court, the National Industrial Court (added by the Third Alteration Act 2010) and the High Court of the Federal Capital Territory; and, at the state level, the State High Courts, the Sharia Courts of Appeal and the Customary Courts of Appeal. At the apex is the Supreme Court of Nigeria (section 230), whose determinations are final: "no appeal shall lie to any other body or person from any determination of the Supreme Court" (section 235). The Court of Appeal (section 237) hears appeals from the high courts and the state courts of appeal.',
           claim: 'fact',
-          sources: ['ng-constitution'],
+          sources: ['ng-constitution', 'ng-constitution-third-alteration-2010'],
         },
         {
           kind: 'callout',
@@ -297,15 +306,15 @@ export const NIGERIA: CountryDossier = {
       reviewedOn: '2026-07-27',
       factsVerifiedOn: '2026-07-27',
       temporalScope: 'current',
-      sources: ['wpb-nigeria'],
+      sources: ['wpb-nigeria', 'ng-constitution-fifth-alteration-15-2023'],
       relatedGuides: ['what-is-justice', 'why-justice-systems-need-oversight'],
       restrictedClaims: [NG_PRISON_DENSITY],
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Prisons in Nigeria are run federally by the Nigerian Correctional Service (renamed from the Nigerian Prisons Service by a 2019 Act, which added a non-custodial arm); "Prisons" is a matter on the Exclusive Legislative List, so there are no state prison services. Because the system is federal, a figure for the whole system describes the whole system.',
+          text: 'Prisons in Nigeria are run federally by the Nigerian Correctional Service (renamed from the Nigerian Prisons Service by a 2019 Act, which added a non-custodial arm), and the figures below are that service\'s. The constitutional position changed in 2023: the Fifth Alteration (No. 15) Act deleted "Prisons" from the Exclusive Legislative List and placed "Correctional Services" on the Concurrent List, so a State House of Assembly may now make laws for correctional centres and custodial facilities in that State. Whether any state has since established its own correctional service is not established here.',
           claim: 'fact',
-          sources: ['wpb-nigeria'],
+          sources: ['wpb-nigeria', 'ng-constitution-fifth-alteration-15-2023'],
         },
         {
           kind: 'callout',

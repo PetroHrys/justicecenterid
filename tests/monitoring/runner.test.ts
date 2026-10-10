@@ -3,7 +3,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { OBSERVATION_OUTCOMES, MONITORING_EXIT } from '@/monitoring/types';
 import { CHANGE_CLASSES } from '@/monitoring/history';
-import { LIMITS } from '@/monitoring/policy';
+import { LIMITS, monitoringPlan } from '@/monitoring/policy';
+import { readsPdf } from '@/monitoring/pdf';
 import { SOURCES } from '@/content/sources';
 
 /**
@@ -114,8 +115,24 @@ describe('the offline fixture path', () => {
      * observation, so it is checked separately below.
      */
     const reached = new Set<string>(Object.keys(parsed().byOutcome));
+    /*
+     * Two outcomes can only be produced by a source that reads PDF text, and a fixture cannot
+     * invent one: the runner applies the real policy. So they are required exactly when the corpus
+     * HAS such a source — which is the moment a state could occur in production and therefore the
+     * moment it must be driven offline. Before that, demanding them would demand a fixture that
+     * cannot exist; after it, skipping them would leave a live state untested.
+     */
+    const corpusReadsPdf = monitoringPlan().some(({ policy }) =>
+      readsPdf(policy.expectedContentTypes, policy.mode),
+    );
     for (const outcome of OBSERVATION_OUTCOMES) {
       if (outcome === 'not-eligible') continue;
+      if (
+        !corpusReadsPdf &&
+        (outcome === 'extraction-failed' || outcome === 'extractor-error')
+      ) {
+        continue;
+      }
       expect(reached, `no fixture produces ${outcome}`).toContain(outcome);
     }
   });

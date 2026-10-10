@@ -129,6 +129,8 @@ export interface AcceptedEvidence {
   /** The fingerprint an editor accepted. Absent for availability-only evidence. */
   fingerprint?: string;
   normalizerVersion?: string;
+  /** The accepted currency signal, for evidence read through the provision model (Wave 133). */
+  currencyDigest?: string;
   /** ISO date an editor accepted it. The lease runs from here. */
   acceptedOn: string;
   /** Volatility of the underlying source, which selects the lease duration. */
