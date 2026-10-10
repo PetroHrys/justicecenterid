@@ -222,6 +222,9 @@ describe('Wave 138 — the words the brief forbids appear nowhere in the feature
       'src/content/ecosystem.ts',
       'src/components/ecosystem/EcosystemBar.tsx',
       'docs/architecture/ecosystem-banner.md',
+      'docs/research/wave-138-interesting-tools-record.md',
+      'scripts/verify-ecosystem-destinations.mjs',
+      'e2e/interesting-tools.spec.ts',
       ...(existsSync(FILE) ? [FILE] : []),
     ];
     for (const file of files) {
