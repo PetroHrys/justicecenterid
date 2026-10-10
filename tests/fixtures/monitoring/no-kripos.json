@@ -1,0 +1,9 @@
+{
+  "sourceId": "no-kripos",
+  "transport": {
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "finalUrl": "https://www.politiet.no/om-politiet/organisasjonen/sarorganene/kripos/",
+    "redirects": 0
+  }
+}

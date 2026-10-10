@@ -139,7 +139,7 @@ describe('Nigeria — federal record + representative states (the inverse-federa
     expect(ng.legalSystemScope).toBe('shared');
   });
 
-  it('models each state as running courts/prosecution/law but NOT police or prisons', () => {
+  it('models each state as running courts/prosecution/law but NOT police', () => {
     for (const id of ['ng-kn', 'ng-la']) {
       const s = getJurisdiction(id)!;
       expect(s.parentJurisdictionId).toBe('ng');
@@ -147,12 +147,40 @@ describe('Nigeria — federal record + representative states (the inverse-federa
       expect(s.prosecutionScope, `${id} prosecution`).toBe('own');
       expect(s.legalSystemScope, `${id} legal-system`).toBe('own');
       expect(s.policingScope, `${id} policing`).toBe('none');
-      expect(s.correctionalScope, `${id} corrections`).toBe('none');
       // federal-parent competence rule: each state must declare legislativeCompetence
       expect(Object.keys(s.legislativeCompetence ?? {}).length).toBeGreaterThan(0);
       expect(s.legislativeCompetence?.policing).toBe('exclusive-federal');
-      expect(s.legislativeCompetence?.corrections).toBe('exclusive-federal');
     }
+  });
+
+  /*
+   * CORRECTED in Wave 132. This test used to pin corrections as `exclusive-federal` and the states'
+   * correctional scope as `none`, from Exclusive List item 48 "Prisons" in the cited constitution
+   * copy. That copy predates the Fifth Alteration (No. 15) Act 2023, which deleted item 48 and made
+   * "Correctional Services" a Concurrent List matter. The service remains federal; whether any
+   * state has since set one up has not been researched, so the honest state value is `unknown`.
+   */
+  it('models corrections as federally run but a concurrent legislative matter since 2023', () => {
+    const ng = getJurisdiction('ng')!;
+    expect(ng.legislativeCompetence?.corrections).toBe('concurrent');
+    expect(ng.sources).toContain('ng-constitution-fifth-alteration-15-2023');
+    for (const id of ['ng-kn', 'ng-la']) {
+      const s = getJurisdiction(id)!;
+      expect(s.legislativeCompetence?.corrections, `${id} corrections competence`).toBe(
+        'concurrent',
+      );
+      expect(s.correctionalScope, `${id} corrections`).toBe('unknown');
+      expect(s.notes, `${id} still says prisons are Exclusive List item 48`).not.toMatch(
+        /prisons are Exclusive List item 48|prisons \(Exclusive List item 48\) are federal/,
+      );
+    }
+  });
+
+  it('never states the pre-2023 prisons allocation as the current position', () => {
+    const text = JSON.stringify(NG);
+    expect(text).not.toMatch(/"Prisons" is a matter on the Exclusive Legislative List/);
+    expect(text).not.toMatch(/lists "Prisons" as a matter for the Federation alone/);
+    expect(text).toMatch(/National Industrial Court/);
   });
 
   it('creates no accidental state pages', () => {

@@ -155,7 +155,15 @@ describe('Wave 68 — politiet.no is split by evidence, not uniformly', () => {
      * in a browser, not about the host, and applying it host-first demoted a perfectly ordinary
      * PDF — a rule broader than its evidence, which is this wave's own defect in miniature.
      */
-    expect(policyFor(getSource('no-politiet-ressursanalyse-2024')!).mode).toBe('availability');
+    /*
+     * Since Wave 132 that PDF declares an evidence scope and is read for its text, so "observed"
+     * now means content mode. What this guards is unchanged: the host rule must not demote it to
+     * manual-only, and must not treat it as a client-rendered page.
+     */
+    const policy = policyFor(getSource('no-politiet-ressursanalyse-2024')!);
+    expect(policy.mode).toBe('content');
+    expect(policy.eligible).toBe(true);
+    expect(policy.expectedContentTypes).toEqual(['application/pdf']);
   });
 });
 

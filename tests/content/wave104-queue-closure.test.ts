@@ -110,7 +110,8 @@ describe('Wave 104 — every acceptance names the fact that was checked', () => 
   });
 
   it('no source claims verification later than the day this programme ran', () => {
-    const future = SOURCES.filter((s) => (s.verifiedOn ?? '') > '2026-09-20').map((s) => s.id);
+    /* Advanced to 2026-10-10 by Wave 132; see wave41-recruitment-freshness for the rule. */
+    const future = SOURCES.filter((s) => (s.verifiedOn ?? '') > '2026-10-10').map((s) => s.id);
     expect(future, 'a source claims to have been verified in the future').toEqual([]);
   });
 });

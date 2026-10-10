@@ -28,11 +28,12 @@ import { OVERSIGHT_STRUCTURES } from '@/content/oversight-structures';
  * ---------------------------------------------------------------------------
  * Two kinds of source cannot carry a text anchor, and they are different from each other:
  *
- *   1. AVAILABILITY-MODE SOURCES. A PDF is observed for availability, not content, because official
- *      PDFs embed generation timestamps that change the bytes without changing the document. The
- *      surface audit REFUSES an evidence scope on such a source — "declares an evidence scope but
- *      is observed for availability only" — so scoping them is not a thing a wave may do. They are
- *      correctly classified already, and they are named individually below.
+ *   1. AVAILABILITY-MODE SOURCES. A source observed for availability only cannot carry an anchor:
+ *      the surface audit REFUSES an evidence scope on one. When this was written, five
+ *      high-consequence PDFs were here, on the stated ground that official PDFs embed generation
+ *      timestamps. Wave 124 measured that ground and found it false of all nine monitored PDFs, and
+ *      Waves 130–132 gave this monitor a bounded PDF extractor and then scoped all five against
+ *      their extracted text. The list below is therefore empty, and a test keeps it honest.
  *
  *   2. SOURCES WHOSE PAGE NO LONGER CARRIES THE CLAIM. These are residuals: the publisher serves a
  *      shell, a cookie interstitial, or a table of contents where the record expects text. Each is
@@ -73,7 +74,10 @@ const feeds = () => {
  * High-consequence sources that cannot carry a text anchor because they are observed for
  * AVAILABILITY, not content. Scoping one is refused by the observation-surface audit.
  */
-const AVAILABILITY_ONLY = [
+const AVAILABILITY_ONLY: readonly string[] = [];
+
+/** The five that were here until Wave 132 scoped them. */
+const FORMERLY_AVAILABILITY_ONLY = [
   'jp-npa-police-of-japan-2020',
   'it-legge-121-1981',
   'pt-loic',
@@ -177,6 +181,22 @@ describe('Wave 115 — nothing consequential is watched by a check that verifies
         source.evidenceScope,
         `${id} is listed as availability-only but declares a scope, which the surface audit refuses`,
       ).toBeUndefined();
+    }
+  });
+
+  it('the five former availability-only exceptions are scoped on more than one passage each', () => {
+    /*
+     * Wave 132. Emptying the list is only progress if what replaced it asserts something: each of
+     * the five must now carry anchors, and more than one, so no single phrase is the whole check.
+     */
+    expect(AVAILABILITY_ONLY).toEqual([]);
+    for (const id of FORMERLY_AVAILABILITY_ONLY) {
+      const scope = getSource(id)!.evidenceScope;
+      expect(scope, `${id} lost its evidence scope`).toBeDefined();
+      expect(
+        scope!.anchors?.length ?? 0,
+        `${id} is scoped on fewer than two passages`,
+      ).toBeGreaterThan(1);
     }
   });
 });

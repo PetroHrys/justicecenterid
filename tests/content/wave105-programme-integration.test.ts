@@ -182,8 +182,8 @@ describe('Wave 105 — every new source is completely recorded', () => {
 
   it('no source in the corpus claims a future date', () => {
     const future = SOURCES.filter(
-      /* Advanced to 2026-09-20 by Wave 125; see wave41-recruitment-freshness for the rule. */
-      (s) => (s.verifiedOn ?? '') > '2026-09-20' || (s.accessedOn ?? '') > '2026-09-20',
+      /* Advanced to 2026-10-10 by Wave 132; see wave41-recruitment-freshness for the rule. */
+      (s) => (s.verifiedOn ?? '') > '2026-10-10' || (s.accessedOn ?? '') > '2026-10-10',
     ).map((s) => s.id);
     expect(future, 'a source claims to have been read in the future').toEqual([]);
   });

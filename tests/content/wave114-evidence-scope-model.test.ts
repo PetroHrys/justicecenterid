@@ -73,6 +73,10 @@ const unscoped = () => monitored().filter((s) => !s.evidenceScope);
  * real residual count. There is exactly one of these constants in the corpus.
  */
 /*
+ * LOWERED TO 14 BY WAVE 132, which gave the nine monitored PDFs evidence scopes read against their
+ * extracted text, after Wave 130 approved and Wave 131 built a bounded extractor. None was closed by
+ * flipping `monitored`; each was observed live and its baseline accepted on its own.
+ *
  * LOWERED TO 23 BY WAVE 128, which resolved thirteen more. Wave 127 had taken it to 36 by closing
  * the client-rendered family; this wave closed the claim/address family the same way, by re-reading
  * every page rather than by weakening what a residual has to say.
@@ -84,7 +88,7 @@ const unscoped = () => monitored().filter((s) => !s.evidenceScope);
  * The number is the ledger's open rows, not a target chosen to fit. The guard below is what makes
  * that true: a ceiling above the ledger is a ceiling that was loosened rather than lowered.
  */
-export const UNSCOPED_MONITORED_CEILING = 23;
+export const UNSCOPED_MONITORED_CEILING = 14;
 
 describe('Wave 114 — the ratchet measures the real thing', () => {
   it('counts monitored sources carrying no evidence scope', () => {
