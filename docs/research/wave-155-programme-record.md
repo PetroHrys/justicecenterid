@@ -265,3 +265,57 @@ a breadcrumb, a sitemap entry and 10–13 inbound links.
 **One defect reached a commit and was fixed in its own.** A lint error entered with Wave 152, because
 a check read the last line of lint's output instead of its exit code. It was caught before this
 gate and fixed in `e9d9d51`; every check since reads exit codes.
+
+---
+
+## 9. Continuation after the merge
+
+**The merge.** The branch was merged as PR #67 (`23b469c`) at 20:05 UTC on 2026-10-10. The
+merge's tree is identical to the pushed head `837c1b8`, and `main` contained nothing else new.
+
+**What the continuation checked.** The brief was then re-issued in a more detailed form. Its
+instruction for a branch that already holds the programme is to inspect and continue it. The work
+was checked against every requirement of that version, and the branch fast-forwarded onto `23b469c`
+first.
+
+**Four gaps, each closed in its own commit.**
+
+| Gap in the detailed brief                                             | Commit    | What changed                                                                                                                                                                                                                        |
+| --------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Prove that pending migration cannot masquerade as renewed freshness" | `7d541b7` | Two transport-level tests: an old `html-text-2` acceptance does not renew on a legacy-decoded observation, even under a forged version label; a non-answering source cannot renew. Removing the version check makes the first fail. |
+| "Update … meaningful guide links when publishing"                     | `cef085b` | The forensics guide gains Czechia (a police institute) and Denmark (crime scene, laboratory and forensic medicine apart), with their sources and a guard.                                                                           |
+| "Record … enactment, publication and commencement" (Poland)           | `a188794` | Publication dates for all twenty amending-act rows; the change-specific commencement of poz. 646 and 1794 explained.                                                                                                                |
+| Measure the review queue and static output                            | (this)    | Below.                                                                                                                                                                                                                              |
+
+**The brief's further measures, base `efa6746` → head.** These were measured on a rebuilt base
+worktree and on the head's build.
+
+| Measure                                                      | Base             | Head             |
+| ------------------------------------------------------------ | ---------------- | ---------------- |
+| Freshness queue: overdue / due / scheduled / fixed           | 1 / 2 / 621 / 38 | 1 / 2 / 647 / 40 |
+| Offline monitoring queue: broken / changed / blocked / stale | 4 / 5 / 7 / 2    | 4 / 5 / 7 / 2    |
+| Monitored sources pending decoder migration                  | —                | 10               |
+| Static output: files / HTML pages                            | 7,173 / 764      | 7,213 / 768      |
+| Static output: bytes                                         | 209,433,336      | 211,227,966      |
+| Vitest tests                                                 | 13,740           | 13,904           |
+
+**How these figures read.**
+
+- **Freshness queue.** It grew only in the scheduled and fixed rows. The 28 new sources are
+  scheduled, apart from the two fixed Polish instruments; overdue and due are unchanged.
+- **Offline monitoring queue.** It runs on fixtures and is unchanged by design.
+- **Pending migration.** The concept did not exist at the base, where every source was decoded as
+  UTF-8.
+- **Static output.** It grew by 40 files and 1,794,630 bytes:
+  - **The four new routes** account for exactly the 40 files: 10 each, the page and its route-data
+    files. They also account for 1,113,040 of the bytes.
+  - **The rest** is existing pages that now carry more content. The all-sources page grew by 85 KB,
+    and the border comparison by 85 KB with two new rows.
+- **Shared client JavaScript and CSS** are unchanged at 665,179 and 30,649 bytes. No content
+  dataset entered a client bundle.
+
+**The UK observation window**, checked again at 20:08 UTC on 2026-10-10, is unchanged: no
+scheduled run since 2026-10-05. It is still not yet observable.
+
+**The gate.** The full gate was run again, from a clean `npm ci`, on the commit that contains this
+section, before the continuation was pushed.
