@@ -51,3 +51,10 @@ institutional history are deferred.
 
 `forensics`, `border-and-customs`, `history`, `timeline` — deferred with reasons, no content, no
 routes.
+
+> **Correction and addendum, Wave 162 (2026-10-10).** The table above says the Constitution was
+> read "as amended". The National Human Rights Commission copy is the **unaltered 1999 text**: it
+> predates the 2010 alterations. Every provision relied on was re-read in it on 2026-10-10 and checked
+> against each alteration Act found, from 2010 to 2023 (`wave-162-nigeria-constitution-provisions.md`).
+> The state-police bill's status is now also attributed to Reuters (`ng-reuters-state-police-bill-2026`,
+> 17 September 2026): it had been sent to the 36 State Houses of Assembly and was not law when checked.
