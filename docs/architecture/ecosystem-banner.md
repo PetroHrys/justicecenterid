@@ -271,7 +271,27 @@ accounted for exactly once, as top-level, related or current, and a test enforce
 **JusticeCenterID is the current site.** It is mentioned in the introduction as where the
 reader already is. It gets no card and no link to itself.
 
-### 6.8 Adding a product to the directory
+### 6.7a Structured data
+
+The page declares itself a `CollectionPage`, with its breadcrumb, through the same component
+every platform page uses. It does not add an `ItemList`, a `SoftwareApplication`, an
+`Organization`, ratings, prices, download counts or founding dates. An item list would only
+restate the visible links, its validity could not be checked against a search engine's own
+validator here, and several of the types it invites carry exactly the claims this directory
+refuses to make. The visible page is the record; the markup does not add to it.
+
+### 6.8 Accessibility, measured
+
+The page is static HTML with no client state. It was checked in a browser at desktop width,
+at 320 CSS px, at 200% text, by keyboard alone, and under dark-scheme and reduced-motion
+preferences; the site has no dark theme, so the page keeps the site's single appearance.
+Destinations are text links that say where they lead, so no platform is conveyed by colour.
+
+One limitation is not this page's: on a 412 px phone at 200% text, the shared site chrome
+overflows the viewport on every page (measured: 35 px on /about, 14 px here). The directory's
+own content does not overflow there, and at desktop width neither does the document.
+
+### 6.9 Adding a product to the directory
 
 Data edits only; no component changes:
 

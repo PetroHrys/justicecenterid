@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { RAIL_PRODUCTS } from '@/content/ecosystem';
 import { Container } from '@/components/ui/Container';
 import { EcosystemMenu } from './EcosystemMenu';
@@ -75,7 +76,21 @@ export function EcosystemBar() {
             </ol>
           </nav>
 
-          <EcosystemMenu />
+          {/*
+            The one internal entry point to the directory (Wave 137). An ordinary internal
+            link in static HTML, on every page, beside the drawer it expands on: the drawer
+            lists names, /interesting-tools says what each product is. It adds no outbound
+            link to any page.
+          */}
+          <div className="flex items-center gap-1">
+            <Link
+              href="/interesting-tools"
+              className="inline-flex min-h-9 items-center rounded-sm px-2 text-xs font-medium text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink"
+            >
+              Interesting tools
+            </Link>
+            <EcosystemMenu />
+          </div>
         </div>
       </Container>
     </div>

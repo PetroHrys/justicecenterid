@@ -135,6 +135,8 @@ const PLATFORM_SLUGS = [
   ['privacy', 'Privacy'],
   ['terms', 'Terms'],
   ['disclaimer', 'Disclaimer'],
+  /* Waves 135–138: the owner-curated HELPERG ecosystem directory. One address, no aliases. */
+  ['interesting-tools', 'Interesting tools'],
 ] as const;
 
 function buildRoutes(): PublicRoute[] {
