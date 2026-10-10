@@ -116,10 +116,24 @@ describe('no invented data', () => {
   });
 
   it('gives every mobile app a store URL and no invented website', () => {
+    /*
+     * REVISED IN WAVE 136. The rule was "a mobile app has no website", because a store-listed
+     * app with no site of its own must not be given one by guesswork. Fax now carries the
+     * owner-supplied faxB2B website, so the rule is stated as what it always protected: a
+     * mobile app's website is allowed only when it was content-confirmed and the title it
+     * served is recorded as evidence beside the store titles.
+     */
     for (const product of ECOSYSTEM_PRODUCTS) {
       if (product.productType !== 'mobile-app') continue;
-      expect(product.canonicalUrl, `${product.id} should have no website`).toBeUndefined();
       expect(Boolean(product.iosUrl || product.androidUrl), product.id).toBe(true);
+      if (product.canonicalUrl === undefined) continue;
+      expect(product.verificationStatus, `${product.id} has an unconfirmed website`).toBe(
+        'content-confirmed',
+      );
+      expect(
+        product.confirmedTitle ?? '',
+        `${product.id} records no title for its website`,
+      ).toMatch(/\(website\)/);
     }
   });
 

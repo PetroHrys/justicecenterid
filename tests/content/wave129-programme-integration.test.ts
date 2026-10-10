@@ -122,7 +122,15 @@ describe('Wave 129 — the seams hold', () => {
       walk('out/_next')
         .filter((f) => f.endsWith(ext))
         .reduce((sum, f) => sum + statSync(f).size, 0);
-    expect(total('.js'), 'client JavaScript grew').toBe(663_716);
+    /*
+     * MOVED BY WAVE 136, by 1,387 bytes of JavaScript and nothing else. The ecosystem drawer
+     * imports the registry into the shared, immutably cached chunk — a measured, documented
+     * choice (docs/architecture/ecosystem-banner.md §3) — so three new registry records and the
+     * enriched Fax and Twin Phone destinations ship there. The /interesting-tools page itself
+     * adds no client JavaScript and, by reusing existing utility classes, no CSS: it stays at
+     * the Wave 120 figure. Any other growth still fails here.
+     */
+    expect(total('.js'), 'client JavaScript grew').toBe(665_103);
     expect(total('.css'), 'CSS grew').toBe(30_527);
   });
 });

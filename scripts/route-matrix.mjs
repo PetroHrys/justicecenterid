@@ -59,6 +59,8 @@ const MUST_404 = [
   '/law-enforcement/detention',
   // Routes assessed and deliberately not created.
   '/ecosystem',
+  /* Waves 135–138: /interesting-tools is the directory's only address; no alias may appear. */
+  '/tools',
   '/cookie-policy',
   /*
    * Wave 2 reference records that are published SUMMARIES but not routed pages, because the

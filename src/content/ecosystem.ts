@@ -3,8 +3,10 @@
  *
  * JusticeCenterID is one product inside a wider portfolio. This module is the single
  * source of truth for what that portfolio contains; the ecosystem bar, the ecosystem
- * drawer, and any future /ecosystem page all read from here, and nothing renders a
- * product link that is not a record in this file.
+ * drawer and the /interesting-tools directory all read from here, and nothing renders a
+ * product link that is not a record in this file. (The directory's sourced summaries and
+ * ordering live in ./interesting-tools, which refers to these records by id and never
+ * repeats a name or a URL.)
  *
  * ---------------------------------------------------------------------------
  * WHAT THIS REGISTRY DOES NOT CLAIM
@@ -28,6 +30,11 @@
  *
  * Adding a product later is a data edit: append a record, give it a `timelineOrder`,
  * and both the bar and the drawer pick it up. No component changes.
+ *
+ * RE-VERIFIED 2026-10-10 (Wave 136). Every listed URL was fetched again; titles that had
+ * changed since 2026-08-10 are recorded as served today. App Store listings were read
+ * through Apple's own lookup service, because the store pages answered HTTP 429 to the
+ * check. Every URL is the clean destination: no share, campaign or affiliate parameter.
  */
 
 /** Owner-supplied grouping. A presentation concern, not a claim about the products. */
@@ -123,7 +130,7 @@ export interface EcosystemProduct {
  */
 export const CURRENT_PRODUCT_ID = 'justicecenterid';
 
-const VERIFIED_ON = '2026-08-10';
+const VERIFIED_ON = '2026-10-10';
 
 export const ECOSYSTEM_PRODUCTS: readonly EcosystemProduct[] = [
   /* ---------------------------------------------------------------- core -- */
@@ -282,7 +289,15 @@ export const ECOSYSTEM_PRODUCTS: readonly EcosystemProduct[] = [
     timelineOrder: 10,
     verificationStatus: 'content-confirmed',
     verifiedOn: VERIFIED_ON,
-    confirmedTitle: 'Cheap Calls from Your Browser — TwinPhone',
+    /*
+     * Website plus the TwinPhone store listings, enriched in Wave 136 rather than added as a
+     * second record. The website offers browser calling; the store app offers a second phone
+     * number. Both are presented under TwinPhone by their publishers.
+     */
+    iosUrl: 'https://apps.apple.com/app/id6792280945',
+    androidUrl: 'https://play.google.com/store/apps/details?id=com.twinphone.app',
+    confirmedTitle:
+      'Cheap International Calls from Your Browser — TwinPhone (website) / TwinPhone: Second Phone Number (App Store, Google Play)',
   },
   {
     id: 'twin-phone-enterprise',
@@ -296,7 +311,7 @@ export const ECOSYSTEM_PRODUCTS: readonly EcosystemProduct[] = [
     timelineOrder: 11,
     verificationStatus: 'content-confirmed',
     verifiedOn: VERIFIED_ON,
-    confirmedTitle: 'TwinPhone — the cloud phone platform that turns calls into revenue',
+    confirmedTitle: 'TwinPhone for Business — one phone line for your whole team',
   },
   {
     id: 'esimky',
@@ -341,7 +356,7 @@ export const ECOSYSTEM_PRODUCTS: readonly EcosystemProduct[] = [
     verificationStatus: 'content-confirmed',
     verifiedOn: VERIFIED_ON,
     confirmedTitle:
-      'Personální agentura pro zaměstnavatele — výroba a logistika | TalentPartnerID',
+      'Personální agentura pro zaměstnavatele — provozní i odborné pozice | TalentPartnerID',
   },
   {
     /*
@@ -514,7 +529,16 @@ export const ECOSYSTEM_PRODUCTS: readonly EcosystemProduct[] = [
     timelineOrder: 25,
     verificationStatus: 'content-confirmed',
     verifiedOn: VERIFIED_ON,
-    confirmedTitle: 'FAX: send from phone',
+    /*
+     * Enriched in Wave 136 with the faxB2B website rather than duplicated. They are not one
+     * service: faxB2B's own Terms of Use (section 1.2) cover the faxB2B website and web app
+     * and "not mobile apps", which are governed by their own terms. The directory says so on
+     * the card, so nothing implies a shared account. The drawer still links the store
+     * listings, as it does for every mobile-app record.
+     */
+    canonicalUrl: 'https://faxb2b.com',
+    confirmedTitle:
+      'Online Fax for Business and Teams | faxB2B (website) / FAX: send from phone (App Store, Google Play)',
   },
   {
     id: 'app-pdf-editor',
@@ -529,7 +553,8 @@ export const ECOSYSTEM_PRODUCTS: readonly EcosystemProduct[] = [
     timelineOrder: 26,
     verificationStatus: 'content-confirmed',
     verifiedOn: VERIFIED_ON,
-    confirmedTitle: 'PDF Editor: Converter Files',
+    confirmedTitle:
+      'PDF Editor: Converter Files (Google Play) / PDF Editor: Scan & Sign Docs (App Store)',
   },
   {
     /* iOS only. No Android URL was supplied, so none is recorded or rendered. */
@@ -576,6 +601,53 @@ export const ECOSYSTEM_PRODUCTS: readonly EcosystemProduct[] = [
     verificationStatus: 'content-confirmed',
     verifiedOn: VERIFIED_ON,
     confirmedTitle: 'Pocket Manager: Budget Tracker',
+  },
+
+  /* ------------------------------------------------- added in Wave 136 --
+   * Owner-supplied, content-confirmed on 2026-10-10. Not featured, so no ordinary page
+   * gains an outbound link: they appear in the drawer and on /interesting-tools only.
+   */
+  {
+    id: 'socialsporthub',
+    name: 'SocialSportHub',
+    shortName: 'SocialSportHub',
+    category: 'knowledge',
+    productType: 'content-site',
+    canonicalUrl: 'https://www.socialsporthub.com',
+    status: 'listed',
+    featured: false,
+    timelineOrder: 30,
+    verificationStatus: 'content-confirmed',
+    verifiedOn: VERIFIED_ON,
+    confirmedTitle: 'SocialSportHub — find your sport, build a healthier life',
+  },
+  {
+    id: 'university4students',
+    name: 'University4Students',
+    shortName: 'University4Students',
+    category: 'knowledge',
+    productType: 'content-site',
+    canonicalUrl: 'https://university4students.com',
+    status: 'listed',
+    featured: false,
+    timelineOrder: 31,
+    verificationStatus: 'content-confirmed',
+    verifiedOn: VERIFIED_ON,
+    confirmedTitle: 'University4Students — University Life. Student Life. Your Future.',
+  },
+  {
+    id: 'logisticid',
+    name: 'LogisticID',
+    shortName: 'LogisticID',
+    category: 'business',
+    productType: 'content-site',
+    canonicalUrl: 'https://logisticid.com',
+    status: 'listed',
+    featured: false,
+    timelineOrder: 32,
+    verificationStatus: 'content-confirmed',
+    verifiedOn: VERIFIED_ON,
+    confirmedTitle: 'LogisticID — European Road Freight Forwarding',
   },
 ];
 
