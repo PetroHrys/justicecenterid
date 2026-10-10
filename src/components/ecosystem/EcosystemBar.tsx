@@ -37,7 +37,12 @@ export function EcosystemBar() {
           itself is hidden below the `nav` breakpoint, so it can never overflow on mobile.
         */}
         <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1">
-          <div className="flex items-center gap-2">
+          {/*
+            Both groups wrap and may shrink (`flex-wrap` + `min-w-0`). At 200% text on a 320 px
+            phone the identity alone and the two controls alone are each wider than the bar, and
+            as unwrappable rows they pushed the document sideways on every page.
+          */}
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2">
             <span className="text-xs font-semibold tracking-wide text-ink uppercase">
               HELPERG
             </span>
@@ -82,7 +87,7 @@ export function EcosystemBar() {
             lists names, /interesting-tools says what each product is. It adds no outbound
             link to any page.
           */}
-          <div className="flex items-center gap-1">
+          <div className="flex min-w-0 flex-wrap items-center gap-1">
             <Link
               href="/interesting-tools"
               className="inline-flex min-h-9 items-center rounded-sm px-2 text-xs font-medium text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink"

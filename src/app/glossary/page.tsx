@@ -103,7 +103,10 @@ export default function GlossaryPage() {
                       {REVIEW_LABELS[term.review].label}
                     </Badge>
                     {getSources(term.sources).length > 0 && (
-                      <span className="text-sm text-ink-subtle">
+                      /* `min-w-0`: as a flex item this list would otherwise be at least as
+                         wide as its longest word — a German statute's name at 200% text is
+                         wider than a phone, and it pushed the page sideways. */
+                      <span className="min-w-0 text-sm text-ink-subtle">
                         Sources:{' '}
                         {getSources(term.sources).map((source, index) => (
                           <span key={source.id}>

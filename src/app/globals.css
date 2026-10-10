@@ -138,6 +138,13 @@
     line-height: var(--text-base--line-height);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    /*
+     * Long words wrap instead of widening the page (WCAG 2.2 SC 1.4.4 and 1.4.10). At 200% text
+     * on a phone, single words — "JusticeCenterID", "Understanding", a statute's name — are
+     * wider than the column, and without this every heading that contains one pushed the whole
+     * document sideways. Inherited by everything; it only takes effect when a word cannot fit.
+     */
+    overflow-wrap: break-word;
   }
 
   h1,

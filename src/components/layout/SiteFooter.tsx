@@ -10,7 +10,7 @@ export function SiteFooter() {
     <footer className="on-inverse mt-20 border-t border-line-inverse bg-surface-inverse text-ink-inverse-muted">
       <Container width="shell">
         <div className="py-12">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {FOOTER_NAV.map((group) => (
               <nav key={group.heading} aria-label={group.heading}>
                 <h2 className="text-sm font-semibold tracking-wide text-ink-inverse uppercase">

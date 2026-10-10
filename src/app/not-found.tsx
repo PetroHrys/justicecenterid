@@ -23,7 +23,7 @@ export default function NotFound() {
           placeholder pages, so a topic we have not researched has no URL at all.
         </p>
         <h2 className="mt-10 text-xl text-ink">Knowledge sections</h2>
-        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+        <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {SECTIONS.map((section) => (
             <li key={section.id}>
               <Link href={`/${section.id}`} className="link-inline">

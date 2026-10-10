@@ -130,8 +130,15 @@ describe('Wave 129 — the seams hold', () => {
      * adds no client JavaScript and, by reusing existing utility classes, no CSS: it stays at
      * the Wave 120 figure. Any other growth still fails here.
      */
-    expect(total('.js'), 'client JavaScript grew').toBe(665_103);
-    expect(total('.css'), 'CSS grew').toBe(30_527);
+    /*
+     * MOVED AGAIN BY WAVE 139, for two stated reasons and nothing else. CSS +122 bytes: the shared
+     * mobile reflow fix (an explicit single grid column, `wrap-anywhere` on the wordmark, and
+     * flex items allowed to shrink), measured in docs/research/wave-139-mobile-reflow.md.
+     * JavaScript +76 bytes: the current-site registry record now carries its content-confirmed
+     * title, in the same shared chunk as the rest of the registry.
+     */
+    expect(total('.js'), 'client JavaScript grew').toBe(665_179);
+    expect(total('.css'), 'CSS grew').toBe(30_649);
   });
 });
 
