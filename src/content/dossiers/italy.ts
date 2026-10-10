@@ -416,7 +416,7 @@ export const ITALY: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'How these sources were accessed',
-          text: "The Constitution was fetched as the Constitutional Court's official English PDF (the Senate's English PDF was bot-walled) and Law 121/1981 as the official government PDF, both text-extracted; the courts, ministry and e-Justice pages were read directly; the 2025 reform from the official gazette. The National Guarantor (detention oversight) was reached only through a search, so it is flagged as not directly fetched. The source register records the access path for each.",
+          text: "The Constitution was read in the Constitutional Court's official English translation and Law 121/1981 in the official government text; the courts, ministry and e-Justice pages were read directly; the 2025 reform from the official gazette. The National Guarantor (detention oversight) was reached only through a search engine, so it is flagged as not read directly. The source register records the access path for each.",
         },
         {
           kind: 'paragraph',

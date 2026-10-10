@@ -142,7 +142,7 @@ export const GREECE: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: "A note on this page's source",
-          text: "The ministerial placement of the Hellenic Police is taken from the U.S. Department of State's 2022 report on Greece — a foreign-government secondary source — because the Greek official sites (the Hellenic Police and the Ministry of Citizen Protection) returned HTTP 403 to every fetch method. The source is named openly; the underlying facts are stated no more firmly than that source supports.",
+          text: "The ministerial placement of the Hellenic Police is taken from the U.S. Department of State's 2022 report on Greece — a foreign-government secondary source — because the Greek official sites (the Hellenic Police and the Ministry of Citizen Protection) returned HTTP 403 to automated requests. The source is named openly; the underlying facts are stated no more firmly than that source supports.",
         },
         {
           kind: 'callout',
@@ -156,7 +156,7 @@ export const GREECE: CountryDossier = {
         },
       ],
       uncertainty: [
-        "The Hellenic Police's own establishment law was not fetched (astynomia.gr and minocp.gov.gr were bot-walled); the national-force and ministry attribution rests on the U.S. State Department report.",
+        "The Hellenic Police's own establishment law was not read (astynomia.gr and minocp.gov.gr refused automated requests); the national-force and ministry attribution rests on the U.S. State Department report.",
       ],
     },
     {
@@ -401,7 +401,7 @@ export const GREECE: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'Two honest limits on the Greek sources',
-          text: "First, the Hellenic Parliament's own official English Constitution and the Greek government sites (the Hellenic Police, the Ministry of Citizen Protection) were bot-walled (HTTP 403); the Constitution is therefore quoted from an unofficial translation, and the ministerial placement of the police and prisons from the U.S. State Department report, each named as such. Second, the exact Code of Criminal Procedure article numbers for the police as investigators, and the instrument transferring corrections to the Ministry of Citizen Protection, were not fetched from primary text and are not asserted.",
+          text: "First, the Hellenic Parliament's own official English Constitution and the Greek government sites (the Hellenic Police, the Ministry of Citizen Protection) refused automated requests (HTTP 403); the Constitution is therefore quoted from an unofficial translation, and the ministerial placement of the police and prisons from the U.S. State Department report, each named as such. Second, the exact Code of Criminal Procedure article numbers for the police as investigators, and the instrument transferring corrections to the Ministry of Citizen Protection, were not fetched from primary text and are not asserted.",
         },
         {
           kind: 'paragraph',
@@ -426,7 +426,7 @@ export const GREECE: CountryDossier = {
       sources: [],
       blocks: [],
       deferredReason:
-        "The organisation of forensic science in Greece (the forensic-medicine services and the Hellenic Police's forensic capacity) has not been read to the standard required — and the Greek official sites were bot-walled — and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.",
+        "The organisation of forensic science in Greece (the forensic-medicine services and the Hellenic Police's forensic capacity) has not been read to the standard required — and the Greek official sites refused automated requests — and forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.",
     },
     {
       moduleId: 'border-and-customs',
@@ -468,7 +468,7 @@ export const GREECE: CountryDossier = {
       sources: [],
       blocks: [],
       deferredReason:
-        'A timeline requires each milestone to carry its own verified source and date. The dated facts established in this pilot — the 1975 Constitution and its revisions — are a start, but a responsible timeline needs primary sources for each milestone, which were not assembled here, and several Greek official sources were bot-walled during research.',
+        'A timeline requires each milestone to carry its own verified source and date. The dated facts established in this pilot — the 1975 Constitution and its revisions — are a start, but a responsible timeline needs primary sources for each milestone, which were not assembled here, and several Greek official sources refused automated requests.',
     },
   ],
 };

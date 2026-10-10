@@ -434,7 +434,7 @@ export const FINLAND: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'How these sources were accessed',
-          text: "The Constitution and the Åland Autonomy Act were fetched as the Ministry of Justice's official English-translation PDFs and text-extracted; the prosecution, interior-ministry police, courts and prison-and-probation pages were read from their own official sites, all bilingual (Finnish and Swedish). The Åland source establishes the competence allocation only, not the administration of a distinct Åland police organisation. The source register records the access path for each source.",
+          text: "The Constitution and the Åland Autonomy Act were read in the Ministry of Justice's official English translations; the prosecution, interior-ministry police, courts and prison-and-probation pages were read from their own official sites, all bilingual (Finnish and Swedish). The Åland source establishes the competence allocation only, not the administration of a distinct Åland police organisation. The source register records the access path for each source.",
         },
         {
           kind: 'paragraph',

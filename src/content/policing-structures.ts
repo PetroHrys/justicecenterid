@@ -1396,7 +1396,7 @@ export const POLICING_STRUCTURES: readonly PolicingStructure[] = [
     answers: {
       nationalForce: {
         state: 'present',
-        note: 'The Hellenic Police (Ελληνική Αστυνομία) is a single national force, placed under the Ministry of Citizen Protection. The ministerial attribution comes from the U.S. State Department\u2019s 2022 country report, not from a Greek government source: the Hellenic Police and the ministry both returned HTTP 403 to every fetch method tried.',
+        note: 'The Hellenic Police (Ελληνική Αστυνομία) is a single national force, placed under the Ministry of Citizen Protection. The ministerial attribution comes from the U.S. State Department\u2019s 2022 country report, not from a Greek government source: the Hellenic Police and the ministry both returned HTTP 403 to automated requests.',
         sources: ['gr-state-dept-2022'],
       },
       federalForce: {

@@ -471,7 +471,7 @@ export const NETHERLANDS: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'How these sources were accessed',
-          text: "The Constitution was fetched as the government's official English-translation PDF and text-extracted. The Public Prosecution Service, Government of the Netherlands, Custodial Institutions Agency, judiciary portal and e-Justice pages were read directly. The one gap: the official consolidated-legislation site (wetten.overheid.nl) was unreachable, so the exact article text of the Police Act 2012 and the Judiciary (Organisation) Act is not quoted — the substance is confirmed from the official pages above, and the source register records this.",
+          text: "The Constitution was read in the government's official English translation. The Public Prosecution Service, Government of the Netherlands, Custodial Institutions Agency, judiciary portal and e-Justice pages were read directly. The one gap: the official consolidated-legislation site (wetten.overheid.nl) was unreachable, so the exact article text of the Police Act 2012 and the Judiciary (Organisation) Act is not quoted — the substance is confirmed from the official pages above, and the source register records this.",
         },
         {
           kind: 'paragraph',

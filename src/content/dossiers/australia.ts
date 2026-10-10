@@ -65,7 +65,7 @@ export const AUSTRALIA: CountryDossier = {
   jurisdictionIds: ['au', 'au-nsw', 'au-act', 'au-nt'],
   sources: ['au-constitution'],
   uncertainty: [
-    'The Federal Register of Legislation and some agency sites serve their text through a single-page application or block automated access; facts resting on those pages were obtained by search retrieval of the official page and are stated as sourced rather than quoted verbatim.',
+    'The Federal Register of Legislation and some agency sites serve their text through a single-page application or block automated access; facts resting on those pages were read from a search-engine copy of the official page and are stated as sourced rather than quoted verbatim.',
     'The forensic system, border and customs arrangements, external oversight machinery and institutional history have not been researched to the required standard and are not described.',
     "No individual state or territory has been researched beyond the constitutional and arrangement structure; New South Wales, the ACT and the Northern Territory appear as jurisdiction samples. The justice system's relationship with Aboriginal and Torres Strait Islander peoples is a major subject not treated here.",
   ],
@@ -412,7 +412,7 @@ export const AUSTRALIA: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'How these sources were accessed',
-          text: 'The Constitution was read verbatim from the official Parliament of Australia consolidated PDF, the AFP ACT-Policing page and the Northern Territory Police page directly, and the prisoner figures from the ABS release. The Federal Register of Legislation and some agency sites (the CDPP) serve their body text through a single-page application or block automated access; facts resting on those pages were obtained by search retrieval of the official page and are stated as sourced, with no verbatim quotation attributed to a page not read in full.',
+          text: 'The Constitution was read verbatim from the official Parliament of Australia consolidated PDF, the AFP ACT-Policing page and the Northern Territory Police page directly, and the prisoner figures from the ABS release. The Federal Register of Legislation and some agency sites (the CDPP) serve their body text through a single-page application or block automated access; facts resting on those pages were read from a search-engine copy of the official page and are stated as sourced, with no verbatim quotation attributed to a page not read in full.',
         },
         {
           kind: 'paragraph',

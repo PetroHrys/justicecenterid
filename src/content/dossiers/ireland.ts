@@ -155,7 +155,7 @@ export const IRELAND: CountryDossier = {
         },
       ],
       uncertainty: [
-        'The specific articles of the Constitution are described through official Courts Service and Citizens Information material rather than quoted from the primary text, because the Irish Statute Book WAF-blocks automated access; the provisions are reader-accessible and cross-corroborated, but no verbatim constitutional quotation is asserted.',
+        'The specific articles of the Constitution are described through official Courts Service and Citizens Information material rather than quoted from the primary text, because the Irish Statute Book refuses automated requests; the provisions are reader-accessible and cross-corroborated, but no verbatim constitutional quotation is asserted.',
         'The role of the Attorney General, and the relationship between the Oireachtas and the courts, have not been researched in detail.',
       ],
     },
@@ -520,7 +520,7 @@ export const IRELAND: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'How these sources were accessed',
-          text: "Irish official legal and government sites systematically block automated access while serving normally to a browser. The DPP's and the Police Ombudsman's own sites read directly. The Courts Service, Irish Statute Book, gov.ie and Citizens Information pages were obtained by search retrieval of the exact official page and cross-corroborated across sources — the reader-accessible official documents behind the block. The source register records the access path for each source, and no verbatim quotation is attributed to a source that was not read in full.",
+          text: "Irish official legal and government sites systematically block automated access while serving normally to a browser. The DPP's and the Police Ombudsman's own sites read directly. The Courts Service, Irish Statute Book, gov.ie and Citizens Information pages were read from search-engine copies of the exact official pages and cross-corroborated across sources — the reader-accessible official documents behind the block. The source register records the access path for each source, and no verbatim quotation is attributed to a source that was not read in full.",
         },
         {
           kind: 'paragraph',
@@ -733,7 +733,7 @@ export const IRELAND: CountryDossier = {
       sources: [],
       blocks: [],
       deferredReason:
-        'A timeline requires each milestone to carry its own verified source and jurisdiction. The dated facts established in this pilot — the Civic Guard (1922) and Garda renaming (1923), the Offences Against the State Act (1939), the Prosecution of Offences Act (1974), the Nineteenth Amendment (1998), the Court of Appeal (2014), and the policing-oversight reform (2 April 2025) — are the beginning of one, but assembling a responsible timeline needs primary sources for each, which the WAF blocking prevented here.',
+        'A timeline requires each milestone to carry its own verified source and jurisdiction. The dated facts established in this pilot — the Civic Guard (1922) and Garda renaming (1923), the Offences Against the State Act (1939), the Prosecution of Offences Act (1974), the Nineteenth Amendment (1998), the Court of Appeal (2014), and the policing-oversight reform (2 April 2025) — are the beginning of one, but assembling a responsible timeline needs primary sources for each, which the refusal of automated requests by the official sites prevented here.',
     },
   ],
 };

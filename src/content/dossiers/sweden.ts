@@ -428,7 +428,7 @@ export const SWEDEN: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'How these sources were accessed',
-          text: 'The Instrument of Government was fetched as the riksdagen.se official English PDF and text-extracted; the prosecution, police, prison-and-probation, courts and ombudsmen pages were read from their own official sites. One site could not be reached: the Chancellor of Justice (jk.se) refused connections in both passes, so JK is described only from the Constitution. The 2015 police-merger date rests on secondary sources and is not asserted as primary-verified. The source register records the access path for each source.',
+          text: 'The Instrument of Government was read in the official English edition published by the Riksdag; the prosecution, police, prison-and-probation, courts and ombudsmen pages were read from their own official sites. One site could not be reached: the Chancellor of Justice (jk.se) refused connections in both passes, so JK is described only from the Constitution. The 2015 police-merger date rests on secondary sources and is not asserted as primary-verified. The source register records the access path for each source.',
         },
         {
           kind: 'paragraph',

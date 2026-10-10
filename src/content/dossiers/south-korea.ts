@@ -432,7 +432,7 @@ export const SOUTH_KOREA: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'Access notes and honest limits',
-          text: "The Constitution is an unofficial translation (the Korean text is authoritative). The Korean police organic law and the human-rights/anti-corruption bodies' official pages were not fetched, so those facts rest on secondary reading and are described as such. The 2025 restructuring is attributed to Korea Herald because the primary gazette and implementing statutes were not fetchable (the Library of Congress page was bot-walled). The prosecution's placement under the Ministry of Justice is attributed to the Government Organization Act / Prosecutors' Office Act rather than to the prosecution's own page, which does not state it.",
+          text: "The Constitution is an unofficial translation (the Korean text is authoritative). The Korean police organic law and the human-rights/anti-corruption bodies' official pages were not fetched, so those facts rest on secondary reading and are described as such. The 2025 restructuring is attributed to Korea Herald because the primary gazette and implementing statutes could not be read (the Library of Congress page refused automated requests). The prosecution's placement under the Ministry of Justice is attributed to the Government Organization Act / Prosecutors' Office Act rather than to the prosecution's own page, which does not state it.",
         },
         {
           kind: 'paragraph',

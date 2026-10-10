@@ -50,7 +50,7 @@ export const NEW_ZEALAND: CountryDossier = {
   jurisdictionIds: ['nz'],
   sources: ['nz-constitution-act', 'nz-courts'],
   uncertainty: [
-    'The Ombudsman and Human Rights Commission pages, and the Department of Corrections site, were not reachable (HTTP 403 / WAF); the OPCAT/torture-prevention and corrections-statute details rest on secondary reading and are described with that limit, while the administering department is taken from the World Prison Brief.',
+    'The Ombudsman and Human Rights Commission pages, and the Department of Corrections site, were not reachable (HTTP 403); the OPCAT/torture-prevention and corrections-statute details rest on secondary reading and are described with that limit, while the administering department is taken from the World Prison Brief.',
     'The verbatim "apolitical"/prosecutor-independence wording lives in the Solicitor-General\'s Prosecution Guidelines, which were not re-fetched; the independence is described from the Law-Officer structure rather than quoted.',
     'The forensic system, border and customs arrangements, and institutional history have not been researched and are not described.',
   ],
@@ -107,7 +107,7 @@ export const NEW_ZEALAND: CountryDossier = {
         },
       ],
       uncertainty: [
-        'The Constitution Act is cited from the FAO mirror because the official legislation site was WAF-walled; ss 23/24 were re-confirmed verbatim.',
+        'The Constitution Act is cited from the copy held by the UN FAO because the official legislation site refused automated requests; ss 23/24 were confirmed verbatim in that copy.',
       ],
     },
     {
@@ -311,7 +311,7 @@ export const NEW_ZEALAND: CountryDossier = {
         },
       ],
       uncertainty: [
-        "The administering department is taken from the World Prison Brief; the Corrections Act 2004 detail was not fetched from a primary source (the department's site was WAF-walled).",
+        "The administering department is taken from the World Prison Brief; the Corrections Act 2004 detail was not read from a primary source (the department's site refused automated requests).",
       ],
     },
     {
@@ -390,14 +390,14 @@ export const NEW_ZEALAND: CountryDossier = {
       blocks: [
         {
           kind: 'paragraph',
-          text: "The New Zealand pages rest on the Constitution Act 1986 and the Policing Act 2008 (both fetched from mirrors because the official legislation site is behind a WAF), the judiciary's own site and the Ministry of Justice for the courts, the Crown Law Office for prosecution, the Independent Police Conduct Authority for oversight, the Supreme Court's judgment in Ellis v R for tikanga, and the World Prison Brief for the prison figures. Each was read or retrieved and confirmed on 27 July 2026 and independently re-checked; sections 23/24 of the Constitution Act, section 16 of the Policing Act, and the World Prison Brief figures were re-confirmed by hand.",
+          text: "The New Zealand pages rest on the Constitution Act 1986 and the Policing Act 2008 (both read from copies held elsewhere, because the official legislation site refused automated requests), the judiciary's own site and the Ministry of Justice for the courts, the Crown Law Office for prosecution, the Independent Police Conduct Authority for oversight, the Supreme Court's judgment in Ellis v R for tikanga, and the World Prison Brief for the prison figures. Each was read or retrieved and confirmed on 27 July 2026 and independently re-checked; sections 23/24 of the Constitution Act, section 16 of the Policing Act, and the World Prison Brief figures were re-confirmed by hand.",
           claim: 'fact',
         },
         {
           kind: 'callout',
           variant: 'note',
           title: 'Access notes and honest limits',
-          text: "The official legislation.govt.nz was behind an AWS WAF JavaScript challenge, so statute text was read from the UN FAO and a police-human-rights mirror; the Department of Corrections, Ombudsman and Human Rights Commission sites returned HTTP 403, so their content rests on secondary reading and is described as such. The prosecutor-independence wording is in the Solicitor-General's Prosecution Guidelines, not quoted here.",
+          text: "The official legislation.govt.nz refused automated requests, so statute text was read from the UN FAO and a police-human-rights mirror; the Department of Corrections, Ombudsman and Human Rights Commission sites returned HTTP 403, so their content rests on secondary reading and is described as such. The prosecutor-independence wording is in the Solicitor-General's Prosecution Guidelines, not quoted here.",
         },
         {
           kind: 'paragraph',

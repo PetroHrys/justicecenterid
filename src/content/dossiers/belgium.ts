@@ -54,7 +54,7 @@ export const BELGIUM: CountryDossier = {
   jurisdictionIds: ['be'],
   sources: ['be-constitution', 'be-ejustice-justice'],
   uncertainty: [
-    "The internal directorates of the Federal Police were not described: the force's own website was unreachable and belgium.be was bot-walled during research.",
+    "The internal directorates of the Federal Police were not described: the force's own website was unreachable and belgium.be refused automated requests.",
     'Youth-justice competence has partly moved to the Communities under successive state reforms; the current allocation was not researched.',
     'The dedicated police-oversight committee and the federal ombudsman are named in general terms but were not confirmed from a primary source; the forensic system, border and customs, and institutional history were not researched.',
   ],
@@ -433,7 +433,7 @@ export const BELGIUM: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'How these sources were accessed, and what could not be reached',
-          text: "The Constitution was fetched as the House of Representatives' official English PDF and text-extracted; the 1998 police law from the official Justel database; the Court of Cassation and e-Justice pages read directly. Two official sites could not be reached: the Federal Police's own website (unreachable) and the belgium.be portal (bot-walled). Because of that, the Federal Police's internal directorates and the federal prison directorate are not asserted, and the police-oversight and ombudsman bodies are named only in general terms. The source register records the access path for each source.",
+          text: "The Constitution was read in the House of Representatives' official English translation; the 1998 police law from the official Justel database; the Court of Cassation and e-Justice pages read directly. Two official sites could not be reached: the Federal Police's own website (unreachable) and the belgium.be portal (which refused automated requests). Because of that, the Federal Police's internal directorates and the federal prison directorate are not asserted, and the police-oversight and ombudsman bodies are named only in general terms. The source register records the access path for each source.",
         },
         {
           kind: 'paragraph',

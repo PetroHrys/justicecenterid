@@ -414,7 +414,7 @@ export const AUSTRIA: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'How these sources were accessed',
-          text: 'The RIS legal database renders statute text in its raw HTML, so the constitutional articles and the two statutes were retrieved directly and text-extracted; four load-bearing passages (B-VG Art. 82(1) and Art. 90a, StAG §2(1), and the Supreme Court\'s "three co-equal courts" statement) were re-fetched by hand at authoring time and matched. There is no single official English translation of the Constitution, so the German text is authoritative. The EU e-Justice Austria page could not be fetched (the portal was restructured); no fact depends on it, because everything is anchored to Austrian primary law and official institutions.',
+          text: 'The RIS legal database renders statute text in its raw HTML, so the constitutional articles and the two statutes were read directly from it; four load-bearing passages (B-VG Art. 82(1) and Art. 90a, StAG §2(1), and the Supreme Court\'s "three co-equal courts" statement) were read a second time and matched. There is no single official English translation of the Constitution, so the German text is authoritative. The EU e-Justice Austria page could not be fetched (the portal was restructured); no fact depends on it, because everything is anchored to Austrian primary law and official institutions.',
         },
         {
           kind: 'paragraph',

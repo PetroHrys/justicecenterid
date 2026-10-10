@@ -517,7 +517,7 @@ export const UNITED_STATES: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'Why some federal texts are cited from Cornell rather than the agency',
-          text: 'justice.gov and fbi.gov return an error to an automated request while serving their pages to a browser — the same bot-wall pattern documented for French legal sources. Where the enacted statutory text was needed (the appointment and duties of United States Attorneys, the basis for federal investigators), it is cited from the United States Code as reproduced verbatim by the Legal Information Institute at Cornell Law School. The enacted text is authoritative regardless of who reproduces it, and each record says where it was read.',
+          text: 'justice.gov and fbi.gov return an error to an automated request while serving their pages to a browser — the same refusal recorded for French legal sources. Where the enacted statutory text was needed (the appointment and duties of United States Attorneys, the basis for federal investigators), it is cited from the United States Code as reproduced verbatim by the Legal Information Institute at Cornell Law School. The enacted text is authoritative regardless of who reproduces it, and each record says where it was read.',
         },
         {
           kind: 'paragraph',

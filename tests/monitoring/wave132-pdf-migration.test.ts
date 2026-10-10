@@ -41,8 +41,11 @@ const FINAL_STATES = [
 const MECHANICS =
   /text-extract|fetched as a PDF|summariser|extracted directly from the report PDF|downloaded as the full official PDF|PDF mirror|pdftotext/i;
 
-/** Notes outside the nine that still describe mechanics. May fall. May not rise. */
-const MECHANICS_CEILING_ELSEWHERE = 21;
+/**
+ * Notes outside the nine that still describe mechanics. Wave 140 rewrote the last 21, so the
+ * ceiling is now zero; tests/content/wave140-source-notes.test.ts holds the wider pattern.
+ */
+const MECHANICS_CEILING_ELSEWHERE = 0;
 
 const record = () => readFileSync(RECORD, 'utf8');
 const evidenceRows = () => {

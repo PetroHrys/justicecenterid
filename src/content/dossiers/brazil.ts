@@ -512,7 +512,7 @@ export const BRAZIL: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'How these sources were accessed',
-          text: "The Presidência da República site (planalto.gov.br) resets an ordinary programmatic request but serves the full text to a browser user-agent; the Constitution, the Código de Processo Penal and the Lei de Execução Penal were retrieved that way and read in full. The SISDEPEN statistic was extracted from the primary PDF. The police and Ministério Público facts were read from the institutions' own gov.br and mp.br pages. The source register records the access path for each source, and no verbatim quotation is attributed to a source that was not read in full.",
+          text: "The Constitution, the Código de Processo Penal and the Lei de Execução Penal were read in full on the Presidência da República site (planalto.gov.br). The SISDEPEN statistic was read from the primary report. The police and Ministério Público facts were read from the institutions' own gov.br and mp.br pages. The source register records the access path for each source, and no verbatim quotation is attributed to a source that was not read in full.",
         },
         {
           kind: 'paragraph',

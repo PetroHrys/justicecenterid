@@ -392,7 +392,7 @@ export const SWITZERLAND: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'German, French and Italian are equally authentic',
-          text: 'Swiss federal law is enacted and published in three official languages, and the German, French and Italian versions are equally authoritative (article 70); Romansh is a national language, official when dealing with Romansh speakers. These pages cite the reference English translation, which has no legal force, and keep the original-language names of the institutions. Where a fact rests on a page that a browser renders through a single-page application, it was obtained by search retrieval of the official page and is stated as sourced.',
+          text: 'Swiss federal law is enacted and published in three official languages, and the German, French and Italian versions are equally authoritative (article 70); Romansh is a national language, official when dealing with Romansh speakers. These pages cite the reference English translation, which has no legal force, and keep the original-language names of the institutions. Where a fact rests on a page that a browser renders through a single-page application, it was read from a search-engine copy of the official page and is stated as sourced.',
         },
         {
           kind: 'paragraph',

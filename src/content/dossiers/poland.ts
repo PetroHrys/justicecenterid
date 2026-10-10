@@ -407,7 +407,7 @@ export const POLAND: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'How the contested material is handled',
-          text: "Enacted measures (the 2016 personal union, the 2017 change to the National Council of the Judiciary) are stated as facts with their statutory citations. Contested assessments are carried only by attribution to the CJEU judgment and the Commission report, each dated, and the site adds no characterisation. Developments reported only by news media are excluded. The EU direct full-text of C-204/21 was bot-walled, so the EU Fundamental Rights Agency's official reference was used; the naming of the Naczelny Sąd Administracyjny follows the official constitutional translation, with the conventional name shown alongside.",
+          text: "Enacted measures (the 2016 personal union, the 2017 change to the National Council of the Judiciary) are stated as facts with their statutory citations. Contested assessments are carried only by attribution to the CJEU judgment and the Commission report, each dated, and the site adds no characterisation. Developments reported only by news media are excluded. EUR-Lex refused automated requests for the full text of C-204/21, so the EU Fundamental Rights Agency's official reference was used; the naming of the Naczelny Sąd Administracyjny follows the official constitutional translation, with the conventional name shown alongside.",
         },
         {
           kind: 'paragraph',
