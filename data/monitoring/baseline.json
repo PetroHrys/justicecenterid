@@ -115,6 +115,18 @@
       "sourceId": "at-bmi-landespolizeidirektionen",
       "url": "https://www.bmi.gv.at/208/start.html"
     },
+    "at-grekog": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "a9330c55fba51cfee8b4ca310cdbc42f8906b1b580393f268643fa2f18570de6",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T16:57:41.066Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Behörde im Sinne dieses Bundesgesetzes ist, sofern nicht anderes bestimmt ist, die Landespolizeidirektion\u001fDie Grenzkontrolle umfasst auch die Überwachung der Grenzen zwischen den Grenzübergangsstellen",
+      "sourceId": "at-grekog",
+      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005985"
+    },
     "at-sicherheitsakademie": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",
@@ -3279,6 +3291,18 @@
       "scopeIdentity": "document/1/Vissa föremål är flera hundra år gamla, andra är från vår tid",
       "sourceId": "se-polismuseet-samlingar",
       "url": "https://polismuseet.se/veta-mer/polismuseets-samlingar/"
+    },
+    "se-utlanningslag-2005-716": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "e54b12a30cfb90e339f380912481a09478d4a4d85b741a3f70d5e6590371770b",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T16:57:40.524Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Beslut om uppehållstillstånd meddelas av Migrationsverket\u001fPolismyndigheten ansvarar för kontroll av personer enligt kodexen om Schengengränserna",
+      "sourceId": "se-utlanningslag-2005-716",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/utlanningslag-2005716_sfs-2005-716/"
     },
     "sg-home-team-academy-about": {
       "acceptedOn": "2026-09-19",

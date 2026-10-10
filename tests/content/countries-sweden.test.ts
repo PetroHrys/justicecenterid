@@ -42,10 +42,16 @@ describe('Sweden dossier', () => {
       'oversight',
       'sources',
       'forensics',
+      /*
+       * SUPERSEDED IN WAVE 143. border-and-customs was deferred here until the Aliens Act, the
+       * Police Act, Customs', the Migration Agency's and the Coast Guard's instruments and own pages
+       * were read.
+       */
+      'border-and-customs',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['border-and-customs', 'history', 'timeline']) {
+    for (const d of ['history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });

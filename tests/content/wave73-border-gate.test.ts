@@ -241,6 +241,15 @@ const prose = () => readFileSync(RECORD, 'utf8').replace(/\s+/g, ' ');
  * is met from each body's own STATUTE, read in Finlex's consolidated texts — which is what the
  * condition asks for, and which Wave 95 established as sufficient for Australia. The module says
  * the agencies' own accounts were not read.
+ *
+ * Sweden — PASSES (Wave 143), with no border body at all: the Aliens Act gives checks on persons to
+ * the Police Authority and obliges Customs and the Coast Guard to help. Each of the four is read from
+ * its own instrument or page, and the two biosecurity authorities from their own pages.
+ *
+ * Austria — PASSES (Wave 143), and it was a declared absentee: the legal-information system answered
+ * a server error throughout an earlier reading. It answers now. The Border Control Act gives border
+ * control to the Land police directorates; customs, asylum, residence and animal and plant health are
+ * each read from their own statutes. The country is landlocked and the maritime answer says so.
  */
 const COUNTRIES_MEETING_THE_GATE: readonly string[] = [
   'canada',
@@ -252,6 +261,8 @@ const COUNTRIES_MEETING_THE_GATE: readonly string[] = [
   'italy',
   'poland',
   'finland',
+  'sweden',
+  'austria',
 ];
 
 describe('Wave 73 — the gate is a condition, not a prohibition', () => {

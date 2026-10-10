@@ -28,6 +28,8 @@ type Entry = {
 const PROGRAMME: readonly Entry[] = [
   { slug: 'poland', moduleId: 'border-and-customs', jurisdiction: 'PL' },
   { slug: 'finland', moduleId: 'border-and-customs', jurisdiction: 'FI' },
+  { slug: 'sweden', moduleId: 'border-and-customs', jurisdiction: 'SE' },
+  { slug: 'austria', moduleId: 'border-and-customs', jurisdiction: 'AT' },
 ];
 
 const moduleOf = (e: Entry) =>
@@ -156,6 +158,56 @@ describe('Wave 142 — the findings that would be easiest to lose', () => {
 
   it('what was not researched stays visible in the rows', () => {
     expect(getBorderStructure('poland')!.answers.biosecurity.note).toMatch(/NOT RESEARCHED/);
+  });
+});
+
+describe('Wave 143 — two police borders, and no cloned answers', () => {
+  it('Sweden: no border body, and no external land border to guard between crossings', () => {
+    const row = getBorderStructure('sweden')!;
+    expect(row.answers.legalForm.note).toMatch(/NO border body/);
+    expect(row.answers.betweenPorts.state).toBe('absent');
+    expect(
+      row.answers.betweenPorts.sources.length,
+      'an absence asserted without a source',
+    ).toBeGreaterThan(0);
+    expect(row.answers.betweenPorts.note).toMatch(
+      /Sveriges yttre gräns består av luft- och sjögränser/,
+    );
+    expect(row.answers.maritime.state).toBe('different-function');
+  });
+
+  it('Austria: landlocked, recorded as an absence with a source rather than a nearest equivalent', () => {
+    const row = getBorderStructure('austria')!;
+    expect(row.answers.maritime.state).toBe('absent');
+    expect(row.answers.maritime.sources.length).toBeGreaterThan(0);
+    expect(row.answers.maritime.note).not.toMatch(/Danube|Donau/);
+    expect(row.answers.betweenPorts.state).toBe('present');
+    expect(row.answers.betweenPorts.note).toMatch(/zwischen den Grenzübergangsstellen/);
+  });
+
+  it('the two police borders are told apart rather than cloned', () => {
+    const se = getBorderStructure('sweden')!;
+    const at = getBorderStructure('austria')!;
+    const differing = BORDER_STRUCTURE_QUESTIONS.filter(
+      (q) => se.answers[q].state !== at.answers[q].state,
+    );
+    expect(
+      differing.length,
+      'Sweden and Austria give the same answer to every question',
+    ).toBeGreaterThan(1);
+  });
+
+  it('Austria left the absentee list for a row, and Belgium stayed with an honest reason', () => {
+    const border = COMPARISONS.find((c) => c.slug === 'who-guards-the-border')!;
+    const absentees = border.universe.absentees.map((a) => a.slug);
+    expect(absentees).not.toContain('austria');
+    const belgium = border.universe.absentees.find((a) => a.slug === 'belgium')!;
+    expect(belgium.reason).toMatch(/Reachable and unfinished/);
+    expect(belgium.reason).toMatch(/page itself has not been written/);
+  });
+
+  it('the federal office page is cited with the limit it states about itself', () => {
+    expect(getSource('at-bfa-aufgaben')!.note).toMatch(/Rechtslage vor dem 12\. Juni 2026/);
   });
 });
 

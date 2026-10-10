@@ -191,14 +191,9 @@ export const COMPARISONS: readonly Comparison[] = [
             'Declined on access rather than on judgement, and re-checked once since, with the same result: the statutory route and the two ministry routes to the body that performs border checks all refuse an automated request at their own host roots. A French row would have described the border with its principal body missing.',
         },
         {
-          slug: 'austria',
-          reason:
-            'The national legal-information system was unreachable throughout that reading, answering with a server error at its own root. Nothing was read, so nothing is claimed; the candidate is unfinished rather than refused.',
-        },
-        {
           slug: 'belgium',
           reason:
-            'Both routes refused on that reading — the consolidated-legislation service with a server error and the police portal with a refusal. No Belgian body could be described from its own primary source.',
+            'Reachable and unfinished. The consolidated-legislation service, which had answered with a server error, now serves its texts, and the federal police, the customs administration and the Immigration Office have each been read from their own statutes; the page itself has not been written. The federal police’s own portal still refuses an automated request.',
         },
       ],
     },

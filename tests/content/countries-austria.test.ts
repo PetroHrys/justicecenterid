@@ -34,6 +34,12 @@ describe('Austria dossier', () => {
       'corrections',
       'oversight',
       'sources',
+      /*
+       * SUPERSEDED IN WAVE 143. border-and-customs was deferred here until the Border Control Act
+       * and the customs, asylum and residence statutes were read on RIS, which had answered an
+       * earlier reading with a server error.
+       */
+      'border-and-customs',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
@@ -41,7 +47,7 @@ describe('Austria dossier', () => {
      * Wave 100 published forensics from the provider's own official page, after batch five
      * added Austria and Italy. The rest stay deferred.
      */
-    for (const d of ['border-and-customs', 'history', 'timeline']) {
+    for (const d of ['history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });

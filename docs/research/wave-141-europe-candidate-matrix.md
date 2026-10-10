@@ -139,8 +139,9 @@ Justel now serves text, and the Federal Police (1998 and 1992 Acts; royal decree
 Act; its own page) were each read from their own source. The police portal still answers
 **HTTP 403**, and who holds the land border between crossing points is not established. It was an
 alternative to Sweden and Austria and both of those published, so it is held for the next border
-batch rather than published to exceed the target. **It is no longer an access absentee**, and the
-border comparison no longer declares it one.
+batch rather than published to exceed the target. **It is no longer an access absentee.** The border comparison still declares it, now as
+reachable and unfinished: an absentee that vanished without a row would be coverage claimed and not
+delivered, which is the defect the declared list exists to prevent.
 
 ### Czechia — border and customs: DEEPEN
 
