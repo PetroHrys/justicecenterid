@@ -51,7 +51,7 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
     answers: {
       legalForm: {
         state: 'present',
-        note: 'The Canada Border Services Agency Act provides that "The Canada Border Services Agency is established as a body corporate" — a separate legal person, which none of the other three is.',
+        note: 'The Canada Border Services Agency Act provides that "The Canada Border Services Agency is established as a body corporate" — a separate legal person, which no other principal border body in this comparison has been shown to be.',
         sources: ['ca-cbsa-act-s3-s5'],
       },
       customsBody: {
@@ -343,7 +343,7 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
         sources: ['it-legge-189-2002-art35', 'it-dlgs-300-1999-dogane', 'it-dlgs-68-2001-gdf'],
       },
       customsBody: {
-        state: 'present',
+        state: 'different-function',
         note: 'A named agency, separate from any police force. D.lgs. 300/1999 art. 63(1) makes the Agenzia delle dogane e dei monopoli competent for the administration, collection and litigation of customs duties and of internal taxation on international trade, "operando in stretto collegamento con gli organi dell’Unione europea", and transfers to it the functions formerly of the finance ministry’s customs department "incluse quelle esercitate in base ai trattati dell’Unione europea". Its legal form is the public-law personality of art. 61(1), not a police status.',
         sources: ['it-dlgs-300-1999-dogane'],
       },

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { getDossier } from '@/content/dossiers';
 import { getSource } from '@/content/sources';
-import { getBorderStructure } from '@/content/border-structures';
+import { BORDER_STRUCTURES, getBorderStructure } from '@/content/border-structures';
 import { COMPARISONS } from '@/content/comparisons';
 import { BLOCKED_READINGS } from '@/content/blocked-readings';
+import { ALL_GUIDES } from '@/content/guides';
 import { BORDER_STRUCTURE_QUESTIONS } from '@/content/types';
 
 /**
@@ -278,5 +279,28 @@ describe('Wave 142 — the comparison stores no count a later row would make wro
       /\b(?:one|two|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|twenty[- ]\w+|thirty|\d{1,3})\s+(?:systems?|rows?|still defer)/i;
     expect(border.summary).not.toMatch(COUNT);
     expect(border.universe.against).not.toMatch(COUNT);
+  });
+});
+
+describe('Wave 145 — the comparison says what its notes say, and the guide reaches a new page', () => {
+  it('no customs cell renders "the same body" over a note that says the body is separate', () => {
+    /*
+     * Italy's cell read `present` — rendered "the same body" — above a note beginning "A named agency,
+     * separate from any police force". The state and the note contradicted each other on the page.
+     */
+    const contradictions = BORDER_STRUCTURES.filter(
+      (r) =>
+        r.answers.customsBody.state === 'present' &&
+        /\bseparate\b/i.test(r.answers.customsBody.note.split('.')[0]!),
+    ).map((r) => r.countrySlug);
+    expect(contradictions).toEqual([]);
+    expect(getBorderStructure('italy')!.answers.customsBody.state).toBe('different-function');
+  });
+
+  it('the forensic laboratories guide links to the Belgian page it describes', () => {
+    const guide = ALL_GUIDES.find((g) => g.slug === 'what-forensic-laboratories-do')!;
+    const text = JSON.stringify(guide);
+    expect(text).toContain('/countries/belgium/forensics');
+    expect(guide.sources).toContain('be-ar-1971-incc');
   });
 });
