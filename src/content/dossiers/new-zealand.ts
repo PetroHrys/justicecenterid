@@ -44,7 +44,7 @@ export const NEW_ZEALAND: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-27',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-27',
   factsVerifiedOn: '2026-07-27',
   jurisdictionIds: ['nz'],
@@ -52,7 +52,7 @@ export const NEW_ZEALAND: CountryDossier = {
   uncertainty: [
     'The Ombudsman and Human Rights Commission pages, and the Department of Corrections site, were not reachable (HTTP 403); the OPCAT/torture-prevention and corrections-statute details rest on secondary reading and are described with that limit, while the administering department is taken from the World Prison Brief.',
     'The verbatim "apolitical"/prosecutor-independence wording lives in the Solicitor-General\'s Prosecution Guidelines, which were not re-fetched; the independence is described from the Law-Officer structure rather than quoted.',
-    'The forensic system, border and customs arrangements, and institutional history have not been researched and are not described.',
+    'Border and customs arrangements and institutional history have not been researched and are not described. Forensic science has a page of its own, with its own limits.',
   ],
   blocks: [
     {

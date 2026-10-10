@@ -47,7 +47,7 @@ export const SINGAPORE: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-27',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-27',
   factsVerifiedOn: '2026-07-27',
   jurisdictionIds: ['sg'],
@@ -55,7 +55,7 @@ export const SINGAPORE: CountryDossier = {
   uncertainty: [
     'The current sitting Attorney-General is not named — no source stating the incumbent was fetched — and the substance of the 2024 constitutional amendment is not described.',
     "The World Prison Brief capacity figure is from 2013, so no current occupancy is claimed; the Commissioner of Prisons' name on that page is not independently re-verified and is not used.",
-    'The forensic system, border and customs arrangements, and institutional history have not been researched and are not described.',
+    'Border and customs arrangements and institutional history have not been researched and are not described. Forensic science has a page of its own, with its own limits.',
   ],
   blocks: [
     {

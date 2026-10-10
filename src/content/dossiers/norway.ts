@@ -42,7 +42,7 @@ export const NORWAY: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-26',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-26',
   factsVerifiedOn: '2026-07-26',
   jurisdictionIds: ['no'],
@@ -50,7 +50,7 @@ export const NORWAY: CountryDossier = {
   uncertainty: [
     'The internal regional tiering of the Correctional Service, and the internal structure of the police districts, were not confirmed from a directly-fetched official page (several official sites are client-side rendered).',
     'Norway is a non-EU state (a member of the EEA and Schengen); nothing here describes EU membership, which it does not have.',
-    'The forensic system, border and customs arrangements, and institutional history have not been researched and are not described.',
+    'Border and customs arrangements and institutional history have not been researched and are not described. Forensic science has a page of its own, with its own limits.',
   ],
   blocks: [
     {

@@ -280,7 +280,7 @@ export const TRAINING_INSTITUTIONS: readonly TrainingInstitution[] = [
     officialUrl: 'https://polamk.fi/',
     officialUrlSourceId: 'fi-polamk-site',
     uncertainty: [
-      'The College’s own programmes, admission arrangements and any degree-awarding status were NOT established: its about page did not resolve to readable content.',
+      'The College’s programmes, admission arrangements and any degree-awarding status are NOT described on this page. An earlier note said its about page did not resolve; that is out of date — the page was read on 19 September 2026 and is cited where this site describes Finnish police education.',
       'The police’s own page has changed since it was read on 19 September 2026 and could not be read again (HTTP 403 on 10 October 2026), so what it says now is not known; the College’s place rests on the Act.',
     ],
     sources: [

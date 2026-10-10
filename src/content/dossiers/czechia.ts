@@ -543,7 +543,7 @@ export const CZECHIA: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'The internal borders are open, and the Act provides for closing them only for a time: the government may by a measure of general nature "dočasně znovu zavést ochranu vnitřních hranic", and then "Ochranu vnitřních hranic zajišťuje policie". Whether such protection is in force on any given day was not established here.',
+          text: 'The Act treats protecting the internal borders as an exception, for a time only: the government may by a measure of general nature "dočasně znovu zavést ochranu vnitřních hranic", and then "Ochranu vnitřních hranic zajišťuje policie". Whether such protection is in force on any given day was not established here.',
           claim: 'fact',
           sources: ['cz-ochrana-hranic-191-2016'],
         },

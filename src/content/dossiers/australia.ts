@@ -59,14 +59,14 @@ export const AUSTRALIA: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-26',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-26',
   factsVerifiedOn: '2026-07-26',
   jurisdictionIds: ['au', 'au-nsw', 'au-act', 'au-nt'],
   sources: ['au-constitution'],
   uncertainty: [
     'The Federal Register of Legislation and some agency sites serve their text through a single-page application or block automated access; facts resting on those pages were read from a search-engine copy of the official page and are stated as sourced rather than quoted verbatim.',
-    'The forensic system, border and customs arrangements, external oversight machinery and institutional history have not been researched to the required standard and are not described.',
+    'Institutional history has not been researched to the required standard and is not described. Forensic science, the border and external oversight have pages of their own, each with its own limits.',
     "No individual state or territory has been researched beyond the constitutional and arrangement structure; New South Wales, the ACT and the Northern Territory appear as jurisdiction samples. The justice system's relationship with Aboriginal and Torres Strait Islander peoples is a major subject not treated here.",
   ],
   blocks: [

@@ -34,7 +34,7 @@ export const SPAIN: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-26',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-26',
   factsVerifiedOn: '2026-07-26',
   jurisdictionIds: ['es', 'es-catalonia', 'es-basque', 'es-navarre', 'es-andalusia'],
@@ -42,7 +42,7 @@ export const SPAIN: CountryDossier = {
   uncertainty: [
     'State law is authoritative in Castilian Spanish; the co-official languages (Catalan, Basque, Galician) are used for institutions in their communities, and their names are kept in those languages.',
     'No Spanish prison-population figure is published: the official series are split between a central administration that excludes Catalonia and the Basque Country and an all-Spain figure, and no single properly scoped figure could be verified from a directly readable official source. The reason is set out on the corrections page.',
-    'The forensic system, border and customs arrangements, oversight machinery and institutional history have not been researched to the required standard and are not described. No individual autonomous community has been researched beyond the constitutional and transfer structure.',
+    'Institutional history has not been researched to the required standard and is not described. Forensic science, the border and oversight have pages of their own, each with its own limits. No individual autonomous community has been researched beyond the constitutional and transfer structure.',
   ],
   blocks: [
     {

@@ -39,14 +39,14 @@ export const JAPAN: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-25',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-25',
   factsVerifiedOn: '2026-07-25',
   jurisdictionIds: ['jp', 'jp-tokyo', 'jp-osaka'],
   sources: ['jp-constitution', 'jp-npa-police-of-japan-2020', 'jp-courts-judicial-system'],
   uncertainty: [
     'Japanese statutes are cited in official English translations that the Ministry of Justice publishes as reference materials only; the authoritative text of each is the Japanese one, and no precise legal point rests on the English wording.',
-    'The forensic system, border and customs arrangements, oversight machinery and institutional history have not been researched to the required standard and are not described.',
+    'The forensic system, border and customs arrangements and institutional history have not been researched to the required standard and are not described. Oversight has a page of its own, with its own limits.',
     'No Japanese detention-capacity statistic is published here; the official prison figures are released in linked spreadsheet tables and a large annual White Paper that could not be verified to the standard the other country pages meet, so the claim was deferred rather than approximated.',
   ],
   blocks: [
