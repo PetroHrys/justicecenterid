@@ -19,6 +19,11 @@ import type { MonitoringPolicy, Observation } from '@/monitoring/types';
  * Every response here is built in the test: an act /sb/2099/7, its edition in force from
  * 2026-07-01, three provisions. Nothing is fetched. The integration file drives the same reader
  * through the real transport.
+ *
+ * Wave 160: the shapes follow the live service, not an inference about it. Version 1 of the reader
+ * was written against inferred shapes and refused every real response: a real fragment's address
+ * carries its anchor after the edition (`…/2026-07-01#par_2-odst_2`), and a real history lists the
+ * promulgated text and versions that never took effect beside the ones that did.
  */
 
 const EDITION = '/sb/2099/7/2026-07-01';
@@ -44,10 +49,15 @@ const policy = (over: Partial<MonitoringPolicy['evidenceScope']> = {}): Monitori
 });
 
 type Frag = Record<string, unknown>;
+/* `/norma/par_2/odst_2` → `#par_2-odst_2`, as the service writes a fragment's own address. */
+const anchorOf = (path: string) => {
+  const inner = path.split('/').filter((s) => s && s !== 'norma' && !s.startsWith('cast_'));
+  return inner.length ? `#${inner.join('-')}` : '';
+};
 const frag = (id: number, path: string, xhtml: string, extra: Frag = {}): Frag => ({
   id,
   eli: `${ELI}${path}`,
-  staleUrl: EDITION,
+  staleUrl: `${EDITION}${anchorOf(path)}`,
   kodTypuFragmentu: 'Odstavec_Dc',
   hloubka: path.split('/').length,
   xhtml,
@@ -69,6 +79,11 @@ const FRAGMENTS = (): Frag[] => [
   ),
   frag(30, '/norma/par_2a', '§ 2a'),
   frag(31, '/norma/par_2a/odst_1', '(1) Jiné ustanovení.'),
+  /* A footnote, addressed as the live service addresses footnotes. */
+  frag(40, '/poznamkypodcarou/ppc_14:2', '14) Poznámka.', {
+    staleUrl: `${EDITION}#ppc_14:2`,
+    kodTypuFragmentu: 'PPC',
+  }),
 ];
 
 const detail = (status = 'AKTUALNI', over: Frag = {}): Frag => ({
@@ -82,12 +97,31 @@ const detail = (status = 'AKTUALNI', over: Frag = {}): Frag => ({
   ...over,
 });
 
+/* What a real history lists below the versions a test is about: the earlier versions, the first of
+ * which never took effect, and the promulgated text under its placeholder date. */
+const PAST: Frag[] = [
+  {
+    staleUrl: '/sb/2099/7/2026-01-01',
+    typZneni: 'MINULE',
+    datumUcinnostiZneniOd: '2026-01-01',
+  },
+  {
+    staleUrl: '/sb/2099/7/2025-12-01',
+    typZneni: 'MINULE_NEUCINNE',
+    datumUcinnostiZneniOd: '2025-12-01',
+  },
+  {
+    staleUrl: '/sb/2099/7/0000-00-00',
+    typZneni: 'VYHLASENE',
+    datumUcinnostiZneniOd: '2025-12-01',
+  },
+];
 const history = (
   entries: Frag[] = [
     { staleUrl: EDITION, typZneni: 'AKTUALNI', datumUcinnostiZneniOd: '2026-07-01' },
   ],
 ) => ({
-  historie: entries,
+  historie: [...entries, ...PAST],
 });
 
 const page = (fragments: Frag[], pages = 1) => ({ seznam: fragments, pocetStranek: pages });
@@ -158,7 +192,7 @@ describe('evidence: the selected provision, in served order', () => {
     expect(o.fingerprint).toMatch(/^[0-9a-f]{64}$/);
     expect(o.currencyDigest).toMatch(/^[0-9a-f]{64}$/);
     expect(o.diagnostic).toBe(
-      'esbirka:edition=2026-07-01;status=AKTUALNI;in-force=2026-07-01;future=0;fragments=3',
+      'esbirka:edition=2026-07-01;status=AKTUALNI;current=2026-07-01;future=0;fragments=3',
     );
   });
 
@@ -300,6 +334,60 @@ describe('wrong, partial or malformed responses never produce evidence', () => {
       reading({ history: history([{ staleUrl: EDITION, typZneni: 'MINULE' }]) }),
     ],
     ['a body that is not an object', reading({ detail: [] })],
+    [
+      'a fragment anchored in another edition',
+      reading({
+        pages: [
+          page([
+            ...FRAGMENTS(),
+            frag(99, '/norma/par_9', 'x', { staleUrl: '/sb/2099/7/2026-01-01#par_9' }),
+          ]),
+        ],
+      }),
+    ],
+    [
+      'a fragment address with something other than an anchor after the edition',
+      reading({
+        pages: [
+          page([...FRAGMENTS(), frag(99, '/norma/par_9', 'x', { staleUrl: `${EDITION}x` })]),
+        ],
+      }),
+    ],
+    [
+      'a fragment anchor that is not a plain identifier',
+      reading({
+        pages: [
+          page([
+            ...FRAGMENTS(),
+            frag(99, '/norma/par_9', 'x', { staleUrl: `${EDITION}#par 9/../x` }),
+          ]),
+        ],
+      }),
+    ],
+    [
+      'a fragment with no address of its own',
+      reading({
+        pages: [page([...FRAGMENTS(), frag(99, '/norma/par_9', 'x', { staleUrl: undefined })])],
+      }),
+    ],
+    [
+      'a kind of version the publisher does not list',
+      reading({
+        history: history([
+          { staleUrl: EDITION, typZneni: 'AKTUALNI' },
+          { staleUrl: '/sb/2099/7/2025-06-01', typZneni: 'ZRUSENE' },
+        ]),
+      }),
+    ],
+    [
+      'two current versions of different kinds',
+      reading({
+        history: history([
+          { staleUrl: EDITION, typZneni: 'AKTUALNI' },
+          { staleUrl: '/sb/2099/7/2027-01-01', typZneni: 'AKTUALNI_CASTECNE_UCINNE' },
+        ]),
+      }),
+    ],
   ];
   it.each(cases)('%s', (_label, r) => {
     const o = observe(r);
@@ -346,7 +434,7 @@ describe('currency: the fixed edition, and what has replaced it or is listed to'
     expect(after.fingerprint).toBe(before.fingerprint);
     expect(after.currencyDigest).not.toBe(before.currencyDigest);
     expect(classifyChange(asBaseline(before), after).class).toBe('currency-changed');
-    expect(after.diagnostic).toContain('status=MINULE;in-force=2027-01-01');
+    expect(after.diagnostic).toContain('status=MINULE;current=2027-01-01');
   });
 
   it('a newly listed future version changes the currency too', () => {
@@ -377,6 +465,60 @@ describe('currency: the fixed edition, and what has replaced it or is listed to'
     expect(o.outcome).toBe('evidence-scope-missing');
     expect(o.diagnostic).toBe('esbirka:prospective-edition');
     expectNoEvidence(o);
+  });
+
+  it('every kind of version the publisher lists is understood', () => {
+    const o = observe(
+      reading({
+        history: history([
+          { staleUrl: '/sb/2099/7/3000-01-17', typZneni: 'BUDOUCI' },
+          { staleUrl: EDITION, typZneni: 'AKTUALNI', datumUcinnostiZneniOd: '2026-07-01' },
+          { staleUrl: '/sb/2099/7/2025-11-01', typZneni: 'MINULE_CASTECNE_UCINNE' },
+        ]),
+      }),
+    );
+    expect(o.outcome).toBe('content-observed');
+    expect(o.diagnostic).toContain('status=AKTUALNI;current=2026-07-01;future=1');
+  });
+
+  it('a future version listed without a date still changes the currency', () => {
+    const undated = observe(
+      reading({
+        history: history([
+          { staleUrl: '/sb/2099/7/3000-01-17', typZneni: 'BUDOUCI' },
+          { staleUrl: EDITION, typZneni: 'AKTUALNI', datumUcinnostiZneniOd: '2026-07-01' },
+        ]),
+      }),
+    );
+    expect(undated.fingerprint).toBe(observe().fingerprint);
+    expect(undated.currencyDigest).not.toBe(observe().currencyDigest);
+    expect(undated.currencyEffects).toBe(1);
+  });
+
+  it.each([
+    ['AKTUALNI_CASTECNE_UCINNE', 'content-observed', undefined],
+    ['MINULE_CASTECNE_UCINNE', 'content-observed', undefined],
+    ['AKTUALNI_NEUCINNE', 'evidence-scope-missing', 'esbirka:prospective-edition'],
+    [
+      'MINULE_NEUCINNE',
+      'evidence-scope-missing',
+      'esbirka:edition-without-effect:MINULE_NEUCINNE',
+    ],
+    ['VYHLASENE', 'evidence-scope-missing', 'esbirka:edition-without-effect:VYHLASENE'],
+  ])('a cited edition of kind %s: %s', (kind, outcome, diagnostic) => {
+    const o = observe(
+      reading({
+        detail: detail(kind),
+        history: history([{ staleUrl: EDITION, typZneni: kind }]),
+      }),
+    );
+    expect(o.outcome).toBe(outcome);
+    if (diagnostic) {
+      expect(o.diagnostic).toBe(diagnostic);
+      expectNoEvidence(o);
+    } else {
+      expect(o.fingerprint).toBe(observe().fingerprint);
+    }
   });
 
   it('a provision the service marks not in force is not presented as operative', () => {

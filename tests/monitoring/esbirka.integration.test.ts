@@ -26,19 +26,21 @@ let base = '';
 let hits: string[] = [];
 let mode = 'ok';
 
-const frag = (id: number, path: string, xhtml: string) => ({
+/* Shaped as the live service shapes them (Wave 160): a fragment's own address carries its anchor. */
+const frag = (id: number, path: string, anchor: string, xhtml: string) => ({
   id,
   eli: `${ELI}${path}`,
-  staleUrl: EDITION,
+  staleUrl: `${EDITION}${anchor}`,
   xhtml,
   jeUcinny: true,
 });
 const PAGES = [
-  [frag(1, '', ''), frag(20, '/norma/par_2', '§ 2')],
+  [frag(1, '', '', ''), frag(20, '/norma/par_2', '#par_2', '§ 2')],
   [
     frag(
       22,
       '/norma/par_2/odst_2',
+      '#par_2-odst_2',
       '(2) Soudní pitvy provádí poskytovatelé v oboru soudní lékařství.',
     ),
   ],
@@ -66,6 +68,8 @@ beforeAll(async () => {
       return json({
         historie: [
           { staleUrl: EDITION, typZneni: 'AKTUALNI', datumUcinnostiZneniOd: '2026-07-01' },
+          { staleUrl: '/sb/2099/7/2026-01-01', typZneni: 'MINULE_NEUCINNE' },
+          { staleUrl: '/sb/2099/7/0000-00-00', typZneni: 'VYHLASENE' },
         ],
       });
     }

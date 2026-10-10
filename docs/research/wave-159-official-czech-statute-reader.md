@@ -1,5 +1,13 @@
 # Wave 159 — reading official Czech statutes from e-Sbírka's own document service
 
+> **Correction, Wave 160 (2026-10-10).** The shapes in §§ 2–4 below were inferred, and two were
+> wrong. Real histories list **eight** kinds of version, not three. A real fragment's own address
+> is the edition **plus an anchor** (`…/2026-01-01#par_1-odst_2`), not the edition alone. On first
+> contact with the live service, the reader as built here refused every real response. These were
+> code defects. They are fixed under processing version `statute-fragments-2`, and
+> `wave-160-official-czech-statute-monitoring.md` § 1 records the fix. The text below is left as
+> it was written.
+
 The Czech forensics and border pages cite statutes read through the official Collection of Laws,
 e-Sbírka (Waves 151 and 154). Its pages are assembled in the browser, and the text arrives as JSON
 from a document service on the same host. The monitor reads HTML, PDF and legislation.gov.uk XML. It

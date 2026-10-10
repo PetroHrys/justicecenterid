@@ -15,7 +15,13 @@ import type { MonitoringPolicy, Observation, ObservationOutcome } from './types'
  * the monitor's ordinary transport; this module only judges what came back.
  */
 
-export const STATUTE_FRAGMENTS_VERSION = 'statute-fragments-1';
+/*
+ * 2 since Wave 160. Version 1 (Wave 159) was built against shapes inferred from the service and
+ * never produced an accepted observation: on first contact with the live service it refused every
+ * real response, because real histories list five kinds of version it did not know and real
+ * fragments carry an anchor after the edition. Nothing was ever stored under version 1.
+ */
+export const STATUTE_FRAGMENTS_VERSION = 'statute-fragments-2';
 export const ESBIRKA_ORIGIN = 'https://e-sbirka.gov.cz';
 export const ESBIRKA_API_PREFIX = '/sbr-cache/dokumenty-sbirky/';
 export const JSON_MEDIA_TYPES = ['application/json'] as const;
@@ -34,7 +40,37 @@ export const ESBIRKA_LIMITS = {
   deadlineMs: 120_000,
 } as const;
 
-const STATUSES = new Set(['AKTUALNI', 'MINULE', 'BUDOUCI']);
+/*
+ * The publisher's own list of version kinds (typ znění), as its front end defines them. A kind not
+ * on it is an unsupported shape, never guessed at.
+ */
+const STATUSES = new Set([
+  'AKTUALNI',
+  'AKTUALNI_NEUCINNE',
+  'AKTUALNI_CASTECNE_UCINNE',
+  'VYHLASENE',
+  'MINULE',
+  'MINULE_NEUCINNE',
+  'MINULE_CASTECNE_UCINNE',
+  'BUDOUCI',
+]);
+/* The current version, whether or not it has taken effect; a history lists at most one. */
+const CURRENT = new Set(['AKTUALNI', 'AKTUALNI_NEUCINNE', 'AKTUALNI_CASTECNE_UCINNE']);
+/* Versions whose text has had legal effect, in whole or in part: the only ones read as evidence. */
+const READABLE = new Set([
+  'AKTUALNI',
+  'AKTUALNI_CASTECNE_UCINNE',
+  'MINULE',
+  'MINULE_CASTECNE_UCINNE',
+]);
+/* Versions whose text has not yet taken effect. */
+const PROSPECTIVE = new Set(['BUDOUCI', 'AKTUALNI_NEUCINNE']);
+/*
+ * A fragment's own address: the edition, then optionally its anchor within the document, such as
+ * `#par_1-odst_2` or a footnote's `#ppc_14:2`. Measured on 17,185 live fragments across ten acts
+ * (Wave 160): every anchor uses these characters and none is longer than 33.
+ */
+const FRAGMENT_ANCHOR = /^#[a-z0-9_:-]{1,64}$/;
 const EDITION_PATH = /^\/sb\/(\d{4})\/(\d{1,5})\/(\d{4}-\d{2}-\d{2})$/;
 const SELECTOR = /^[a-z]+_[0-9]+[a-z]?$/;
 
@@ -168,7 +204,7 @@ export function readHistory(body: unknown, a: EditionAddress): Read<ListedVersio
       to: optString(item.datumUcinnostiZneniDo),
     });
   }
-  if (versions.filter((v) => v.status === 'AKTUALNI').length > 1)
+  if (versions.filter((v) => CURRENT.has(v.status)).length > 1)
     return fail('history-ambiguous');
   if (!versions.some((v) => v.edition === a.edition)) return fail('edition-not-in-history');
   return { ok: true, value: versions };
@@ -206,7 +242,16 @@ export function readFragmentPage(body: unknown, a: EditionAddress): Read<Fragmen
     if (typeof eli !== 'string' || !(eli === prefix || eli.startsWith(`${prefix}/`))) {
       return fail('wrong-document');
     }
-    if (item.staleUrl !== a.edition) return fail('wrong-edition');
+    const own = item.staleUrl;
+    if (
+      typeof own !== 'string' ||
+      !(
+        own === a.edition ||
+        (own.startsWith(`${a.edition}#`) && FRAGMENT_ANCHOR.test(own.slice(a.edition.length)))
+      )
+    ) {
+      return fail('wrong-edition');
+    }
     fragments.push({
       id,
       path: eli.slice(prefix.length),
@@ -326,15 +371,18 @@ export interface StatuteReading {
   pages: unknown[];
 }
 
-/** The currency of a fixed edition: which version is in force, and which are listed as future. */
+/**
+ * The currency of a fixed edition: which version is current and of what kind, and which are listed
+ * as future — with the date each takes effect, or `?` where the service lists none.
+ */
 export function currencyOf(pinned: EditionAddress, versions: ListedVersion[]): string {
-  const current = versions.find((v) => v.status === 'AKTUALNI');
+  const current = versions.find((v) => CURRENT.has(v.status));
   const own = versions.find((v) => v.edition === pinned.edition)!;
   const future = versions.filter((v) => v.status === 'BUDOUCI');
   return [
     `edition=${pinned.edition}`,
     `edition-status=${own.status}`,
-    `in-force=${current?.edition ?? 'none'}`,
+    `current=${current ? `${current.edition}@${current.status}` : 'none'}`,
     ...future.map((v) => `future=${v.edition}@${v.from ?? '?'}`),
   ].join('\n');
 }
@@ -376,12 +424,12 @@ export function readStatute(
   if (listed.status !== detail.value.status)
     return failed('extraction-failed', 'status-inconsistent');
 
-  /* Prospective text is never presented as operative. */
-  if (detail.value.status === 'BUDOUCI') {
-    return {
-      ...failed('evidence-scope-missing', 'prospective-edition'),
-      scopeOutcome: 'anchor-missing',
-    };
+  /* Text that has not taken effect, or never did, is never presented as operative. */
+  if (!READABLE.has(detail.value.status)) {
+    const reason = PROSPECTIVE.has(detail.value.status)
+      ? 'prospective-edition'
+      : `edition-without-effect:${detail.value.status}`;
+    return { ...failed('evidence-scope-missing', reason), scopeOutcome: 'anchor-missing' };
   }
 
   const pages: FragmentPage[] = [];
@@ -419,7 +467,7 @@ export function readStatute(
   const version = STATUTE_FRAGMENTS_VERSION;
   const currency = currencyOf(address, history.value);
   const future = history.value.filter((v) => v.status === 'BUDOUCI').length;
-  const inForce = history.value.find((v) => v.status === 'AKTUALNI')?.edition ?? 'none';
+  const current = history.value.find((v) => CURRENT.has(v.status))?.edition ?? 'none';
   return {
     ...base,
     outcome: 'content-observed',
@@ -430,6 +478,6 @@ export function readStatute(
     normalizerVersion: version,
     currencyDigest: fingerprint(currency, version),
     currencyEffects: future,
-    diagnostic: `esbirka:edition=${address.date};status=${detail.value.status};in-force=${inForce.split('/').pop()};future=${future};fragments=${selected.value.fragments}`,
+    diagnostic: `esbirka:edition=${address.date};status=${detail.value.status};current=${current.split('/').pop()};future=${future};fragments=${selected.value.fragments}`,
   };
 }
