@@ -114,13 +114,30 @@ const BATCH_FIVE = ['austria', 'italy'];
  */
 const BATCH_SIX = ['norway'];
 
-const PUBLISHED_FORENSICS = [
+/*
+ * Batch seven (Wave 144): Finland and Belgium, and they sit on opposite sides of the line batch one
+ * drew. Finland's national laboratory is part of the National Bureau of Investigation, charged by
+ * decree with the examinations investigators, prosecutors and courts request, and named in its
+ * accreditation record rather than in the decree. Belgium's institute is a State scientific
+ * establishment attached to the Ministry of Justice and working at the request of the judiciary,
+ * beside a federal judicial police that has laboratories of its own. Both pages also place forensic
+ * medicine outside the police, from the statute that allocates it.
+ *
+ * Belgium had been declined because the institute's host refused. It served on 2026-10-10, and the
+ * decree establishing the institute — the reading the blocked-readings entry said nobody had done —
+ * was read on Justel. Finland had been declined because its English index named no forensic page;
+ * the decree and the accreditation service named it instead, while poliisi.fi refused.
+ */
+const BATCH_SEVEN = ['finland', 'belgium'];
+
+export const PUBLISHED_FORENSICS = [
   ...BATCH_ONE,
   ...BATCH_TWO,
   ...BATCH_THREE,
   ...BATCH_FOUR,
   ...BATCH_FIVE,
   ...BATCH_SIX,
+  ...BATCH_SEVEN,
 ];
 
 const forensics = (slug: string) =>

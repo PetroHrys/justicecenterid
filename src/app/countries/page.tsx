@@ -144,7 +144,7 @@ export default function CountriesPage() {
             module. Absence is visible rather than filled with a stub.
           </p>
         </div>
-        <ul className="mt-6 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+        <ul className="mt-6 grid grid-cols-1 gap-x-10 gap-y-4 sm:grid-cols-2">
           {COUNTRY_MODULES.map((module) => (
             <li key={module.id}>
               <h3 className="font-semibold text-ink">{module.title}</h3>
@@ -173,7 +173,7 @@ export default function CountriesPage() {
           {PRESENCE_STATES.map((state) => (
             <div
               key={state}
-              className="grid gap-2 py-4 sm:grid-cols-[minmax(0,18rem)_1fr] sm:gap-6"
+              className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-[minmax(0,18rem)_1fr] sm:gap-6"
             >
               <dt>
                 <span className="font-semibold text-ink">{PRESENCE_STATE_LABELS[state]}</span>
@@ -222,7 +222,7 @@ export default function CountriesPage() {
           {regions.map((region) => (
             <div key={region.region}>
               <h3 className="text-lg font-semibold text-ink">{region.region}</h3>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {region.countries.map((country) => (
                   <li
                     key={country.code}

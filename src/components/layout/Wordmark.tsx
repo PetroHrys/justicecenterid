@@ -8,7 +8,7 @@
 export function Wordmark({ inverse = false }: { inverse?: boolean }) {
   return (
     <span
-      className={`text-lg font-semibold tracking-tight ${inverse ? 'text-ink-inverse' : 'text-brand'}`}
+      className={`min-w-0 text-lg font-semibold tracking-tight wrap-anywhere ${inverse ? 'text-ink-inverse' : 'text-brand'}`}
     >
       Justice
       <span className={inverse ? 'text-accent-inverse' : 'text-accent'}>Center</span>

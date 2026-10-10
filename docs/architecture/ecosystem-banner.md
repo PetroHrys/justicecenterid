@@ -57,9 +57,11 @@ the faxB2B website, and Twin Phone gained its two store listings. faxB2B's own T
 state that they cover the website and web app and "not mobile apps", so the directory says on
 that card that the two are separate services.
 
-One record is `unverified`: **JusticeCenterID itself**, because the canonical domain does
-not resolve yet — the site has not been deployed. That is honest rather than awkward, and
-it does not affect identity resolution (see §2).
+**JusticeCenterID itself** was the one `unverified` record until Wave 139: the canonical domain
+did not resolve when it was first checked, because the site had not been deployed. On 2026-10-10
+the canonical origin answered HTTP 200 with its own title, and the record is now
+content-confirmed. Identity resolution never depended on it (see §2), and the current site is
+still never linked from any ecosystem surface.
 
 ---
 
@@ -287,9 +289,11 @@ at 320 CSS px, at 200% text, by keyboard alone, and under dark-scheme and reduce
 preferences; the site has no dark theme, so the page keeps the site's single appearance.
 Destinations are text links that say where they lead, so no platform is conveyed by colour.
 
-One limitation is not this page's: on a 412 px phone at 200% text, the shared site chrome
-overflows the viewport on every page (measured: 35 px on /about, 14 px here). The directory's
-own content does not overflow there, and at desktop width neither does the document.
+Wave 138 recorded one limitation that was not this page's: on a 412 px phone at 200% text the
+shared site chrome overflowed on every page (35 px on /about, 14 px here). Wave 139 traced and
+fixed it at the owning components — the header row, the ecosystem bar's groups, single-column
+grids, and flex items that could not shrink below their longest word — and every route now
+reflows at 320 and 412 px with 200% text. See docs/research/wave-139-mobile-reflow.md.
 
 ### 6.9 Adding a product to the directory
 

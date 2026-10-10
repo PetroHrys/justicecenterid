@@ -120,11 +120,12 @@ export function WhoGuardsTheBorderPage({ comparison }: { comparison: Comparison 
         </Callout>
 
         <Callout variant="note" title="Read the first question first">
-          Every one of these four is called a border agency in ordinary speech, and only one of
-          them is an agency with its own legal personality. The rest are an agency established
-          inside a department, a force inside a department, and a police force. That difference
-          decides who directs the people doing the work, who answers for them, and whether the
-          body can be given tasks by another minister — so it is asked first rather than last.
+          Ordinary speech calls each of these a border agency, and only one of them is an agency
+          with its own legal personality. The others range from an agency established inside a
+          department to a formation constituted by its own act and a general police force. That
+          difference decides who directs the people doing the work, who answers for them, and
+          whether the body can be given tasks by another minister — so it is asked first rather
+          than last.
         </Callout>
 
         <p className="mt-6 text-ink-muted">
@@ -138,7 +139,7 @@ export function WhoGuardsTheBorderPage({ comparison }: { comparison: Comparison 
           id="systems"
           description={`${structures.length} systems, in alphabetical order. Order carries no meaning.`}
         >
-          The four systems
+          The systems
         </SectionHeading>
 
         {structures.map((structure) => {

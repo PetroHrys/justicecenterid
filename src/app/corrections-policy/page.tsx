@@ -156,7 +156,7 @@ export default function CorrectionsPolicyPage() {
         <section aria-labelledby="severity">
           <SectionHeading id="severity">Severity and response time</SectionHeading>
           <dl className="divide-y divide-line border-y border-line">
-            <div className="grid gap-1 py-4 sm:grid-cols-[minmax(0,10rem)_1fr] sm:gap-6">
+            <div className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[minmax(0,10rem)_1fr] sm:gap-6">
               <dt className="font-semibold text-ink">Critical</dt>
               <dd className="text-ink-muted">
                 The error could mislead you about your rights, about what the law requires, or
@@ -165,14 +165,14 @@ export default function CorrectionsPolicyPage() {
                 and corrected within three working days.
               </dd>
             </div>
-            <div className="grid gap-1 py-4 sm:grid-cols-[minmax(0,10rem)_1fr] sm:gap-6">
+            <div className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[minmax(0,10rem)_1fr] sm:gap-6">
               <dt className="font-semibold text-ink">Substantive</dt>
               <dd className="text-ink-muted">
                 Changes the meaning of a claim without meeting the critical threshold. Corrected
                 within ten working days.
               </dd>
             </div>
-            <div className="grid gap-1 py-4 sm:grid-cols-[minmax(0,10rem)_1fr] sm:gap-6">
+            <div className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[minmax(0,10rem)_1fr] sm:gap-6">
               <dt className="font-semibold text-ink">Minor</dt>
               <dd className="text-ink-muted">
                 Does not change meaning. Corrected at the next scheduled review of the page.

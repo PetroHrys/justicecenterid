@@ -90,7 +90,7 @@ export default function InterestingToolsPage() {
             <h2 id={`tools-${group.category}`} className="text-2xl text-ink">
               {group.label}
             </h2>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {group.tools.map((tool) => (
                 <ToolCard key={tool.product.id} tool={tool} />
               ))}

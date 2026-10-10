@@ -43,11 +43,11 @@ export const ARGENTINA: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-27',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-27',
   factsVerifiedOn: '2026-07-27',
   jurisdictionIds: ['ar', 'ar-b', 'ar-x'],
-  sources: ['ar-constitution', 'wpb-argentina'],
+  sources: ['ar-constitution', 'wpb-argentina', 'ar-dnu-58-2025'],
   uncertainty: [
     'The provincial layer is modelled with two illustrative provinces (Buenos Aires, Córdoba); their specific institutional detail is not researched, and the 24 sub-national jurisdictions (23 provinces + the Autonomous City of Buenos Aires) are not all modelled, nor are the per-province procedural codes (some accusatory, some transitioning).',
     "The accusatory Federal Code of Criminal Procedure and the transfer of the Federal Penitentiary Service to the Ministry of Security (Decree 8/2024) are described from official sources confirmed in two passes; the current Procurator-General office-holder is not named, and a contested 2026 proposal about the Procurator-General's term is not described.",
@@ -69,9 +69,9 @@ export const ARGENTINA: CountryDossier = {
     },
     {
       kind: 'paragraph',
-      text: 'At the federal level the Supreme Court of Justice of the Nation sits at the apex, the prosecution is a constitutionally autonomous body, and the four federal police forces and the federal prison service both sit under the Ministry of Security. Alongside them, each province runs its own justice system.',
+      text: 'At the federal level the Supreme Court of Justice of the Nation sits at the apex, the prosecution is a constitutionally autonomous body, and the four federal police forces and the federal prison service both sit under the Ministry of National Security. Alongside them, each province runs its own justice system.',
       claim: 'fact',
-      sources: ['ar-constitution', 'ar-forces'],
+      sources: ['ar-constitution', 'ar-forces', 'ar-dnu-58-2025'],
     },
   ],
   modules: [
@@ -114,15 +114,15 @@ export const ARGENTINA: CountryDossier = {
       moduleId: 'law-enforcement',
       title: 'Law enforcement in Argentina',
       summary:
-        'Four federal forces under the Ministry of Security, and a provincial police in every province — with the prosecutor directing the investigation.',
+        'Four federal forces under the Ministry of National Security, and a provincial police in every province — with the prosecutor directing the investigation.',
       status: 'published',
       review: 'fact-checked',
       safetyReview: 'cleared',
-      updatedOn: '2026-07-27',
+      updatedOn: '2026-10-10',
       reviewedOn: '2026-07-27',
       factsVerifiedOn: '2026-07-27',
       temporalScope: 'current',
-      sources: ['ar-forces'],
+      sources: ['ar-forces', 'ar-dnu-58-2025'],
       relatedGuides: [
         'why-societies-need-law-enforcement',
         'police-and-law-enforcement-difference',
@@ -130,9 +130,9 @@ export const ARGENTINA: CountryDossier = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Policing in Argentina is dual. At the federal level there are four national forces under the Ministry of Security — the Argentine Federal Police, the National Gendarmerie, the Naval Prefecture and the Airport Security Police. Alongside them, each of the 23 provinces and the Autonomous City of Buenos Aires has its own provincial police (a reserved power under Article 121), and those provincial forces handle the bulk of ordinary crime.',
+          text: 'Policing in Argentina is dual. At the federal level there are four national forces under the Ministry of National Security — the Argentine Federal Police, the National Gendarmerie, the Naval Prefecture and the Airport Security Police. Alongside them, each of the 23 provinces and the Autonomous City of Buenos Aires has its own provincial police (a reserved power under Article 121), and those provincial forces handle the bulk of ordinary crime.',
           claim: 'fact',
-          sources: ['ar-forces'],
+          sources: ['ar-forces', 'ar-dnu-58-2025'],
         },
         {
           kind: 'callout',
@@ -273,23 +273,23 @@ export const ARGENTINA: CountryDossier = {
       moduleId: 'corrections',
       title: 'Corrections in Argentina',
       summary:
-        "A federal prison service — now under the Ministry of Security — alongside each province's own, and a national custody total that includes people held in police lock-ups.",
+        "A federal prison service — now under the Ministry of National Security — alongside each province's own, and a national custody total that includes people held in police lock-ups.",
       status: 'published',
       review: 'fact-checked',
       safetyReview: 'not-required',
-      updatedOn: '2026-07-27',
+      updatedOn: '2026-10-10',
       reviewedOn: '2026-07-27',
       factsVerifiedOn: '2026-07-27',
       temporalScope: 'current',
-      sources: ['ar-spf-decreto', 'wpb-argentina'],
+      sources: ['ar-spf-decreto', 'wpb-argentina', 'ar-dnu-58-2025'],
       relatedGuides: ['what-is-justice', 'why-justice-systems-need-oversight'],
       restrictedClaims: [AR_PRISON_DENSITY],
       blocks: [
         {
           kind: 'paragraph',
-          text: "Prisons in Argentina are run at both levels: the Federal Penitentiary Service and each province's own penitentiary service, the provincial systems holding a large share of the total. The Federal Penitentiary Service was transferred from the Ministry of Justice to the Ministry of Security by Decree 8/2024 — so both the federal police forces and the federal prison service now sit under that ministry.",
+          text: "Prisons in Argentina are run at both levels: the Federal Penitentiary Service and each province's own penitentiary service, the provincial systems holding a large share of the total. The Federal Penitentiary Service was transferred from the Ministry of Justice to the Ministry of Security by Decree 8/2024 — so both the federal police forces and the federal prison service now sit under that ministry, which Decree DNU 58/2025 renamed the Ministry of National Security in February 2025.",
           claim: 'fact',
-          sources: ['ar-spf-decreto'],
+          sources: ['ar-spf-decreto', 'ar-dnu-58-2025'],
         },
         {
           kind: 'callout',

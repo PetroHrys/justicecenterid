@@ -65,7 +65,7 @@ export function SectionPage({ id }: { id: SectionId }) {
               >
                 Start here
               </SectionHeading>
-              <ul className="grid gap-5 sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {guides.map((guide) => (
                   <li key={guide.slug}>
                     <Card
@@ -108,7 +108,7 @@ export function SectionPage({ id }: { id: SectionId }) {
               >
                 Browse what exists
               </SectionHeading>
-              <ul className="grid gap-5 sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {families.map((family) => (
                   <li key={family.path}>
                     <Card
@@ -131,7 +131,7 @@ export function SectionPage({ id }: { id: SectionId }) {
             >
               Key ideas
             </SectionHeading>
-            <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
               {section.keyIdeas.map((idea) => (
                 <li key={idea.title}>
                   <h3 className="font-semibold text-ink">{idea.title}</h3>

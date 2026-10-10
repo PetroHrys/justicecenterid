@@ -51,7 +51,7 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
     answers: {
       legalForm: {
         state: 'present',
-        note: 'The Canada Border Services Agency Act provides that "The Canada Border Services Agency is established as a body corporate" — a separate legal person, which none of the other three is.',
+        note: 'The Canada Border Services Agency Act provides that "The Canada Border Services Agency is established as a body corporate" — a separate legal person, which no other principal border body in this comparison has been shown to be.',
         sources: ['ca-cbsa-act-s3-s5'],
       },
       customsBody: {
@@ -343,7 +343,7 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
         sources: ['it-legge-189-2002-art35', 'it-dlgs-300-1999-dogane', 'it-dlgs-68-2001-gdf'],
       },
       customsBody: {
-        state: 'present',
+        state: 'different-function',
         note: 'A named agency, separate from any police force. D.lgs. 300/1999 art. 63(1) makes the Agenzia delle dogane e dei monopoli competent for the administration, collection and litigation of customs duties and of internal taxation on international trade, "operando in stretto collegamento con gli organi dell’Unione europea", and transfers to it the functions formerly of the finance ministry’s customs department "incluse quelle esercitate in base ai trattati dell’Unione europea". Its legal form is the public-law personality of art. 61(1), not a police status.',
         sources: ['it-dlgs-300-1999-dogane'],
       },
@@ -382,6 +382,213 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
     asymmetryNote:
       'Two columns fit Italy worse than they fit the others, and in opposite directions. "Maritime" asks which body holds the sea, and the Italian statute answers with a CAPACITY — a ship in police service — leaving which service crews it to an interministerial decree this platform has not read. "Between ports" asks which force watches the ground between crossings, and the statute answers with a PREFECT coordinating others. Neither is an absence; both are allocations this comparison has no column shaped for.',
     factsVerifiedOn: '2026-09-20',
+  },
+  {
+    countrySlug: 'poland',
+    countryCode: 'PL',
+    countryName: 'Poland',
+    summary:
+      'A uniformed, armed formation constituted by its own Act guards the state border on land and at sea under the interior minister, and its commanders also decide returns; customs sit with a fiscal administration under the finance minister, residence with the voivodes.',
+    answers: {
+      legalForm: {
+        state: 'different-function',
+        note: 'A FORMATION constituted for the border by its own statute. Border Guard Act art. 1(1): the Straż Graniczna is "jednolitą, umundurowaną i uzbrojoną formacją przeznaczoną do ochrony granicy państwowej"; art. 3(1): its Commander-in-Chief "jest centralnym organem administracji rządowej podległym ministrowi właściwemu do spraw wewnętrznych". Whether it has legal personality of its own was not established.',
+        sources: ['pl-straz-graniczna-act'],
+      },
+      customsBody: {
+        state: 'different-function',
+        note: 'A separate fiscal administration under a different minister. The Act on the Krajowa Administracja Skarbowa — the tax and customs administration — creates within it the Służba Celno-Skarbowa, "jednolitą i umundurowaną formacją", gives it "realizacja polityki celnej wynikającej z członkostwa w unii celnej Unii Europejskiej", and makes its Head subordinate to "ministrowi właściwemu do spraw finansów publicznych". The one overlap the statutes name: the Border Guard Act includes detecting certain fiscal offences among the border formation’s tasks.',
+        sources: ['pl-kas-act', 'pl-kas-sluzba-celno-skarbowa', 'pl-straz-graniczna-act'],
+      },
+      immigrationAdministration: {
+        state: 'different-function',
+        note: 'Elsewhere, at two levels — and with a return power left at the border. A temporary residence permit is granted or refused by "wojewoda właściwy ze względu na miejsce pobytu cudzoziemca, w drodze decyzji"; the Head of the Office for Foreigners is the central body for entry, stay and refugee status, supervised by the interior minister. But a decision obliging a foreigner to return is issued by "komendant oddziału Straży Granicznej lub komendant placówki Straży Granicznej".',
+        sources: ['pl-cudzoziemcy-act', 'pl-udsc-zadania'],
+      },
+      betweenPorts: {
+        state: 'present',
+        note: 'The same formation. The Act’s first task is protecting the state border "na lądzie i morzu", and the Border Guard’s own page says that its posts serve at the crossings and patrol the border line — 1,640 kilometres of which are external borders.',
+        sources: ['pl-straz-graniczna-act', 'pl-strazgraniczna-etr'],
+      },
+      maritime: {
+        state: 'present',
+        note: 'The same formation. The Act gives it protection of the border at sea and "nadzór nad eksploatacją polskich obszarów morskich oraz przestrzeganiem przez statki przepisów obowiązujących na tych obszarach"; its own page says its Maritime Unit has two squadrons of vessels that patrol the Polish sea. Any role of the armed forces at sea was NOT RESEARCHED.',
+        sources: ['pl-straz-graniczna-act', 'pl-strazgraniczna-etr'],
+      },
+      biosecurity: {
+        state: 'different-function',
+        note: 'An inspection under the agriculture minister. The Veterinary Inspection Act makes the border veterinary officer the authority competent for official controls of animals and goods at a border control post, and the Chief Veterinary Officer "podlega ministrowi właściwemu do spraw rolnictwa". Plant-health and sanitary control at the border were NOT RESEARCHED.',
+        sources: ['pl-inspekcja-weterynaryjna-act'],
+      },
+      unionDimension: {
+        state: 'present',
+        note: 'Written into the Polish statutes. The Border Guard Act: "Straż Graniczna realizuje zadania wynikające z przepisów prawa Unii Europejskiej"; the Act on Foreigners refers to Regulation (EU) 2016/399 as the "kodeksem granicznym Schengen"; the Border Guard’s own page distinguishes the internal borders with Schengen states from the external ones.',
+        sources: [
+          'pl-straz-graniczna-act',
+          'pl-cudzoziemcy-act',
+          'pl-strazgraniczna-etr',
+          'eu-sbc-2016-399-consolidated',
+        ],
+      },
+    },
+    factsVerifiedOn: '2026-10-10',
+  },
+  {
+    countrySlug: 'finland',
+    countryCode: 'FI',
+    countryName: 'Finland',
+    summary:
+      'One authority of the central administration under the interior ministry holds the land border, the sea and the lead role at the crossings, and does customs control where Customs is not present; Customs and the Immigration Service are separate authorities.',
+    answers: {
+      legalForm: {
+        state: 'different-function',
+        note: 'An AUTHORITY of the state’s central administration. Act 577/2005 s 3: the Rajavartiolaitos is "sisäministeriön johdon ja valvonnan alaisena toimiva valtion keskushallintoon kuuluva viranomainen", headed within the Ministry of the Interior by its own Chief. Its border troops can be attached to the Defence Forces when national defence is intensified (s 2), but the Act does not describe the authority itself as military, and nothing here does.',
+        sources: ['fi-rajavartiolaitoksen-hallinto-577-2005'],
+      },
+      customsBody: {
+        state: 'different-function',
+        note: 'A separate authority under a different ministry, with an overlap written into both statutes. Act 960/2012 s 1: "valtiovarainministeriön alainen Tulli"; the Customs Act s 3 makes Customs the customs authority under Union law. The Border Guard Act s 24: the Border Guard "suorittaa Tullin ohella tullivalvontaa" — carries out customs control alongside Customs — at the borders and at crossings where Customs has not organised it.',
+        sources: [
+          'fi-tullin-hallinto-960-2012',
+          'fi-tullilaki-304-2016',
+          'fi-rajavartiolaki-578-2005',
+        ],
+      },
+      immigrationAdministration: {
+        state: 'different-function',
+        note: 'A separate authority in the interior ministry’s branch: under the Aliens Act s 67 the Immigration Service "myöntää ja peruuttaa oleskeluluvan" — grants and revokes residence permits. At the crossing itself, "Rajatarkastusviranomainen tai poliisi päättää pääsyn epäämisestä": the border-check authority or the police decides on refusal of entry.',
+        sources: ['fi-maahanmuuttovirasto-156-1995', 'fi-ulkomaalaislaki-301-2004'],
+      },
+      betweenPorts: {
+        state: 'present',
+        note: 'The same authority, as far as the statutes read say. The Border Guard Act s 17 makes it "johtava rajavalvontaviranomainen" — the lead border-control authority — and its border guard districts are its regional authorities (Act 577/2005 s 4). No provision read names the ground between crossing points in those words.',
+        sources: ['fi-rajavartiolaki-578-2005', 'fi-rajavartiolaitoksen-hallinto-577-2005'],
+      },
+      maritime: {
+        state: 'present',
+        note: 'The same authority: Finland has no separate coast guard. The coast guard districts are units of the Rajavartiolaitos and, with their commanders, its regional authorities (Act 577/2005 ss 3–4), and the Border Guard Act s 4 extends where it operates to the sea area and the exclusive economic zone.',
+        sources: ['fi-rajavartiolaitoksen-hallinto-577-2005', 'fi-rajavartiolaki-578-2005'],
+      },
+      biosecurity: {
+        state: 'different-function',
+        note: 'The Food Authority, in the agriculture ministry’s branch ("Virasto on maa- ja metsätalousministeriön hallinnonalalla"). Its own pages: veterinary border control of live animals at two posts, Helsinki-Vantaa airport and the Vaalimaa crossing, and plant-health checks at permitted border control posts by a plant inspector of the Food Authority or of an ELY Centre.',
+        sources: [
+          'fi-ruokavirasto-371-2018',
+          'fi-ruokavirasto-rajatarkastus-elaimet',
+          'fi-ruokavirasto-kasvituotteet',
+        ],
+      },
+      unionDimension: {
+        state: 'present',
+        note: 'Written into the Finnish statute. The Border Guard Act takes the meaning of its border terms from the Schengen Borders Code, "(EU) 2016/399", and makes the Border Guard responsible for cooperation with the European Border and Coast Guard Agency ("Euroopan raja- ja merivartioviraston kanssa").',
+        sources: ['fi-rajavartiolaki-578-2005', 'eu-sbc-2016-399-consolidated'],
+      },
+    },
+    asymmetryNote:
+      'The columns fit Finland unusually well, and that is itself the finding: land, sea and the lead role at the crossings are one authority, so three answers point at the same body. Where the frame strains is customs, which is a separate authority that the border body nonetheless stands in for at crossings where Customs is not present.',
+    factsVerifiedOn: '2026-10-10',
+  },
+  {
+    countrySlug: 'sweden',
+    countryCode: 'SE',
+    countryName: 'Sweden',
+    summary:
+      'No border body: the Aliens Act makes the Police Authority responsible for checks on persons and obliges Customs and the Coast Guard to help; Sweden’s external border is air and sea only, and residence is the Migration Agency’s.',
+    answers: {
+      legalForm: {
+        state: 'different-function',
+        note: 'NO border body: the task is a police one. Aliens Act ch. 9 s 1: "Polismyndigheten ansvarar för kontroll av personer enligt kodexen om Schengengränserna". Police work in Sweden is carried out by "Polismyndigheten och Säkerhetspolisen" (Police Act s 1), and the border is the Police Authority’s.',
+        sources: ['se-utlanningslag-2005-716', 'se-polislag-1984-387'],
+      },
+      customsBody: {
+        state: 'different-function',
+        note: 'Customs, a separate authority, with a statutory duty toward the police: "Tullverket och Kustbevakningen är skyldiga att hjälpa Polismyndigheten vid en sådan kontroll". Its own task is goods: "Tullverket ska övervaka och kontrollera trafiken till och från Sverige så att bestämmelser om in- och utförsel av varor följs".',
+        sources: ['se-utlanningslag-2005-716', 'se-tullverket-instruktion-2016-1332'],
+      },
+      immigrationAdministration: {
+        state: 'different-function',
+        note: 'The Migration Agency: "Beslut om uppehållstillstånd meddelas av Migrationsverket", and it is the administrative authority for residence and work permits, visas, protection and return. The police keep their own refusals of entry: "Polismyndigheten ska verkställa 1. sina beslut om avvisning".',
+        sources: ['se-utlanningslag-2005-716', 'se-migrationsverket-instruktion-2019-502'],
+      },
+      betweenPorts: {
+        state: 'absent',
+        note: 'No external land border to hold. The national border management strategy, published by the Police Authority: "Sveriges yttre gräns består av luft- och sjögränser", and Sweden’s land border is not part of the Schengen area’s external land border. At the internal land border a 2023 Act lets "en polisman eller en kustbevakningstjänsteman" make internal checks on foreigners in border-near areas — something narrower than guarding a frontier.',
+        sources: ['se-ibm-strategy-2024-2027', 'se-gransnara-omraden-2023-474'],
+      },
+      maritime: {
+        state: 'different-function',
+        note: 'The Coast Guard, inside the police’s control work rather than beside it: "Kustbevakningen ska medverka i Polismyndighetens kontrollverksamhet genom att utöva kontroll av sjötrafiken". Its own page agrees that "I Sverige har Polismyndigheten det huvudsakliga ansvaret för gränskontrollen", and calls itself "en civil statlig myndighet under Försvarsdepartementet".',
+        sources: [
+          'se-utlanningslag-2005-716',
+          'se-kustbevakningen-gransovervakning',
+          'se-kustbevakningen-om',
+        ],
+      },
+      biosecurity: {
+        state: 'different-function',
+        note: 'Two further authorities, each describing its own role: at a Board of Agriculture border control post "en officiell veterinär" checks consignments against Union law, and the Food Agency carries out import control of food of animal origin "vid Livsmedelsverkets sex gränskontrollstationer". Plant-health control at the border was NOT RESEARCHED from the responsible authority’s own source.',
+        sources: ['se-jordbruksverket-granskontroll', 'se-livsmedelsverket-granskontroll'],
+      },
+      unionDimension: {
+        state: 'present',
+        note: 'At two levels of Swedish law. The Aliens Act ties the police’s task to the Schengen Borders Code, and an ordinance names "Polismyndigheten, Kustbevakningen, Tullverket, Kriminalvården och Migrationsverket" as Sweden’s part of the European Border and Coast Guard, with "Polismyndigheten ska vara samordnande myndighet".',
+        sources: [
+          'se-utlanningslag-2005-716',
+          'se-ebcg-forordning-2022-1058',
+          'eu-sbc-2016-399-consolidated',
+        ],
+      },
+    },
+    asymmetryNote:
+      '"Between ports" assumes an external land frontier, and Sweden has none: its external border is air and sea. The answer records that absence rather than reading the internal-border checks of the 2023 Act as a frontier guard.',
+    factsVerifiedOn: '2026-10-10',
+  },
+  {
+    countrySlug: 'austria',
+    countryCode: 'AT',
+    countryName: 'Austria',
+    summary:
+      'No border body: border control, including surveillance between crossing points, is a task of the Land police directorates and the officers of the public-security service; customs, residence titles, asylum and animal and plant health each sit elsewhere, and there is no sea.',
+    answers: {
+      legalForm: {
+        state: 'different-function',
+        note: 'NO border body: a police task. Border Control Act s 8(1): "Behörde im Sinne dieses Bundesgesetzes ist, sofern nicht anderes bestimmt ist, die Landespolizeidirektion"; s 12(1) reserves border control to "Organen des öffentlichen Sicherheitsdienstes und der Landespolizeidirektion (§ 12b)" where it needs direct coercive power.',
+        sources: ['at-grekog'],
+      },
+      customsBody: {
+        state: 'different-function',
+        note: 'The Customs Office Austria, a finance authority: "Der Wirkungsbereich des Zollamtes Österreich erstreckt sich auf das gesamte Bundesgebiet". The two meet by statute: police officers guarding a border that is also a customs border may take general customs-supervision measures, and "sie gelten dabei als Organe des Zollamtes Österreich".',
+        sources: ['at-bao-zollamt', 'at-bmf-zollamt', 'at-zollr-dg'],
+      },
+      immigrationAdministration: {
+        state: 'different-function',
+        note: 'Divided three ways. The Federal Office for Immigration and Asylum, "eine dem Bundesminister für Inneres unmittelbar nachgeordnete Behörde mit bundesweiter Zuständigkeit", enforces the asylum law and the Aliens Police Act’s chapter on removal; residence titles go to "der örtlich zuständige Landeshauptmann"; and the police carry out a removal "im Auftrag des Bundesamtes zur Ausreise zu verhalten (Abschiebung)".',
+        sources: ['at-bfa-g', 'at-nag', 'at-fpg'],
+      },
+      betweenPorts: {
+        state: 'present',
+        note: 'The same authority, in the Act’s own words: "Die Grenzkontrolle umfasst auch die Überwachung der Grenzen zwischen den Grenzübergangsstellen" — border control includes surveillance between crossing points.',
+        sources: ['at-grekog'],
+      },
+      maritime: {
+        state: 'absent',
+        note: 'Austria has no sea border. The borders the Interior Ministry names are land borders and, with Slovakia, "Land- und Flussgrenzen"; no text read treats a river crossing differently, and no maritime equivalent is supplied.',
+        sources: ['at-bmi-grenzkontrolle', 'at-grekog'],
+      },
+      biosecurity: {
+        state: 'different-function',
+        note: 'Federal offices: veterinary border control is performed "vom Bundesamt für Verbrauchergesundheit durch Grenztierärztinnen und Grenztierärzte", which also runs the border control posts; plant-health controls on imports from outside the Union belong to the Federal Forest Office and the Federal Office for Food Safety.',
+        sources: ['at-vevo-2022', 'at-pflanzenschutzgesetz-2018'],
+      },
+      unionDimension: {
+        state: 'present',
+        note: 'Written into the Act and in force now: a crossing point is defined to include an internal border in the case of a "Wiedereinführung von Grenzkontrollen" under the Schengen Borders Code, and the Interior Ministry states that "Österreich führt derzeit bis einschließlich 15. März 2027 Kontrollen an den Landgrenzen zu Tschechien" and its other neighbours named there.',
+        sources: ['at-grekog', 'at-bmi-grenzkontrolle', 'eu-sbc-2016-399-consolidated'],
+      },
+    },
+    asymmetryNote:
+      '"Maritime" has no Austrian answer, and the row says so rather than offering a river as a nearest equivalent. "Between ports" fits unusually literally: the Act itself says border control includes the ground between crossing points.',
+    factsVerifiedOn: '2026-10-10',
   },
 ];
 

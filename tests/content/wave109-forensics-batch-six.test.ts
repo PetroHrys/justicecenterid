@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { PUBLISHED_FORENSICS } from './wave74-forensics.test';
 import { readFileSync } from 'node:fs';
 import { COUNTRY_DOSSIERS, getDossier } from '@/content/dossiers';
 import { getSource } from '@/content/sources';
@@ -62,8 +63,12 @@ describe('Wave 109 — Norway, and only Norway, was published', () => {
   it('publishes Norway and leaves the other seven candidates deferred with reasons', () => {
     for (const slug of CANDIDATES) {
       const found = forensicsOf(slug);
-      if (slug === 'norway') {
-        expect(found.status, 'norway forensics is not published').toBe('published');
+      /*
+       * WAVE 144 published Finland and Belgium in a recorded batch; a candidate in the batch
+       * registry must be published, and every other must still be deferred with a reason.
+       */
+      if (slug === 'norway' || (PUBLISHED_FORENSICS as readonly string[]).includes(slug)) {
+        expect(found.status, `${slug} forensics is not published`).toBe('published');
         continue;
       }
       expect(found.status, `${slug} forensics was published without being in the batch`).toBe(
@@ -234,16 +239,11 @@ describe('Wave 109 — the forensics set grew by exactly one', () => {
       d.modules.some((m) => m.moduleId === 'forensics' && m.status === 'published'),
     ).map((d) => d.slug);
     expect(published, 'norway is missing from the published forensics set').toContain('norway');
-    for (const slug of [
-      'belgium',
-      'denmark',
-      'finland',
-      'switzerland',
-      'france',
-      'greece',
-      'czechia',
-    ]) {
+    for (const slug of ['denmark', 'switzerland', 'france', 'greece', 'czechia']) {
       expect(published, `${slug} entered the set without a batch`).not.toContain(slug);
     }
+    expect([...published].sort(), 'the published set is not the batch registry').toEqual(
+      [...PUBLISHED_FORENSICS].sort(),
+    );
   });
 });

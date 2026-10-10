@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { getDossier } from '@/content/dossiers';
+import { COUNTRY_DOSSIERS, getDossier } from '@/content/dossiers';
 import { getSource } from '@/content/sources';
 import { BORDER_STRUCTURES, getBorderStructure } from '@/content/border-structures';
 import { COMPARISONS } from '@/content/comparisons';
@@ -224,15 +224,14 @@ describe('Wave 117 — Spain rests on the statute that constitutes both forces',
 describe('Wave 117 — the comparison absorbed Spain without losing its limits', () => {
   it('Spain appears exactly once, and the row set matches the published set', () => {
     expect(BORDER_STRUCTURES.filter((r) => r.countrySlug === 'spain').length).toBe(1);
-    expect(BORDER_STRUCTURES.map((r) => r.countrySlug).sort()).toEqual([
-      'australia',
-      'canada',
-      'germany',
-      'italy',
-      'netherlands',
-      'spain',
-      'united-states',
-    ]);
+    /*
+     * WAVE 142: the row set is compared with the published set it must equal, rather than with a
+     * list that every later row would have to edit.
+     */
+    const published = COUNTRY_DOSSIERS.filter((d) =>
+      d.modules.some((m) => m.moduleId === 'border-and-customs' && m.status === 'published'),
+    ).map((d) => d.slug);
+    expect(BORDER_STRUCTURES.map((r) => r.countrySlug).sort()).toEqual(published.sort());
   });
 
   it('every answered cell cites a source and every unknown cites none', () => {

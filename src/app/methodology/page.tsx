@@ -131,7 +131,7 @@ export default function MethodologyPage() {
             ].map((item) => (
               <div
                 key={item.term}
-                className="grid gap-1 py-4 sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-6"
+                className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-6"
               >
                 <dt className="font-semibold text-ink">{item.term}</dt>
                 <dd className="text-ink-muted">{item.description}</dd>

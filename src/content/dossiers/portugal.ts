@@ -410,7 +410,7 @@ export const PORTUGAL: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'How these sources were accessed',
-          text: "The Constitution was fetched as the Assembly of the Republic's official English PDF (the Portuguese text was also read), and the LOIC and Code of Criminal Procedure as official-origin PDFs, all text-extracted; the e-Justice and DGRSP pages were read directly. The official consolidated-legislation portal (diariodarepublica.pt) is a client-side application that did not serve text to an automated request, so the statutes were read from official-origin PDFs instead. One correction from verification: the prosecution's autonomy is anchored to Constitution Article 219, not to the e-Justice page. The source register records the access path for each.",
+          text: "The Constitution was read in the Assembly of the Republic's official English translation (the Portuguese text was also read), and the LOIC and Code of Criminal Procedure in official-origin texts; the e-Justice and DGRSP pages were read directly. The official consolidated-legislation portal (diariodarepublica.pt) is a client-side application that did not serve text to an automated request, so the statutes were read from official-origin PDFs instead. One correction from verification: the prosecution's autonomy is anchored to Constitution Article 219, not to the e-Justice page. The source register records the access path for each.",
         },
         {
           kind: 'paragraph',

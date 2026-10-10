@@ -87,8 +87,12 @@ const unscoped = () => monitored().filter((s) => !s.evidenceScope);
  *
  * The number is the ledger's open rows, not a target chosen to fit. The guard below is what makes
  * that true: a ceiling above the ledger is a ceiling that was loosened rather than lowered.
+ *
+ * LOWERED TO 12 BY WAVE 146, which re-read the nine residuals Wave 128 left and found two that now
+ * carry their claim: Comité P, recorded as refusing, had been served to the monitor all along; and Politiskolen's
+ * default region names the two centres its record cites.
  */
-export const UNSCOPED_MONITORED_CEILING = 14;
+export const UNSCOPED_MONITORED_CEILING = 12;
 
 describe('Wave 114 — the ratchet measures the real thing', () => {
   it('counts monitored sources carrying no evidence scope', () => {

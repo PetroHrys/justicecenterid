@@ -72,15 +72,22 @@ describe('Wave 129 — the seams hold', () => {
     )
       .map((d) => d.slug)
       .sort();
-    expect(published, 'the border set changed without this guard changing').toEqual([
-      'australia',
-      'canada',
-      'germany',
-      'italy',
-      'netherlands',
-      'spain',
-      'united-states',
-    ]);
+    /*
+     * WAVE 142: a superset rather than a snapshot. The exact set is recorded once, in the gate list
+     * of wave73-border-gate.test.ts, whose entry condition is written down; here the guard is that
+     * no country already through the gate has dropped out, and that rows and routes still agree.
+     */
+    expect(published, 'a country already through the gate left the border set').toEqual(
+      expect.arrayContaining([
+        'australia',
+        'canada',
+        'germany',
+        'italy',
+        'netherlands',
+        'spain',
+        'united-states',
+      ]),
+    );
     expect(BORDER_STRUCTURES.map((r) => r.countrySlug).sort()).toEqual(published);
   });
 
@@ -130,8 +137,15 @@ describe('Wave 129 — the seams hold', () => {
      * adds no client JavaScript and, by reusing existing utility classes, no CSS: it stays at
      * the Wave 120 figure. Any other growth still fails here.
      */
-    expect(total('.js'), 'client JavaScript grew').toBe(665_103);
-    expect(total('.css'), 'CSS grew').toBe(30_527);
+    /*
+     * MOVED AGAIN BY WAVE 139, for two stated reasons and nothing else. CSS +122 bytes: the shared
+     * mobile reflow fix (an explicit single grid column, `wrap-anywhere` on the wordmark, and
+     * flex items allowed to shrink), measured in docs/research/wave-139-mobile-reflow.md.
+     * JavaScript +76 bytes: the current-site registry record now carries its content-confirmed
+     * title, in the same shared chunk as the rest of the registry.
+     */
+    expect(total('.js'), 'client JavaScript grew').toBe(665_179);
+    expect(total('.css'), 'CSS grew').toBe(30_649);
   });
 });
 

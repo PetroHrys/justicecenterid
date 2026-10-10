@@ -692,7 +692,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     summary:
       'Ireland’s national police and security service, governed by the Garda Síochána Act 2005, with the statutory function of providing policing and security services to the State.',
     whatItIs:
-      'An Garda Síochána is a single unitary national force, and its Irish-language name is the official designation rather than a translation of an English one. The force describes itself as "Ireland’s National Police and Security Service" — the two words matter, because policing and state security sit in one organisation here where several other countries separate them. The Civic Guard was formed in 1922 and renamed An Garda Síochána in 1923.',
+      'An Garda Síochána is a single unitary national force, and its Irish-language name is the official designation rather than a translation of an English one. Its statutory function is to provide both policing and security services to the State — the two matter, because policing and state security sit in one organisation here where several other countries separate them. The Civic Guard was formed in 1922 and renamed An Garda Síochána in 1923.',
     jurisdictionNote: 'The State. There is no regional or municipal police force alongside it.',
     responsibilities: [
       'Providing policing services to the State, as the 2005 Act states the function',
@@ -705,7 +705,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     sources: ['ie-garda-act-2005', 'ie-garda-about-us'],
     contentStatus: 'published',
     review: 'fact-checked',
-    updatedOn: '2026-09-13',
+    updatedOn: '2026-10-10',
     factsVerifiedOn: '2026-09-13',
   },
   {
@@ -1400,13 +1400,14 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     family: 'federal-police',
     status: 'active',
     summary:
-      'One of Argentina’s four national security forces under the Ministry of Security, alongside provincial police forces it does not command.',
+      'One of Argentina’s four national security forces under the Ministry of National Security, alongside provincial police forces it does not command.',
     whatItIs:
-      'Argentina runs four federal security forces — the PFA, the Gendarmería Nacional, the Prefectura Naval and the Policía de Seguridad Aeroportuaria — all under the national Ministry of Security. Each province additionally has its own police force under the reserved-powers rule, so the federal tier is one layer of a larger system rather than the whole of it.',
+      'Argentina runs four federal security forces — the PFA, the Gendarmería Nacional, the Prefectura Naval and the Policía de Seguridad Aeroportuaria — all under the national Ministry of National Security. Each province additionally has its own police force under the reserved-powers rule, so the federal tier is one layer of a larger system rather than the whole of it.',
     jurisdictionNote:
-      'Federal, under the national Ministry of Security. The provincial forces are separate.',
+      'Federal, under the national Ministry of National Security. The provincial forces are separate.',
     responsibilities: ['Federal policing as one of the four national security forces'],
-    oversightNote: 'Under the national Ministry of Security (Ministerio de Seguridad).',
+    oversightNote:
+      'Under the national Ministry of National Security (Ministerio de Seguridad Nacional).',
     relatedInstitutionTypes: ['national-police'],
     relatedInstitutions: [
       'gendarmeria-nacional-argentina',
@@ -1416,10 +1417,10 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     uncertainty: [
       'The specific competences of each Argentine federal force are not established by the source cited, and none are described here.',
     ],
-    sources: ['ar-forces'],
+    sources: ['ar-forces', 'ar-dnu-58-2025'],
     contentStatus: 'published',
     review: 'fact-checked',
-    updatedOn: '2026-09-13',
+    updatedOn: '2026-10-10',
     factsVerifiedOn: '2026-09-13',
   },
   {
@@ -1433,21 +1434,21 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     family: 'gendarmerie',
     status: 'active',
     summary:
-      'One of Argentina’s four federal security forces under the national Ministry of Security, and the country’s gendarmerie-type body.',
+      'One of Argentina’s four federal security forces under the national Ministry of National Security, and the country’s gendarmerie-type body.',
     whatItIs:
-      'The Gendarmería Nacional is named by the Government of Argentina as one of the four federal security forces under the Ministry of Security. It is placed in the gendarmerie family on the strength of that designation; its specific competences are not established by the source and are not described here.',
-    jurisdictionNote: 'Federal, under the national Ministry of Security.',
+      'The Gendarmería Nacional is named by the Government of Argentina as one of the four federal security forces under the Ministry of National Security. It is placed in the gendarmerie family on the strength of that designation; its specific competences are not established by the source and are not described here.',
+    jurisdictionNote: 'Federal, under the national Ministry of National Security.',
     responsibilities: ['Federal policing as one of the four national security forces'],
-    oversightNote: 'Under the national Ministry of Security.',
+    oversightNote: 'Under the national Ministry of National Security.',
     relatedInstitutionTypes: ['gendarmerie'],
     relatedInstitutions: ['policia-federal-argentina', 'guardia-civil'],
     uncertainty: [
       'The force’s specific competences and its military or civil status are not established by the source cited.',
     ],
-    sources: ['ar-forces'],
+    sources: ['ar-forces', 'ar-dnu-58-2025'],
     contentStatus: 'published',
     review: 'fact-checked',
-    updatedOn: '2026-09-13',
+    updatedOn: '2026-10-10',
     factsVerifiedOn: '2026-09-13',
   },
   {
@@ -1461,20 +1462,20 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     family: 'border-or-coast-enforcement',
     status: 'active',
     summary:
-      'One of Argentina’s four federal security forces under the national Ministry of Security.',
+      'One of Argentina’s four federal security forces under the national Ministry of National Security.',
     whatItIs:
-      'The Prefectura Naval is named by the Government of Argentina as one of the four federal security forces under the Ministry of Security. It is published here on that basis; no maritime competence is asserted beyond what the name records, because the source establishes the placement and not the mandate.',
-    jurisdictionNote: 'Federal, under the national Ministry of Security.',
+      'The Prefectura Naval is named by the Government of Argentina as one of the four federal security forces under the Ministry of National Security. It is published here on that basis; no maritime competence is asserted beyond what the name records, because the source establishes the placement and not the mandate.',
+    jurisdictionNote: 'Federal, under the national Ministry of National Security.',
     responsibilities: ['Federal policing as one of the four national security forces'],
-    oversightNote: 'Under the national Ministry of Security.',
+    oversightNote: 'Under the national Ministry of National Security.',
     relatedInstitutions: ['policia-federal-argentina'],
     uncertainty: [
       'The force’s maritime mandate and powers are not established by the source cited and are not described here.',
     ],
-    sources: ['ar-forces'],
+    sources: ['ar-forces', 'ar-dnu-58-2025'],
     contentStatus: 'published',
     review: 'fact-checked',
-    updatedOn: '2026-09-13',
+    updatedOn: '2026-10-10',
     factsVerifiedOn: '2026-09-13',
   },
   {
@@ -1488,20 +1489,20 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     family: 'specialist-national-service',
     status: 'active',
     summary:
-      'One of Argentina’s four federal security forces under the national Ministry of Security.',
+      'One of Argentina’s four federal security forces under the national Ministry of National Security.',
     whatItIs:
-      'The Policía de Seguridad Aeroportuaria is named by the Government of Argentina as one of the four federal security forces under the Ministry of Security. It is published here on that basis; its airport mandate is not established by the source and is not described.',
-    jurisdictionNote: 'Federal, under the national Ministry of Security.',
+      'The Policía de Seguridad Aeroportuaria is named by the Government of Argentina as one of the four federal security forces under the Ministry of National Security. It is published here on that basis; its airport mandate is not established by the source and is not described.',
+    jurisdictionNote: 'Federal, under the national Ministry of National Security.',
     responsibilities: ['Federal policing as one of the four national security forces'],
-    oversightNote: 'Under the national Ministry of Security.',
+    oversightNote: 'Under the national Ministry of National Security.',
     relatedInstitutions: ['policia-federal-argentina'],
     uncertainty: [
       'The force’s airport-security mandate and powers are not established by the source cited and are not described here.',
     ],
-    sources: ['ar-forces'],
+    sources: ['ar-forces', 'ar-dnu-58-2025'],
     contentStatus: 'published',
     review: 'fact-checked',
-    updatedOn: '2026-09-13',
+    updatedOn: '2026-10-10',
     factsVerifiedOn: '2026-09-13',
   },
   /* ==================================================================== */

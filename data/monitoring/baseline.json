@@ -115,6 +115,18 @@
       "sourceId": "at-bmi-landespolizeidirektionen",
       "url": "https://www.bmi.gv.at/208/start.html"
     },
+    "at-grekog": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "a9330c55fba51cfee8b4ca310cdbc42f8906b1b580393f268643fa2f18570de6",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T16:57:41.066Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Behörde im Sinne dieses Bundesgesetzes ist, sofern nicht anderes bestimmt ist, die Landespolizeidirektion\u001fDie Grenzkontrolle umfasst auch die Überwachung der Grenzen zwischen den Grenzübergangsstellen",
+      "sourceId": "at-grekog",
+      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005985"
+    },
     "at-sicherheitsakademie": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",
@@ -356,14 +368,27 @@
       "sourceId": "au-victoria-police-museum",
       "url": "https://www.police.vic.gov.au/victoria-police-museum"
     },
+    "be-ar-1971-incc": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "7c8f7dacccfc1635ad3b76321214a6f6b031cc65c8ac7229bd32b3a89212543e",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T17:04:42.776Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/L'Institut a comme missions essentielles les\u001fd'exercer les fonctions de laboratoire central de police technique et scientifique",
+      "sourceId": "be-ar-1971-incc",
+      "url": "https://www.ejustice.just.fgov.be/eli/arrete/1971/11/05/1971110524/justel"
+    },
     "be-comite-p-home": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-10-10",
       "contentType": "text/html",
       "fingerprint": "e1588e585c622d136131525b81b5a3dbd4505bc5504de0a785c0b97564338a15",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:32.181Z",
+      "observedAt": "2026-10-10T16:21:33.866Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Het Vast Comité van Toezicht op de politiediensten is het extern controleorgaan op de politie.\u001fLe Comité permanent de contrôle des services de police est l’organe de contrôle externe des services de police.",
       "sourceId": "be-comite-p-home",
       "url": "https://comitep.be/index.html"
     },
@@ -1127,13 +1152,21 @@
       "url": "https://politi.dk/politimuseet/om-politimuseet/politimuseets-historie"
     },
     "dk-politiskolen": {
-      "acceptedOn": "2026-09-17",
+      "acceptedOn": "2026-10-10",
       "contentType": "text/html",
-      "fingerprint": "7109b7e8872b320a1fdc672f5235dcba2fca3ded20280ccbe0d0354d92b2092b",
-      "history": [],
+      "fingerprint": "e69616dfc27934ee2203e51d247caa6e1fb6794ef6a648975682a4dce52a041f",
+      "history": [
+        {
+          "acceptedOn": "2026-09-17",
+          "fingerprint": "7109b7e8872b320a1fdc672f5235dcba2fca3ded20280ccbe0d0354d92b2092b",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-17T21:54:43.923Z"
+        }
+      ],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-17T21:54:43.923Z",
+      "observedAt": "2026-10-10T16:21:38.030Z",
       "outcome": "content-observed",
+      "scopeIdentity": "document/1/Politiskolen Uddannelsescenter Vest (UCV)\u001fPolitiskolen Uddannelsescenter Øst (UCØ)",
       "sourceId": "dk-politiskolen",
       "url": "https://politi.dk/om-politiet/politiskolen"
     },
@@ -2999,6 +3032,19 @@
       "sourceId": "pl-police",
       "url": "https://api.sejm.gov.pl/eli/acts/DU/1990/179/text.html"
     },
+    "pl-strazgraniczna-etr": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "finalUrl": "https://strazgraniczna.pl/pl/dostepnosc/informacja-etr/13948,dok.html",
+      "fingerprint": "6d987a1f2be9a368b5b2a707e646d4d39a18cf2b2b5dcf2739b2cfe0eb4b4938",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T16:50:03.935Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/W Morskim Oddziale SG działają także dwa dywizjony jednostek pływających, które patrolują i ochraniają polskie morze\u001fZałogi placówek pełnią służbę na przejściach granicznych i patrolują linię granicy",
+      "sourceId": "pl-strazgraniczna-etr",
+      "url": "https://strazgraniczna.pl/pl/dostepnosc/informacja-etr/13948,Komenda-Glowna-Strazy-Granicznej.html"
+    },
     "pt-gnr-missao": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",
@@ -3257,6 +3303,18 @@
       "scopeIdentity": "document/1/Vissa föremål är flera hundra år gamla, andra är från vår tid",
       "sourceId": "se-polismuseet-samlingar",
       "url": "https://polismuseet.se/veta-mer/polismuseets-samlingar/"
+    },
+    "se-utlanningslag-2005-716": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "e54b12a30cfb90e339f380912481a09478d4a4d85b741a3f70d5e6590371770b",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T16:57:40.524Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Beslut om uppehållstillstånd meddelas av Migrationsverket\u001fPolismyndigheten ansvarar för kontroll av personer enligt kodexen om Schengengränserna",
+      "sourceId": "se-utlanningslag-2005-716",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/utlanningslag-2005716_sfs-2005-716/"
     },
     "sg-home-team-academy-about": {
       "acceptedOn": "2026-09-19",

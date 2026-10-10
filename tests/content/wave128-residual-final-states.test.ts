@@ -91,8 +91,8 @@ const RESOLVED_HERE = [
   'ca-opp-who-we-are',
 ] as const;
 
-/** The nine that end the programme still residual. */
-const STILL_RESIDUAL = [
+/** The nine that ended the Wave 128 programme still residual. */
+const WAVE_128_RESIDUAL = [
   'ar-forces',
   'es-policia-nacional-home',
   'es-ertzaintza-home',
@@ -103,6 +103,19 @@ const STILL_RESIDUAL = [
   'dk-politiskolen',
   'be-comite-p-home',
 ] as const;
+
+/*
+ * WAVE 146 re-read the nine and resolved two. Comité P had been recorded as refusing (403), yet
+ * the monitor's own accepted observation of 2026-09-17 had been served the page with the same
+ * fingerprint it carries today; it states its role in Dutch and in French; Politiskolen's
+ * default region names the two education centres its record cites. The other seven remain, each
+ * with its blocker re-measured. The nine stay listed above because that is what Wave 128 found.
+ */
+const RESOLVED_BY_WAVE_146 = ['be-comite-p-home', 'dk-politiskolen'] as const;
+
+const STILL_RESIDUAL = WAVE_128_RESIDUAL.filter(
+  (id) => !(RESOLVED_BY_WAVE_146 as readonly string[]).includes(id),
+);
 
 describe('Wave 128 — every inherited residual ends in exactly one final state', () => {
   it('the inherited set is still twenty-nine, and every one is still a source', () => {
@@ -136,13 +149,17 @@ describe('Wave 128 — every inherited residual ends in exactly one final state'
     );
   });
 
-  it('twenty are resolved and nine remain, which is what the record claims', () => {
+  it('twenty were resolved here and two more since, and the rest remain', () => {
     const residualFile = readFileSync(RESIDUAL_FILE, 'utf8');
     const remaining = INHERITED.filter((id) => residualFile.includes(`  '${id}':`));
-    expect(remaining.slice().sort(), 'the surviving residual set is not the nine').toEqual(
-      STILL_RESIDUAL.slice().sort(),
+    expect(
+      remaining.slice().sort(),
+      'the surviving residual set is not the expected one',
+    ).toEqual(STILL_RESIDUAL.slice().sort());
+    expect(STILL_RESIDUAL.length).toBe(WAVE_128_RESIDUAL.length - RESOLVED_BY_WAVE_146.length);
+    expect(INHERITED.length - remaining.length, 'the resolved count is not twenty-two').toBe(
+      22,
     );
-    expect(INHERITED.length - remaining.length, 'the resolved count is not twenty').toBe(20);
   });
 
   it('the ledger agrees, and leaves nothing PENDING', () => {
@@ -164,6 +181,11 @@ describe('Wave 128 — every inherited residual ends in exactly one final state'
     for (const id of STILL_RESIDUAL) {
       expect(status.get(id), `${id} left RESIDUAL in the ledger without being resolved`).toBe(
         'RESIDUAL',
+      );
+    }
+    for (const id of RESOLVED_BY_WAVE_146) {
+      expect(status.get(id), `${id} is resolved in the corpus but not in the ledger`).toBe(
+        'RESOLVED',
       );
     }
   });
@@ -291,9 +313,38 @@ describe('Wave 128 — the nine that remain remain honest', () => {
     }
   });
 
-  it('the one refusal is recorded as a refusal, and nothing was done to get around it', () => {
-    const note = getSource('be-comite-p-home')!.note ?? '';
-    expect(note, 'the Belgian refusal is no longer recorded').toMatch(/403/);
+  it('a refusal is recorded as a refusal, and nothing was done to get around it', () => {
+    /*
+     * Wave 128 recorded one refusal, Comité P's, and the monitor's own baseline showed it had been
+     * served the page all along. By Wave 146 the Finnish college's host refused. Both facts carry a date: the Belgian record keeps its history,
+     * and the Finnish record states its refusal.
+     */
+    const belgian = getSource('be-comite-p-home')!.note ?? '';
+    expect(belgian, 'the Belgian refusal is no longer recorded as history').toMatch(/403/);
+    expect(belgian, 'the Belgian re-read is not dated').toMatch(/2026-10-10/);
+    const finnish = getSource('fi-polamk-site')!.note ?? '';
+    expect(finnish, 'the Finnish refusal is not recorded').toMatch(/HTTP 403/);
+    expect(finnish, 'the record no longer says nothing was attempted').toMatch(
+      /nothing was attempted to get around the refusal/,
+    );
+  });
+
+  it('the two resolved later each anchor on the text their record cites', () => {
+    const belgian = getSource('be-comite-p-home')!;
+    expect(belgian.evidenceScope?.anchors?.length).toBe(2);
+    expect(belgian.note, 'the Belgian note does not quote what it anchors on').toContain(
+      belgian.evidenceScope!.anchors![0],
+    );
+    const danish = getSource('dk-politiskolen')!;
+    const anchors = danish.evidenceScope?.anchors ?? [];
+    expect(anchors.length).toBe(2);
+    for (const centre of ['Uddannelsescenter Vest', 'Uddannelsescenter \u00d8st']) {
+      expect(danish.note, `the Danish note no longer names ${centre}`).toContain(centre);
+      expect(
+        anchors.some((a) => a.includes(centre)),
+        `nothing anchors on ${centre}`,
+      ).toBe(true);
+    }
   });
 });
 

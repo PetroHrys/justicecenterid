@@ -174,16 +174,16 @@ export const COMPARISONS: readonly Comparison[] = [
     question:
       'What kind of body guards a border — and who decides who may stay once it is crossed?',
     summary:
-      'Five systems against seven structural questions. A body corporate, an agency established in a department, a force within a department, a federal police force, and a component of the armed forces — five different things wearing one English phrase, with the immigration function in a different place in each.',
+      'Seven structural questions about who guards a border, asked of every system whose border module is published. A body corporate, an agency established in a department, a force within a department, a federal police force, a component of the armed forces, a formation constituted by its own act and an authority of the central administration — different things wearing one English phrase, with the immigration function in a different place in each.',
     status: 'published',
     review: 'fact-checked',
-    updatedOn: '2026-09-19',
-    factsVerifiedOn: '2026-09-19',
+    updatedOn: '2026-10-10',
+    factsVerifiedOn: '2026-10-10',
     universe: {
       declared:
         'every country dossier that publishes a border-and-customs module — those whose border arrangements this platform has established from primary sources',
       against:
-        'the thirty-six dossiers published here, of which thirty still defer this module, and roughly two hundred states beyond them; this many rows is a statement about what has been researched, not about which borders matter',
+        'the thirty-six dossiers published here, most of which still defer this module, and three of which — England and Wales, Scotland and Northern Ireland — carry none, because the border is the United Kingdom’s rather than theirs; and roughly two hundred states beyond them; this many rows is a statement about what has been researched, not about which borders matter',
       absentees: [
         {
           slug: 'france',
@@ -191,14 +191,9 @@ export const COMPARISONS: readonly Comparison[] = [
             'Declined on access rather than on judgement, and re-checked once since, with the same result: the statutory route and the two ministry routes to the body that performs border checks all refuse an automated request at their own host roots. A French row would have described the border with its principal body missing.',
         },
         {
-          slug: 'austria',
-          reason:
-            'The national legal-information system was unreachable throughout that reading, answering with a server error at its own root. Nothing was read, so nothing is claimed; the candidate is unfinished rather than refused.',
-        },
-        {
           slug: 'belgium',
           reason:
-            'Both routes refused on that reading — the consolidated-legislation service with a server error and the police portal with a refusal. No Belgian body could be described from its own primary source.',
+            'Reachable and unfinished. The consolidated-legislation service, which had answered with a server error, now serves its texts, and the federal police, the customs administration and the Immigration Office have each been read from their own statutes; the page itself has not been written. The federal police’s own portal still refuses an automated request.',
         },
       ],
     },

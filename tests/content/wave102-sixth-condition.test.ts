@@ -282,17 +282,26 @@ describe('Wave 102 — the border comparison, published under all six', () => {
       r.summary,
       ...BORDER_STRUCTURE_QUESTIONS.map((q) => r.answers[q].note),
     ]).join(' ');
-    for (const forbidden of [
-      /\bscore\b/i,
-      /\branking\b/i,
-      /\bindex\b/i,
-      /\bbest\b/i,
-      /\bstrongest\b/i,
-    ]) {
+    /*
+     * WAVE 143: the boundaries are letter-aware. JavaScript's \b treats a non-ASCII letter as a word
+     * break, so the Swedish rows' "bestämmelser" and "består" matched /\bbest\b/ — a grading word
+     * found inside a statute's vocabulary. The guard is for English grading words, and with Unicode
+     * letter lookarounds it still catches every one of them; the paired check below proves it does.
+     */
+    const word = (w: string) => new RegExp(`(?<!\\p{L})${w}(?!\\p{L})`, 'iu');
+    const FORBIDDEN = ['score', 'ranking', 'index', 'best', 'strongest'].map(word);
+    for (const forbidden of FORBIDDEN) {
       expect(forbidden.test(prose), `the border comparison grades a system: ${forbidden}`).toBe(
         false,
       );
     }
+    expect(
+      word('best').test('the best arrangement'),
+      'the guard no longer catches "best"',
+    ).toBe(true);
+    expect(word('best').test('bestämmelser'), 'the guard fires inside a Swedish word').toBe(
+      false,
+    );
   });
 
   it('describes no enforcement practice', () => {

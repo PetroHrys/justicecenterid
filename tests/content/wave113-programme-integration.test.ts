@@ -46,15 +46,22 @@ const RECORD = 'docs/research/wave-113-programme-record.md';
 describe('Wave 113 — the seams hold', () => {
   it('the border set, its comparison and its routes agree', () => {
     const published = borderPublished().sort();
-    expect(published, 'the border set changed without this guard changing').toEqual([
-      'australia',
-      'canada',
-      'germany',
-      'italy',
-      'netherlands',
-      'spain',
-      'united-states',
-    ]);
+    /*
+     * WAVE 142: a superset rather than a snapshot. The exact set is recorded once, in the gate list
+     * of wave73-border-gate.test.ts, whose entry condition is written down; here the guard is that
+     * no country already through the gate has dropped out, and that rows and routes still agree.
+     */
+    expect(published, 'a country already through the gate left the border set').toEqual(
+      expect.arrayContaining([
+        'australia',
+        'canada',
+        'germany',
+        'italy',
+        'netherlands',
+        'spain',
+        'united-states',
+      ]),
+    );
     expect(BORDER_STRUCTURES.map((r) => r.countrySlug).sort()).toEqual(published);
     for (const slug of published) {
       expect(PUBLIC_ROUTE_PATHS, `${slug} is published without a route`).toContain(

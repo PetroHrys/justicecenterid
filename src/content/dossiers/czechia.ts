@@ -403,7 +403,7 @@ export const CZECHIA: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'How these sources were accessed, and one flagged limit',
-          text: 'The Constitution and the Commission report were fetched as PDFs and text-extracted; the institutional pages were read directly. Institution names carry a Czech/English rendering caveat (the constitutional "State Attorney\'s Office" versus the service\'s own "Public Prosecutor\'s Office"). One deliberate limit: the exact Criminal Procedure Code section for prosecutorial supervision of pre-trial proceedings was not fetched from primary text, so the investigations page anchors that role to the Constitution and the prosecution\'s own account rather than to a section number.',
+          text: 'The Constitution and the Commission report were read from their official published texts; the institutional pages were read directly. Institution names carry a Czech/English rendering caveat (the constitutional "State Attorney\'s Office" versus the service\'s own "Public Prosecutor\'s Office"). One deliberate limit: the exact Criminal Procedure Code section for prosecutorial supervision of pre-trial proceedings was not fetched from primary text, so the investigations page anchors that role to the Constitution and the prosecution\'s own account rather than to a section number.',
         },
         {
           kind: 'paragraph',

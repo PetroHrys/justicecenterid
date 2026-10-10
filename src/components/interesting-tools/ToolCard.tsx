@@ -74,7 +74,7 @@ function DestinationLinks({ links, owner }: { links: ToolLink[]; owner: string }
   return (
     <ul aria-label={`Links for ${owner}`} className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
       {links.map((link) => (
-        <li key={link.href}>
+        <li key={link.href} className="min-w-0">
           <a
             href={link.href}
             target="_blank"

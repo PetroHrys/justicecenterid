@@ -388,7 +388,7 @@ export const INDIA: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'What is primary and what is secondary',
-          text: 'The federalism tier allocation — the load-bearing point that police, prosecution and prisons are State subjects — is verbatim from the primary constitutional text. The institutional detail beyond it (the CBI and NIA Acts, the Directorate of Prosecution and police-investigation provisions of the BNSS, the NHRC Act, the collegium history, and the Prakash Singh police-complaints directions) is described from reputable secondary sources rather than primary-fetched statutes, and is flagged as such. Several official sites (the Ministry of Home Affairs, the CBI, the NIA) were bot-walled or JavaScript-rendered.',
+          text: 'The federalism tier allocation — the load-bearing point that police, prosecution and prisons are State subjects — is verbatim from the primary constitutional text. The institutional detail beyond it (the CBI and NIA Acts, the Directorate of Prosecution and police-investigation provisions of the BNSS, the NHRC Act, the collegium history, and the Prakash Singh police-complaints directions) is described from reputable secondary sources rather than from the statutes themselves, and is flagged as such. Several official sites (the Ministry of Home Affairs, the CBI, the NIA) refused automated requests or showed their text only in a browser.',
         },
         {
           kind: 'paragraph',

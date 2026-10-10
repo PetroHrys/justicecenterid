@@ -110,6 +110,10 @@ enacted. An enacted altering Act does not change; a later alteration is a new Ac
 of this one. They were added because the constitution copy the Nigeria dossier cites predates
 both, and two of its claims had been altered by them.
 
+**Added in Wave 146** — `ar-dnu-58-2025`, the original text of the Argentine decree that renamed
+the Ministry of Security the Ministry of National Security. It is cited as the instrument that made
+the change, not as the current Ley de Ministerios, and a later change would be a new decree.
+
 **Judgments and decisions** — `pl-cjeu-c204-21`, `nz-ellis-v-r`, `nz-borrowdale-2020`,
 `cz-usoud-nouzovy-stav`, `es-tc-estados-excepcionales`, `fr-cc-etats-exception`.
 

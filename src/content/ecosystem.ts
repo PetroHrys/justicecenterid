@@ -173,10 +173,11 @@ export const ECOSYSTEM_PRODUCTS: readonly EcosystemProduct[] = [
      * SITE.origin, so "the current site resolves itself from the canonical domain" is
      * structurally true rather than a duplicated string that happens to match.
      *
-     * `verificationStatus` is 'unverified' and the reason is honest: on the verification
-     * date the canonical domain did not resolve, because the site has not been deployed
-     * yet — that is the whole point of this phase. It is still the current product,
-     * because identity comes from SITE.origin, not from whether the domain answers.
+     * `verificationStatus` was 'unverified' until Wave 139, for an honest reason: on the first
+     * verification date the canonical domain did not resolve, because the site had not yet been
+     * deployed. On 2026-10-10 the canonical origin answered HTTP 200 and served its own title,
+     * recorded below, so the record is now content-confirmed. Nothing else changes: the URL still
+     * comes from SITE.origin, the record is still the current site, and no surface links to it.
      */
     id: 'justicecenterid',
     name: 'JusticeCenterID',
@@ -186,8 +187,9 @@ export const ECOSYSTEM_PRODUCTS: readonly EcosystemProduct[] = [
     status: 'current-site',
     featured: true,
     timelineOrder: 3,
-    verificationStatus: 'unverified',
+    verificationStatus: 'content-confirmed',
     verifiedOn: VERIFIED_ON,
+    confirmedTitle: 'JusticeCenterID — Understanding Justice Worldwide',
   },
 
   /* ------------------------------------------------------------ web-data -- */

@@ -15,10 +15,16 @@ export function SiteHeader() {
   return (
     <header className="relative z-nav border-b border-line bg-surface/95 backdrop-blur">
       <Container width="shell">
-        <div className="relative flex min-h-16 items-center justify-between gap-4">
+        {/*
+          `flex-wrap`: at 200% text on a narrow phone the wordmark and the Menu control do not
+          fit on one line, and an unwrappable row pushed the Menu control past the viewport. The
+          row wraps only when it must, so ordinary rendering is unchanged. `min-w-0` lets the
+          wordmark link shrink and break rather than force the row wider than the screen.
+        */}
+        <div className="relative flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center rounded-sm"
+            className="inline-flex min-h-11 min-w-0 items-center rounded-sm"
             aria-label={`JusticeCenterID — home`}
           >
             <Wordmark />

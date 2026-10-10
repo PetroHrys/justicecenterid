@@ -101,7 +101,7 @@ export default function HomePage() {
           >
             Understand the system
           </SectionHeading>
-          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 step: 'One',
@@ -149,7 +149,7 @@ export default function HomePage() {
           >
             Core knowledge areas
           </SectionHeading>
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {SECTIONS.map((section) => (
               <li key={section.id}>
                 <Card href={`/${section.id}`} title={section.title}>
@@ -183,7 +183,7 @@ export default function HomePage() {
         {/* 6. History and global coverage — honest about what does not exist yet. */}
         <section aria-labelledby="global" className="border-t border-line py-14">
           <SectionHeading id="global">History and global coverage</SectionHeading>
-          <div className="grid gap-8 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
             <div>
               <h3 className="font-semibold text-ink">History</h3>
               <p className="mt-2 text-ink-muted">
@@ -236,7 +236,7 @@ export default function HomePage() {
         {/* 8. Editorial standards. */}
         <section aria-labelledby="standards" className="border-t border-line py-14">
           <SectionHeading id="standards">How we work</SectionHeading>
-          <div className="grid gap-8 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
             <div>
               <h3 className="font-semibold text-ink">Sources you can check</h3>
               <p className="mt-2 text-ink-muted">
@@ -285,7 +285,7 @@ export default function HomePage() {
           >
             Foundational guides
           </SectionHeading>
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((guide) => (
               <li key={guide.slug}>
                 <Card

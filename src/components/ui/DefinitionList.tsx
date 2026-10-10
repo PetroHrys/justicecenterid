@@ -17,7 +17,7 @@ export function DefinitionList({
       {items.map((item) => (
         <div
           key={item.term}
-          className="grid gap-1 py-4 sm:grid-cols-[minmax(0,14rem)_1fr] sm:gap-6"
+          className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[minmax(0,14rem)_1fr] sm:gap-6"
         >
           <dt className="font-semibold text-ink">
             <InlineText text={item.term} />

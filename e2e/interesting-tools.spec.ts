@@ -198,26 +198,22 @@ test.describe('accessibility and layout', () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
-  test('reflows at 200% text without horizontal overflow', async ({ page }, testInfo) => {
+  test('reflows at 200% text without horizontal overflow', async ({ page }) => {
     await page.goto(PATH);
     await page.evaluate(() => {
       document.documentElement.style.fontSize = '200%';
     });
     /*
-     * The directory's own content must reflow everywhere. At desktop width the whole document
-     * must as well. On the 412 px phone the shared site chrome overflows at 200% text on every
-     * page — /about by more than this one — which was measured before this page existed and is
-     * recorded as a limitation in docs/architecture/ecosystem-banner.md, so on that viewport the
-     * assertion is on the page's own content.
+     * The directory's own content and the whole document must reflow. Until Wave 139 the shared
+     * chrome overflowed on the 412 px phone at 200% text, so the document check ran on desktop
+     * only; that defect is fixed, and the check now runs on both projects.
      */
     const content = await main(page).evaluate((el) => el.scrollWidth - el.clientWidth);
     expect(content, 'the directory content overflows').toBeLessThanOrEqual(0);
-    if (testInfo.project.name === 'desktop-chromium') {
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-      expect(overflow).toBeLessThanOrEqual(0);
-    }
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, 'the document overflows').toBeLessThanOrEqual(0);
     await expect(main(page).locator('a[href^="http"]').first()).toBeVisible();
   });
 
