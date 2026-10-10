@@ -238,7 +238,7 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
       legalForm: {
         state: 'different-function',
         note: '§ 1(1) BPolG: the Bundespolizei "wird in bundeseigener Verwaltung geführt" and is "eine Polizei des Bundes im Geschäftsbereich des Bundesministeriums des Innern" — a federal POLICE FORCE in a ministry’s portfolio, not a border agency.',
-        sources: ['de-bpolg-1-2-6'],
+        sources: ['de-bpolg-1'],
       },
       customsBody: {
         state: 'different-function',
@@ -257,8 +257,8 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
       },
       maritime: {
         state: 'present',
-        note: '§ 6 BPolG: beyond the German territorial sea the federal police take the measures Germany may take under international law, "unbeschadet der Zuständigkeit anderer Behörden oder der Streitkräfte".',
-        sources: ['de-bpolg-1-2-6'],
+        note: '§ 6 BPolG: beyond the German territorial sea the federal police take the measures Germany may take under international law, "Unbeschadet der Zuständigkeit anderer Behörden oder der Streitkräfte".',
+        sources: ['de-bpolg-6'],
       },
       biosecurity: {
         state: 'unknown',
