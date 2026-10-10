@@ -68,10 +68,16 @@ describe.skipIf(!existsSync(FILE))('Wave 138 — /interesting-tools as exported'
   });
 
   it('is in the route registry once and the sitemap once, with no alias exported', () => {
-    expect(PUBLIC_ROUTES.filter((r) => r.path === '/interesting-tools')).toHaveLength(1);
+    expect(
+      PUBLIC_ROUTES.filter((r) => r.path === '/interesting-tools'),
+      'the route registry lists /interesting-tools more than once',
+    ).toHaveLength(1);
     const sitemap = readFileSync('out/sitemap.xml', 'utf8');
     const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
-    expect(locs.filter((l) => l === `${SITE.origin}/interesting-tools`)).toHaveLength(1);
+    expect(
+      locs.filter((l) => l === `${SITE.origin}/interesting-tools`),
+      'the sitemap lists /interesting-tools more than once',
+    ).toHaveLength(1);
     expect(new Set(locs).size, 'the sitemap lists a URL twice').toBe(locs.length);
     for (const alias of ['ecosystem', 'tools']) {
       expect(existsSync(`out/${alias}.html`), `/${alias} was exported`).toBe(false);
