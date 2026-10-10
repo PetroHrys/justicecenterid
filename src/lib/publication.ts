@@ -76,6 +76,7 @@ function acceptedEvidence(): Map<string, AcceptedEvidence> {
     const entry = value as {
       fingerprint?: string;
       normalizerVersion?: string;
+      currencyDigest?: string;
       acceptedOn?: string;
       outcome?: string;
     };
@@ -84,6 +85,7 @@ function acceptedEvidence(): Map<string, AcceptedEvidence> {
       sourceId,
       fingerprint: entry.fingerprint,
       normalizerVersion: entry.normalizerVersion,
+      currencyDigest: entry.currencyDigest,
       acceptedOn: entry.acceptedOn,
       volatility: volatility.get(sourceId) ?? 'campaign',
     });

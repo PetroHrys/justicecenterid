@@ -410,6 +410,8 @@ function nfc(value: string): string {
 export function normalizeScoped(raw: string, scope?: EvidenceScope): ScopedEvidence {
   const mode = scope?.mode ?? DEFAULT_SCOPE_MODE;
   if (!(SCOPE_MODES as readonly string[]).includes(mode)) return unsupportedScope(scope);
+  /* `provision` is read from structured XML by the provision model, never from an HTML region. */
+  if (mode === 'provision') return unsupportedScope(scope);
   const document = normalizeHtml(raw, mode);
   return resolveScope(document.text, document.signals, scope);
 }

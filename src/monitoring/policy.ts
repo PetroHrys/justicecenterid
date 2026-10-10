@@ -4,6 +4,7 @@ import { assessUrl } from './url-safety';
 import { resolveTarget } from './surface';
 import { NORMALIZABLE_TYPES } from './normalize';
 import { PDF_MEDIA_TYPE } from './pdf';
+import { CLML_MEDIA_TYPES, readsProvision } from './clml';
 import type { AccessLimitation, MonitoringMode, MonitoringPolicy } from './types';
 
 /**
@@ -239,6 +240,15 @@ function modeFor(
   }
   if (source.verificationMethod === 'offline') {
     return { mode: 'manual-only', limitation: 'Verified offline; there is nothing to fetch.' };
+  }
+  /*
+   * CONTENT, read through the provision model (Wave 133), when the record says so. The scope's
+   * mode decides this, never the host: the model reads any CLML document whose root says it is
+   * one, and the record must also declare where that document is served — the observation target
+   * the route-equivalence gate checks. See docs/research/wave-133-legislation-evidence-model.md.
+   */
+  if (readsProvision(source.evidenceScope)) {
+    return { mode: 'content', expectedContentTypes: CLML_MEDIA_TYPES };
   }
   if (/\.pdf($|\?)/i.test(url.pathname + url.search)) {
     /*

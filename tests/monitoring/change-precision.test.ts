@@ -145,6 +145,11 @@ describe('Wave 70 — the review queue distinguishes what it must', () => {
         baseline(),
         observed({ outcome: 'extraction-failed', fingerprint: undefined }),
       ).class,
+      /* Wave 133: same evidence, a different currency signal. */
+      classifyChange(
+        baseline({ currencyDigest: 'a'.repeat(64) }),
+        observed({ currencyDigest: 'b'.repeat(64) }),
+      ).class,
     ]);
     for (const value of CHANGE_CLASSES) {
       expect(reached, `${value} is declared but unreachable`).toContain(value);

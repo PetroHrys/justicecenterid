@@ -78,7 +78,12 @@ import { assessUrl } from './url-safety';
 /* Scope modes                                                                 */
 /* -------------------------------------------------------------------------- */
 
-export const SCOPE_MODES = ['document', 'body'] as const;
+/*
+ * `provision` (Wave 133) is not an HTML region. It reads one cited provision out of its
+ * publisher's structured XML — see src/monitoring/clml.ts and
+ * docs/research/wave-133-legislation-evidence-model.md. The HTML normalizer refuses it.
+ */
+export const SCOPE_MODES = ['document', 'body', 'provision'] as const;
 export type ScopeMode = (typeof SCOPE_MODES)[number];
 
 /** The mode assumed by every source that declares no scope. */
@@ -325,4 +330,16 @@ export function resolveTarget(source: SourceRecord): TargetVerdict {
       reason: source.observationUrlReason,
     },
   };
+}
+
+/**
+ * Where a run actually fetches: the resolved observation target, or the citation when there is
+ * none (Wave 133). The runner used to fetch the citation unconditionally, which would have applied
+ * a scope written for the target to the wrong document the first time a source declared one.
+ */
+export function observationAddress(
+  policy: { target?: ObservationTarget },
+  citationUrl: string,
+): string {
+  return policy.target?.observationUrl ?? citationUrl;
 }

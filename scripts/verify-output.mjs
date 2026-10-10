@@ -306,6 +306,20 @@ for (const file of shippedScripts) {
 }
 notes.push(`no PDF parser code in ${shippedScripts.length} shipped client script(s)`);
 
+/*
+ * The same for the provision model's XML reader (Wave 133). It is pure TypeScript with no
+ * dependency, so a stray import would cost bytes rather than megabytes — and would still put the
+ * monitor's reading machinery in front of readers, which is the thing this check refuses.
+ */
+const CLIENT_CLML_MARKERS = ['clml-provision-1', 'UnappliedEffect', 'structured-provision'];
+for (const file of shippedScripts) {
+  const code = readFileSync(file, 'utf8');
+  const marker = CLIENT_CLML_MARKERS.find((needle) => code.includes(needle));
+  if (marker)
+    fail(`${relative(ROOT, file)} ships the provision model to the browser ("${marker}")`);
+}
+notes.push(`no provision-model code in ${shippedScripts.length} shipped client script(s)`);
+
 /* -------------------------------------------------------------------------- */
 
 console.log(

@@ -56,14 +56,19 @@ const page = (main: string, outside = '') =>
   `<html><head><title>T</title></head><body><nav>Navigation ${outside}</nav><main>${main}</main><footer>Footer</footer></body></html>`;
 
 describe('Wave 66 — the scope vocabulary stays small on purpose', () => {
-  it('declares exactly the two modes the corpus has cases for', () => {
+  it('declares exactly the modes the corpus has cases for', () => {
     /*
      * Not a style rule. Every extra mode brings an ambiguity question, a boundary question and,
      * for anything selector-shaped, a parser — with the supply-chain and denial-of-service
      * surface a parser carries. Adding one has to be an argued decision, so the list is
      * asserted rather than assumed.
+     *
+     * `provision` was that argued decision: docs/research/wave-133-legislation-evidence-model.md
+     * records the measurements, the eight alternatives and the threat model, and the parser it
+     * brings is bounded, refuses every declaration, and is not selector-shaped — the provision is
+     * found by the citation's own identity.
      */
-    expect([...SCOPE_MODES]).toEqual(['document', 'body']);
+    expect([...SCOPE_MODES]).toEqual(['document', 'body', 'provision']);
     expect(DEFAULT_SCOPE_MODE, 'the default stopped being the pre-Wave-66 behaviour').toBe(
       'document',
     );

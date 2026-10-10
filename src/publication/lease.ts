@@ -129,6 +129,7 @@ export function mayAutoRenew(
     finalUrl?: string;
     scopeOutcome?: string;
     scopeIdentity?: string;
+    currencyDigest?: string;
   },
 ): boolean {
   if (observation.outcome !== 'content-observed') return false;
@@ -148,6 +149,13 @@ export function mayAutoRenew(
   if (accepted.fingerprint !== observation.fingerprint) return false;
   if (accepted.normalizerVersion !== observation.normalizerVersion) return false;
   if (observation.finalUrl && observation.finalUrl !== observation.requestedUrl) return false;
+  /*
+   * Wave 133. Identical evidence with a different currency signal means an amendment to the cited
+   * provision has been recorded, applied elsewhere, withdrawn or re-dated. The evidence has not
+   * changed, so nothing revokes — but extending trust without a person reading what is pending is
+   * exactly the silent renewal this function exists to refuse.
+   */
+  if (accepted.currencyDigest !== observation.currencyDigest) return false;
   return true;
 }
 

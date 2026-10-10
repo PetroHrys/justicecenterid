@@ -202,6 +202,16 @@ export interface Observation {
   scopeOutcome?: string;
   /** Where monitoring actually looked, when that is not the citation destination. */
   observationUrl?: string;
+  /**
+   * The currency signal (Wave 133): a digest of the unapplied effects that concern the cited
+   * provision. Compared on its own and never part of `fingerprint`, so an amendment on its way is
+   * reported without being mistaken for a change in the evidence. Provision model only.
+   */
+  currencyDigest?: string;
+  /** How many effects the currency signal covers. */
+  currencyEffects?: number;
+  /** Effects in the document that concern other provisions: counted, reported, not compared. */
+  otherEffects?: number;
 }
 
 /**

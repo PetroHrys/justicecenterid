@@ -80,6 +80,11 @@ export interface BaselineEntry {
    * treated as the default scope, which is what those entries were in fact observed under.
    */
   scopeIdentity?: string;
+  /**
+   * The accepted currency signal (Wave 133): the digest of unapplied effects concerning the cited
+   * provision. Provision-model entries only. Compared separately from `fingerprint`.
+   */
+  currencyDigest?: string;
   observedAt: string;
   acceptedOn: string;
   /** Most recent first, bounded by HISTORY_LIMIT. */
@@ -230,6 +235,16 @@ export const CHANGE_CLASSES = [
    * expiry path in front of an editor.
    */
   'evidence-unreadable',
+  /**
+   * The evidence is identical and the currency signal moved (Wave 133).
+   *
+   * The publisher has recorded, applied, withdrawn or re-dated an effect on the cited provision
+   * that is not yet in its text. The text the citation supports has not changed, so this does not
+   * revoke — revoking would take a page down for an amendment that is not law yet. It is not
+   * `unchanged` either, because a person maintaining the claim needs to know an amendment is on
+   * its way. It enters the review queue, and a lease cannot renew on it by itself.
+   */
+  'currency-changed',
   /** The observation established nothing about the document. */
   'inconclusive',
 ] as const;
@@ -365,6 +380,22 @@ export function classifyChange(
   const differs = accepted.fingerprint !== observation.fingerprint;
 
   if (!differs && !moved) {
+    /*
+     * Only when both sides carry a signal. An entry accepted before the provision model has none,
+     * and comparing a signal with an absence would invent a change.
+     */
+    if (
+      accepted.currencyDigest !== undefined &&
+      observation.currencyDigest !== undefined &&
+      accepted.currencyDigest !== observation.currencyDigest
+    ) {
+      return {
+        ...base,
+        class: 'currency-changed',
+        reason:
+          'the provision is unchanged, but the effects recorded against it and not yet applied have changed; read what is pending before the claim is renewed',
+      };
+    }
     return { ...base, class: 'unchanged', reason: 'the normalized content is identical' };
   }
 
@@ -407,7 +438,9 @@ export function needsReview(change: ChangeClass): boolean {
      */
     change === 'evidence-scope-missing' ||
     /* The same reasoning, for a document that can no longer be read at all. */
-    change === 'evidence-unreadable'
+    change === 'evidence-unreadable' ||
+    /* Wave 133. Non-revoking by design, so the queue is the only place an amendment in waiting shows. */
+    change === 'currency-changed'
   );
 }
 
@@ -453,6 +486,7 @@ export function acceptObservation(
     previous.normalizerVersion === observation.normalizerVersion &&
     previous.finalUrl === observation.finalUrl &&
     previous.url === observation.requestedUrl &&
+    previous.currencyDigest === observation.currencyDigest &&
     (previous.scopeIdentity ?? DEFAULT_SCOPE_IDENTITY) ===
       (observation.scopeIdentity ?? DEFAULT_SCOPE_IDENTITY)
   ) {
@@ -489,6 +523,7 @@ export function acceptObservation(
   if (observation.contentType) entry.contentType = observation.contentType;
   if (observation.fingerprint) entry.fingerprint = observation.fingerprint;
   if (observation.normalizerVersion) entry.normalizerVersion = observation.normalizerVersion;
+  if (observation.currencyDigest) entry.currencyDigest = observation.currencyDigest;
   /*
    * Only when it is not the default. Writing "document/1/" onto all 142 pre-Wave-66 entries
    * would be a mass rebaseline dressed up as a field addition, and an absent value already
@@ -564,6 +599,15 @@ export function validateBaseline(value: unknown): BaselineProblem[] {
       problems.push({
         path: `${at}.normalizerVersion`,
         problem: 'a fingerprint without a normalizer version cannot be compared',
+      });
+    }
+    if (e.currencyDigest !== undefined && !/^[0-9a-f]{64}$/.test(e.currencyDigest)) {
+      problems.push({ path: `${at}.currencyDigest`, problem: 'not a sha256 digest' });
+    }
+    if (e.currencyDigest !== undefined && e.fingerprint === undefined) {
+      problems.push({
+        path: `${at}.currencyDigest`,
+        problem: 'a currency signal without the evidence it qualifies',
       });
     }
     if (!Array.isArray(e.history)) {

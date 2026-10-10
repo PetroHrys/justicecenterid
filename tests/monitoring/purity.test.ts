@@ -128,6 +128,7 @@ describe('src/monitoring is deterministic and self-contained', () => {
     const clockReads = [...runner.matchAll(/new Date\(\)/g)];
     /* One for --as-of's default, one for the observation instant. Nowhere else. */
     expect(clockReads.length).toBeLessThanOrEqual(2);
-    expect(runner).toMatch(/buildObservation\(policy, source\.url, result, new Date\(\)/);
+    /* Wave 133: the address is the resolved observation target, not always the citation. */
+    expect(runner).toMatch(/buildObservation\(policy, address, result, new Date\(\)/);
   });
 });

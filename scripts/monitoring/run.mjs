@@ -43,6 +43,7 @@ const { OUTCOME_SEVERITY, MONITORING_EXIT } = await import(
 const { assessUrl, assessRedirect, assessAddress } = await import(
   pathToFileURL('./src/monitoring/url-safety.ts').href
 );
+const { observationAddress } = await import(pathToFileURL('./src/monitoring/surface.ts').href);
 const { observeUrl } = await import('./fetch.mjs');
 const { extractPdf } = await import('./pdf-extract.mjs');
 const { PDF_LIMITS } = await import(pathToFileURL('./src/monitoring/pdf.ts').href);
@@ -273,11 +274,13 @@ const RETRYABLE = new Set(['timeout', 'connection']);
 
 async function observeOne(entry) {
   const { source, policy } = entry;
-  let result = await transport(source.url, policy);
+  /* Where monitoring is meant to look: the resolved target, else the citation (Wave 133). */
+  const address = observationAddress(policy, source.url);
+  let result = await transport(address, policy);
   if (!fixtureDir && result.failure && RETRYABLE.has(result.failure)) {
     for (let attempt = 0; attempt < LIMITS.maxRetries; attempt += 1) {
       await new Promise((r) => setTimeout(r, LIMITS.retryDelayMs));
-      result = await transport(source.url, policy);
+      result = await transport(address, policy);
       if (!result.failure || !RETRYABLE.has(result.failure)) break;
     }
   }
@@ -294,7 +297,7 @@ async function observeOne(entry) {
     });
   }
   /* The clock is read HERE, in the outer shell, and passed in. Nothing below this line. */
-  return buildObservation(policy, source.url, result, new Date().toISOString());
+  return buildObservation(policy, address, result, new Date().toISOString());
 }
 
 async function runPool(entries, size, worker, deadlineAt) {

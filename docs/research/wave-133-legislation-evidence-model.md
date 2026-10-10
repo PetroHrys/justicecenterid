@@ -209,3 +209,43 @@ a test, before any source declares one.
 | Server-only, no client script                            | PASS   |
 
 Wave 134 migrates the nineteen, one at a time, under this model.
+
+---
+
+## 8. As built
+
+| Piece                           | Where                                                              |
+| ------------------------------- | ------------------------------------------------------------------ |
+| The bounded parser and model    | `src/monitoring/clml.ts`                                           |
+| The policy route                | `src/monitoring/policy.ts` (`provision` mode)                      |
+| Observation, evidence, currency | `src/monitoring/observe.ts`                                        |
+| `currency-changed`              | `src/monitoring/history.ts`                                        |
+| No renewal on a currency change | `src/publication/lease.ts`                                         |
+| The runner fetches the target   | `scripts/monitoring/run.mjs`, `observationAddress` in `surface.ts` |
+| Not in the client bundle        | `scripts/verify-output.mjs`                                        |
+
+| Limit                  | Value                          |
+| ---------------------- | ------------------------------ |
+| Bytes                  | 8 MiB, the transport's ceiling |
+| Elements               | 200,000                        |
+| Depth                  | 256                            |
+| Attributes per element | 64                             |
+| Unapplied effects      | 5,000                          |
+
+Read live on 2026-10-10, every one of the nineteen provision documents parsed, found its provision,
+and produced the same fingerprint and the same currency signal on two reads. One carries a pending
+effect on the cited provision itself: PACE s 24, where a word substitution in s 24(1)(b) is recorded
+and not yet in force. Every other pending effect in the nineteen documents — 37 in all — concerns a
+different provision of the same Act, and is counted rather than compared. Two of those needed a
+refinement to classify, found by reading the live lists: "s. 50(3)(c) and word" and
+"s. 53B-53D and cross-heading", where the words after "and" qualify the reference before them.
+
+The tests are `tests/monitoring/clml.test.ts`, on documents built by
+`tests/monitoring/clml-fixtures.ts`; no publisher's XML is committed. The runner's target defect
+has its own test, `tests/monitoring/observation-target-runner.test.ts`, written before the fix and
+seen to fail.
+
+Four older guards moved with the model, each with its reason in a comment: the scope vocabulary
+now has three modes; the change-class reachability test reaches `currency-changed`; the purity
+test follows the runner's new address variable; and the reason kind for the new mode is added in
+Wave 134, with the first records that use it, because a kind no record uses is refused.

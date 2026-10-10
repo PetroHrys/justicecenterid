@@ -16,6 +16,15 @@ import {
   readsPdf,
   type PdfExtraction,
 } from './pdf';
+import {
+  CLML_MEDIA_TYPES,
+  CLML_MODEL_VERSION,
+  currencyDigest,
+  provisionFingerprint,
+  readProvisionDocument,
+  readsProvision,
+  type ProvisionReading,
+} from './clml';
 import { DEFAULT_SCOPE_MODE, scopeIdentity, type EvidenceScope } from './surface';
 import type { MonitoringPolicy, Observation, ObservationOutcome } from './types';
 
@@ -184,6 +193,23 @@ export function classifyOutcome(
     return pdfObservationOutcome(result.pdf);
   }
 
+  /*
+   * A source read through the provision model (Wave 133). Only a document served as XML is read:
+   * an HTML page at the observation address is a fact about the route, reported as unreadable
+   * evidence, and is never put through the HTML normalizer under a scope written for a provision.
+   */
+  if (readsProvision(policy.evidenceScope)) {
+    if (!media || !(CLML_MEDIA_TYPES as readonly string[]).includes(media)) {
+      return {
+        outcome: 'extraction-failed',
+        diagnostic: `clml:wrong-media-type:${media ?? 'none'}`,
+      };
+    }
+    if (result.body === undefined)
+      return { outcome: 'malformed-response', diagnostic: 'no-body' };
+    return { outcome: 'content-observed' };
+  }
+
   if (!isNormalizable(result.contentType)) {
     return { outcome: 'unsupported-content', diagnostic: media ?? 'no-content-type' };
   }
@@ -240,6 +266,12 @@ export function buildObservation(
         ? `${scoped.outcome}:anchor`
         : scoped.outcome;
     }
+  } else if (
+    outcome === 'content-observed' &&
+    result.body !== undefined &&
+    readsProvision(policy.evidenceScope)
+  ) {
+    observeProvision(observation, result.body, policy, requestedUrl);
   } else if (outcome === 'content-observed' && result.body !== undefined) {
     const scoped = normalizeScoped(result.body, policy.evidenceScope);
     observation.scopeIdentity = scoped.diagnostics.scopeIdentity;
@@ -282,6 +314,71 @@ function scopePdf(extraction: PdfExtraction, scope?: EvidenceScope): ScopedEvide
     { textLength: text.length, headingCount: 0, linkCount: 0, pageCount: extraction.pages },
     scope,
   );
+}
+
+/**
+ * Read one cited provision out of its CLML and record evidence and currency separately.
+ *
+ * The provision is identified by the CITATION, not by the address that was fetched: the XML lives
+ * at an observation target, and the element read is the one whose DocumentURI is the page a reader
+ * is sent to. Every failure is explicit and carries no fingerprint.
+ */
+function observeProvision(
+  observation: Observation,
+  body: string,
+  policy: MonitoringPolicy,
+  requestedUrl: string,
+): void {
+  const scope = policy.evidenceScope;
+  observation.scopeIdentity = scopeIdentity(scope);
+  const citation = policy.target?.citationUrl ?? requestedUrl;
+  const read = readProvisionDocument(body, citation);
+
+  if (!read.ok && read.failure === 'provision-missing') {
+    /* The document answered and the cited provision is not in it: missing, never unchanged. */
+    observation.outcome = 'evidence-scope-missing';
+    observation.scopeOutcome = 'scope-missing';
+    observation.diagnostic = 'clml:provision-missing';
+    return;
+  }
+  if (!read.ok) {
+    /* Not a document this model can read. Unreadable evidence, never unchanged. */
+    observation.outcome = 'extraction-failed';
+    observation.diagnostic = `clml:${read.failure}`;
+    return;
+  }
+
+  const reading = read.reading;
+  const scoped = resolveScope(
+    reading.text,
+    { textLength: reading.text.length, headingCount: 0, linkCount: 0 },
+    scope,
+  );
+  observation.scopeOutcome = scoped.outcome;
+  observation.signals = scoped.signals;
+  if (scoped.outcome !== 'scope-found') {
+    observation.outcome = 'evidence-scope-missing';
+    observation.diagnostic = reading.repealed
+      ? 'clml:repealed'
+      : scoped.diagnostics.missingAnchor
+        ? `${scoped.outcome}:anchor`
+        : scoped.outcome;
+    return;
+  }
+
+  observation.fingerprint = provisionFingerprint(reading);
+  observation.normalizerVersion = CLML_MODEL_VERSION;
+  observation.currencyDigest = currencyDigest(reading);
+  observation.currencyEffects = reading.currencyEffects.length;
+  observation.otherEffects = reading.otherEffects;
+  observation.diagnostic = provisionSummary(reading);
+}
+
+/** A bounded summary for an editor: structural values and counts, never provision text. */
+function provisionSummary(reading: ProvisionReading): string {
+  const status =
+    reading.status ?? (reading.match === 'false' ? 'not-the-version-requested' : 'in-force');
+  return `clml:edition=${reading.edition ?? 'unknown'};extent=${reading.extent ?? 'unknown'};status=${status};pending=${reading.currencyEffects.length}`;
 }
 
 /** Whether an outcome says anything at all about the document. */
