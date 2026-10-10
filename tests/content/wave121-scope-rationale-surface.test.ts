@@ -177,6 +177,26 @@ describe('Wave 121 — the rationale exists, and says something checkable', () =
           detail,
           `${source.id} describes an HTML region under the wrong kind`,
         ).not.toMatch(/default region/i);
+      } else if (kind === 'official-statute-fragments') {
+        /*
+         * The fourth kind (Wave 160): one fixed edition of a Czech statute, read from the official
+         * Collection of Laws' own document service. The detail must say the cited provisions of
+         * that one edition are the evidence and that the version chain is its currency — the two
+         * things that keep fixed-edition monitoring from being mistaken for current-law monitoring.
+         */
+        expect(detail, `${source.id} does not say which edition is read`).toMatch(
+          /one fixed edition/i,
+        );
+        expect(detail, `${source.id} does not say the provisions are the evidence`).toMatch(
+          /cited provisions .{0,40}are the evidence/i,
+        );
+        expect(detail, `${source.id} does not separate currency from the text`).toMatch(
+          /currency/i,
+        );
+        expect(
+          detail,
+          `${source.id} describes an HTML region under the wrong kind`,
+        ).not.toMatch(/default region/i);
       } else {
         expect(
           detail,
@@ -269,11 +289,14 @@ describe('Wave 121 — the rationale exists, and says something checkable', () =
       const anchors = scope.anchors ?? [];
       /* A declared extent (provision mode, Wave 134) is part of what the scope promises. */
       const extent = scope.extent === undefined ? '' : `/extent=${scope.extent}`;
+      /* So are declared provisions (statute-fragments mode, Wave 159), in their declared order. */
+      const provisions =
+        scope.provisions === undefined ? '' : `/provisions=${scope.provisions.join(',')}`;
       expect(
         identity,
         `${source.id} has a scope identity that is no longer mode/version/anchors`,
       ).toBe(
-        `${scope.mode}/${scope.version}/${[...anchors].sort().join(UNIT_SEPARATOR)}${extent}`,
+        `${scope.mode}/${scope.version}/${[...anchors].sort().join(UNIT_SEPARATOR)}${extent}${provisions}`,
       );
       expect(
         identity.includes(source.evidenceScopeReason!.detail),

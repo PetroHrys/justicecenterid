@@ -833,6 +833,19 @@
       "sourceId": "ch-stbog-29-weisungen",
       "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2010/444/20240101/de/html/fedlex-data-admin-ch-eli-cc-2010-444-20240101-de-html.html"
     },
+    "cz-act-341-2011-consolidated": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/json",
+      "currencyDigest": "a25ed2f1e515fbc9a925dd66874ea3ab509df3d4cff21653899549479ecc2254",
+      "fingerprint": "cae05397208f8bf9eda99ef4dc6eb5053eb5e3c931e8b6d686fca9bd74868c63",
+      "history": [],
+      "normalizerVersion": "statute-fragments-2",
+      "observedAt": "2026-10-10T21:26:31.410Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "statute-fragments/1/Inspekce do 30 dnů ode dne přijetí upozornění vyrozumí\u001fInspekce musí upozornění přijmout\u001fjemuž je ředitel z výkonu své funkce odpovědný\u001fkterá je ozbrojeným bezpečnostním sborem/provisions=par_1,par_2,par_10,par_11,par_23,par_24,par_25,par_26,par_27,par_56,par_69,par_70,par_71,par_72",
+      "sourceId": "cz-act-341-2011-consolidated",
+      "url": "https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/%2Fsb%2F2011%2F341%2F2026-01-01"
+    },
     "cz-cai-1494": {
       "acceptedOn": "2026-10-10",
       "contentType": "text/html",
@@ -844,6 +857,19 @@
       "scopeIdentity": "document/1/Certificate No.: 370/2025 of 18. 7. 2025\u001fKriminalistický ústav Policie České republiky",
       "sourceId": "cz-cai-1494",
       "url": "https://www.cai.cz/en/?subjekt=1494-ministerstvo-vnitra-ceske-republiky"
+    },
+    "cz-celni-sprava-17-2012": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/json",
+      "currencyDigest": "3ca8bd79b844207af42be610327a120d0fd0b87ca053e559145f6233a26c514f",
+      "fingerprint": "1dbda4c7fb1dfb3fd1008b5de7021fce90432ba15044389860db50b7e72640f3",
+      "history": [],
+      "normalizerVersion": "statute-fragments-2",
+      "observedAt": "2026-10-10T21:26:30.920Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "statute-fragments/1/Generální ředitelství cel je podřízeno Ministerstvu financí\u001fje soustavou správních orgánů a ozbrojeným bezpečnostním sborem/provisions=par_1",
+      "sourceId": "cz-celni-sprava-17-2012",
+      "url": "https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/%2Fsb%2F2012%2F17%2F2026-01-01"
     },
     "cz-celnisprava-o-nas": {
       "acceptedOn": "2026-10-10",
@@ -894,6 +920,32 @@
       "sourceId": "cz-muzeum-policie-historie",
       "url": "https://www.muzeumpolicie.cz/Podstranky/historie/"
     },
+    "cz-ochrana-hranic-191-2016": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/json",
+      "currencyDigest": "b0ba4e1c127ec1cc496cc618d133fc8a40bb0f347e7e1aa1c522ebc68929dd59",
+      "fingerprint": "26807521833b672e2b6ca9a60d4a38d7bdd836501f1437a45d651a391a439cfa",
+      "history": [],
+      "normalizerVersion": "statute-fragments-2",
+      "observedAt": "2026-10-10T21:26:29.627Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "statute-fragments/1/Hraničním přechodem je prostor na mezinárodním letišti\u001fOchranu vnitřních hranic zajišťuje policie\u001fOchranu vnějších hranic zajišťuje policie\u001fdočasně znovu zavést ochranu vnitřních hranic/provisions=par_2,par_10,par_11,par_14",
+      "sourceId": "cz-ochrana-hranic-191-2016",
+      "url": "https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/%2Fsb%2F2016%2F191%2F2025-10-01"
+    },
+    "cz-pobyt-cizincu-326-1999": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/json",
+      "currencyDigest": "b68501bbd8ada86c98c57a84a050874cdb94c58a39915e6f9b42730d65606b34",
+      "fingerprint": "caa904bb151d04ac6d545f5b00168826d0be4efbd4b979acee315024cf14792c",
+      "history": [],
+      "normalizerVersion": "statute-fragments-2",
+      "observedAt": "2026-10-10T21:26:30.074Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "statute-fragments/1/provádí hraniční kontrolu\u001frozhoduje o odepření vstupu cizince na území\u001frozhoduje o správním vyhoštění cizinců\u001fvykonává dozor nad policií při výkonu státní správy\u001fředitelství služby cizinecké policie/provisions=par_1,par_161,par_163,par_165",
+      "sourceId": "cz-pobyt-cizincu-326-1999",
+      "url": "https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/%2Fsb%2F1999%2F326%2F2026-06-12"
+    },
     "cz-police": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",
@@ -932,6 +984,19 @@
       "sourceId": "cz-police-recruitment-requirements",
       "url": "https://nabor.policie.gov.cz/pozadujeme-2"
     },
+    "cz-policie-273-2008": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/json",
+      "currencyDigest": "797c1d55174200c91a8804513a19ff1d59f1bab06b3ffe167b54c712428277ad",
+      "fingerprint": "8f2f2b4a52b4409a55fb26aa7293eb9b1ae6910ade1aeaf74da3deffdb7df95a",
+      "history": [],
+      "normalizerVersion": "statute-fragments-2",
+      "observedAt": "2026-10-10T21:26:29.051Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "statute-fragments/1/Policie je podřízena ministerstvu\u001fjednotný ozbrojený bezpečnostní sbor\u001fútvary policie s celostátní působností/provisions=par_1,par_4,par_5,par_6",
+      "sourceId": "cz-policie-273-2008",
+      "url": "https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/%2Fsb%2F2008%2F273%2F2026-06-12"
+    },
     "cz-rscp-o-nas": {
       "acceptedOn": "2026-10-10",
       "contentType": "text/html",
@@ -943,6 +1008,32 @@
       "scopeIdentity": "document/1/Služba cizinecké policie je specializovanou složkou Policie České republiky\u001fje celostátním řídicím, metodickým a kontrolním pracovištěm, které je přímo podřízeno Policejnímu prezidiu České republiky",
       "sourceId": "cz-rscp-o-nas",
       "url": "https://policie.gov.cz/reditelstvi-sluzby-cizinecke-policie/o-nas"
+    },
+    "cz-trestni-rad-141-1961": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/json",
+      "currencyDigest": "1c8be836e35fd1e67714be8b299f70073ab1f119e302f153ea47667ff5be8417",
+      "fingerprint": "b92a1f4e8820f7cd62dde2ab3014531483e47cce17c04e190923de6d28cc05f0",
+      "history": [],
+      "normalizerVersion": "statute-fragments-2",
+      "observedAt": "2026-10-10T21:26:31.890Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "statute-fragments/1/Generální inspekce bezpečnostních sborů v řízení o trestných činech příslušníků Policie České republiky\u001fkoná Generální inspekce bezpečnostních sborů\u001fkoná státní zástupce\u001frozhodne policejní orgán neprodleně o zahájení trestního stíhání\u001fstátní zástupce podá obžalobu/provisions=par_12,par_160,par_161,par_176",
+      "sourceId": "cz-trestni-rad-141-1961",
+      "url": "https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/%2Fsb%2F1961%2F141%2F2026-01-01"
+    },
+    "cz-zdravotni-sluzby-372-2011": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/json",
+      "currencyDigest": "737713d958e60e6c7d9f0ab3d3bbd6f1890e00ba1dbd4974e2cc73a2198b56fe",
+      "fingerprint": "965465b2cd2b66b57b573a295d3ded9816465e55585b08c72a9243ec1324551a",
+      "history": [],
+      "normalizerVersion": "statute-fragments-2",
+      "observedAt": "2026-10-10T21:26:28.270Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "statute-fragments/1/Soudní pitvy provádí poskytovatelé v oboru soudní lékařství\u001fsoudní, které se provádějí při podezření, že úmrtí bylo způsobeno trestným činem/provisions=par_88",
+      "sourceId": "cz-zdravotni-sluzby-372-2011",
+      "url": "https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/%2Fsb%2F2011%2F372%2F2026-07-01"
     },
     "de-aufenthg-71": {
       "acceptedOn": "2026-10-10",

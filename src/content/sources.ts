@@ -4021,19 +4021,97 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'cz-act-341-2011-consolidated',
+    monitored: true,
     volatility: 'structural',
     type: 'legislation',
     title:
-      'Zákon č. 341/2011 Sb., o Generální inspekci bezpečnostních sborů — konsolidované znění',
-    publisher: 'Parlament České republiky, consolidated text via Zákony pro lidi',
-    url: 'https://www.zakonyprolidi.cz/cs/2011-341',
-    publishedOn: '2011-11-06',
-    verifiedOn: '2026-08-25',
+      'Zákon č. 341/2011 Sb., o Generální inspekci bezpečnostních sborů a o změně souvisejících zákonů (e-Sbírka, version in force from 1 January 2026)',
+    publisher: 'Česká republika — Sbírka zákonů (e-Sbírka, Ministerstvo vnitra)',
+    url: 'https://e-sbirka.gov.cz/sb/2011/341/2026-01-01',
+    observationUrl:
+      'https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/%2Fsb%2F2011%2F341%2F2026-01-01',
+    observationUrlReason:
+      'The same fixed edition as the cited page, from the publisher’s own document service on the same host, which the cited page itself loads: the page is assembled in the browser and its own response carries none of the statute’s words.',
+    publishedOn: '2011-11-23',
+    accessedOn: '2026-10-10',
+    verifiedOn: '2026-10-10',
     verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
     jurisdiction: 'CZ',
     translationStatus: 'not-a-translation',
     authoritativeLanguage: 'cs',
-    note: 'The consolidated Czech Act on the General Inspection of Security Forces, version in force from 1 January 2026, read directly. Supports: that the inspection is established as an "ozbrojený bezpečnostní sbor" — an armed security force (§ 1(1)); that its director is appointed and removed by the prime minister on the government’s proposal after discussion in the Chamber of Deputies’ security committee, and is answerable to the prime minister (§ 1(2)); that it is an organisational unit of the state whose income and expenditure form a separate chapter of the state budget (§ 1(4)); that its task is to search out, detect and investigate facts indicating a crime by an officer of the Police of the Czech Republic, the Customs Administration or the Prison Service, by its own members, and by state employees of those bodies where the offence relates to their work (§ 2(1)-(2)); that it conducts reliability tests (§ 2(3)); that it monitors unlawful activity and proposes preventive measures and methodological recommendations (§ 2(4)-(5)); that it may restrict personal liberty and use coercive means (§§ 10-11, 23-27); and that the Act provides no complaint procedure, only a duty to accept an alert and reply within 30 days, which for officers of other forces is confined to conduct amounting to a CRIMINAL offence while for its own members it extends to administrative and disciplinary offences. It does not give the inspection any disciplinary power over the forces it investigates, and it does not give it prosecuting authority: the státní zástupce decides the prosecution question, and offences by the inspection’s own members are investigated by the státní zástupce. The transitional provisions (§§ 68-70) additionally support that the inspection took over the staff, property and unfinished proceedings of the Inspekce Policie České republiky, which sat within the Ministry of the Interior — establishing the predecessor relationship.',
+    evidenceScope: {
+      mode: 'statute-fragments',
+      version: 1,
+      provisions: [
+        'par_1',
+        'par_2',
+        'par_10',
+        'par_11',
+        'par_23',
+        'par_24',
+        'par_25',
+        'par_26',
+        'par_27',
+        'par_56',
+        'par_69',
+        'par_70',
+        'par_71',
+        'par_72',
+      ],
+      anchors: [
+        'která je ozbrojeným bezpečnostním sborem',
+        'jemuž je ředitel z výkonu své funkce odpovědný',
+        'Inspekce musí upozornění přijmout',
+        'Inspekce do 30 dnů ode dne přijetí upozornění vyrozumí',
+      ],
+    },
+    evidenceScopeReason: {
+      kind: 'official-statute-fragments',
+      detail:
+        'The cited provisions of this one fixed edition are the evidence, read from the publisher’s own document service. The act’s list of versions is recorded beside them as their currency, so a new version coming into force, or a newly listed future version, is reported as a currency change rather than as a change in the text.',
+    },
+    note: 'SCOPE: what the inspection is, whom it investigates and what the Act lets the public do — nothing about any case. The official Collection of Laws, version in force from 1 January 2026 to 31 December 2026, read from the publisher’s own document service. This replaces an unofficial consolidation (zakonyprolidi.cz) cited earlier. Supports § 1(1), that the inspection is established as a body "která je ozbrojeným bezpečnostním sborem" — an armed security force; § 1(2), that its director is appointed and removed by the prime minister on the government’s proposal after discussion in the Chamber of Deputies’ committee for security, and is answerable to the prime minister; § 1(4), that it is an organisational unit of the state whose income and expenditure form a separate chapter of the state budget; § 2(1), that its task is to search out, detect and check facts indicating a crime by an officer of the Police of the Czech Republic, a customs officer or an officer of the Prison Service, by its own members, by state employees working in the police or in the inspection, and by state employees working in the Customs Administration or the Prison Service where the offence relates to their work; § 2(2), that it investigates crimes by those officers and employees — but not by its own members or staff; § 2(3), that it conducts reliability tests; § 2(4)-(5), that it monitors unlawful activity, proposes preventive measures and issues methodological recommendations; §§ 10-11 and 23-27, that it may restrict personal liberty, hold a person for up to 24 hours and use coercive means and weapons; and § 56, that the Act provides no complaint procedure, only an alert: anyone may alert the inspection, which "musí upozornění přijmout" and, if the person asks, tells them within 30 days what measures were taken; about officers of other forces the alert covers only conduct bearing the features of a CRIMINAL offence, while about the inspection’s own members and staff it extends to administrative and disciplinary offences; and a person affected by the inspection’s own staff may ask a superior to review how an alert was handled. Nothing in the Act gives the inspection a disciplinary power over the forces it investigates, or a power to bring a case to court. § 72, which amended the Criminal Procedure Code, made the inspection the police authority in proceedings on crimes by officers of those forces — the authority that opens their criminal prosecution, and that must deliver a copy of that resolution to the head of the officer’s force — and gave the investigation of crimes by its own members to the state prosecutor. The transitional provisions (§§ 69-71) support that the inspection took over the property, the staff — its police officers unless either side declined — and the unfinished criminal proceedings of the Inspekce Policie České republiky, which sat within the Ministry of the Interior. Every provision relied on here reads identically in the versions the same service lists as taking effect on 1 January 2027 and 1 July 2027 (compared on 2026-10-10).',
+  },
+  {
+    id: 'cz-trestni-rad-141-1961',
+    monitored: true,
+    type: 'legislation',
+    title:
+      'Zákon č. 141/1961 Sb., o trestním řízení soudním (trestní řád) — §§ 12, 160, 161 and 176 (e-Sbírka, version in force from 1 January 2026)',
+    publisher: 'Česká republika — Sbírka zákonů (e-Sbírka, Ministerstvo vnitra)',
+    url: 'https://e-sbirka.gov.cz/sb/1961/141/2026-01-01',
+    observationUrl:
+      'https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/%2Fsb%2F1961%2F141%2F2026-01-01',
+    observationUrlReason:
+      'The same fixed edition as the cited page, from the publisher’s own document service on the same host, which the cited page itself loads: the page is assembled in the browser and its own response carries none of the statute’s words.',
+    publishedOn: '1961-12-09',
+    accessedOn: '2026-10-10',
+    verifiedOn: '2026-10-10',
+    verificationMethod: 'content-confirmed',
+    retrievalRoute: 'automated',
+    translationStatus: 'not-a-translation',
+    authoritativeLanguage: 'cs',
+    jurisdiction: 'CZ',
+    volatility: 'structural',
+    evidenceScope: {
+      mode: 'statute-fragments',
+      version: 1,
+      provisions: ['par_12', 'par_160', 'par_161', 'par_176'],
+      anchors: [
+        'Generální inspekce bezpečnostních sborů v řízení o trestných činech příslušníků Policie České republiky',
+        'rozhodne policejní orgán neprodleně o zahájení trestního stíhání',
+        'koná Generální inspekce bezpečnostních sborů',
+        'koná státní zástupce',
+        'státní zástupce podá obžalobu',
+      ],
+    },
+    evidenceScopeReason: {
+      kind: 'official-statute-fragments',
+      detail:
+        'The cited provisions of this one fixed edition are the evidence, read from the publisher’s own document service. The act’s list of versions is recorded beside them as their currency, so a new version coming into force, or a newly listed future version, is reported as a currency change rather than as a change in the text.',
+    },
+    note: 'SCOPE: §§ 12, 160, 161 and 176 only — which authority opens, investigates and takes to court a criminal case against an officer of the police, the customs administration or the prison service, or against a member of the General Inspection of Security Forces — nothing about any other procedure or any case. The official Collection of Laws, version in force from 1 January 2026 to 31 December 2026, read from the publisher’s own document service. Supports § 12(2)(b), that the General Inspection of Security Forces is a police authority in proceedings on crimes by officers of the Police of the Czech Republic and of the Prison Service, customs officers and state employees working in the police, and on crimes by state employees working in the Prison Service or the Customs Administration committed in connection with their work; § 12(2)(i), that designated units of the inspection are the police authority in proceedings on crimes by its own members and staff; § 160(1), that where the facts found indicate a crime by a certain person, "rozhodne policejní orgán neprodleně o zahájení trestního stíhání" — the police authority decides without delay to open that person’s criminal prosecution; § 161(3), that the investigation of crimes by those officers and employees "koná Generální inspekce bezpečnostních sborů"; § 161(4), that the investigation of crimes by members and staff of the inspection "koná státní zástupce" — is conducted by the state prosecutor; and § 176(1), that where the results of the investigation sufficiently justify bringing the accused before a court, the "státní zástupce podá obžalobu" — the state prosecutor files the indictment. Each reads identically in the version the same service lists as taking effect on 1 January 2027 (compared on 2026-10-10).',
   },
   {
     id: 'za-ipid-act-gazette',
@@ -8923,11 +9001,16 @@ export const SOURCES: readonly SourceRecord[] = [
   },
   {
     id: 'cz-zdravotni-sluzby-372-2011',
+    monitored: true,
     type: 'legislation',
     title:
       'Zákon č. 372/2011 Sb., o zdravotních službách a podmínkách jejich poskytování — § 88 (e-Sbírka, version in force from 1 July 2026)',
     publisher: 'Česká republika — Sbírka zákonů (e-Sbírka, Ministerstvo vnitra)',
     url: 'https://e-sbirka.gov.cz/sb/2011/372/2026-07-01',
+    observationUrl:
+      'https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/%2Fsb%2F2011%2F372%2F2026-07-01',
+    observationUrlReason:
+      'The same fixed edition as the cited page, from the publisher’s own document service on the same host, which the cited page itself loads: the page is assembled in the browser and its own response carries none of the statute’s words.',
     publishedOn: '2011-12-08',
     accessedOn: '2026-10-10',
     verifiedOn: '2026-10-10',
@@ -8937,15 +9020,34 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'cs',
     jurisdiction: 'CZ',
     volatility: 'structural',
-    note: 'SCOPE: § 88 only — the kinds of autopsy and who performs them — nothing about any procedure, finding or case. The official Collection of Laws, version in force from 1 July 2026 to 31 December 2026. ACCESS ROUTE: the e-Sbírka page is assembled in the browser; its text was read from the publisher’s own document service on the same host (e-sbirka.gov.cz/sbr-cache), which that page itself loads. Nothing was taken from a third party. This replaces an unofficial consolidation (zakonyprolidi.cz) consulted earlier, which showed an older version. Supports § 88(1)(c), that autopsies include "soudní, které se provádějí při podezření, že úmrtí bylo způsobeno trestným činem" — judicial autopsies, where a death is suspected to have been caused by a crime, under another enactment; § 88(5), "Soudní pitvy provádí poskytovatelé v oboru soudní lékařství", and that the criminal-proceedings authority that ordered the autopsy arranges and pays for the body’s transport and every other cost; § 88(3), that health autopsies are also performed by providers in forensic medicine; and § 88(7), that an autopsy under paragraphs 2, 3 or 6 is interrupted, and the Police informed, where a crime is suspected. § 88 reads identically in the version the same service lists as taking effect on 1 January 2027 (compared on 2026-10-10).',
+    evidenceScope: {
+      mode: 'statute-fragments',
+      version: 1,
+      provisions: ['par_88'],
+      anchors: [
+        'soudní, které se provádějí při podezření, že úmrtí bylo způsobeno trestným činem',
+        'Soudní pitvy provádí poskytovatelé v oboru soudní lékařství',
+      ],
+    },
+    evidenceScopeReason: {
+      kind: 'official-statute-fragments',
+      detail:
+        'The cited provisions of this one fixed edition are the evidence, read from the publisher’s own document service. The act’s list of versions is recorded beside them as their currency, so a new version coming into force, or a newly listed future version, is reported as a currency change rather than as a change in the text.',
+    },
+    note: 'SCOPE: § 88 only — the kinds of autopsy and who performs them — nothing about any procedure, finding or case. The official Collection of Laws, version in force from 1 July 2026 to 31 December 2026. Read from the publisher’s own document service; nothing was taken from a third party. This replaces an unofficial consolidation (zakonyprolidi.cz) consulted earlier, which showed an older version. Supports § 88(1)(c), that autopsies include "soudní, které se provádějí při podezření, že úmrtí bylo způsobeno trestným činem" — judicial autopsies, where a death is suspected to have been caused by a crime, under another enactment; § 88(5), "Soudní pitvy provádí poskytovatelé v oboru soudní lékařství", and that the criminal-proceedings authority that ordered the autopsy arranges and pays for the body’s transport and every other cost; § 88(3), that health autopsies are also performed by providers in forensic medicine; and § 88(7), that an autopsy under paragraphs 2, 3 or 6 is interrupted, and the Police informed, where a crime is suspected. § 88 reads identically in the versions the same service lists as taking effect on 1 January 2027 and 1 January 2028 (compared on 2026-10-10).',
   },
   {
     id: 'cz-policie-273-2008',
+    monitored: true,
     type: 'legislation',
     title:
       'Zákon č. 273/2008 Sb., o Policii České republiky — §§ 1 and 4–6 (e-Sbírka, version in force from 12 June 2026)',
     publisher: 'Česká republika — Sbírka zákonů (e-Sbírka, Ministerstvo vnitra)',
     url: 'https://e-sbirka.gov.cz/sb/2008/273/2026-06-12',
+    observationUrl:
+      'https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/%2Fsb%2F2008%2F273%2F2026-06-12',
+    observationUrlReason:
+      'The same fixed edition as the cited page, from the publisher’s own document service on the same host, which the cited page itself loads: the page is assembled in the browser and its own response carries none of the statute’s words.',
     publishedOn: '2008-08-11',
     accessedOn: '2026-10-10',
     verifiedOn: '2026-10-10',
@@ -8955,7 +9057,22 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'cs',
     jurisdiction: 'CZ',
     volatility: 'structural',
-    note: 'SCOPE: §§ 1 and 4–6 only — what the police are, to which ministry they are subordinate and what kinds of unit compose them. The official Collection of Laws, version in force from 12 June 2026 to 30 June 2027, read from the publisher’s own document service as for the Health Services Act. Supports § 1, that the police are a "jednotný ozbrojený bezpečnostní sbor" — a single armed security corps; § 4(2), which introduces "ministr" for the Minister of the Interior and "ministerstvo" for the Ministry of the Interior; § 5(1), "Policie je podřízena ministerstvu"; § 6(1), that the police consist of the Police Presidium, "útvary policie s celostátní působností", regional directorates and units within them; and § 6(2), that units with national competence are established by the minister on the police president’s proposal. §§ 1, 5 and 6 read identically in the version the same service lists as taking effect on 1 July 2027 (compared on 2026-10-10). The act establishing the Kriminalistický ústav itself was NOT read.',
+    evidenceScope: {
+      mode: 'statute-fragments',
+      version: 1,
+      provisions: ['par_1', 'par_4', 'par_5', 'par_6'],
+      anchors: [
+        'jednotný ozbrojený bezpečnostní sbor',
+        'Policie je podřízena ministerstvu',
+        'útvary policie s celostátní působností',
+      ],
+    },
+    evidenceScopeReason: {
+      kind: 'official-statute-fragments',
+      detail:
+        'The cited provisions of this one fixed edition are the evidence, read from the publisher’s own document service. The act’s list of versions is recorded beside them as their currency, so a new version coming into force, or a newly listed future version, is reported as a currency change rather than as a change in the text.',
+    },
+    note: 'SCOPE: §§ 1 and 4–6 only — what the police are, to which ministry they are subordinate and what kinds of unit compose them. The official Collection of Laws, version in force from 12 June 2026 to 30 June 2027, read from the publisher’s own document service as for the Health Services Act. Supports § 1, that the police are a "jednotný ozbrojený bezpečnostní sbor" — a single armed security corps; § 4(2), which introduces "ministr" for the Minister of the Interior and "ministerstvo" for the Ministry of the Interior; § 5(1), "Policie je podřízena ministerstvu"; § 6(1), that the police consist of the Police Presidium, "útvary policie s celostátní působností", regional directorates and units within them; and § 6(2), that units with national competence are established by the minister on the police president’s proposal. §§ 1 and 4–6 read identically in the version the same service lists as taking effect on 1 July 2027 (compared on 2026-10-10). The act establishing the Kriminalistický ústav itself was NOT read.',
   },
   /*
    * WAVE 154 — Czechia's border, from the official Collection of Laws. Every statute was read in
@@ -8965,11 +9082,16 @@ export const SOURCES: readonly SourceRecord[] = [
    */
   {
     id: 'cz-ochrana-hranic-191-2016',
+    monitored: true,
     type: 'legislation',
     title:
       'Zákon č. 191/2016 Sb., o ochraně státních hranic České republiky (e-Sbírka, version in force from 1 October 2025)',
     publisher: 'Česká republika — Sbírka zákonů (e-Sbírka, Ministerstvo vnitra)',
     url: 'https://e-sbirka.gov.cz/sb/2016/191/2025-10-01',
+    observationUrl:
+      'https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/%2Fsb%2F2016%2F191%2F2025-10-01',
+    observationUrlReason:
+      'The same fixed edition as the cited page, from the publisher’s own document service on the same host, which the cited page itself loads: the page is assembled in the browser and its own response carries none of the statute’s words.',
     publishedOn: '2016-06-17',
     accessedOn: '2026-10-10',
     verifiedOn: '2026-10-10',
@@ -8979,15 +9101,36 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'cs',
     jurisdiction: 'CZ',
     volatility: 'structural',
-    note: 'SCOPE: who protects the external and internal borders, and where external-border crossing points are — nothing about how any power is used against a person. The official Collection of Laws, version in force from 1 October 2025, read from the publisher’s own document service (the e-Sbírka page is assembled in the browser); no later version is listed. Supports s 2(1)(a), defining a member state as one that applies the Schengen Borders Code in full; s 2(2), "Hraničním přechodem je prostor na mezinárodním letišti" designated for crossing the external borders; s 10(1), "Ochranu vnějších hranic zajišťuje policie"; s 11(1), that the government may by a measure of general nature "dočasně znovu zavést ochranu vnitřních hranic"; and s 14(1), "Ochranu vnitřních hranic zajišťuje policie". Whether internal-border protection is in force on any day was not established.',
+    evidenceScope: {
+      mode: 'statute-fragments',
+      version: 1,
+      provisions: ['par_2', 'par_10', 'par_11', 'par_14'],
+      anchors: [
+        'Hraničním přechodem je prostor na mezinárodním letišti',
+        'Ochranu vnějších hranic zajišťuje policie',
+        'dočasně znovu zavést ochranu vnitřních hranic',
+        'Ochranu vnitřních hranic zajišťuje policie',
+      ],
+    },
+    evidenceScopeReason: {
+      kind: 'official-statute-fragments',
+      detail:
+        'The cited provisions of this one fixed edition are the evidence, read from the publisher’s own document service. The act’s list of versions is recorded beside them as their currency, so a new version coming into force, or a newly listed future version, is reported as a currency change rather than as a change in the text.',
+    },
+    note: 'SCOPE: who protects the external and internal borders, and where external-border crossing points are — nothing about how any power is used against a person. The official Collection of Laws, version in force from 1 October 2025, read from the publisher’s own document service; no later version is listed (checked on 2026-10-10). Supports s 2(1)(a), defining a member state as one that applies the Schengen Borders Code in full; s 2(2), "Hraničním přechodem je prostor na mezinárodním letišti" designated for crossing the external borders; s 10(1), "Ochranu vnějších hranic zajišťuje policie"; s 11(1), that the government may by a measure of general nature "dočasně znovu zavést ochranu vnitřních hranic"; and s 14(1), "Ochranu vnitřních hranic zajišťuje policie". Whether internal-border protection is in force on any day was not established.',
   },
   {
     id: 'cz-pobyt-cizincu-326-1999',
+    monitored: true,
     type: 'legislation',
     title:
       'Zákon č. 326/1999 Sb., o pobytu cizinců na území České republiky (e-Sbírka, version in force from 12 June 2026)',
     publisher: 'Česká republika — Sbírka zákonů (e-Sbírka, Ministerstvo vnitra)',
     url: 'https://e-sbirka.gov.cz/sb/1999/326/2026-06-12',
+    observationUrl:
+      'https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/%2Fsb%2F1999%2F326%2F2026-06-12',
+    observationUrlReason:
+      'The same fixed edition as the cited page, from the publisher’s own document service on the same host, which the cited page itself loads: the page is assembled in the browser and its own response carries none of the statute’s words.',
     publishedOn: '1999-12-23',
     accessedOn: '2026-10-10',
     verifiedOn: '2026-10-10',
@@ -8997,15 +9140,37 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'cs',
     jurisdiction: 'CZ',
     volatility: 'structural',
-    note: 'SCOPE: which bodies carry out border checks, refuse entry, expel and decide residence — nothing about any procedure, ground or case. The official Collection of Laws, version in force from 12 June 2026, read from the publisher’s own document service; no later version is listed. Supports s 1(1), which names the "Ministerstva vnitra (dále jen „ministerstvo“)"; s 161(1), that the Act’s administrative powers are exercised within the police by the "ředitelství služby cizinecké policie" and the foreign-police departments; s 163(1), under which the Directorate of the Alien Police Service "l) provádí hraniční kontrolu", "n) rozhoduje o odepření vstupu cizince na území" and "x) rozhoduje o správním vyhoštění cizinců"; s 163(3), which gives an alien-police inspectorate at an international airport those border tasks; and s 165, under which the ministry "vykonává dozor nad policií při výkonu státní správy" and decides long-term, temporary and permanent residence permits.',
+    evidenceScope: {
+      mode: 'statute-fragments',
+      version: 1,
+      provisions: ['par_1', 'par_161', 'par_163', 'par_165'],
+      anchors: [
+        'ředitelství služby cizinecké policie',
+        'provádí hraniční kontrolu',
+        'rozhoduje o odepření vstupu cizince na území',
+        'rozhoduje o správním vyhoštění cizinců',
+        'vykonává dozor nad policií při výkonu státní správy',
+      ],
+    },
+    evidenceScopeReason: {
+      kind: 'official-statute-fragments',
+      detail:
+        'The cited provisions of this one fixed edition are the evidence, read from the publisher’s own document service. The act’s list of versions is recorded beside them as their currency, so a new version coming into force, or a newly listed future version, is reported as a currency change rather than as a change in the text.',
+    },
+    note: 'SCOPE: which bodies carry out border checks, refuse entry, expel and decide residence — nothing about any procedure, ground or case. The official Collection of Laws, version in force from 12 June 2026, read from the publisher’s own document service. A later version, made by Acts 274/2021 and 173/2023, is listed with no effective date set; in it the provisions relied on here read identically, except that § 163(2) gains a letter making the directorate the national ETIAS unit, which no claim here relies on (compared on 2026-10-10). Supports s 1(1), which names the "Ministerstva vnitra (dále jen „ministerstvo“)"; s 161(1), that the Act’s administrative powers are exercised within the police by the "ředitelství služby cizinecké policie" and the foreign-police departments; s 163(1), under which the Directorate of the Alien Police Service "l) provádí hraniční kontrolu", "n) rozhoduje o odepření vstupu cizince na území" and "x) rozhoduje o správním vyhoštění cizinců"; s 163(3), which gives an alien-police inspectorate at an international airport those border tasks; and s 165, under which the ministry "vykonává dozor nad policií při výkonu státní správy" and decides long-term, temporary and permanent residence permits.',
   },
   {
     id: 'cz-celni-sprava-17-2012',
+    monitored: true,
     type: 'legislation',
     title:
       'Zákon č. 17/2012 Sb., o Celní správě České republiky (e-Sbírka, version in force from 1 January 2026)',
     publisher: 'Česká republika — Sbírka zákonů (e-Sbírka, Ministerstvo vnitra)',
     url: 'https://e-sbirka.gov.cz/sb/2012/17/2026-01-01',
+    observationUrl:
+      'https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/%2Fsb%2F2012%2F17%2F2026-01-01',
+    observationUrlReason:
+      'The same fixed edition as the cited page, from the publisher’s own document service on the same host, which the cited page itself loads: the page is assembled in the browser and its own response carries none of the statute’s words.',
     publishedOn: '2012-01-17',
     accessedOn: '2026-10-10',
     verifiedOn: '2026-10-10',
@@ -9015,7 +9180,21 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'cs',
     jurisdiction: 'CZ',
     volatility: 'structural',
-    note: 'SCOPE: what the customs administration is and which ministry it answers to — nothing about any customs procedure. The official Collection of Laws, version in force from 1 January 2026 to 31 December 2026, read from the publisher’s own document service. Supports s 1(1), that the Customs Administration "je soustavou správních orgánů a ozbrojeným bezpečnostním sborem"; and s 1(3), "Generální ředitelství cel je podřízeno Ministerstvu financí". Both read identically in the version the same service lists as taking effect on 1 January 2027 (compared on 2026-10-10).',
+    evidenceScope: {
+      mode: 'statute-fragments',
+      version: 1,
+      provisions: ['par_1'],
+      anchors: [
+        'je soustavou správních orgánů a ozbrojeným bezpečnostním sborem',
+        'Generální ředitelství cel je podřízeno Ministerstvu financí',
+      ],
+    },
+    evidenceScopeReason: {
+      kind: 'official-statute-fragments',
+      detail:
+        'The cited provisions of this one fixed edition are the evidence, read from the publisher’s own document service. The act’s list of versions is recorded beside them as their currency, so a new version coming into force, or a newly listed future version, is reported as a currency change rather than as a change in the text.',
+    },
+    note: 'SCOPE: what the customs administration is and which ministry it answers to — nothing about any customs procedure. The official Collection of Laws, version in force from 1 January 2026 to 31 December 2026, read from the publisher’s own document service. Supports s 1(1), that the Customs Administration "je soustavou správních orgánů a ozbrojeným bezpečnostním sborem"; and s 1(3), "Generální ředitelství cel je podřízeno Ministerstvu financí". Both read identically in the versions the same service lists as taking effect on 1 January 2027 and 1 July 2027 (compared on 2026-10-10).',
   },
   {
     id: 'cz-azyl-325-1999',

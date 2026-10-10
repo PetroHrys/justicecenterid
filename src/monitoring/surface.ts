@@ -145,6 +145,12 @@ export const EVIDENCE_SCOPE_REASON_KINDS = [
    * model (Waves 133–134). Not an HTML region at all, which is why it needs a kind of its own.
    */
   'structured-provision',
+  /**
+   * The cited provisions of one fixed edition of a Czech statute, read from the official Collection
+   * of Laws' own document service, with the act's version chain beside them as currency (Waves
+   * 159–160). The cited page is assembled in the browser and carries none of the statute's words.
+   */
+  'official-statute-fragments',
 ] as const;
 
 export type EvidenceScopeReasonKind = (typeof EVIDENCE_SCOPE_REASON_KINDS)[number];

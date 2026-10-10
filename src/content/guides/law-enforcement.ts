@@ -1554,6 +1554,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     sources: [
       'no-pataleinstruksen-kap34',
       'cz-act-341-2011-consolidated',
+      'cz-trestni-rad-141-1961',
       'za-ipid-act-gazette',
       'ke-ipoa-act-cap86',
       'ie-pscsa-2024-act',
@@ -1564,7 +1565,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     status: 'published',
     review: 'fact-checked',
     safetyReview: 'cleared',
-    updatedOn: '2026-08-25',
+    updatedOn: '2026-10-10',
     publishedOn: '2026-08-25',
     reviewedOn: '2026-08-25',
     factsVerifiedOn: '2026-08-25',

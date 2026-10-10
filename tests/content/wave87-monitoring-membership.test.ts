@@ -115,6 +115,11 @@ describe('Wave 87 — the monitoring floor, held in both directions', () => {
      * programme, not drift. Statutes cited by those modules were deliberately not enrolled. The
      * ceiling still exists to force the next decision, and docs/research/wave-154-czechia-border-denmark-forensics.md
      * records this one.
+     *
+     * Wave 160 enrolled seven of those statutes once a reader for the official Collection of Laws
+     * existed, taking the set from 263 to 270 — under the ceiling, which did NOT move. Measured
+     * cost: 30 requests and about 14.6 MB a run for the seven. Three more cited statutes were left
+     * out on that cost; docs/research/wave-160-official-czech-statute-monitoring.md records it.
      */
     expect(
       monitoredSources(SOURCES).length,
