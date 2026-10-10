@@ -2256,7 +2256,7 @@ export const SOURCES: readonly SourceRecord[] = [
       version: 1,
       anchors: ['The National Police Board guides and directs operational police activities.'],
     },
-    note: 'The Ministry of the Interior\'s English police pages, read directly and re-confirmed. Supports that "the Ministry of the Interior guides and directs the police service, and prepares related legislation" — placing the police under a DIFFERENT ministry from the courts, prosecution and prisons (which are under the Ministry of Justice) — and that the National Police Board (Poliisihallitus) guides and directs operational police activities. Lists the police agencies: the National Police Board, the local police departments (11 on the mainland), the National Bureau of Investigation (Keskusrikospoliisi), the Police University College and the Finnish Security Intelligence Service.',
+    note: 'The Ministry of the Interior\'s English police pages, read directly and re-confirmed. Supports that "the Ministry of the Interior guides and directs the police service, and prepares related legislation" — placing the police under a DIFFERENT ministry from the courts, prosecution and prisons (which are under the Ministry of Justice) — and that the National Police Board (Poliisihallitus) guides and directs operational police activities. Lists the police agencies: the National Police Board, the local police departments (11 on the mainland), the National Bureau of Investigation (Keskusrikospoliisi), the Police University College and the Finnish Security Intelligence Service. CHANGED SINCE READ: automated checks on 2026-09-28 and 2026-10-05 found this page’s text different from the version read on 2026-09-19. It could not be read again: intermin.fi answered HTTP 403 to the request made in researching it on 2026-10-10, although the same host had served those checks. What changed is not known, and nothing here is restated from the changed page.',
   },
   {
     id: 'fi-courts',
@@ -7706,7 +7706,7 @@ export const SOURCES: readonly SourceRecord[] = [
       version: 1,
       anchors: ['The Police Museum was established in 2004'],
     },
-    note: 'SCOPE: the Finnish Police Museum only. The museum’s own English page, read directly. Supports that it was established in 2004 and opened in its own facilities in 2008; that it is part of the Police University College; that it is in the Hervanta district of Tampere, in the College’s premises; that the collections hold "approximately 24,000 objects, 142,000 photographs, 4,000 films or multimedia presentations and 2,500 books"; and that the museum is "open to the public without an admission fee". THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as offering only mutable collection counts; the page also states the museum\'s founding year in a sentence, and the scope anchors on that rather than on any count.',
+    note: 'SCOPE: the Finnish Police Museum only. The museum’s own English page, read directly. Supports that it was established in 2004 and opened in its own facilities in 2008; that it is part of the Police University College; that it is in the Hervanta district of Tampere, in the College’s premises; that the collections hold "approximately 24,000 objects, 142,000 photographs, 4,000 films or multimedia presentations and 2,500 books"; and that the museum is "open to the public without an admission fee". THE EARLIER READING OF THIS PAGE WAS WRONG, or has been overtaken. It was recorded as offering only mutable collection counts; the page also states the museum\'s founding year in a sentence, and the scope anchors on that rather than on any count. ACCESS NOTE: poliisimuseo.fi answered HTTP 403 to the request made in researching this page on 2026-10-10, and nothing was attempted to get around the refusal. An automated check on 2026-10-05, made from elsewhere, was served this page and found its text unchanged since it was read, so what is recorded here stood then.',
   },
   {
     id: 'nl-politie-geschiedenis',
@@ -8054,7 +8054,7 @@ export const SOURCES: readonly SourceRecord[] = [
         'The Driver Training Centre, located in Pieksämäki, is also part of the Police University College.',
       ],
     },
-    note: 'SCOPE: the Finnish Police University College only. The institution’s own English page, read directly. Supports its names — "Poliisiammattikorkeakoulu" in Finnish, "Police University College (Polamk)" in English; that it operates under the Ministry of the Interior and is "part of the Finnish Police"; that it describes itself as "a center of expertise in police education, research and development"; that it is a UNIVERSITY OF APPLIED SCIENCES awarding a Bachelor of Police Services, a Master of Police Services and a Bachelor of Rescue Services; that it is in Tampere; and that "All new police officers graduate from the Police University College in Tampere". Establishes nothing about police education in any other country.',
+    note: 'SCOPE: the Finnish Police University College only. The institution’s own English page, read directly. Supports its names — "Poliisiammattikorkeakoulu" in Finnish, "Police University College (Polamk)" in English; that it operates under the Ministry of the Interior and is "part of the Finnish Police"; that it describes itself as "a center of expertise in police education, research and development"; that it is a UNIVERSITY OF APPLIED SCIENCES awarding a Bachelor of Police Services, a Master of Police Services and a Bachelor of Rescue Services; that it is in Tampere; and that "All new police officers graduate from the Police University College in Tampere". Establishes nothing about police education in any other country. ACCESS NOTE: polamk.fi answered HTTP 403 to the request made in researching this page on 2026-10-10, and nothing was attempted to get around the refusal. An automated check on 2026-10-05, made from elsewhere, was served this page and found its text unchanged since it was read, so what is recorded here stood then.',
   },
   {
     id: 'fi-polamk-bachelor',
@@ -8077,7 +8077,7 @@ export const SOURCES: readonly SourceRecord[] = [
         "There is no upper age limit in the Police University College's student selection process.",
       ],
     },
-    note: 'SCOPE: the Finnish Bachelor of Police Services only. The institution’s own page, read directly. Supports that the degree "takes three years to complete the studies"; that it "qualifies to the position of a Senior Constable"; and the exclusivity statement, verbatim: "In Finland, you can only graduate as a police officer from the Police University College in Tampere". The credit value is NOT stated on this page and is not claimed from it. Graduate destinations named on the page are possibilities it lists, not outcomes this platform reports.',
+    note: 'SCOPE: the Finnish Bachelor of Police Services only. The institution’s own page, read directly. Supports that the degree "takes three years to complete the studies"; that it "qualifies to the position of a Senior Constable"; and the exclusivity statement, verbatim: "In Finland, you can only graduate as a police officer from the Police University College in Tampere". The credit value is NOT stated on this page and is not claimed from it. Graduate destinations named on the page are possibilities it lists, not outcomes this platform reports. ACCESS NOTE: polamk.fi answered HTTP 403 to the request made in researching this page on 2026-10-10, and nothing was attempted to get around the refusal. An automated check on 2026-10-05, made from elsewhere, was served this page and found its text unchanged since it was read, so what is recorded here stood then.',
   },
 
   /* ==================================================================== */
@@ -9166,7 +9166,7 @@ export const SOURCES: readonly SourceRecord[] = [
         'The national units of the police include the National Bureau of Investigation and the Police University College .',
       ],
     },
-    note: "SCOPE: the structure of the Finnish police. The service's own English page, read directly. Supports that the National Police Board is the central administrative authority steering and managing operative activities, that the local police is made up of 11 police departments, and — the fact cited here — that the national units of the police include the National Bureau of Investigation and the Police University College. That last sentence is what establishes the Police University College's operator. Establishes nothing about the College's own programmes.",
+    note: "SCOPE: the structure of the Finnish police. The service's own English page, read directly. Supports that the National Police Board is the central administrative authority steering and managing operative activities, that the local police is made up of 11 police departments, and — the fact cited here — that the national units of the police include the National Bureau of Investigation and the Police University College. Establishes nothing about the College's own programmes. CHANGED SINCE READ: an automated check on 2026-10-05 found this page's text different from the version read on 2026-09-19. It could not be read again: poliisi.fi answered HTTP 403 to the request made in researching it on 2026-10-10, although the same host had served that automated check. What changed is not known. The national-units sentence is also stated in the Police Administration Act, s 1, which now carries the College's place.",
   },
   {
     id: 'fi-polamk-site',
@@ -9181,7 +9181,7 @@ export const SOURCES: readonly SourceRecord[] = [
     jurisdiction: 'FI',
     volatility: 'structural',
     health: 'healthy',
-    note: "SCOPE: the Finnish Police University College's official web presence only. The institution's own site information page in English, read directly. Supports the English name the institution uses for itself, 'Police University College', and that it is responsible for the site as a whole — which is what establishes polamk.fi as its official presence. It supports NOTHING about programmes, admission or degrees, and none is claimed from it. ACCESS NOTE: on 2026-10-10 polamk.fi answered HTTP 403 to an automated request, both at this page and at its root, and nothing was attempted to get around the refusal. What is recorded here was read before that.",
+    note: "SCOPE: the Finnish Police University College's official web presence only. The institution's own site information page in English, read directly. Supports the English name the institution uses for itself, 'Police University College', and that it is responsible for the site as a whole — which is what establishes polamk.fi as its official presence. It supports NOTHING about programmes, admission or degrees, and none is claimed from it. ACCESS NOTE: on 2026-10-10 polamk.fi answered HTTP 403 to the requests made in researching this page, both at this page and at its root, and nothing was attempted to get around the refusal. An automated check on 2026-10-05, made from elsewhere, was served this page and found its text unchanged since it was read, so what is recorded here stood then.",
   },
   {
     id: 'fi-rajavartiolaki-578-2005',
@@ -9247,7 +9247,7 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'fi',
     jurisdiction: 'FI',
     volatility: 'structural',
-    note: 'SCOPE: which body is the customs authority under Union customs law, and where the Border Guard’s customs powers are set out. The consolidated Finnish text served by Finlex’s open-data service, in the version that incorporates Act 640/2026. Supports s 3, "Unionin tullilainsäädännössä tarkoitettu tulliviranomainen ja toimivaltainen viranomainen on Tulli, jollei erikseen toisin säädetä", and s 4, "Rajavartiolaitoksen oikeudesta suorittaa tullitoimenpiteitä säädetään rajavartiolain (578/2005) 24 §:ssä". The version cited is pinned.',
+    note: 'SCOPE: which body is the customs authority under Union customs law, and where the Border Guard’s customs powers are set out. The consolidated Finnish text served by Finlex’s open-data service, in the version that incorporates Act 640/2026. That Act takes effect on 1 March 2028 and changes only s 80, so the wording of ss 3 and 4 relied on here is in force now. Supports s 3, "Unionin tullilainsäädännössä tarkoitettu tulliviranomainen ja toimivaltainen viranomainen on Tulli, jollei erikseen toisin säädetä", and s 4, "Rajavartiolaitoksen oikeudesta suorittaa tullitoimenpiteitä säädetään rajavartiolain (578/2005) 24 §:ssä". The version cited is pinned.',
   },
   {
     id: 'fi-maahanmuuttovirasto-156-1995',
@@ -9264,7 +9264,7 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'fi',
     jurisdiction: 'FI',
     volatility: 'structural',
-    note: 'SCOPE: where the Finnish Immigration Service sits and what it decides. The consolidated Finnish text served by Finlex’s open-data service, in the version that incorporates Act 553/2026. Supports s 1, "Sisäministeriön hallinnonalalla toimii Maahanmuuttovirasto" (it operates in the Ministry of the Interior’s administrative branch), and s 2, "Maahanmuuttovirasto käsittelee ja ratkaisee ne ulkomaalaisia ja Suomen kansalaisuutta koskevat asiat, jotka laissa tai sen nojalla säädetään sen tehtäviksi". The version cited is pinned.',
+    note: 'SCOPE: where the Finnish Immigration Service sits and what it decides. The consolidated Finnish text served by Finlex’s open-data service, in the version that incorporates Act 553/2026. That Act takes effect on 1 January 2027 and changes only points 4 and 5 of s 2(2), so the wording of s 1 and s 2(1) relied on here is in force now. Supports s 1, "Sisäministeriön hallinnonalalla toimii Maahanmuuttovirasto" (it operates in the Ministry of the Interior’s administrative branch), and s 2, "Maahanmuuttovirasto käsittelee ja ratkaisee ne ulkomaalaisia ja Suomen kansalaisuutta koskevat asiat, jotka laissa tai sen nojalla säädetään sen tehtäviksi". The version cited is pinned.',
   },
   {
     id: 'fi-ulkomaalaislaki-301-2004',
@@ -9365,7 +9365,7 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'fi',
     jurisdiction: 'FI',
     volatility: 'structural',
-    note: 'SCOPE: which police unit is charged with forensic examinations, and for whom. The consolidated Finnish text served by Finlex’s open-data service, in the version that incorporates Decree 454/2026. Supports s 7, that the National Bureau of Investigation must "suorittaa tai hankkia esitutkinta-, syyttäjä- tai oikeusviranomaisen pyytämät rikostekniset tutkimukset" — perform or procure the forensic examinations requested by investigating, prosecuting or judicial authorities — and the other forensic examinations the police and other authorities need for police investigation, statutory supervision or accident investigation; and that it must "hankkia ja ylläpitää rikosteknisten tutkimusten suorittamiseksi tarvittavia vertailunäytekokoelmia" (maintain the reference collections forensic examinations need). The decree names the Bureau, not a laboratory. The version cited is pinned.',
+    note: 'SCOPE: which police unit is charged with forensic examinations, and for whom. The consolidated Finnish text served by Finlex’s open-data service, in the version that incorporates Decree 454/2026. That Decree takes effect on 1 January 2027 and changes only s 16(2), so the wording of s 7 relied on here is in force now. Supports s 7, that the National Bureau of Investigation must "suorittaa tai hankkia esitutkinta-, syyttäjä- tai oikeusviranomaisen pyytämät rikostekniset tutkimukset" — perform or procure the forensic examinations requested by investigating, prosecuting or judicial authorities — and the other forensic examinations the police and other authorities need for police investigation, statutory supervision or accident investigation; and that it must "hankkia ja ylläpitää rikosteknisten tutkimusten suorittamiseksi tarvittavia vertailunäytekokoelmia" (maintain the reference collections forensic examinations need). The decree names the Bureau, not a laboratory. The version cited is pinned.',
   },
   {
     id: 'fi-poliisin-hallinto-110-1992',
@@ -9381,7 +9381,7 @@ export const SOURCES: readonly SourceRecord[] = [
     authoritativeLanguage: 'fi',
     jurisdiction: 'FI',
     volatility: 'structural',
-    note: 'SCOPE: where the National Bureau of Investigation sits in the police administration. The consolidated Finnish text served by Finlex’s open-data service, in the version that incorporates Act 377/2026. Supports s 1, "Sisäministeriön alainen keskushallintoviranomainen on Poliisihallitus" (the National Police Board is the central authority under the Ministry of the Interior), and "Poliisihallituksen alaisia valtakunnallisia yksikköjä ovat keskusrikospoliisi ja Poliisiammattikorkeakoulu" (the Board’s national units are the National Bureau of Investigation and the Police University College). The Act itself says nothing about forensic examination. The version cited is pinned.',
+    note: 'SCOPE: where the National Bureau of Investigation sits in the police administration. The consolidated Finnish text served by Finlex’s open-data service, in the version that incorporates Act 377/2026. That Act takes effect on 1 January 2027 and changes only §§ 15b and 15k–15m, so the wording of s 1 relied on here is in force now. Supports s 1, "Sisäministeriön alainen keskushallintoviranomainen on Poliisihallitus" (the National Police Board is the central authority under the Ministry of the Interior), and "Poliisihallituksen alaisia valtakunnallisia yksikköjä ovat keskusrikospoliisi ja Poliisiammattikorkeakoulu" (the Board’s national units are the National Bureau of Investigation and the Police University College). The Act itself says nothing about forensic examination. The version cited is pinned.',
   },
   {
     id: 'fi-kuolemansyy-459-1973',
