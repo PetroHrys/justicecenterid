@@ -227,6 +227,43 @@ describe('a body that cannot be decoded as declared is a failure, with no finger
   });
 });
 
+describe('a pending migration cannot pass for renewed freshness', () => {
+  /*
+   * The case Wave 149 left open for the ten sources that did not answer: an entry accepted under the
+   * old UTF-8-only decoder, met again by the corrected transport reading the same legacy bytes. Its
+   * lease must not renew on that observation, whether the stored fingerprint is the old one or —
+   * the forged case — happens to equal the new one under the old version label.
+   */
+  it('an old html-text-2 acceptance does not renew on a legacy-decoded observation', async () => {
+    const corrected = await observe('/belgian');
+    expect(corrected.normalizerVersion).toBe('html-text-2+windows-1252');
+    const accepted = {
+      sourceId: corrected.sourceId,
+      fingerprint: fingerprint('sans pr\uFFFDjudice', 'html-text-2'),
+      normalizerVersion: 'html-text-2',
+      acceptedOn: '2026-09-19',
+      volatility: 'structural',
+    };
+    expect(mayAutoRenew(accepted, corrected)).toBe(false);
+    expect(mayAutoRenew({ ...accepted, fingerprint: corrected.fingerprint }, corrected)).toBe(
+      false,
+    );
+  });
+
+  it('a source that does not answer cannot renew either', async () => {
+    const accepted = {
+      sourceId: 'fixture',
+      fingerprint: (await observe('/belgian')).fingerprint,
+      normalizerVersion: 'html-text-2+windows-1252',
+      acceptedOn: '2026-10-10',
+      volatility: 'structural',
+    };
+    const refused = await observe('/missing');
+    expect(refused.outcome).not.toBe('content-observed');
+    expect(mayAutoRenew(accepted, refused)).toBe(false);
+  });
+});
+
 describe('versions: a decoding change is not a content change, and a content change still is', () => {
   it('UTF-8 text keeps html-text-2 and its fingerprint exactly', async () => {
     const o = await observe('/utf8');
