@@ -11,7 +11,7 @@ Enforced by `tests/content/ecosystem.test.ts` and `e2e/global-layers.spec.ts`.
 
 ## 1. What the registry claims, and what it refuses to claim
 
-`src/content/ecosystem.ts` holds 29 owner-supplied records. Being listed means **exactly
+`src/content/ecosystem.ts` holds 32 owner-supplied records (29 until Wave 136). Being listed means **exactly
 two things**:
 
 1. the owner of this repository supplied the name and the URL, and
@@ -43,6 +43,19 @@ own product links.
 All 22 websites and all 13 store listings were **content-confirmed**, not merely
 status-probed: each was fetched with a browser user-agent, followed through redirects, and
 its `<title>` read back and recorded.
+
+### Re-verification (2026-10-10, Wave 136)
+
+Every listed destination was checked again: 25 websites and 15 store listings. Three website
+titles had changed and are recorded as served today (Twin Phone, Twin Phone Enterprise, Talent
+Partner ID), as had one App Store title (PDF Editor). The App Store pages answered HTTP 429 to
+an automated request, so those listings were read through Apple's own lookup service, which
+returns the same listing data. `twin-phone.com` redirects to `www.twin-phone.com/en`; the
+record keeps the owner-supplied address. Three records were added — SocialSportHub,
+University4Students and LogisticID — and two were enriched rather than duplicated: Fax gained
+the faxB2B website, and Twin Phone gained its two store listings. faxB2B's own Terms of Use
+state that they cover the website and web app and "not mobile apps", so the directory says on
+that card that the two are separate services.
 
 One record is `unverified`: **JusticeCenterID itself**, because the canonical domain does
 not resolve yet — the site has not been deployed. That is honest rather than awkward, and
