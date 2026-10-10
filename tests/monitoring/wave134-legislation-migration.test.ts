@@ -144,3 +144,21 @@ describe('Wave 134 — nothing observed for availability carries a scope', () =>
     }
   });
 });
+
+describe('Wave 134 — the programme record', () => {
+  const record = () => readFileSync('docs/research/wave-134-programme-record.md', 'utf8');
+
+  it('accounts for every migrated section by name', () => {
+    for (const s of LEGISLATION()) {
+      expect(record(), `${s.id} is missing from the programme record`).toContain(`\`${s.id}\``);
+    }
+  });
+
+  it('states the proof, the limits, and what should come next', () => {
+    expect(record()).toMatch(/Mutation proofs: \d+, all killed/);
+    expect(record()).toMatch(/## 7\. Open findings and limitations/);
+    for (const wave of [135, 136, 137, 138, 139]) {
+      expect(record(), `Wave ${wave} is not recommended`).toContain(`Wave ${wave}`);
+    }
+  });
+});
