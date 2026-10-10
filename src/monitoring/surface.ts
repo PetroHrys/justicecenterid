@@ -132,6 +132,12 @@ export const EVIDENCE_SCOPE_REASON_KINDS = [
   'empty-default-region',
   /** The default region has content, but the cited claim is rendered outside it. */
   'evidence-outside-default-region',
+  /**
+   * The publisher serves the cited provision as structured data on its own linked route, and the
+   * provision — its words, extent and in-force status — is the evidence, read by the provision
+   * model (Waves 133–134). Not an HTML region at all, which is why it needs a kind of its own.
+   */
+  'structured-provision',
 ] as const;
 
 export type EvidenceScopeReasonKind = (typeof EVIDENCE_SCOPE_REASON_KINDS)[number];
@@ -176,6 +182,17 @@ export interface EvidenceScope {
    * depending on where it runs. Authors write anchors as the publisher writes them.
    */
   anchors?: readonly string[];
+  /**
+   * The territorial extent the record's claim relies on, as the publisher's structured data
+   * states it — "E+W", "N.I.", "E+W+S+N.I." (`provision` mode only, Wave 134).
+   *
+   * The extent is already in a provision's fingerprint, so a change would be noticed without
+   * this. What this adds is the record's own statement of which extent it relies on, checked: a
+   * provision now read with a different extent is a scope that was not found, and a person is
+   * asked to look, exactly as an extent anchor on the HTML page did before the provision model.
+   * Data, compared for equality; never a pattern.
+   */
+  extent?: string;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -242,7 +259,9 @@ export function scopeIdentity(scope: EvidenceScope | undefined): string {
    * page text never contains control characters.
    */
   const anchors = [...(resolved.anchors ?? [])].sort().join('\u001F');
-  return `${resolved.mode}/${resolved.version}/${anchors}`;
+  /* Appended only when declared, so every identity written before Wave 134 is unchanged. */
+  const extent = resolved.extent === undefined ? '' : `/extent=${resolved.extent}`;
+  return `${resolved.mode}/${resolved.version}/${anchors}${extent}`;
 }
 
 /* -------------------------------------------------------------------------- */

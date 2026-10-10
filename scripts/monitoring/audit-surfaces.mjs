@@ -69,6 +69,22 @@ for (const source of SOURCES) {
     if (!Number.isInteger(scope.version) || scope.version < 1) {
       fail(id, 'declares a scope with no usable version');
     }
+    /*
+     * A declared extent (Wave 134) is data compared for equality with what a provision document
+     * states. It has a meaning only for the provision model, and only in the publisher's own
+     * notation; anything else is a typo that would fail every run.
+     */
+    if (scope.extent !== undefined) {
+      if (scope.mode !== 'provision') {
+        fail(id, `declares an extent under the ${scope.mode} region, which cannot read one`);
+      }
+      if (
+        typeof scope.extent !== 'string' ||
+        !/^(?:E|W|S|N\.I\.)(?:\+(?:E|W|S|N\.I\.))*$/.test(scope.extent)
+      ) {
+        fail(id, `declares the extent "${scope.extent}", which is not an extent`);
+      }
+    }
     if (scope.anchors) {
       anchored += 1;
       if (scope.anchors.length === 0) {

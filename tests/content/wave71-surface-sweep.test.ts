@@ -30,6 +30,25 @@ import { ROUTED_POLICE_INSTITUTIONS } from '@/content/police-institutions';
 const RECORD = 'docs/monitoring/evidence-surfaces.md';
 const prose = () => readFileSync(RECORD, 'utf8').replace(/\s+/g, ' ');
 
+/**
+ * Whether a source still watches the extent its claims rest on (revised in Wave 134).
+ *
+ * Until Wave 134 the only way was an anchor on the marker legislation.gov.uk prints beside the
+ * heading ("E+W+S", "U.K."). The provision model reads the extent from the publisher's own data
+ * instead, and a provision scope DECLARES the extent it relies on: a provision read with any other
+ * extent is a scope not found. Both are the same promise; the second is checked against data
+ * rather than against a printed label. The publisher's data writes the whole United Kingdom as
+ * "E+W+S+N.I." where its page prints "U.K.".
+ */
+function watchesExtent(source: ReturnType<typeof getSource>, marker: string): boolean {
+  const scope = source?.evidenceScope;
+  if (!scope) return false;
+  if (scope.mode === 'provision') {
+    return scope.extent === (marker === 'U.K.' ? 'E+W+S+N.I.' : marker);
+  }
+  return (scope.anchors ?? []).includes(marker);
+}
+
 const UK_SECTIONS: Record<string, string> = {
   'uk-rtsa-2003-s31': 'E+W+S',
   'uk-energy-act-2004-s56': 'E+W+S',
@@ -57,9 +76,9 @@ describe('Wave 71 — the extent is watched, not merely asserted', () => {
       const source = getSource(id)!;
       expect(source, `${id} is gone`).toBeDefined();
       expect(
-        source.evidenceScope?.anchors ?? [],
+        watchesExtent(source, extent),
         `${id} no longer anchors on the extent it asserts`,
-      ).toContain(extent);
+      ).toBe(true);
     }
   });
 
@@ -80,7 +99,7 @@ describe('Wave 71 — the extent is watched, not merely asserted', () => {
       );
       const anchored = scope.sources
         .map((id) => getSource(id))
-        .filter((s) => s?.evidenceScope?.anchors?.includes(marker));
+        .filter((s) => watchesExtent(s, marker));
       expect(
         anchored.length,
         `${slug} claims ${marker} but cites no source that watches it`,
@@ -95,10 +114,25 @@ describe('Wave 71 — the extent is watched, not merely asserted', () => {
      * normalization strips. Pointing an observation there would buy quiet by un-watching the
      * fact.
      */
+    /*
+     * REVISITED IN WAVE 134, on the evidence this guard was written against. `/data.html` carries
+     * the extent only as an attribute the HTML normalizer strips, and that is still refused. The
+     * XML route is different in kind: the provision model reads `RestrictExtent` as data, folds it
+     * into the fingerprint, and checks it against the extent the scope declares
+     * (docs/research/wave-133-legislation-evidence-model.md). So `/data.xml` is allowed exactly
+     * when the source is read by that model and declares its extent; every other view stays out.
+     */
     for (const id of Object.keys(UK_SECTIONS)) {
       const source = getSource(id)!;
       for (const url of [source.url, source.observationUrl]) {
         if (!url) continue;
+        if (
+          /\/data\.xml$/.test(url) &&
+          source.evidenceScope?.mode === 'provision' &&
+          source.evidenceScope.extent !== undefined
+        ) {
+          continue;
+        }
         expect(url, `${id} is observed at a view that cannot show the extent`).not.toMatch(
           /\/data\.(html|xml|akn)$/,
         );

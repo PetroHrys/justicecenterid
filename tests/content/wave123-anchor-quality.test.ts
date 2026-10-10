@@ -1,6 +1,21 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { SOURCES, getSource } from '@/content/sources';
+import { scopeIdentity } from '@/monitoring/surface';
+
+/**
+ * Wave 134 moved the nineteen legislation.gov.uk sections to the provision model, which reads a
+ * section's extent from the publisher's data and checks it against the extent the scope declares.
+ * Ten of the anchors this audit ruled on were extent markers printed on the HTML page; for those
+ * sections the declared extent now carries the same promise, checked against data rather than a
+ * label. These guards accept either form and say which they found.
+ */
+function declaresExtent(id: string, marker: string): boolean {
+  const scope = getSource(id)?.evidenceScope;
+  return (
+    scope?.mode === 'provision' && scope.extent === (marker === 'U.K.' ? 'E+W+S+N.I.' : marker)
+  );
+}
 
 /**
  * Wave 123 — what a single-word anchor has to be worth.
@@ -98,6 +113,8 @@ describe('Wave 123 — the audit result holds in the corpus', () => {
     for (const [id, gone, arrived] of replaced) {
       const anchors = getSource(id)?.evidenceScope?.anchors ?? [];
       expect(anchors, `${id} still declares the anchor the audit rejected`).not.toContain(gone);
+      /* Superseded in Wave 134 by a declared extent, which is the stronger form of the same promise. */
+      if (declaresExtent(id, 'N.I.')) continue;
       expect(anchors, `${id} no longer declares the anchor the audit chose`).toContain(arrived);
     }
   });
@@ -111,7 +128,7 @@ describe('Wave 123 — the audit result holds in the corpus', () => {
     for (const id of ['ni-police-act-1998-s51', 'ni-police-act-1998-s55']) {
       const anchors = getSource(id)?.evidenceScope?.anchors ?? [];
       expect(
-        anchors.some((a) => a.endsWith('N.I.') && a.length > 20),
+        anchors.some((a) => a.endsWith('N.I.') && a.length > 20) || declaresExtent(id, 'N.I.'),
         `${id} no longer asserts its territorial extent at all`,
       ).toBe(true);
     }
@@ -167,16 +184,26 @@ describe('Wave 123 — the audit result holds in the corpus', () => {
       ['uk-cca-2013-s10', 'U.K.'],
     ];
     expect(kept.length, 'the kept list no longer matches the audited result').toBe(26);
+    let superseded = 0;
     for (const [id, anchor] of kept) {
+      if (declaresExtent(id, anchor)) {
+        /* An extent marker now carried as a declared, data-checked extent (Wave 134). */
+        superseded += 1;
+        continue;
+      }
       expect(
         getSource(id)?.evidenceScope?.anchors,
         `${id} has lost the audited anchor "${anchor}"`,
       ).toContain(anchor);
     }
     expect(
+      superseded,
+      'the ten legislation extent markers are not all carried as extents',
+    ).toBe(10);
+    expect(
       singleWordAnchors().length,
       'the corpus carries single-word anchors the audit never saw',
-    ).toBe(kept.length);
+    ).toBe(kept.length - superseded);
   });
 
   it('the scopes it changed were re-accepted, so runtime saw what the data declares', () => {
@@ -193,11 +220,11 @@ describe('Wave 123 — the audit result holds in the corpus', () => {
       'ni-police-act-1998-s51',
       'ni-police-act-1998-s55',
     ]) {
-      const anchors = [...(getSource(id)?.evidenceScope?.anchors ?? [])].sort().join('\u001F');
+      /* Read from the scope itself: two of these moved to the provision model in Wave 134. */
       expect(
         baseline[id]?.scopeIdentity,
         `${id} declares a scope the accepted baseline has never seen`,
-      ).toBe(`document/1/${anchors}`);
+      ).toBe(scopeIdentity(getSource(id)?.evidenceScope));
     }
   });
 });

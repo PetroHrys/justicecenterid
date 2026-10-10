@@ -161,6 +161,22 @@ describe('Wave 121 — the rationale exists, and says something checkable', () =
         expect(detail, `${source.id} claims an empty default region without saying so`).toMatch(
           /empty default region|default region .{0,30}empty/i,
         );
+      } else if (kind === 'structured-provision') {
+        /*
+         * The third kind (Wave 134): not an HTML region at all. The detail must say that the
+         * publisher serves the provision as structured data and that the provision is the
+         * evidence — and must not borrow the vocabulary of the two region findings.
+         */
+        expect(detail, `${source.id} claims structured data without saying so`).toMatch(
+          /structured data/i,
+        );
+        expect(detail, `${source.id} does not say the provision is the evidence`).toMatch(
+          /provision itself .{0,80}is the evidence/i,
+        );
+        expect(
+          detail,
+          `${source.id} describes an HTML region under the wrong kind`,
+        ).not.toMatch(/default region/i);
       } else {
         expect(
           detail,
@@ -251,10 +267,14 @@ describe('Wave 121 — the rationale exists, and says something checkable', () =
       const scope = source.evidenceScope!;
       const identity = scopeIdentity(scope);
       const anchors = scope.anchors ?? [];
+      /* A declared extent (provision mode, Wave 134) is part of what the scope promises. */
+      const extent = scope.extent === undefined ? '' : `/extent=${scope.extent}`;
       expect(
         identity,
         `${source.id} has a scope identity that is no longer mode/version/anchors`,
-      ).toBe(`${scope.mode}/${scope.version}/${[...anchors].sort().join(UNIT_SEPARATOR)}`);
+      ).toBe(
+        `${scope.mode}/${scope.version}/${[...anchors].sort().join(UNIT_SEPARATOR)}${extent}`,
+      );
       expect(
         identity.includes(source.evidenceScopeReason!.detail),
         `${source.id} has let its rationale into scope identity`,

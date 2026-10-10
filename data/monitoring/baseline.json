@@ -1417,10 +1417,17 @@
       "url": "https://www.cps.gov.uk/about-cps"
     },
     "ew-cra-2005-s3": {
-      "acceptedOn": "2026-09-19",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "47a18a08fc257b06bf3cb6b223623fe4318e327fbb5ba4a938af9c5edee56bbc",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "af54689a8ae2fc1ee2152d3dcf78b1238c764d0478c095637c514b6cd4848a30",
       "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "47a18a08fc257b06bf3cb6b223623fe4318e327fbb5ba4a938af9c5edee56bbc",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T17:32:09.740Z"
+        },
         {
           "acceptedOn": "2026-09-18",
           "fingerprint": "28c00b21ba2a8725b09644edba55e78f903519555e6d7cd42a33daaf07ef57b6",
@@ -1428,12 +1435,12 @@
           "observedAt": "2026-09-18T06:52:33.587Z"
         }
       ],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:09.740Z",
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:21.502Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/U.K.\u001fmust uphold the continued independence of the judiciary",
+      "scopeIdentity": "provision/2/Subsection (1) does not impose any duty which it would be within the legislative competence of the Scottish Parliament to impose\u001fmust uphold the continued independence of the judiciary/extent=E+W+S+N.I.",
       "sourceId": "ew-cra-2005-s3",
-      "url": "https://www.legislation.gov.uk/ukpga/2005/4/section/3"
+      "url": "https://www.legislation.gov.uk/ukpga/2005/4/section/3/data.xml"
     },
     "ew-hmpps-about": {
       "acceptedOn": "2026-09-18",
@@ -1503,10 +1510,17 @@
       "url": "https://www.judiciary.uk/about-the-judiciary/our-justice-system/jurisdictions/"
     },
     "ew-pace-1984-s24": {
-      "acceptedOn": "2026-09-19",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "03554e52b29402df4b387b71252902f5424f0cf1d89d0627b6d18d349eca142e",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "75ba87497fea10dc941c0a8730eb4be21a5392bc4143509ad564630f0e4ef685",
+      "fingerprint": "2ee9933beb3d2f905ce5ce2bd332b4c54304658cba5958607b64ac5655402a5c",
       "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "03554e52b29402df4b387b71252902f5424f0cf1d89d0627b6d18d349eca142e",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T17:32:09.928Z"
+        },
         {
           "acceptedOn": "2026-09-18",
           "fingerprint": "7154052ee7442c89239aca561723927f2a49bb18b14f34ac0ea155f95b4ce316",
@@ -1514,18 +1528,25 @@
           "observedAt": "2026-09-18T06:52:32.874Z"
         }
       ],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:09.928Z",
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:21.301Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/A constable may arrest without a warrant\u001fE+W",
+      "scopeIdentity": "provision/2/If a constable has reasonable grounds for suspecting that an offence has been committed, he may arrest without a warrant anyone whom he has reasonable grounds to suspect of being guilty of it\u001fanyone whom he has reasonable grounds for suspecting to be committing an offence/extent=E+W",
       "sourceId": "ew-pace-1984-s24",
-      "url": "https://www.legislation.gov.uk/ukpga/1984/60/section/24"
+      "url": "https://www.legislation.gov.uk/ukpga/1984/60/section/24/data.xml"
     },
     "ew-pcc-act-2011-s1": {
-      "acceptedOn": "2026-09-19",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "6316b957e2f98002a6dae0bc76bd2d7bcd9322bd06d29e0ee27f441133eb88ca",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "b582e95b6dfd7c45ea4232fee6d651cd1376df61bbf8a68b4c9c8dde4c39ca85",
       "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "6316b957e2f98002a6dae0bc76bd2d7bcd9322bd06d29e0ee27f441133eb88ca",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T17:32:10.113Z"
+        },
         {
           "acceptedOn": "2026-09-18",
           "fingerprint": "51397c337ec988fa46fa1f47b6877a3685c22177273039ac6328c975ebbb11a1",
@@ -1533,24 +1554,32 @@
           "observedAt": "2026-09-18T06:52:31.618Z"
         }
       ],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:10.113Z",
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:20.902Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/E+W\u001fThere is to be a police and crime commissioner for each police area",
+      "scopeIdentity": "provision/2/A police and crime commissioner is a corporation sole\u001fThere is to be a police and crime commissioner for each police area listed in Schedule 1 to the Police Act 1996/extent=E+W",
       "sourceId": "ew-pcc-act-2011-s1",
-      "url": "https://www.legislation.gov.uk/ukpga/2011/13/section/1"
+      "url": "https://www.legislation.gov.uk/ukpga/2011/13/section/1/data.xml"
     },
     "ew-police-act-1996-s1": {
-      "acceptedOn": "2026-09-18",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "d80ba53ef5217a3aabfd8b5e188573f0549652d39dcb83eb0aa139476755d5d1",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:52:30.862Z",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "7b75be7a55f28aca52e19a4d6f79ee9653fe69cbda74acd185589791067d0ff4",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "d80ba53ef5217a3aabfd8b5e188573f0549652d39dcb83eb0aa139476755d5d1",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:52:30.862Z"
+        }
+      ],
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:20.700Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/E+W\u001fEngland and Wales shall be divided into police areas",
+      "scopeIdentity": "provision/2/England and Wales shall be divided into police areas\u001fthe City of London police area/extent=E+W",
       "sourceId": "ew-police-act-1996-s1",
-      "url": "https://www.legislation.gov.uk/ukpga/1996/16/section/1"
+      "url": "https://www.legislation.gov.uk/ukpga/1996/16/section/1/data.xml"
     },
     "ew-police-eligibility-criteria": {
       "acceptedOn": "2026-09-19",
@@ -1572,16 +1601,24 @@
       "url": "https://www.joiningthepolice.co.uk/is-policing-right-for-me/common-questions"
     },
     "ew-posa-1985-s3": {
-      "acceptedOn": "2026-09-18",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "c5142e0417d70f0b7658e92407304592b20d8bbc6e664fe5f99fc4c9b8105a53",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:52:32.091Z",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "fc017cf89de1533324d32c7e0c56e0471e6967d95fb250cb7274b7d5389a9d9a",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "c5142e0417d70f0b7658e92407304592b20d8bbc6e664fe5f99fc4c9b8105a53",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:52:32.091Z"
+        }
+      ],
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:21.104Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/E+W\u001funder the superintendence of the Attorney General",
+      "scopeIdentity": "provision/2/The Director shall discharge his functions under this or any other enactment under the superintendence of the Attorney General\u001fto take over the conduct of all criminal proceedings, other than specified proceedings, instituted on behalf of a police force/extent=E+W",
       "sourceId": "ew-posa-1985-s3",
-      "url": "https://www.legislation.gov.uk/ukpga/1985/23/section/3"
+      "url": "https://www.legislation.gov.uk/ukpga/1985/23/section/3/data.xml"
     },
     "fi-intermin-police": {
       "acceptedOn": "2026-09-19",
@@ -2224,10 +2261,17 @@
       "url": "https://www.justice-ni.gov.uk/topics/courts-and-tribunals"
     },
     "ni-police-act-1998-s51": {
-      "acceptedOn": "2026-09-19",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "9795b2f49abbc672163b2d99b0f413a10fffca87cbfb3732628d206973c15987",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "c488cc631f47460b3911822bceef75e7062d8fb79da543b191ce58c918fdc967",
       "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "9795b2f49abbc672163b2d99b0f413a10fffca87cbfb3732628d206973c15987",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T21:26:39.824Z"
+        },
         {
           "acceptedOn": "2026-09-18",
           "fingerprint": "a1ccc37698684074c87c8000c9494698bd55ae982f6dd6a884601381cba7933a",
@@ -2235,18 +2279,25 @@
           "observedAt": "2026-09-18T08:53:31.205Z"
         }
       ],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T21:26:39.824Z",
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:22.693Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/The Police Ombudsman for Northern Ireland. N.I.\u001fthere shall be a Police Ombudsman for Northern Ireland",
+      "scopeIdentity": "provision/2/shall by that name be a corporation sole\u001fthere shall be a Police Ombudsman for Northern Ireland/extent=N.I.",
       "sourceId": "ni-police-act-1998-s51",
-      "url": "https://www.legislation.gov.uk/ukpga/1998/32/section/51"
+      "url": "https://www.legislation.gov.uk/ukpga/1998/32/section/51/data.xml"
     },
     "ni-police-act-1998-s55": {
-      "acceptedOn": "2026-09-19",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "9ff3b2609246dcba2202011171c8ac37dbd4455b9bdedb0f01fbbcbff99752ab",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "2afbe8e2e7e368a64bd69fb78bac5ef01160533cba6ff1b7d0ed7899da370683",
       "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "9ff3b2609246dcba2202011171c8ac37dbd4455b9bdedb0f01fbbcbff99752ab",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T21:26:40.164Z"
+        },
         {
           "acceptedOn": "2026-09-18",
           "fingerprint": "f105dae760bd5e099de1c948c34428666f469f54b82d25687c3a38413d76575f",
@@ -2254,72 +2305,112 @@
           "observedAt": "2026-09-18T08:53:31.918Z"
         }
       ],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T21:26:40.164Z",
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:22.897Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/Consideration of other matters by the Ombudsman. N.I.\u001fmay have resulted in the death of some other person",
+      "scopeIdentity": "provision/2/may have resulted in the death of some other person\u001fmay refer to the Ombudsman any matter which/extent=N.I.",
       "sourceId": "ni-police-act-1998-s55",
-      "url": "https://www.legislation.gov.uk/ukpga/1998/32/section/55"
+      "url": "https://www.legislation.gov.uk/ukpga/1998/32/section/55/data.xml"
     },
     "ni-police-act-2000-s1": {
-      "acceptedOn": "2026-09-19",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "03f74df5e1aa67d058b94fe93e498263956cda15d24bc46ddeb609f4a2872dfd",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T19:25:54.962Z",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "598a3060b7a6b4945d218dcf7fc137ce80766f240b6224435e41332d1147566d",
+      "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "03f74df5e1aa67d058b94fe93e498263956cda15d24bc46ddeb609f4a2872dfd",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T19:25:54.962Z"
+        }
+      ],
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:19.903Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/shall continue in being as the Police Service of Northern Ireland\u001fstyled for operational purposes",
+      "scopeIdentity": "provision/2/The body of constables known as the Royal Ulster Constabulary shall continue in being as the Police Service of Northern Ireland\u001fstyled for operational purposes/extent=N.I.",
       "sourceId": "ni-police-act-2000-s1",
-      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/1"
+      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/1/data.xml"
     },
     "ni-police-act-2000-s2": {
-      "acceptedOn": "2026-09-19",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "692d70ac7b4b36fdccd9ce23bad57a1ab70cac508bb538c985a325bcc6534857",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T19:25:55.333Z",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "06e6f02f41f1f2dabf38112c9d18c0f1c37408334089e3dbf20dd7eb68dfb47d",
+      "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "692d70ac7b4b36fdccd9ce23bad57a1ab70cac508bb538c985a325bcc6534857",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T19:25:55.333Z"
+        }
+      ],
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:20.105Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/The Police Authority for Northern Ireland is hereby dissolved\u001fbody corporate to be known as the Northern Ireland Policing Board",
+      "scopeIdentity": "provision/2/The Police Authority for Northern Ireland is hereby dissolved\u001fThere shall be a body corporate to be known as the Northern Ireland Policing Board/extent=N.I.",
       "sourceId": "ni-police-act-2000-s2",
-      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/2"
+      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/2/data.xml"
     },
     "ni-police-act-2000-s3": {
-      "acceptedOn": "2026-09-19",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "12a8f95e26eaf3f22c15d26398f33415b0c5f3b66ee2225b290a3f4dd60c8650",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T19:25:55.953Z",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "d7b3a239dd03ba5027d7096931e3c01be35a93dc6124ac873875ad723a8c7a99",
+      "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "12a8f95e26eaf3f22c15d26398f33415b0c5f3b66ee2225b290a3f4dd60c8650",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T19:25:55.953Z"
+        }
+      ],
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:20.304Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/The Board shall secure the maintenance of the police in Northern Ireland\u001fhold the Chief Constable to account",
+      "scopeIdentity": "provision/2/The Board shall secure the maintenance of the police in Northern Ireland\u001fhold the Chief Constable to account for the exercise of his functions/extent=N.I.",
       "sourceId": "ni-police-act-2000-s3",
-      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/3"
+      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/3/data.xml"
     },
     "ni-police-act-2000-s32": {
-      "acceptedOn": "2026-09-18",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "7111fc958f8ceb00203adc52c3954f08444fa0a72855cc32e79455f914d932e1",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:57:24.603Z",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "c251116717537f8b8f06c62ad38b6b221e3306ab450f477d0870c8a7230dd2bd",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "7111fc958f8ceb00203adc52c3954f08444fa0a72855cc32e79455f914d932e1",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:57:24.603Z"
+        }
+      ],
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:19.704Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/General functions of the police\u001fto protect life and property",
+      "scopeIdentity": "provision/2/It shall be the general duty of police officers\u001fto protect life and property\u001fto take measures to bring the offender to justice/extent=N.I.",
       "sourceId": "ni-police-act-2000-s32",
-      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/32"
+      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/32/data.xml"
     },
     "ni-police-act-2000-s33": {
-      "acceptedOn": "2026-09-19",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "6f8d9060176724519e8583bc4d55a700c45a644488e11781a577239fea61c205",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T19:25:56.608Z",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "c6a1d64815e1a9c36a76dcadf4556e3b969101fea2f2d822342697dce1c07aec",
+      "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "6f8d9060176724519e8583bc4d55a700c45a644488e11781a577239fea61c205",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T19:25:56.608Z"
+        }
+      ],
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:20.502Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/The police shall be under the direction and control of the Chief Constable\u001fshall have regard to the policing plan",
+      "scopeIdentity": "provision/2/The Chief Constable shall have regard to the policing plan in discharging his functions\u001fThe police shall be under the direction and control of the Chief Constable/extent=N.I.",
       "sourceId": "ni-police-act-2000-s33",
-      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/33"
+      "url": "https://www.legislation.gov.uk/ukpga/2000/32/section/33/data.xml"
     },
     "ni-pps-about": {
       "acceptedOn": "2026-09-18",
@@ -3009,10 +3100,17 @@
       "url": "https://www.copfs.gov.uk/about-copfs/"
     },
     "sc-pfra-2012-s1": {
-      "acceptedOn": "2026-09-19",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "f5ac05a7721a39713c2fe28ee033f0f65001f85fbf5e81f20a02358d0afae89b",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "60575dc545efd6caea62f4cae997db2ed5c8b71572c65521e8965c2e74123de5",
       "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "f5ac05a7721a39713c2fe28ee033f0f65001f85fbf5e81f20a02358d0afae89b",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T17:32:11.719Z"
+        },
         {
           "acceptedOn": "2026-09-18",
           "fingerprint": "0898ba774f8c0036d38527efbdeb5636d383f850f3cef9245e637f5666c53c91",
@@ -3020,18 +3118,25 @@
           "observedAt": "2026-09-18T06:57:22.400Z"
         }
       ],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:11.719Z",
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:19.508Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/Scottish Police Authority\u001fbody corporate",
+      "scopeIdentity": "provision/2/Schedule 1 makes provision about the Authority's constitution, members and staff\u001fThere is established a body corporate to be known as the Scottish Police Authority/extent=S",
       "sourceId": "sc-pfra-2012-s1",
-      "url": "https://www.legislation.gov.uk/asp/2012/8/section/1"
+      "url": "https://www.legislation.gov.uk/asp/2012/8/section/1/data.xml"
     },
     "sc-pfra-2012-s6": {
-      "acceptedOn": "2026-09-19",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "fd886a8ae692efb051b5013a91896a29fae9947ba9b02171e1e2471fefdcd19f",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "11b9389cffd08e6f55654eea3980670a7c96704f623a532051b07e5b90673716",
       "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "fd886a8ae692efb051b5013a91896a29fae9947ba9b02171e1e2471fefdcd19f",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T17:32:11.906Z"
+        },
         {
           "acceptedOn": "2026-09-18",
           "fingerprint": "f0406abbed19b9db1c5cbe4d040f66cd6ce9f4b3b1d9f881151905bb1b1f4546",
@@ -3039,12 +3144,12 @@
           "observedAt": "2026-09-18T06:57:21.965Z"
         }
       ],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:11.906Z",
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:19.306Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/The Police Service of Scotland\u001fa constable holding the office of chief constable",
+      "scopeIdentity": "provision/2/There is to be a constabulary to be known as the Police Service of Scotland\u001fa constable holding the office of chief constable/extent=S",
       "sourceId": "sc-pfra-2012-s6",
-      "url": "https://www.legislation.gov.uk/asp/2012/8/section/6"
+      "url": "https://www.legislation.gov.uk/asp/2012/8/section/6/data.xml"
     },
     "sc-pirc-about": {
       "acceptedOn": "2026-09-18",
@@ -3427,40 +3532,64 @@
       "url": "https://careers.btp.police.uk/about-us/what-makes-us-different/"
     },
     "uk-cca-2013-s1": {
-      "acceptedOn": "2026-09-18",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "76241841ed811e29d3214b99dc7bcf0ac40656bd0a8c415490f7e183c4ff0e39",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:08:38.577Z",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "254b8d3d0b15d5ab2499c52f7763c087b284f6277edc7ac5b28ee6126bc89d20",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "76241841ed811e29d3214b99dc7bcf0ac40656bd0a8c415490f7e183c4ff0e39",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:08:38.577Z"
+        }
+      ],
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:22.102Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/U.K.\u001fcrime-reduction function\u001fthe function of the NCA itself instituting criminal proceedings in Scotland",
+      "scopeIdentity": "provision/2/A National Crime Agency, consisting of the NCA officers, is to be formed\u001fcrime-reduction function\u001fthe function of the NCA itself instituting criminal proceedings in Scotland/extent=E+W+S+N.I.",
       "sourceId": "uk-cca-2013-s1",
-      "url": "https://www.legislation.gov.uk/ukpga/2013/22/section/1"
+      "url": "https://www.legislation.gov.uk/ukpga/2013/22/section/1/data.xml"
     },
     "uk-cca-2013-s10": {
-      "acceptedOn": "2026-09-18",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "ebaeb780279679979e741161329b9d4df70ca99947fcd32050fedee76d646fba",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:08:39.500Z",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "0cf6d94240078c9cc9a97f5d0fa81d6e08c8df935223e8ddfad6d74d7d7d342a",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "ebaeb780279679979e741161329b9d4df70ca99947fcd32050fedee76d646fba",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:08:39.500Z"
+        }
+      ],
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:22.494Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/U.K.\u001fhas received adequate training in respect of the exercise of those powers\u001fthe powers and privileges of a constable",
+      "scopeIdentity": "provision/2/The Director General may designate any other NCA officer as a person having one or more of the following\u001fhas received adequate training in respect of the exercise of those powers\u001fthe powers and privileges of a constable/extent=E+W+S+N.I.",
       "sourceId": "uk-cca-2013-s10",
-      "url": "https://www.legislation.gov.uk/ukpga/2013/22/section/10"
+      "url": "https://www.legislation.gov.uk/ukpga/2013/22/section/10/data.xml"
     },
     "uk-cca-2013-s5": {
-      "acceptedOn": "2026-09-18",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "63c5c81c26cba8165ab24daacc95054c63d55dff9af922a16adf101f04cf82ee",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:08:39.039Z",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "2deb37301fece217266c46322f717e2ce1a8961a564418bba4cc6aeb2d889d03",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "63c5c81c26cba8165ab24daacc95054c63d55dff9af922a16adf101f04cf82ee",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:08:39.039Z"
+        }
+      ],
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:22.297Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/U.K.\u001fthe Chief Constable of the British Transport Police\u001fthe chief officer of an England and Wales police force",
+      "scopeIdentity": "provision/2/may perform a task if the Director General requests the person to perform it\u001fthe Chief Constable of the British Transport Police\u001fthe chief officer of an England and Wales police force/extent=E+W+S+N.I.",
       "sourceId": "uk-cca-2013-s5",
-      "url": "https://www.legislation.gov.uk/ukpga/2013/22/section/5"
+      "url": "https://www.legislation.gov.uk/ukpga/2013/22/section/5/data.xml"
     },
     "uk-cnc-about": {
       "acceptedOn": "2026-09-20",
@@ -3475,10 +3604,17 @@
       "url": "https://www.gov.uk/government/organisations/civil-nuclear-constabulary/about"
     },
     "uk-energy-act-2004-s56": {
-      "acceptedOn": "2026-09-19",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "8306a1b85a0cab0d8ea25e9a0c89aecbee1ddb8606d5f0c7d6ac142d073c0ec7",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "cbe185e8f6e2fc46279d286fcd9f62899a40cbde8f2348d09a8f94a2a021e3ff",
       "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "8306a1b85a0cab0d8ea25e9a0c89aecbee1ddb8606d5f0c7d6ac142d073c0ec7",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T17:32:16.344Z"
+        },
         {
           "acceptedOn": "2026-09-18",
           "fingerprint": "997d6fb84d28824f8ee63ea7ce4572e6a7755c74ec6c693fee0df7f64f081054",
@@ -3486,12 +3622,12 @@
           "observedAt": "2026-09-18T06:08:38.070Z"
         }
       ],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T17:32:16.344Z",
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:21.901Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/E+W+S\u001feverywhere within 5 kilometres of such a place\u001fto safeguard nuclear material which is in transit",
+      "scopeIdentity": "provision/2/A member of the Constabulary shall have the powers and privileges of a constable\u001feverywhere within 5 kilometres of such a place\u001fto safeguard nuclear material which is in transit/extent=E+W+S",
       "sourceId": "uk-energy-act-2004-s56",
-      "url": "https://www.legislation.gov.uk/ukpga/2004/20/section/56"
+      "url": "https://www.legislation.gov.uk/ukpga/2004/20/section/56/data.xml"
     },
     "uk-nca-who-we-are": {
       "acceptedOn": "2026-09-19",
@@ -3570,16 +3706,24 @@
       "url": "https://www.scotland.police.uk/about-us/finance/pay-and-grading-structure/"
     },
     "uk-rtsa-2003-s31": {
-      "acceptedOn": "2026-09-18",
-      "contentType": "application/xhtml+xml",
-      "fingerprint": "2f2695c01376aea2983f76d72268af5456ff8e77c8d6517f6e15ac5428a5f519",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T06:08:37.571Z",
+      "acceptedOn": "2026-10-10",
+      "contentType": "application/xml",
+      "currencyDigest": "7e010da3b66731dfa459dd23b0f9945557d89413a18968b004220afa0a85f5f5",
+      "fingerprint": "8b778608b3e5cf7db55a019922286ae6f8cb16bed9243a845510f64a2bb1f722",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "2f2695c01376aea2983f76d72268af5456ff8e77c8d6517f6e15ac5428a5f519",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T06:08:37.571Z"
+        }
+      ],
+      "normalizerVersion": "clml-provision-1",
+      "observedAt": "2026-10-10T14:21:21.703Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/E+W+S\u001fin a light maintenance depot\u001fthroughout Great Britain for a purpose connected to a railway",
+      "scopeIdentity": "provision/2/A constable of the Police Force shall have all the powers and privileges of a constable\u001fin a light maintenance depot\u001fthroughout Great Britain for a purpose connected to a railway/extent=E+W+S",
       "sourceId": "uk-rtsa-2003-s31",
-      "url": "https://www.legislation.gov.uk/ukpga/2003/20/section/31"
+      "url": "https://www.legislation.gov.uk/ukpga/2003/20/section/31/data.xml"
     },
     "uk-scotland-police-recruitment-portal": {
       "acceptedOn": "2026-09-20",

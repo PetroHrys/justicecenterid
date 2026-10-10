@@ -366,6 +366,17 @@ function observeProvision(
     return;
   }
 
+  if (scope?.extent !== undefined && reading.extent !== scope.extent) {
+    /*
+     * The record states the extent its claim relies on, and the publisher's data now states
+     * another. Something the author declared is not there: a scope not found, for a person.
+     */
+    observation.outcome = 'evidence-scope-missing';
+    observation.scopeOutcome = 'anchor-missing';
+    observation.diagnostic = `clml:extent-differs:${reading.extent ?? 'none'}`;
+    return;
+  }
+
   observation.fingerprint = provisionFingerprint(reading);
   observation.normalizerVersion = CLML_MODEL_VERSION;
   observation.currencyDigest = currencyDigest(reading);
