@@ -238,7 +238,7 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
       legalForm: {
         state: 'different-function',
         note: '§ 1(1) BPolG: the Bundespolizei "wird in bundeseigener Verwaltung geführt" and is "eine Polizei des Bundes im Geschäftsbereich des Bundesministeriums des Innern" — a federal POLICE FORCE in a ministry’s portfolio, not a border agency.',
-        sources: ['de-bpolg-1-2-6'],
+        sources: ['de-bpolg-1'],
       },
       customsBody: {
         state: 'different-function',
@@ -257,8 +257,8 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
       },
       maritime: {
         state: 'present',
-        note: '§ 6 BPolG: beyond the German territorial sea the federal police take the measures Germany may take under international law, "unbeschadet der Zuständigkeit anderer Behörden oder der Streitkräfte".',
-        sources: ['de-bpolg-1-2-6'],
+        note: '§ 6 BPolG: beyond the German territorial sea the federal police take the measures Germany may take under international law, "Unbeschadet der Zuständigkeit anderer Behörden oder der Streitkräfte".',
+        sources: ['de-bpolg-6'],
       },
       biosecurity: {
         state: 'unknown',
@@ -402,8 +402,13 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
       },
       immigrationAdministration: {
         state: 'different-function',
-        note: 'Elsewhere, at two levels — and with a return power left at the border. A temporary residence permit is granted or refused by "wojewoda właściwy ze względu na miejsce pobytu cudzoziemca, w drodze decyzji"; the Head of the Office for Foreigners is the central body for entry, stay and refugee status, supervised by the interior minister. But a decision obliging a foreigner to return is issued by "komendant oddziału Straży Granicznej lub komendant placówki Straży Granicznej".',
-        sources: ['pl-cudzoziemcy-act', 'pl-udsc-zadania'],
+        note: 'Elsewhere, at two levels — and with a return power left at the border. A temporary residence permit is granted or refused by "wojewoda właściwy ze względu na miejsce pobytu cudzoziemca, w drodze decyzji" — as a rule; since 27 April 2026 two kinds of permit go instead to the voivode competent for a host entity’s seat or for where a separated family member lives; the Head of the Office for Foreigners is the central body for entry, stay and refugee status, supervised by the interior minister. But a decision obliging a foreigner to return is issued by "komendant oddziału Straży Granicznej lub komendant placówki Straży Granicznej".',
+        sources: [
+          'pl-cudzoziemcy-act',
+          'pl-cudzoziemcy-zmiana-2025-1794',
+          'pl-mp-2026-370',
+          'pl-udsc-zadania',
+        ],
       },
       betweenPorts: {
         state: 'present',
@@ -588,6 +593,112 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
     },
     asymmetryNote:
       '"Maritime" has no Austrian answer, and the row says so rather than offering a river as a nearest equivalent. "Between ports" fits unusually literally: the Act itself says border control includes the ground between crossing points.',
+    factsVerifiedOn: '2026-10-10',
+  },
+  {
+    countrySlug: 'belgium',
+    countryCode: 'BE',
+    countryName: 'Belgium',
+    summary:
+      'No border agency: border control is a mission of the federal level of a single integrated police, which also holds the sea under a provincial governor; customs is a finance-ministry administration, entry and removal are decided for the interior minister, and animal and food controls belong to the food-safety agency.',
+    answers: {
+      legalForm: {
+        state: 'different-function',
+        note: 'NO border agency: a mission of one level of an integrated police. The police are "structurés à deux niveaux : le niveau fédéral et le niveau local" (Act of 7 December 1998, art. 3), and the federal police\'s directorate-general of administrative police holds "les missions de police administrative spécialisées et l\'appui à ces missions en matière de contrôle aux frontières" (royal decree of 14 November 2006). For those missions "la police fédérale est placée sous l\'autorité du ministre de l\'Intérieur".',
+        sources: ['be-police-law-1998', 'be-ar-2006-police-federale'],
+      },
+      customsBody: {
+        state: 'different-function',
+        note: 'An administration of the finance ministry: "administration ou douane" is the Administration générale des douanes et accises, or the Federal Public Service Finances "auquel elle appartient" (General Law on Customs and Excise, art. 1).',
+        sources: ['be-lgda-1977', 'be-finances-douanes-missions'],
+      },
+      immigrationAdministration: {
+        state: 'different-function',
+        note: 'Decided for the interior minister, with a part left at the border. Refusal of entry: "La décision est prise par le ministre ou, sauf dans le cas visé à l\'alinéa 1er, 6°, par son délégué." — but "Les autorités chargées du contrôle aux frontières peuvent prendre la décision elles-mêmes dans les cas visés à l\'alinéa 1er, 1° ou 2°". Refugee status: "Le Commissaire général aux réfugiés et aux apatrides est compétent". The Immigration Office says "the IO is responsible for the application of the Law of 15 December 1980".',
+        sources: ['be-loi-etrangers-1980', 'be-dofi-about'],
+      },
+      betweenPorts: {
+        state: 'unknown',
+        note: 'NOT RESEARCHED to a conclusion. The decree states the federal police’s border-control mission in general terms, and nothing read allocates the land border between crossing points to any body.',
+        sources: [],
+      },
+      maritime: {
+        state: 'present',
+        note: 'The same police: "(La police fédérale) est chargée d\'exercer les missions de police maritime et de police de la navigation" (Police Function Act, art. 16bis), through a navigation police "qui se compose de services centraux et déconcentrés"; at sea its administrative-police missions run "sous l\'autorité du gouverneur de la province de Flandre occidentale".',
+        sources: [
+          'be-loi-fonction-police-1992',
+          'be-ar-2006-police-federale',
+          'be-police-law-1998',
+        ],
+      },
+      biosecurity: {
+        state: 'different-function',
+        note: 'The food-safety agency, in its own words: regulated animals and goods "doivent obligatoirement être soumis à des contrôles officiels dans un poste de contrôle frontalier (PCF)", and "En Belgique, l’autorité compétente est l’AFSCA." Plant-health control was NOT RESEARCHED from the responsible authority’s own source.',
+        sources: ['be-afsca-pays-tiers'],
+      },
+      unionDimension: {
+        state: 'present',
+        note: 'In the statute and in the Immigration Office’s own account: the 1980 Act refers to the "Code frontières Schengen", and the Office gives the legal basis of a refusal of entry as "Article 14 of the Schengen Borders Code" with "Chapter II of the Belgian Immigration law of 15.12.1980".',
+        sources: [
+          'be-loi-etrangers-1980',
+          'be-dofi-refusal-entry',
+          'eu-sbc-2016-399-consolidated',
+        ],
+      },
+    },
+    asymmetryNote:
+      '"Maritime" fits unusually literally, and in an unexpected place: the federal police hold the sea, but under a provincial governor rather than a minister for their administrative-police missions there. "Between ports" is left unanswered because nothing read draws the line the column asks about.',
+    factsVerifiedOn: '2026-10-10',
+  },
+  {
+    countrySlug: 'czechia',
+    countryCode: 'CZ',
+    countryName: 'Czechia',
+    summary:
+      'No border body and no external land border: the police protect the external border, which is crossed only at international airports, and give border checks to the alien police service; customs sit with an armed customs administration under the finance ministry, residence and protection with the interior ministry, and animal and plant health with agriculture bodies.',
+    answers: {
+      legalForm: {
+        state: 'different-function',
+        note: 'NO border body: a police task. "Ochranu vnějších hranic zajišťuje policie", and the police are a "jednotný ozbrojený bezpečnostní sbor"; within them the Directorate of the Alien Police Service "provádí hraniční kontrolu".',
+        sources: [
+          'cz-ochrana-hranic-191-2016',
+          'cz-policie-273-2008',
+          'cz-pobyt-cizincu-326-1999',
+        ],
+      },
+      customsBody: {
+        state: 'different-function',
+        note: 'A separate armed administration under the finance ministry: the Customs Administration "je soustavou správních orgánů a ozbrojeným bezpečnostním sborem", and "Generální ředitelství cel je podřízeno Ministerstvu financí".',
+        sources: ['cz-celni-sprava-17-2012', 'cz-celnisprava-o-nas'],
+      },
+      immigrationAdministration: {
+        state: 'different-function',
+        note: 'Residence and protection with the Ministry of the Interior, which decides residence permits and international protection and "vykonává dozor nad policií při výkonu státní správy"; refusal of entry and expulsion with the alien police, whose directorate "rozhoduje o správním vyhoštění cizinců".',
+        sources: ['cz-pobyt-cizincu-326-1999', 'cz-azyl-325-1999'],
+      },
+      betweenPorts: {
+        state: 'absent',
+        note: 'No external land border to hold. A border crossing point is a "prostor na mezinárodním letišti", and the customs administration says Czechia has, "s výjimkou mezinárodních letišť pouze vnitřní hranice (sousedí pouze se státy EU)". If internal-border protection is reintroduced for a time, "Ochranu vnitřních hranic zajišťuje policie" — an internal check, not a frontier guard.',
+        sources: ['cz-ochrana-hranic-191-2016', 'cz-celnisprava-o-nas'],
+      },
+      maritime: {
+        state: 'absent',
+        note: 'Czechia has no sea border: its external-border crossing points are its international airports, and no maritime equivalent is supplied.',
+        sources: ['cz-ochrana-hranic-191-2016', 'cz-celnisprava-o-nas'],
+      },
+      biosecurity: {
+        state: 'different-function',
+        note: 'Agriculture bodies: animals and animal products enter only through a "pohraniční veterinární stanice", designated by the State Veterinary Administration under the agriculture ministry and checked by the regional veterinary administration that includes it; plant-health import control belongs to the agriculture testing institute.',
+        sources: ['cz-veterinarni-166-1999', 'cz-rostlinolekarska-326-2004'],
+      },
+      unionDimension: {
+        state: 'present',
+        note: 'Written into the Act: a member state is one that applies the Schengen Borders Code in full, and the government may "dočasně znovu zavést ochranu vnitřních hranic". Whether it has done so on any day was not established.',
+        sources: ['cz-ochrana-hranic-191-2016', 'eu-sbc-2016-399-consolidated'],
+      },
+    },
+    asymmetryNote:
+      '"Between ports" and "maritime" have no Czech answer of the usual kind: the external border is crossed only at international airports. The row records that absence rather than reading the internal-border provisions as a frontier guard.',
     factsVerifiedOn: '2026-10-10',
   },
 ];

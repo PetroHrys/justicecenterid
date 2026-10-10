@@ -42,7 +42,7 @@ export const ITALY: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-26',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-26',
   factsVerifiedOn: '2026-07-26',
   jurisdictionIds: ['it'],
@@ -50,7 +50,7 @@ export const ITALY: CountryDossier = {
   uncertainty: [
     'A national general ombudsman and an independent national police-complaints body were not established from the sources; complaints route through the independent judiciary and internal channels. The detention-oversight body (the National Guarantor for the rights of persons deprived of liberty) is noted but was not fetched directly.',
     'The "Nordio" constitutional reform (separation of magistrates\' careers) was published on 30 October 2025 but is not in force, pending a possible confirmatory referendum; it is described neutrally and is not treated as current law.',
-    'The forensic system, border and customs arrangements, and institutional history have not been researched and are not described.',
+    'Institutional history has not been researched and is not described. Forensic science and the border have pages of their own, each with its own limits.',
   ],
   blocks: [
     {

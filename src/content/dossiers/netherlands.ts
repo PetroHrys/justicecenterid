@@ -51,7 +51,7 @@ export const NETHERLANDS: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-26',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-26',
   factsVerifiedOn: '2026-07-26',
   jurisdictionIds: ['nl'],
@@ -59,7 +59,7 @@ export const NETHERLANDS: CountryDossier = {
   uncertainty: [
     'This describes the European country of the Netherlands. Aruba, Curaçao and Sint Maarten are separate countries of the Kingdom of the Netherlands with their own justice systems (sharing the Hoge Raad as court of cassation), and the Caribbean Netherlands have their own arrangements; none of that is described here.',
     'The exact statutory text of the Police Act 2012 and the Judiciary (Organisation) Act was not quoted, because the official consolidated-legislation site was unreachable; the substance rests on other official sources.',
-    'The forensic system, border and customs arrangements, and institutional history have not been researched and are not described.',
+    'Institutional history has not been researched and is not described. Forensic science and the border have pages of their own, each with its own limits.',
   ],
   blocks: [
     {

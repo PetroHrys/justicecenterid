@@ -34,10 +34,22 @@ describe('Czechia dossier', () => {
       'corrections',
       'oversight',
       'sources',
+      /*
+       * SUPERSEDED IN WAVE 151. forensics was deferred because the institute's page was reachable
+       * only on a site labelled as an archive. The current site serves it, and the autopsy statute
+       * was read in the official Collection of Laws.
+       */
+      'forensics',
+      /*
+       * SUPERSEDED IN WAVE 154. border-and-customs was deferred because the statutes could be read
+       * only in an unofficial consolidation and the bodies' pages were archive copies. The official
+       * Collection of Laws now serves them, and the bodies' current pages were read.
+       */
+      'border-and-customs',
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['forensics', 'border-and-customs', 'history', 'timeline']) {
+    for (const d of ['history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });

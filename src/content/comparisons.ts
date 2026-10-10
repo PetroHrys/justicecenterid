@@ -188,12 +188,7 @@ export const COMPARISONS: readonly Comparison[] = [
         {
           slug: 'france',
           reason:
-            'Declined on access rather than on judgement, and re-checked once since, with the same result: the statutory route and the two ministry routes to the body that performs border checks all refuse an automated request at their own host roots. A French row would have described the border with its principal body missing.',
-        },
-        {
-          slug: 'belgium',
-          reason:
-            'Reachable and unfinished. The consolidated-legislation service, which had answered with a server error, now serves its texts, and the federal police, the customs administration and the Immigration Office have each been read from their own statutes; the page itself has not been written. The federal police’s own portal still refuses an automated request.',
+            'Declined on access rather than on judgement, and re-checked once since, with the same result: the statutory route and the two ministry routes to the body that performs border checks all refused an automated request at their own host roots. A French row would have described the border with its principal body missing.',
         },
       ],
     },

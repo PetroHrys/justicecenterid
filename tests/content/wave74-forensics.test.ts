@@ -130,6 +130,27 @@ const BATCH_SIX = ['norway'];
  */
 const BATCH_SEVEN = ['finland', 'belgium'];
 
+/*
+ * Batch eight (Wave 151): Czechia, held READY by the Wave 141 matrix and verified again rather than
+ * assumed. Its institute is a national unit of the police, and its own page names a coordinating
+ * role towards other specialised police workplaces, so the page describes it as one part of the
+ * police's forensic work rather than all of it. Forensic medicine is placed outside the police
+ * from the Health Services Act, read in the official Collection of Laws — the unofficial
+ * consolidation the matrix had to use is not cited.
+ */
+const BATCH_EIGHT = ['czechia'];
+
+/*
+ * Batch nine (Wave 154): Denmark, which batch six left NOT EXHAUSTED and a later attempt declined
+ * because the police named no forensic provider. The police's own pages now place crime-scene
+ * technicians in a national centre within the unit for special crime; the university department's
+ * About page states that its genetics section is the national DNA laboratory for police cases; and
+ * the health authority states who decides a forensic autopsy and which three institutes perform
+ * one. The page keeps crime scene, laboratory and forensic medicine apart, and does not present
+ * one institute as the system.
+ */
+const BATCH_NINE = ['denmark'];
+
 export const PUBLISHED_FORENSICS = [
   ...BATCH_ONE,
   ...BATCH_TWO,
@@ -138,6 +159,8 @@ export const PUBLISHED_FORENSICS = [
   ...BATCH_FIVE,
   ...BATCH_SIX,
   ...BATCH_SEVEN,
+  ...BATCH_EIGHT,
+  ...BATCH_NINE,
 ];
 
 const forensics = (slug: string) =>

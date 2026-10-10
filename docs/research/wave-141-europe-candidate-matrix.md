@@ -134,6 +134,9 @@ weaker evidence to reach it, and none of the six depends on another body's accou
 
 ### Belgium — border and customs: READY, HELD
 
+> **Wave 150:** re-verified and published. See `wave-150-belgium-border.md`. The text below is the
+> Wave 141 record, unchanged.
+
 Justel now serves text, and the Federal Police (1998 and 1992 Acts; royal decree of 14 November
 2006), the customs administration (1977 Act; FPS Finances page) and the Immigration Office (1980
 Act; its own page) were each read from their own source. The police portal still answers
@@ -145,6 +148,9 @@ delivered, which is the defect the declared list exists to prevent.
 
 ### Czechia — border and customs: DEEPEN
 
+> **Wave 154:** the official legislation route was found and the module published. See
+> `wave-154-czechia-border-denmark-forensics.md`. The text below is the Wave 141 record, unchanged.
+
 The State Border Protection Act gives external-border protection to the police (s 10(1)), but every
 Czech statute could be read only in a commercial, unofficial consolidation. The official Collection
 of Laws service assembles its text in the browser, and the Ministry of the Interior's PDF link from
@@ -153,6 +159,9 @@ police and the asylum department are archive copies that state their content "ne
 aktuální". What would publish it: an official text route, or current pages for both bodies.
 
 ### Czechia — forensics: READY, HELD
+
+> **Wave 151:** re-verified and published; the autopsy statute was read in the official Collection
+> of Laws. See `wave-151-czechia-forensics.md`. The text below is the Wave 141 record, unchanged.
 
 The gap behind the earlier decline is closed. The police site now serves a current page for the
 Kriminalistický ústav, reached through its own navigation, stating that it is a police unit with
@@ -163,6 +172,9 @@ read only in an unofficial consolidation. Finland and Belgium published, so it i
 forensic module.
 
 ### Denmark — forensics: DEEPEN
+
+> **Wave 154:** published, with crime scene, laboratory and forensic medicine kept apart. See
+> `wave-154-czechia-border-denmark-forensics.md`. The text below is the Wave 141 record, unchanged.
 
 **A materially new first-party source exists**, which is the condition this candidate was given.
 The national police site now publishes, under its own navigation, a page stating that its

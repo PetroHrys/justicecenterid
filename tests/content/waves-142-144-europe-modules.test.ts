@@ -34,6 +34,10 @@ const PROGRAMME: readonly Entry[] = [
   { slug: 'austria', moduleId: 'border-and-customs', jurisdiction: 'AT' },
   { slug: 'finland', moduleId: 'forensics', jurisdiction: 'FI' },
   { slug: 'belgium', moduleId: 'forensics', jurisdiction: 'BE' },
+  { slug: 'belgium', moduleId: 'border-and-customs', jurisdiction: 'BE' },
+  { slug: 'czechia', moduleId: 'forensics', jurisdiction: 'CZ' },
+  { slug: 'czechia', moduleId: 'border-and-customs', jurisdiction: 'CZ' },
+  { slug: 'denmark', moduleId: 'forensics', jurisdiction: 'DK' },
 ];
 
 const moduleOf = (e: Entry) =>
@@ -154,10 +158,17 @@ describe('Wave 142 — the findings that would be easiest to lose', () => {
     expect(prose).toMatch(/raja\.fi, tulli\.fi and migri\.fi/);
   });
 
-  it('Poland states that its consolidated texts predate amending acts it did not read', () => {
+  it('Poland states that its consolidated texts are not the last word, and what was read since', () => {
+    /*
+     * WAVE 152 read the later amending acts for the provisions this page cites, so the notes now
+     * say what was reviewed rather than that nothing was. The warning about the consolidations
+     * stays; tests/content/wave152-poland-amendments.test.ts holds the review itself.
+     */
     const m = moduleOf(PROGRAMME.find((e) => e.slug === 'poland')!);
     expect((m.uncertainty ?? []).join(' ')).toMatch(/CONSOLIDATED TEXTS ARE NOT THE LAST WORD/);
-    expect(getSource('pl-straz-graniczna-act')!.note).toMatch(/CURRENCY:/);
+    expect(getSource('pl-straz-graniczna-act')!.note).toMatch(
+      /CURRENCY, REVIEWED ON 2026-10-10:/,
+    );
   });
 
   it('what was not researched stays visible in the rows', () => {
@@ -201,13 +212,12 @@ describe('Wave 143 — two police borders, and no cloned answers', () => {
     ).toBeGreaterThan(1);
   });
 
-  it('Austria left the absentee list for a row, and Belgium stayed with an honest reason', () => {
+  it('Austria and then Belgium left the absentee list for rows', () => {
     const border = COMPARISONS.find((c) => c.slug === 'who-guards-the-border')!;
     const absentees = border.universe.absentees.map((a) => a.slug);
     expect(absentees).not.toContain('austria');
-    const belgium = border.universe.absentees.find((a) => a.slug === 'belgium')!;
-    expect(belgium.reason).toMatch(/Reachable and unfinished/);
-    expect(belgium.reason).toMatch(/page itself has not been written/);
+    expect(absentees).not.toContain('belgium');
+    expect(getBorderStructure('belgium'), 'Belgium left the list without a row').toBeDefined();
   });
 
   it('the federal office page is cited with the limit it states about itself', () => {
@@ -302,5 +312,29 @@ describe('Wave 145 — the comparison says what its notes say, and the guide rea
     const text = JSON.stringify(guide);
     expect(text).toContain('/countries/belgium/forensics');
     expect(guide.sources).toContain('be-ar-1971-incc');
+  });
+});
+
+describe('Wave 150 — Belgium, from law, with its gap kept', () => {
+  it('leaves the land border between crossings unanswered rather than guessed', () => {
+    const row = getBorderStructure('belgium')!;
+    expect(row.answers.betweenPorts.state).toBe('unknown');
+    expect(row.answers.betweenPorts.sources).toEqual([]);
+    expect(row.answers.betweenPorts.note).toMatch(/NOT RESEARCHED/);
+  });
+
+  it('does not turn the police portal’s refusal into an absence', () => {
+    const m = moduleOf({ slug: 'belgium', moduleId: 'border-and-customs', jurisdiction: 'BE' });
+    const text = [...m.blocks.map((b) => b.text ?? ''), ...(m.uncertainty ?? [])].join(' ');
+    expect(text).toMatch(/HTTP 403/);
+    expect(text).toMatch(/Nothing here says the federal police lacks any function/);
+  });
+
+  it('holds the sea in the same police, under a provincial governor', () => {
+    const row = getBorderStructure('belgium')!;
+    expect(row.answers.maritime.state).toBe('present');
+    expect(row.answers.maritime.note).toMatch(
+      /gouverneur de la province de Flandre occidentale/,
+    );
   });
 });

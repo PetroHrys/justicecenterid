@@ -371,12 +371,19 @@
     "be-ar-1971-incc": {
       "acceptedOn": "2026-10-10",
       "contentType": "text/html",
-      "fingerprint": "7c8f7dacccfc1635ad3b76321214a6f6b031cc65c8ac7229bd32b3a89212543e",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-10-10T17:04:42.776Z",
+      "fingerprint": "a7ca5998e30c96576d40f0c2f980d95c7c7d05939beb4665cdc47516df0207cb",
+      "history": [
+        {
+          "acceptedOn": "2026-10-10",
+          "fingerprint": "7c8f7dacccfc1635ad3b76321214a6f6b031cc65c8ac7229bd32b3a89212543e",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-10-10T17:04:42.776Z"
+        }
+      ],
+      "normalizerVersion": "html-text-2+windows-1252",
+      "observedAt": "2026-10-10T18:33:59.480Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/L'Institut a comme missions essentielles les\u001fd'exercer les fonctions de laboratoire central de police technique et scientifique",
+      "scopeIdentity": "document/2/L'Institut est rattaché au Ministère de la Justice\u001fd'exercer les fonctions de laboratoire central de police technique et scientifique",
       "sourceId": "be-ar-1971-incc",
       "url": "https://www.ejustice.just.fgov.be/eli/arrete/1971/11/05/1971110524/justel"
     },
@@ -392,11 +399,41 @@
       "sourceId": "be-comite-p-home",
       "url": "https://comitep.be/index.html"
     },
-    "be-police-law-1998": {
-      "acceptedOn": "2026-09-19",
+    "be-dofi-about": {
+      "acceptedOn": "2026-10-10",
       "contentType": "text/html",
-      "fingerprint": "bb831f63ee9a60f9bc2ab1ef66b92402f66c52853c3639a7e134448ece20a6ef",
+      "fingerprint": "3356bdffc3f073dd6cf10c81d246779867b6a2dbcc9af6048e15cd8a764f107f",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T18:42:12.999Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/It combats illegal immigration and ensures the return or forced removal of illegal residents\u001fthe IO is responsible for the application of the Law of 15 December 1980",
+      "sourceId": "be-dofi-about",
+      "url": "https://dofi.ibz.be/en/about-io"
+    },
+    "be-loi-etrangers-1980": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "d5abca938af9ffeb219e26f15d48b32a7b8dfe7e1a51fdc8f9b5617e60658ffe",
+      "history": [],
+      "normalizerVersion": "html-text-2+windows-1252",
+      "observedAt": "2026-10-10T18:42:12.695Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Les autorités chargées du contrôle aux frontières peuvent prendre la décision elles-mêmes dans les cas visés à l'alinéa 1er, 1° ou 2°\u001fpour octroyer ou refuser d'octroyer le statut de réfugié",
+      "sourceId": "be-loi-etrangers-1980",
+      "url": "https://www.ejustice.just.fgov.be/eli/loi/1980/12/15/1980121550/justel"
+    },
+    "be-police-law-1998": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "ae9d0ba7928e0abf0dbc8ad76fb557fb977c43bff01635b543d8033405e45c34",
       "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "bb831f63ee9a60f9bc2ab1ef66b92402f66c52853c3639a7e134448ece20a6ef",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T20:11:35.259Z"
+        },
         {
           "acceptedOn": "2026-09-17",
           "fingerprint": "0520ddf9d3d875f209d57848e1c3621d5c65fbc3486f47d2d27f2a324396ef44",
@@ -404,10 +441,10 @@
           "observedAt": "2026-09-17T18:03:33.213Z"
         }
       ],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T20:11:35.259Z",
+      "normalizerVersion": "html-text-2+windows-1252",
+      "observedAt": "2026-10-10T18:34:04.298Z",
       "outcome": "content-observed",
-      "scopeIdentity": "document/1/Loi organisant un service de police",
+      "scopeIdentity": "document/2/Loi organisant un service de police intégré, structuré à deux niveaux\u001fle niveau fédéral et le niveau local, lesquels assurent ensemble la fonction de police intégrée",
       "sourceId": "be-police-law-1998",
       "url": "https://www.ejustice.just.fgov.be/eli/loi/1998/12/07/1998021488/justel"
     },
@@ -742,6 +779,42 @@
       "sourceId": "ch-stbog-29-weisungen",
       "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2010/444/20240101/de/html/fedlex-data-admin-ch-eli-cc-2010-444-20240101-de-html.html"
     },
+    "cz-cai-1494": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "f303ae3178156b111dbc54841065ce25a5731e129a880739e1f71f8a2edad110",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T18:52:59.155Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Certificate No.: 370/2025 of 18. 7. 2025\u001fKriminalistický ústav Policie České republiky",
+      "sourceId": "cz-cai-1494",
+      "url": "https://www.cai.cz/en/?subjekt=1494-ministerstvo-vnitra-ceske-republiky"
+    },
+    "cz-celnisprava-o-nas": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "aacdd872a38f2518f4a55844f98e002d66cd0aa1e5a10c787a8effa31d64ec27",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T19:30:05.539Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Je zřízena zákonem č. 17/2012 Sb., o Celní správě České republiky.\u001fs výjimkou mezinárodních letišť pouze vnitřní hranice (sousedí pouze se státy EU)",
+      "sourceId": "cz-celnisprava-o-nas",
+      "url": "https://celnisprava.gov.cz/cz/o-nas/Stranky/celni-sprava.aspx"
+    },
+    "cz-kriminalisticky-ustav-o-nas": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "95261e51dc5243efa21d3d0cb79af8cce4dc432006be2e2c71bf198bc849fe6e",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T18:52:58.714Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/jedním z nejstarších útvarů Policie České republiky s celostátní působností\u001fzpracovává znalecké posudky a odborná vyjádření zejména pro orgány činné v trestním řízení",
+      "sourceId": "cz-kriminalisticky-ustav-o-nas",
+      "url": "https://policie.gov.cz/kriminalisticky-ustav/o-nas"
+    },
     "cz-muzeum-policie-historie": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",
@@ -799,13 +872,32 @@
       "sourceId": "cz-police-recruitment-requirements",
       "url": "https://nabor.policie.gov.cz/pozadujeme-2"
     },
-    "de-aufenthg-71": {
-      "acceptedOn": "2026-09-19",
+    "cz-rscp-o-nas": {
+      "acceptedOn": "2026-10-10",
       "contentType": "text/html",
-      "fingerprint": "65a8eb7215be67f60581b244397acfe67659d222f015e9054f04d558fddb7588",
+      "fingerprint": "4cf01ffac90d27f996872a8db845a71c190643234752f803eccc7b0c55e952ab",
       "history": [],
       "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T16:46:47.734Z",
+      "observedAt": "2026-10-10T19:30:05.753Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Služba cizinecké policie je specializovanou složkou Policie České republiky\u001fje celostátním řídicím, metodickým a kontrolním pracovištěm, které je přímo podřízeno Policejnímu prezidiu České republiky",
+      "sourceId": "cz-rscp-o-nas",
+      "url": "https://policie.gov.cz/reditelstvi-sluzby-cizinecke-policie/o-nas"
+    },
+    "de-aufenthg-71": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "288e69920e08d8b16e26508ce69290cd7ec000e73c73221c027e3399e3c9de5e",
+      "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "65a8eb7215be67f60581b244397acfe67659d222f015e9054f04d558fddb7588",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T16:46:47.734Z"
+        }
+      ],
+      "normalizerVersion": "html-text-2+windows-1252",
+      "observedAt": "2026-10-10T18:33:31.905Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/Verordnung (EU) 2016/399\u001fsind die Ausländerbehörden zuständig",
       "sourceId": "de-aufenthg-71",
@@ -843,24 +935,38 @@
       "url": "https://team.polizei.bayern.de/deine-ausbildung/"
     },
     "de-bdsg-10-unabhaengigkeit": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-10-10",
       "contentType": "text/html",
-      "fingerprint": "0b8e454700baf645ce9090c8e3e412c657c7e935a5261619d817d85b9a838a8e",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T07:16:28.480Z",
+      "fingerprint": "405b9d8f13e75ce56f4d14c10a870183369346212158de9fe650df71195ab909",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "0b8e454700baf645ce9090c8e3e412c657c7e935a5261619d817d85b9a838a8e",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T07:16:28.480Z"
+        }
+      ],
+      "normalizerVersion": "html-text-2+windows-1252",
+      "observedAt": "2026-10-10T18:33:34.484Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/Rechnungsprüfung durch den Bundesrechnungshof\u001fvöllig unabhängig",
       "sourceId": "de-bdsg-10-unabhaengigkeit",
       "url": "https://www.gesetze-im-internet.de/bdsg_2018/__10.html"
     },
     "de-bdsg-9-zustaendigkeit": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-10-10",
       "contentType": "text/html",
-      "fingerprint": "68dcff71ad40e5ec027c2260ca1dc89dcefd70e4e558e44e23d55f6441f09f99",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T07:16:28.226Z",
+      "fingerprint": "e2e63ddee28f68a78d411802581ca4580b0ad40e25a96ec818e341566f378226",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "68dcff71ad40e5ec027c2260ca1dc89dcefd70e4e558e44e23d55f6441f09f99",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T07:16:28.226Z"
+        }
+      ],
+      "normalizerVersion": "html-text-2+windows-1252",
+      "observedAt": "2026-10-10T18:33:37.072Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/nicht zuständig für die Aufsicht über die von den Bundesgerichten\u001fzuständig für die Aufsicht über die öffentlichen Stellen des Bundes",
       "sourceId": "de-bdsg-9-zustaendigkeit",
@@ -972,24 +1078,38 @@
       "url": "https://www.bka.de/DE/UnsereAufgaben/Ermittlungsunterstuetzung/Kriminaltechnik/kriminaltechnik_node.html"
     },
     "de-bpolg-1-2-6": {
-      "acceptedOn": "2026-09-19",
+      "acceptedOn": "2026-10-10",
       "contentType": "text/html",
-      "fingerprint": "a1e79091f4be8ab91fbba8321fcb012fa26498e33c5e0249ea137a8903ce420c",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T16:46:46.915Z",
+      "fingerprint": "a56d8af25b4bb384b5006ebcb0b6b99f9ec03c6c071d1e06aea40a44f19ee0a4",
+      "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "a1e79091f4be8ab91fbba8321fcb012fa26498e33c5e0249ea137a8903ce420c",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T16:46:46.915Z"
+        }
+      ],
+      "normalizerVersion": "html-text-2+windows-1252",
+      "observedAt": "2026-10-10T18:33:39.661Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/Grenzschutz\u001fsoweit nicht ein Land im Einvernehmen mit dem Bund",
       "sourceId": "de-bpolg-1-2-6",
       "url": "https://www.gesetze-im-internet.de/bgsg_1994/__2.html"
     },
     "de-bpolzollv-1": {
-      "acceptedOn": "2026-09-19",
+      "acceptedOn": "2026-10-10",
       "contentType": "text/html",
-      "fingerprint": "c8832ce42408a8c5a3f6cbde423afe961c5f2b877ba678d3698b656bbca30bff",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T16:46:47.455Z",
+      "fingerprint": "5e9ff68bead0f875e11304b0cfaf973aa088a2c2efbb375ae780146ceedaf968",
+      "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "c8832ce42408a8c5a3f6cbde423afe961c5f2b877ba678d3698b656bbca30bff",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T16:46:47.455Z"
+        }
+      ],
+      "normalizerVersion": "html-text-2+windows-1252",
+      "observedAt": "2026-10-10T18:33:42.232Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/Unbeschadet der Aufgaben der Bundespolizei\u001fZollverwaltung",
       "sourceId": "de-bpolzollv-1",
@@ -1028,24 +1148,38 @@
       "url": "https://www.dhpol.de/die_hochschule/index.php"
     },
     "de-gg-art-17-petitionsrecht": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-10-10",
       "contentType": "text/html",
-      "fingerprint": "b2f9c8a29303ffa631c41a1a82a4cfa36e37d01bebfa21a85154aba872ad9a8b",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T07:16:23.813Z",
+      "fingerprint": "bf68b4213691d75b3bd569e54ba5a37c8054d20d690cac586ac1c63ff6749b04",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "b2f9c8a29303ffa631c41a1a82a4cfa36e37d01bebfa21a85154aba872ad9a8b",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T07:16:23.813Z"
+        }
+      ],
+      "normalizerVersion": "html-text-2+windows-1252",
+      "observedAt": "2026-10-10T18:33:51.329Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/Bitten oder Beschwerden\u001fan die zuständigen Stellen und an die Volksvertretung",
       "sourceId": "de-gg-art-17-petitionsrecht",
       "url": "https://www.gesetze-im-internet.de/gg/art_17.html"
     },
     "de-gg-art-45c-petitionsausschuss": {
-      "acceptedOn": "2026-09-18",
+      "acceptedOn": "2026-10-10",
       "contentType": "text/html",
-      "fingerprint": "6021975de9b93d49ea1e07eca695c49ab24c0ccbed77a88f018afda82c87b28a",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-18T07:16:27.968Z",
+      "fingerprint": "dd94577dc3fa76df6f7011bd7eab59ecb6eb638e303c47790d27d4c84ca4f5ab",
+      "history": [
+        {
+          "acceptedOn": "2026-09-18",
+          "fingerprint": "6021975de9b93d49ea1e07eca695c49ab24c0ccbed77a88f018afda82c87b28a",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-18T07:16:27.968Z"
+        }
+      ],
+      "normalizerVersion": "html-text-2+windows-1252",
+      "observedAt": "2026-10-10T18:33:53.903Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/bestellt einen Petitionsausschuß\u001fregelt ein Bundesgesetz",
       "sourceId": "de-gg-art-45c-petitionsausschuss",
@@ -1090,16 +1224,35 @@
       "url": "https://www.berlin.de/polizei/verschiedenes/polizeihistorische-sammlung/"
     },
     "de-zollvg-1": {
-      "acceptedOn": "2026-09-19",
+      "acceptedOn": "2026-10-10",
       "contentType": "text/html",
-      "fingerprint": "edb373335f7581632efff334f5180c8f6305abf81e7f754bba1093bd100cc287",
-      "history": [],
-      "normalizerVersion": "html-text-2",
-      "observedAt": "2026-09-19T16:47:25.697Z",
+      "fingerprint": "084e472a4f527eb69b486b3c4b82335fcccc7aa77bde08a7fa128276fd95304d",
+      "history": [
+        {
+          "acceptedOn": "2026-09-19",
+          "fingerprint": "edb373335f7581632efff334f5180c8f6305abf81e7f754bba1093bd100cc287",
+          "normalizerVersion": "html-text-2",
+          "observedAt": "2026-09-19T16:47:25.697Z"
+        }
+      ],
+      "normalizerVersion": "html-text-2+windows-1252",
+      "observedAt": "2026-10-10T18:33:56.493Z",
       "outcome": "content-observed",
       "scopeIdentity": "document/1/Verordnung (EU) Nr. 952/2013\u001fZollgebiets der Europäischen Union",
       "sourceId": "de-zollvg-1",
       "url": "https://www.gesetze-im-internet.de/zollvg/__1.html"
+    },
+    "dk-ku-retsmedicin-about": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "5d6c5edab020b3d21dfde0f0b05be06825101777131c6e17b4e046cfcbd6885d",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T19:40:01.549Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Department of Forensic Medicine carries out forensic examinations for the police, the courts and other authorities in Denmark, Greenland and the Faeroe Islands.\u001fThe section serves as the national laboratory for DNA analyses in criminal, paternity and family reunion cases commissioned by the police",
+      "sourceId": "dk-ku-retsmedicin-about",
+      "url": "https://retsmedicin.ku.dk/english/about-the-department/"
     },
     "dk-politi": {
       "acceptedOn": "2026-09-19",
@@ -1131,6 +1284,18 @@
       "scopeIdentity": "document/1/Denmark is divided into 12 geographical police districts, while Faroe Islands Police and Greenland Police each form a police district.",
       "sourceId": "dk-politi",
       "url": "https://politi.dk/en/"
+    },
+    "dk-politi-kriminaltekniker": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "bf9a23c9d88aec3687abf202e5b9b2bb44dd6479bdd1e9c6b8403791b27d60cc",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T19:40:01.149Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Kriminalteknikere er en del af Nationalt Kriminalteknisk Center (NKC) under National enhed for Særlig Kriminalitet (NSK).\u001fKriminalteknikere indsamler effekter og spor fra et gerningssted, som efterfølgende undersøges og analyseres.",
+      "sourceId": "dk-politi-kriminaltekniker",
+      "url": "https://politi.dk/virksomheden/udstyr-og-uniformer/kriminaltekniker"
     },
     "dk-politimuseet-historie": {
       "acceptedOn": "2026-09-19",

@@ -44,7 +44,7 @@ export const PORTUGAL: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-26',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-26',
   factsVerifiedOn: '2026-07-26',
   jurisdictionIds: ['pt'],
@@ -52,7 +52,7 @@ export const PORTUGAL: CountryDossier = {
   uncertainty: [
     'The ministerial placement of the police forces (the Polícia Judiciária under the Ministry of Justice; the Guarda Nacional Republicana and the Polícia de Segurança Pública under the Ministry of Internal Administration) is stated from general knowledge; the exact organic-law tutelage articles were not fetched.',
     'The statutes of the Public Prosecution Service, the courts organisation, the Ombudsman and the police inspectorate are named where relevant but were not directly fetched; the constitutional bases are.',
-    'The forensic system, border and customs arrangements, and institutional history have not been researched and are not described.',
+    'Border and customs arrangements and institutional history have not been researched and are not described. Forensic science has a page of its own, with its own limits.',
   ],
   blocks: [
     {

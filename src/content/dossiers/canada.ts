@@ -62,14 +62,14 @@ export const CANADA: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-26',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-26',
   factsVerifiedOn: '2026-07-26',
   jurisdictionIds: ['ca', 'ca-on', 'ca-qc', 'ca-bc', 'ca-yt'],
   sources: ['ca-constitution-1867'],
   uncertainty: [
     'Canadian federal law is authoritative in both English and French; sources are cited in English, with the French title recorded, and neither language version prevails over the other.',
-    'The forensic system, border and customs arrangements, external oversight machinery and institutional history have not been researched to the required standard and are not described.',
+    'Institutional history has not been researched to the required standard and is not described. Forensic science, the border and external oversight have pages of their own, each with its own limits.',
     'No individual province or territory has been researched beyond the constitutional and agreement structure; Ontario, Quebec, British Columbia and the Yukon appear as jurisdiction samples, not as researched institutions. No Indigenous jurisdiction is described as such; First Nations policing arrangements are noted only in prose.',
   ],
   blocks: [

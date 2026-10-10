@@ -26,6 +26,7 @@ import {
   type ProvisionReading,
 } from './clml';
 import { DEFAULT_SCOPE_MODE, scopeIdentity, type EvidenceScope } from './surface';
+import { processingVersion } from './decode';
 import type { MonitoringPolicy, Observation, ObservationOutcome } from './types';
 
 /**
@@ -77,6 +78,18 @@ export interface TransportResult {
   /** The safety reason, when `failure` is `unsafe-url`. */
   unsafeReason?: string;
   /**
+   * Why a text body could not be decoded, when `failure` is `decode` (Wave 148): `stream`, or
+   * `malformed:<encoding>` / `unsupported-encoding:<label>`. A short code, never body text.
+   */
+  decodeReason?: string;
+  /**
+   * The canonical encoding the body was decoded in, and where that came from (Wave 148). Absent
+   * for a body supplied without one, which is read as UTF-8 — the only encoding text ever had
+   * before this field existed.
+   */
+  encoding?: string;
+  encodingSource?: string;
+  /**
    * What the sandboxed PDF extractor returned, when the policy reads PDF text. The runner fills
    * this in; the pure layer only interprets it. The bytes themselves never reach this layer.
    */
@@ -126,7 +139,14 @@ export function classifyOutcome(
     return { outcome: 'malformed-response', diagnostic: 'byte-ceiling' };
   }
   if (result.failure === 'decode') {
-    return { outcome: 'malformed-response', diagnostic: 'undecodable-body' };
+    /* A body that could not be decoded as declared: no text, so no fingerprint, no acceptance and
+       no lease renewal — the reason travels with it so an editor can see which encoding failed. */
+    return {
+      outcome: 'malformed-response',
+      diagnostic: result.decodeReason
+        ? `undecodable-body:${result.decodeReason}`
+        : 'undecodable-body',
+    };
   }
   if (result.failure === 'dns') return { outcome: 'unreachable', diagnostic: 'dns' };
   if (result.failure === 'connection') {
@@ -271,7 +291,7 @@ export function buildObservation(
     result.body !== undefined &&
     readsProvision(policy.evidenceScope)
   ) {
-    observeProvision(observation, result.body, policy, requestedUrl);
+    observeProvision(observation, result.body, policy, requestedUrl, result.encoding);
   } else if (outcome === 'content-observed' && result.body !== undefined) {
     const scoped = normalizeScoped(result.body, policy.evidenceScope);
     observation.scopeIdentity = scoped.diagnostics.scopeIdentity;
@@ -279,8 +299,11 @@ export function buildObservation(
     observation.signals = scoped.signals;
 
     if (scoped.outcome === 'scope-found') {
-      observation.fingerprint = fingerprint(scoped.text);
-      observation.normalizerVersion = NORMALIZER_VERSION;
+      /* The decoding path is part of the version (Wave 148): UTF-8 keeps html-text-2 exactly; any
+         other encoding is named, and so is never compared with text decoded differently. */
+      const version = processingVersion(NORMALIZER_VERSION, result.encoding);
+      observation.fingerprint = fingerprint(scoped.text, version);
+      observation.normalizerVersion = version;
     } else {
       /*
        * No fingerprint, and a different outcome. Fingerprinting a region that was not found is
@@ -328,6 +351,7 @@ function observeProvision(
   body: string,
   policy: MonitoringPolicy,
   requestedUrl: string,
+  encoding?: string,
 ): void {
   const scope = policy.evidenceScope;
   observation.scopeIdentity = scopeIdentity(scope);
@@ -377,9 +401,10 @@ function observeProvision(
     return;
   }
 
-  observation.fingerprint = provisionFingerprint(reading);
-  observation.normalizerVersion = CLML_MODEL_VERSION;
-  observation.currencyDigest = currencyDigest(reading);
+  const version = processingVersion(CLML_MODEL_VERSION, encoding);
+  observation.fingerprint = provisionFingerprint(reading, version);
+  observation.normalizerVersion = version;
+  observation.currencyDigest = currencyDigest(reading, version);
   observation.currencyEffects = reading.currencyEffects.length;
   observation.otherEffects = reading.otherEffects;
   observation.diagnostic = provisionSummary(reading);

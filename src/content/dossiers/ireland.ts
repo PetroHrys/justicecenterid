@@ -55,14 +55,14 @@ export const IRELAND: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-25',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-25',
   factsVerifiedOn: '2026-07-25',
   jurisdictionIds: ['ie'],
   sources: ['ie-courts-service', 'ie-citizensinfo-gfa'],
   uncertainty: [
     'Nothing on these pages describes Northern Ireland, which is a separate jurisdiction within the United Kingdom.',
-    'The forensic system, border and customs arrangements, and institutional history have not been researched and are not described.',
+    'Border and customs arrangements and institutional history have not been researched and are not described. Forensic science has a page of its own, with its own limits.',
   ],
   blocks: [
     {

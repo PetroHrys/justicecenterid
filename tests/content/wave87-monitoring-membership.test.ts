@@ -105,10 +105,21 @@ describe('Wave 87 — the monitoring floor, held in both directions', () => {
       eligibleUnenrolled.length,
       'every eligible source is enrolled, so enrolment has become automatic again',
     ).toBeGreaterThan(50);
+    /*
+     * RECORDED DECISION (Waves 150–154): the ceiling moves from 260 to 275. The enrolled set had
+     * reached 255. Three newly published modules each enrolled the two first-party pages that carry
+     * their central claims, and each page was observed and then accepted on its own: Belgium's
+     * Aliens Act and Immigration Office page (border), the Czech forensic institute's page and its
+     * accreditation-register entry (forensics), and the Czech customs administration's and alien
+     * police's own pages (border). That is +6 fetches a week, which is the purpose of the
+     * programme, not drift. Statutes cited by those modules were deliberately not enrolled. The
+     * ceiling still exists to force the next decision, and docs/research/wave-154-czechia-border-denmark-forensics.md
+     * records this one.
+     */
     expect(
       monitoredSources(SOURCES).length,
       'the enrolled set has grown past the corpus it was built for without a recorded decision',
-    ).toBeLessThan(260);
+    ).toBeLessThan(275);
   });
 
   it('no enrolled source sits on a host that refuses automation', () => {

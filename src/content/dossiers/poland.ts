@@ -490,6 +490,8 @@ export const POLAND: CountryDossier = {
         'pl-kas-act',
         'pl-kas-sluzba-celno-skarbowa',
         'pl-cudzoziemcy-act',
+        'pl-cudzoziemcy-zmiana-2025-1794',
+        'pl-mp-2026-370',
         'pl-udsc-zadania',
         'pl-inspekcja-weterynaryjna-act',
         'eu-sbc-2016-399-consolidated',
@@ -521,9 +523,14 @@ export const POLAND: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'Who may stay is decided elsewhere, and at two levels. Under the Act on Foreigners, a temporary residence permit is granted or refused by decision of the voivode competent for the place where the foreigner stays. The Head of the Office for Foreigners is the central government body for the entry, transit, stay and exit of foreigners and for refugee status, and is supervised by the minister for internal affairs. The Office’s own page says the Head hears appeals against voivodes’ residence decisions and handles international protection, asylum and temporary protection.',
+          text: 'Who may stay is decided elsewhere, and at two levels. Under the Act on Foreigners, a temporary residence permit is granted or refused by decision of a voivode — as a rule the voivode competent for the place where the foreigner stays. Since 27 April 2026 the Act names a different voivode for two kinds of permit: the one competent for the seat of the host entity, or for where a separated family member lives. The Head of the Office for Foreigners is the central government body for the entry, transit, stay and exit of foreigners and for refugee status, and is supervised by the minister for internal affairs. The Office’s own page says the Head hears appeals against voivodes’ residence decisions and handles international protection, asylum and temporary protection.',
           claim: 'fact',
-          sources: ['pl-cudzoziemcy-act', 'pl-udsc-zadania'],
+          sources: [
+            'pl-cudzoziemcy-act',
+            'pl-cudzoziemcy-zmiana-2025-1794',
+            'pl-mp-2026-370',
+            'pl-udsc-zadania',
+          ],
         },
         {
           kind: 'paragraph',
@@ -561,7 +568,7 @@ export const POLAND: CountryDossier = {
         },
       ],
       uncertainty: [
-        'THE CONSOLIDATED TEXTS ARE NOT THE LAST WORD. Each statute is read in the consolidation announced by the Marshal of the Sejm — the Border Guard Act as of 24 February 2026, the Act on Foreigners as of 23 July 2025, the KAS Act as of 1 August 2025 and the Veterinary Inspection Act as of 5 December 2023 — and later amending acts listed by the Sejm’s legislation service were not read.',
+        'THE CONSOLIDATED TEXTS ARE NOT THE LAST WORD, SO THE LATER AMENDMENTS WERE READ FOR WHAT THIS PAGE CITES. Each statute is read in the consolidation announced by the Marshal of the Sejm — the Border Guard Act as of 24 February 2026, the Act on Foreigners as of 23 July 2025, the KAS Act as of 1 August 2025 and the Veterinary Inspection Act as of 5 December 2023. The nineteen amending acts the Sejm’s legislation service lists after them were read on 10 October 2026 for the provisions cited here. One cited provision had changed: which voivode decides a temporary residence permit, rewritten with effect from 27 April 2026, and this page states the rule as amended. Four of those amending acts are not yet in force, and none of them touches a cited provision. The rest of each statute was not reviewed against its amendments.',
         'Plant-health and food-sanitation checks at the border were not researched; only veterinary control is described, and nothing here should be read as saying no other body acts at the border.',
         'Frontex and the Border Guard’s part in the European Border and Coast Guard were not researched.',
         'Whether border controls are in force at any internal border today was not established.',

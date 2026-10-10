@@ -266,26 +266,31 @@ export const TRAINING_INSTITUTIONS: readonly TrainingInstitution[] = [
     countryName: 'Finland',
     countrySlug: 'finland',
     operator:
-      'A national unit of the Finnish police, named as such alongside the National Bureau of Investigation.',
-    operatorSourceId: 'fi-poliisi-tasks-and-activities',
+      'A national unit of the Finnish police under the National Police Board, named as such in law alongside the National Bureau of Investigation.',
+    operatorSourceId: 'fi-poliisin-hallinto-110-1992',
     operatorInstitutionSlug: 'poliisihallitus',
     status: 'active',
     summary:
-      'Finland’s Police University College, which the police lists among its own national units rather than as an external provider.',
+      'Finland’s Police University College, which the law and the police list among the police’s own national units rather than as an external provider.',
     whatItIs:
-      'The Finnish police states that its national units include the National Bureau of Investigation and the Police University College. That sentence is what places the College: it is a national unit of the service, listed beside the country’s principal criminal investigation body, rather than a university that happens to teach police officers. The College uses the English name “Police University College” for itself.',
+      'The Police Administration Act names the National Bureau of Investigation and the Police University College as the National Police Board’s national units, and the police’s own English page listed them the same way when it was read on 19 September 2026. That is what places the College: it is a national unit of the service, listed beside the country’s principal criminal investigation body, rather than a university that happens to teach police officers. The College uses the English name “Police University College” for itself.',
     trainingFunctions: ['initial-training', 'in-service-training'],
     degreeAward: 'not-established',
     recruitingAuthority: 'no',
     officialUrl: 'https://polamk.fi/',
     officialUrlSourceId: 'fi-polamk-site',
     uncertainty: [
-      'The College’s own programmes, admission arrangements and any degree-awarding status were NOT established: its about page did not resolve to readable content.',
+      'The College’s programmes, admission arrangements and any degree-awarding status are NOT described on this page. An earlier note said its about page did not resolve; that is out of date — the page was read on 19 September 2026 and is cited where this site describes Finnish police education.',
+      'The police’s own page has changed since it was read on 19 September 2026 and could not be read again (HTTP 403 on 10 October 2026), so what it says now is not known; the College’s place rests on the Act.',
     ],
-    sources: ['fi-poliisi-tasks-and-activities', 'fi-polamk-site'],
+    sources: [
+      'fi-poliisin-hallinto-110-1992',
+      'fi-poliisi-tasks-and-activities',
+      'fi-polamk-site',
+    ],
     contentStatus: 'published',
     review: 'fact-checked',
-    updatedOn: '2026-09-17',
+    updatedOn: '2026-10-10',
     factsVerifiedOn: '2026-09-17',
   },
   {

@@ -355,10 +355,11 @@ describe('Wave 106 — the comparison absorbed the row without losing its limits
      * stays declared: its sources serve now and its bodies were read, but its page was not written,
      * and an absentee that vanished without a row is the defect this guard exists to catch.
      */
-    expect(slugs, 'the absentee set changed without the guard changing').toEqual([
-      'belgium',
-      'france',
-    ]);
+    /*
+     * WAVE 150 PUBLISHED BELGIUM, the absentee Wave 143 had reclassified as reachable and
+     * unfinished: it left for a row, as Austria, Italy and Spain did. France remains.
+     */
+    expect(slugs, 'the absentee set changed without the guard changing').toEqual(['france']);
     for (const absentee of absentees) {
       expect(
         absentee.reason.length,
@@ -391,7 +392,7 @@ describe('Wave 106 — the comparison absorbed the row without losing its limits
      * and every body at the Belgian border was read from its own statute, so what remains is work
      * rather than a wall — and recording it as refused would excuse the page not yet written.
      */
-    for (const slug of ['belgium']) {
+    for (const slug of [] as string[]) {
       expect(reasonFor(slug), `${slug} is recorded as refused rather than unfinished`).toMatch(
         /[Rr]eachable and unfinished/,
       );

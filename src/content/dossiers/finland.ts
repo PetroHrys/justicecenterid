@@ -505,7 +505,7 @@ export const FINLAND: CountryDossier = {
         },
       ],
       uncertainty: [
-        'THE LABORATORY’S OWN PAGE WAS NOT READ. poliisi.fi answered HTTP 403 to an automated request on 2026-10-10, so the laboratory’s own account of what it examines is not described; the headings above are those of its accreditation scope.',
+        'THE LABORATORY’S OWN PAGE WAS NOT READ. poliisi.fi answered HTTP 403 to the request made in researching this page on 2026-10-10, so the laboratory’s own account of what it examines is not described; the headings above are those of its accreditation scope. The same host has served other automated requests, so the refusal says nothing about the laboratory’s page itself.',
         'Accreditation is described only as the national accreditation service records it, for the scope that record lists. Nothing here says anything about an examination outside that scope, or about any result.',
         'How forensic work is divided between the Bureau and the police departments, and what the decree’s "procure" covers in practice, were not researched.',
         'The Institute for Health and Welfare’s own page was not read (thl.fi answered HTTP 403); its responsibility for forensic autopsy rests on the two statutes.',
@@ -598,11 +598,11 @@ export const FINLAND: CountryDossier = {
           kind: 'callout',
           variant: 'note',
           title: 'What is not established here',
-          text: 'The Border Guard’s, Customs’ and the Immigration Service’s own sites each answered HTTP 403 to an automated request, so each body is described from the statute that governs it and not from its own account of itself. Whether border controls are in force at any internal border, how border-check work is divided at particular crossings, and the Border Guard’s powers were not researched.',
+          text: 'The Border Guard’s, Customs’ and the Immigration Service’s own sites each answered HTTP 403 to the requests made in researching this page, so each body is described from the statute that governs it and not from its own account of itself. Whether border controls are in force at any internal border, how border-check work is divided at particular crossings, and the Border Guard’s powers were not researched.',
         },
       ],
       uncertainty: [
-        'THE AGENCIES’ OWN SITES WERE NOT READ. raja.fi, tulli.fi and migri.fi each answered HTTP 403 to an automated request on 2026-10-10. Every body on this page is described from its own statute, which is a narrower thing than how it describes itself.',
+        'THE AGENCIES’ OWN SITES WERE NOT READ. raja.fi, tulli.fi and migri.fi each answered HTTP 403 to the requests made in researching this page on 2026-10-10, as every Finnish government host tried did — including the police’s, which has served other automated requests. The refusals are of those requests, and say nothing about the agencies’ pages. Every body on this page is described from its own statute, which is a narrower thing than how it describes itself.',
         'The statutes are cited in the consolidated versions Finlex’s open-data service served on 2026-10-10. Each version is pinned to the latest amending act it incorporates; a later amendment produces a new version, which a reader should look for before relying on this page.',
         'No provision read names the ground between crossing points in those words. The Border Guard is the lead border-control authority with land districts of its own, and that is the extent of what is claimed about it.',
         'Whether border controls are in force at any internal border was not established.',

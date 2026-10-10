@@ -114,6 +114,12 @@ both, and two of its claims had been altered by them.
 the Ministry of Security the Ministry of National Security. It is cited as the instrument that made
 the change, not as the current Ley de Ministerios, and a later change would be a new decree.
 
+**Added in Wave 152** — `pl-cudzoziemcy-zmiana-2025-1794`, the Polish act of 21 November 2025
+amending the Act on Foreigners, as published in the Dziennik Ustaw, and `pl-mp-2026-370`, the
+interior minister's communiqué that dated one of its provisions. Both are cited for the change they
+made and when, not as the current law: an amending act as published does not change, and a later
+change would be a new act. The consolidated Act on Foreigners stays `structural`.
+
 **Judgments and decisions** — `pl-cjeu-c204-21`, `nz-ellis-v-r`, `nz-borrowdale-2020`,
 `cz-usoud-nouzovy-stav`, `es-tc-estados-excepcionales`, `fr-cc-etats-exception`.
 

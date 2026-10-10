@@ -64,14 +64,14 @@ export const BRAZIL: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-25',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-25',
   factsVerifiedOn: '2026-07-25',
   jurisdictionIds: ['br', 'br-sp', 'br-df'],
   sources: ['br-cf-1988'],
   uncertainty: [
     'Brazilian law is authoritative only in Portuguese; the Constitution and the codes are cited from the official Portuguese text (planalto.gov.br), and the English on these pages is a descriptive rendering, not an official translation.',
-    'The forensic system, border and customs arrangements, external oversight machinery and institutional history have not been researched to the required standard and are not described.',
+    'The forensic system, border and customs arrangements and institutional history have not been researched to the required standard and are not described. External oversight has a page of its own, with its own limits.',
     'No individual state has been researched beyond the constitutional structure; São Paulo and the Federal District appear in the jurisdiction model as samples, not as researched institutions.',
   ],
   blocks: [

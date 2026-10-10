@@ -56,14 +56,14 @@ export const SWITZERLAND: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-26',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-26',
   factsVerifiedOn: '2026-07-26',
   jurisdictionIds: ['ch', 'ch-zurich', 'ch-geneva', 'ch-ticino'],
   sources: ['ch-constitution'],
   uncertainty: [
     'Swiss federal law is equally authentic in German, French and Italian (Romansh is a national language, official when dealing with Romansh speakers); the English texts are non-authoritative reference translations, and institutions are cited by their English name for readability with the original kept where it matters.',
-    'The forensic system, border and customs arrangements, external oversight machinery and institutional history have not been researched to the required standard and are not described. No individual canton has been researched beyond the constitutional structure.',
+    'The forensic system, border and customs arrangements and institutional history have not been researched to the required standard and are not described. External oversight has a page of its own, with its own limits. No individual canton has been researched beyond the constitutional structure.',
   ],
   blocks: [
     {

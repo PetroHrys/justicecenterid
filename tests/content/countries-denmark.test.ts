@@ -37,7 +37,14 @@ describe('Denmark dossier', () => {
     ]) {
       expect(ids, `required module "${required}" not published`).toContain(required);
     }
-    for (const d of ['forensics', 'border-and-customs', 'history', 'timeline']) {
+    /*
+     * SUPERSEDED IN WAVE 154. forensics was declined because the police named no forensic provider
+     * and the university department's front page stated no national role. The police's own pages
+     * now place crime-scene work in a national centre, and the department's About page states its
+     * national DNA laboratory role, so the module publishes with the three functions kept apart.
+     */
+    expect(ids).toContain('forensics');
+    for (const d of ['border-and-customs', 'history', 'timeline']) {
       expect(ids).not.toContain(d);
     }
   });
