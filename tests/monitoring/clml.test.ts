@@ -130,6 +130,17 @@ describe('the provision is found by identity', () => {
   it('leaves annotation references and the commentary out of the evidence', () => {
     const reading = read(buildClml());
     expect(reading.text).not.toContain('Words substituted by an amending Act');
+    /*
+     * Where the publisher puts a reference: often inside a sentence, against the words an
+     * amendment touched. It contributes nothing to the text — not even a space, which would break
+     * an anchor that runs across it. (A mutation proof found the first version of this test only
+     * placed references where an extra space is invisible.)
+     */
+    const inline = buildClml().replace(
+      'about to commit an offence.',
+      'about to commit an offence<CommentaryRef Ref="c7"/>.',
+    );
+    expect(read(inline).text).toContain('about to commit an offence.');
   });
 
   it('keeps inline elements inside the sentence and separates blocks', () => {
