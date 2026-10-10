@@ -45,13 +45,24 @@ import { COUNTRY_DOSSIERS, getDossier } from '@/content/dossiers';
  *
  * Both reasons are recorded, because a later wave that solved only the access problem would still
  * not have solved this one.
+ *
+ * ---------------------------------------------------------------------------
+ * SUPERSEDED FOR DENMARK IN WAVE 154
+ * ---------------------------------------------------------------------------
+ * Denmark published, in its own recorded batch, on first-party evidence this reading did not have:
+ * the police's own page on crime-scene technicians places them in a national centre within the
+ * unit for special crime, and the university department's About page — not its front page, which
+ * is what was read here — names the police and states a national DNA-laboratory role. The lesson
+ * that kept Denmark out still holds, and the Denmark tests below now hold it against the published
+ * page: three functions in three places, and no single institute presented as the system.
+ * Switzerland stays declined for both of its reasons.
  */
 
 const forensicsOf = (slug: string) =>
   getDossier(slug)!.modules.find((m) => m.moduleId === 'forensics')!;
 
 describe('Wave 118 — both candidates stay deferred, on evidence', () => {
-  it.each(['denmark', 'switzerland'])('%s forensics is still deferred', (slug) => {
+  it.each(['switzerland'])('%s forensics is still deferred', (slug) => {
     const found = forensicsOf(slug);
     expect(found.status, `${slug} forensics was published without passing the gate`).toBe(
       'draft',
@@ -64,7 +75,7 @@ describe('Wave 118 — both candidates stay deferred, on evidence', () => {
     const published = COUNTRY_DOSSIERS.filter((d) =>
       d.modules.some((m) => m.moduleId === 'forensics' && m.status === 'published'),
     ).map((d) => d.slug);
-    for (const slug of ['denmark', 'switzerland']) {
+    for (const slug of ['switzerland']) {
       expect(published, `${slug} entered the forensics set without a module`).not.toContain(
         slug,
       );
@@ -84,7 +95,7 @@ describe('Wave 118 — both candidates stay deferred, on evidence', () => {
      * The distinction Wave 109 had to correct in its own record. A reason that does not say which
      * of the two happened is a reason the next wave cannot act on.
      */
-    for (const slug of ['denmark', 'switzerland']) {
+    for (const slug of ['switzerland']) {
       expect(
         forensicsOf(slug).deferredReason ?? '',
         `${slug} no longer records that the official navigation was exhausted`,
@@ -94,26 +105,31 @@ describe('Wave 118 — both candidates stay deferred, on evidence', () => {
     }
   });
 
-  it('Denmark records what the police structure does and does not name', () => {
-    const reason = forensicsOf('denmark').deferredReason ?? '';
-    expect(reason, 'the police organisation reading is no longer recorded').toMatch(
-      /its districts, its college, its museum, its national unit for special crime/,
-    );
-    expect(reason, 'the absence of a forensic provider is no longer stated').toMatch(
-      /and no forensic provider/,
+  it('Denmark published on first-party evidence for each function, from more than one body', () => {
+    const dk = forensicsOf('denmark');
+    expect(dk.status).toBe('published');
+    expect(PUBLISHED_FORENSICS).toContain('denmark');
+    expect(dk.sources).toEqual(
+      expect.arrayContaining([
+        'dk-politi-kriminaltekniker',
+        'dk-ku-retsmedicin-about',
+        'dk-stps-retslaegelig-obduktion',
+      ]),
     );
   });
 
-  it('Denmark refuses to publish one university department as a country', () => {
-    const reason = forensicsOf('denmark').deferredReason ?? '';
-    expect(reason, 'the university institute finding is gone').toMatch(
-      /Department of Forensic Medicine serves/,
+  it('Denmark still does not present one university department as the country', () => {
+    const text = forensicsOf('denmark')
+      .blocks.map((b) => ('text' in b ? (b as { text: string }).text : ''))
+      .join(' ');
+    expect(text, 'the crime-scene strand is gone').toMatch(
+      /Crime-scene work is a police function/,
     );
-    expect(reason, 'the reason it cannot stand for Denmark is gone').toMatch(
-      /Presenting one university’s institute as the forensic system of Denmark is the error this platform refuses/,
+    expect(text, 'the three institutes are gone').toMatch(
+      /three institutes of forensic medicine/,
     );
-    expect(reason, 'the absence of a stated national role is gone').toMatch(
-      /states no national role/,
+    expect(text, 'the page has started calling one institute the system').not.toMatch(
+      /forensic system of Denmark is (the|a) (University|department)/i,
     );
   });
 
@@ -158,7 +174,8 @@ describe('Wave 118 — both candidates stay deferred, on evidence', () => {
      * platform's own commitment — the defect this programme has now met in almost every wave that
      * writes a negative guard.
      */
-    const dk = forensicsOf('denmark').deferredReason ?? '';
+    /* WAVE 154: Denmark is published; its uncertainty is now where a refusal would be claimed. */
+    const dk = (forensicsOf('denmark').uncertainty ?? []).join(' ');
     const sentences = dk.split(/(?<=[.!?])\s+/);
     const offenders = sentences.filter(
       (s) =>
@@ -173,7 +190,8 @@ describe('Wave 118 — both candidates stay deferred, on evidence', () => {
   });
 
   it('neither country gained a forensic claim from an unread body', () => {
-    for (const slug of ['denmark', 'switzerland']) {
+    /* WAVE 154: Denmark is published and has no deferral reason left to guard. */
+    for (const slug of ['switzerland']) {
       const reason = forensicsOf(slug).deferredReason ?? '';
       for (const claim of [
         /is the national forensic/i,

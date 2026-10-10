@@ -791,6 +791,18 @@
       "sourceId": "cz-cai-1494",
       "url": "https://www.cai.cz/en/?subjekt=1494-ministerstvo-vnitra-ceske-republiky"
     },
+    "cz-celnisprava-o-nas": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "aacdd872a38f2518f4a55844f98e002d66cd0aa1e5a10c787a8effa31d64ec27",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T19:30:05.539Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Je zřízena zákonem č. 17/2012 Sb., o Celní správě České republiky.\u001fs výjimkou mezinárodních letišť pouze vnitřní hranice (sousedí pouze se státy EU)",
+      "sourceId": "cz-celnisprava-o-nas",
+      "url": "https://celnisprava.gov.cz/cz/o-nas/Stranky/celni-sprava.aspx"
+    },
     "cz-kriminalisticky-ustav-o-nas": {
       "acceptedOn": "2026-10-10",
       "contentType": "text/html",
@@ -859,6 +871,18 @@
       "scopeIdentity": "document/1/Pro naprostou většinu policejních míst je vyžadována alespoň maturita.",
       "sourceId": "cz-police-recruitment-requirements",
       "url": "https://nabor.policie.gov.cz/pozadujeme-2"
+    },
+    "cz-rscp-o-nas": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "4cf01ffac90d27f996872a8db845a71c190643234752f803eccc7b0c55e952ab",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T19:30:05.753Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Služba cizinecké policie je specializovanou složkou Policie České republiky\u001fje celostátním řídicím, metodickým a kontrolním pracovištěm, které je přímo podřízeno Policejnímu prezidiu České republiky",
+      "sourceId": "cz-rscp-o-nas",
+      "url": "https://policie.gov.cz/reditelstvi-sluzby-cizinecke-policie/o-nas"
     },
     "de-aufenthg-71": {
       "acceptedOn": "2026-10-10",
@@ -1218,6 +1242,18 @@
       "sourceId": "de-zollvg-1",
       "url": "https://www.gesetze-im-internet.de/zollvg/__1.html"
     },
+    "dk-ku-retsmedicin-about": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "5d6c5edab020b3d21dfde0f0b05be06825101777131c6e17b4e046cfcbd6885d",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T19:40:01.549Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/The Department of Forensic Medicine carries out forensic examinations for the police, the courts and other authorities in Denmark, Greenland and the Faeroe Islands.\u001fThe section serves as the national laboratory for DNA analyses in criminal, paternity and family reunion cases commissioned by the police",
+      "sourceId": "dk-ku-retsmedicin-about",
+      "url": "https://retsmedicin.ku.dk/english/about-the-department/"
+    },
     "dk-politi": {
       "acceptedOn": "2026-09-19",
       "contentType": "text/html",
@@ -1248,6 +1284,18 @@
       "scopeIdentity": "document/1/Denmark is divided into 12 geographical police districts, while Faroe Islands Police and Greenland Police each form a police district.",
       "sourceId": "dk-politi",
       "url": "https://politi.dk/en/"
+    },
+    "dk-politi-kriminaltekniker": {
+      "acceptedOn": "2026-10-10",
+      "contentType": "text/html",
+      "fingerprint": "bf9a23c9d88aec3687abf202e5b9b2bb44dd6479bdd1e9c6b8403791b27d60cc",
+      "history": [],
+      "normalizerVersion": "html-text-2",
+      "observedAt": "2026-10-10T19:40:01.149Z",
+      "outcome": "content-observed",
+      "scopeIdentity": "document/1/Kriminalteknikere er en del af Nationalt Kriminalteknisk Center (NKC) under National enhed for Særlig Kriminalitet (NSK).\u001fKriminalteknikere indsamler effekter og spor fra et gerningssted, som efterfølgende undersøges og analyseres.",
+      "sourceId": "dk-politi-kriminaltekniker",
+      "url": "https://politi.dk/virksomheden/udstyr-og-uniformer/kriminaltekniker"
     },
     "dk-politimuseet-historie": {
       "acceptedOn": "2026-09-19",

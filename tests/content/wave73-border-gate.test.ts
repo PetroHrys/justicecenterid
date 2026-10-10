@@ -258,6 +258,13 @@ const prose = () => readFileSync(RECORD, 'utf8').replace(/\s+/g, ' ');
  * each read from their own source. The federal police's portal still refuses, and the page says the
  * police are described from the texts that constitute them. Who holds the land border between
  * crossings is not established, and the row says NOT RESEARCHED rather than guessing.
+ *
+ * Czechia — PASSES (Wave 154). The earlier attempt stopped because every statute could be read
+ * only in an unofficial consolidation and the police and ministry pages were archive copies. The
+ * official Collection of Laws serves its text through the document service its own pages load, so
+ * the police, the alien police, the customs administration, the interior ministry and the two
+ * agriculture bodies are each read from their own statute, and the alien police and customs from
+ * current pages of their own. No archive page and no unofficial consolidation is cited.
  */
 const COUNTRIES_MEETING_THE_GATE: readonly string[] = [
   'canada',
@@ -272,6 +279,7 @@ const COUNTRIES_MEETING_THE_GATE: readonly string[] = [
   'sweden',
   'austria',
   'belgium',
+  'czechia',
 ];
 
 describe('Wave 73 — the gate is a condition, not a prohibition', () => {

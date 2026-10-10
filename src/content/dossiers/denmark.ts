@@ -47,7 +47,7 @@ export const DENMARK: CountryDossier = {
   status: 'published',
   review: 'fact-checked',
   safetyReview: 'cleared',
-  updatedOn: '2026-07-26',
+  updatedOn: '2026-10-10',
   reviewedOn: '2026-07-26',
   factsVerifiedOn: '2026-07-26',
   jurisdictionIds: ['dk'],
@@ -55,7 +55,7 @@ export const DENMARK: CountryDossier = {
   uncertainty: [
     'This describes the country of Denmark. The Faroe Islands and Greenland are self-governing within the Realm and each has its own court and police district; those arrangements are noted but not described here.',
     "The 1953 Constitutional Act is cited from a reproduction of the official English translation, because the Folketing's own PDF was unreachable; the authoritative text is Danish.",
-    'The forensic system, border and customs arrangements, and institutional history have not been researched and are not described.',
+    'Border and customs arrangements and institutional history have not been researched and are not described. The forensic page describes crime-scene work, laboratory work and forensic medicine separately; who examines fingerprints, firearms and documents was not researched.',
   ],
   blocks: [
     {
@@ -447,17 +447,76 @@ export const DENMARK: CountryDossier = {
     /* -------------------------------------------------------------------- */
     {
       moduleId: 'forensics',
-      title: 'Forensic system in Denmark',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      title: 'Forensic science in Denmark',
+      summary:
+        'Denmark keeps three forensic functions in three places. Crime-scene work belongs to the police, through a national centre within its unit for special crime; the national DNA laboratory and forensic toxicology belong to a university department; and forensic medicine to three university institutes, with the police deciding when a forensic autopsy is performed.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-10-10',
+      reviewedOn: '2026-10-10',
+      factsVerifiedOn: '2026-10-10',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        'THE OFFICIAL NAVIGATION HAS NOW BEEN FOLLOWED TO ITS END, AND THIS MODULE IS STILL DECLINED. An earlier attempt was recorded as unfinished rather than refused, because the addresses tried then had been guessed and a guessed address that fails proves nothing. This time the national police service was read from its own root and through its own organisation index: the structure it publishes names its districts, its college, its museum, its national unit for special crime and its national commissioner \u2014 and no forensic provider. The University of Copenhagen\u2019s Department of Forensic Medicine serves, and what it serves is a university department page that mentions neither the police nor the Ministry of Justice and states no national role. Presenting one university\u2019s institute as the forensic system of Denmark is the error this platform refuses; forensics is a safety-sensitive section where an under-sourced description is specifically forbidden.',
+      sources: [
+        'dk-politi-kriminaltekniker',
+        'dk-politi-hvem-er-nsk',
+        'dk-ku-retsmedicin-about',
+        'dk-stps-retslaegelig-obduktion',
+      ],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'What this page describes, and what it will not',
+          text: 'Which bodies perform crime-scene work, laboratory analysis and forensic medicine in Denmark, and where they sit. Nothing here describes a technique, says what any examination can or cannot show, or bears on whether a court may use a result. Those are claims about evidence in criminal cases, they need a different kind of source, and this platform does not make them.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Crime-scene work is a police function. The police’s own page says that crime-scene technicians "er en del af Nationalt Kriminalteknisk Center (NKC) under National enhed for Særlig Kriminalitet (NSK)" — part of the National Forensic Centre within the National Special Crime Unit — that the police districts may call on them in very serious cases, and that they collect items and traces at a scene "som efterfølgende undersøges og analyseres". The page does not say who carries out that examination and analysis, and this page does not say it either.',
+          claim: 'fact',
+          sources: ['dk-politi-kriminaltekniker'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The unit the centre belongs to describes itself as "en operativ specialenhed i politiet og anklagemyndigheden" — an operational special unit of the police and the prosecution service — and lists among the support it gives every police district, and Greenland and the Faroe Islands, "digital og fysisk kriminalteknik på gerningssteder": digital and physical crime-scene work.',
+          claim: 'fact',
+          sources: ['dk-politi-hvem-er-nsk'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'The DNA laboratory is not in the police. The University of Copenhagen’s Department of Forensic Medicine says that its Section of Forensic Genetics "serves as the national laboratory for DNA analyses in criminal, paternity and family reunion cases commissioned by the police", and that its Section of Forensic Chemistry carries out "toxicological analyses of biological samples" and tests materials for drugs. The department carries out forensic examinations "for the police, the courts and other authorities in Denmark, Greenland and the Faeroe Islands".',
+          claim: 'fact',
+          sources: ['dk-ku-retsmedicin-about'],
+        },
+        {
+          kind: 'paragraph',
+          text: 'Forensic medicine is also a university function, and the decision to use it belongs to the police. The Danish Patient Safety Authority states that "Det er politiet, der bestemmer, om der skal udføres en retslægelig obduktion af afdøde", and that forensic autopsies are performed at one of the three institutes of forensic medicine, at the University of Southern Denmark, Aarhus University and the University of Copenhagen. The Copenhagen department’s pathology section serves "the police districts in Eastern Denmark".',
+          claim: 'fact',
+          sources: ['dk-stps-retslaegelig-obduktion', 'dk-ku-retsmedicin-about'],
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'Three functions, kept apart',
+          text: 'Denmark separates what [Finland](/countries/finland/forensics) and [Norway](/countries/norway/forensics) keep together: their national forensic laboratories sit inside the police, while Denmark’s police hold the crime scene and a university holds the national DNA laboratory. It differs again from [Belgium](/countries/belgium/forensics), where a scientific institute under the justice ministry holds the laboratory function, and from [Czechia](/countries/czechia/forensics), whose national forensic institute is a unit of the police.',
+        },
+        {
+          kind: 'callout',
+          variant: 'note',
+          title: 'What is not established here',
+          text: 'Whether the police’s national centre does laboratory work of its own, who examines fingerprints, firearms, documents and digital material, and where the centre’s legal basis lies were not established. Accreditation was not researched for any of these bodies.',
+        },
+      ],
+      uncertainty: [
+        'THE CENTRE’S OWN LABORATORY WORK, IF ANY, IS NOT ESTABLISHED. The police’s page says the traces technicians collect are afterwards examined and analysed, without saying by whom. No page of the centre’s own was found through the police site’s navigation or in its sitemap.',
+        'Who examines fingerprints, firearms, documents and digital material was NOT RESEARCHED.',
+        'The legal basis of the National Forensic Centre and of the National Special Crime Unit was not read.',
+        'Accreditation was not researched for any of these bodies, and nothing here says any of them is accredited.',
+        'The Health Act is not cited. The 2025 consolidation found on the legislation site carries an end date of 3 October 2026, and the consolidation in force now was not identified, so forensic autopsy is described from the Patient Safety Authority’s page and the Copenhagen department’s own page.',
+        'The Aarhus and Odense institutes’ own pages were not read; that they perform forensic autopsies rests on the Patient Safety Authority’s statement.',
+        'How a defendant obtains an independent forensic examination in Denmark was not researched.',
+        'Nothing on this page says anything about what a forensic technique can establish, how well it works, or whether a court may use a result.',
+      ],
     },
     {
       moduleId: 'border-and-customs',

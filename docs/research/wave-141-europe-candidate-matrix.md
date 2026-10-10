@@ -148,6 +148,9 @@ delivered, which is the defect the declared list exists to prevent.
 
 ### Czechia — border and customs: DEEPEN
 
+> **Wave 154:** the official legislation route was found and the module published. See
+> `wave-154-czechia-border-denmark-forensics.md`. The text below is the Wave 141 record, unchanged.
+
 The State Border Protection Act gives external-border protection to the police (s 10(1)), but every
 Czech statute could be read only in a commercial, unofficial consolidation. The official Collection
 of Laws service assembles its text in the browser, and the Ministry of the Interior's PDF link from
@@ -169,6 +172,9 @@ read only in an unofficial consolidation. Finland and Belgium published, so it i
 forensic module.
 
 ### Denmark — forensics: DEEPEN
+
+> **Wave 154:** published, with crime scene, laboratory and forensic medicine kept apart. See
+> `wave-154-czechia-border-denmark-forensics.md`. The text below is the Wave 141 record, unchanged.
 
 **A materially new first-party source exists**, which is the condition this candidate was given.
 The national police site now publishes, under its own navigation, a page stating that its

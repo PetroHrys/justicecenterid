@@ -650,6 +650,57 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
       '"Maritime" fits unusually literally, and in an unexpected place: the federal police hold the sea, but under a provincial governor rather than a minister for their administrative-police missions there. "Between ports" is left unanswered because nothing read draws the line the column asks about.',
     factsVerifiedOn: '2026-10-10',
   },
+  {
+    countrySlug: 'czechia',
+    countryCode: 'CZ',
+    countryName: 'Czechia',
+    summary:
+      'No border body and no external land border: the police protect the external border, which is crossed only at international airports, and give border checks to the alien police service; customs sit with an armed customs administration under the finance ministry, residence and protection with the interior ministry, and animal and plant health with agriculture bodies.',
+    answers: {
+      legalForm: {
+        state: 'different-function',
+        note: 'NO border body: a police task. "Ochranu vnějších hranic zajišťuje policie", and the police are a "jednotný ozbrojený bezpečnostní sbor"; within them the Directorate of the Alien Police Service "provádí hraniční kontrolu".',
+        sources: [
+          'cz-ochrana-hranic-191-2016',
+          'cz-policie-273-2008',
+          'cz-pobyt-cizincu-326-1999',
+        ],
+      },
+      customsBody: {
+        state: 'different-function',
+        note: 'A separate armed administration under the finance ministry: the Customs Administration "je soustavou správních orgánů a ozbrojeným bezpečnostním sborem", and "Generální ředitelství cel je podřízeno Ministerstvu financí".',
+        sources: ['cz-celni-sprava-17-2012', 'cz-celnisprava-o-nas'],
+      },
+      immigrationAdministration: {
+        state: 'different-function',
+        note: 'Residence and protection with the Ministry of the Interior, which decides residence permits and international protection and "vykonává dozor nad policií při výkonu státní správy"; refusal of entry and expulsion with the alien police, whose directorate "rozhoduje o správním vyhoštění cizinců".',
+        sources: ['cz-pobyt-cizincu-326-1999', 'cz-azyl-325-1999'],
+      },
+      betweenPorts: {
+        state: 'absent',
+        note: 'No external land border to hold. A border crossing point is a "prostor na mezinárodním letišti", and the customs administration says Czechia has, "s výjimkou mezinárodních letišť pouze vnitřní hranice (sousedí pouze se státy EU)". If internal-border protection is reintroduced for a time, "Ochranu vnitřních hranic zajišťuje policie" — an internal check, not a frontier guard.',
+        sources: ['cz-ochrana-hranic-191-2016', 'cz-celnisprava-o-nas'],
+      },
+      maritime: {
+        state: 'absent',
+        note: 'Czechia has no sea border: its external-border crossing points are its international airports, and no maritime equivalent is supplied.',
+        sources: ['cz-ochrana-hranic-191-2016', 'cz-celnisprava-o-nas'],
+      },
+      biosecurity: {
+        state: 'different-function',
+        note: 'Agriculture bodies: animals and animal products enter only through a "pohraniční veterinární stanice", designated by the State Veterinary Administration under the agriculture ministry and checked by the regional veterinary administration that includes it; plant-health import control belongs to the agriculture testing institute.',
+        sources: ['cz-veterinarni-166-1999', 'cz-rostlinolekarska-326-2004'],
+      },
+      unionDimension: {
+        state: 'present',
+        note: 'Written into the Act: a member state is one that applies the Schengen Borders Code in full, and the government may "dočasně znovu zavést ochranu vnitřních hranic". Whether it has done so on any day was not established.',
+        sources: ['cz-ochrana-hranic-191-2016', 'eu-sbc-2016-399-consolidated'],
+      },
+    },
+    asymmetryNote:
+      '"Between ports" and "maritime" have no Czech answer of the usual kind: the external border is crossed only at international airports. The row records that absence rather than reading the internal-border provisions as a frontier guard.',
+    factsVerifiedOn: '2026-10-10',
+  },
 ];
 
 export function getBorderStructure(countrySlug: string): BorderStructure | undefined {

@@ -140,6 +140,17 @@ const BATCH_SEVEN = ['finland', 'belgium'];
  */
 const BATCH_EIGHT = ['czechia'];
 
+/*
+ * Batch nine (Wave 154): Denmark, which batch six left NOT EXHAUSTED and a later attempt declined
+ * because the police named no forensic provider. The police's own pages now place crime-scene
+ * technicians in a national centre within the unit for special crime; the university department's
+ * About page states that its genetics section is the national DNA laboratory for police cases; and
+ * the health authority states who decides a forensic autopsy and which three institutes perform
+ * one. The page keeps crime scene, laboratory and forensic medicine apart, and does not present
+ * one institute as the system.
+ */
+const BATCH_NINE = ['denmark'];
+
 export const PUBLISHED_FORENSICS = [
   ...BATCH_ONE,
   ...BATCH_TWO,
@@ -149,6 +160,7 @@ export const PUBLISHED_FORENSICS = [
   ...BATCH_SIX,
   ...BATCH_SEVEN,
   ...BATCH_EIGHT,
+  ...BATCH_NINE,
 ];
 
 const forensics = (slug: string) =>
