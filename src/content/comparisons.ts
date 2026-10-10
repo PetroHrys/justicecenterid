@@ -188,22 +188,17 @@ export const COMPARISONS: readonly Comparison[] = [
         {
           slug: 'france',
           reason:
-            'Declined on access rather than on judgement, and re-checked once in Wave 106 with the same result: the statutory route and the two ministry routes to the body that performs border checks all refuse an automated request at their own host roots. A French row would have described the border with its principal body missing.',
+            'Declined on access rather than on judgement, and re-checked once since, with the same result: the statutory route and the two ministry routes to the body that performs border checks all refuse an automated request at their own host roots. A French row would have described the border with its principal body missing.',
         },
         {
           slug: 'austria',
           reason:
-            'The national legal-information system was unreachable throughout Wave 106, answering with a server error at its own root. Nothing was read, so nothing is claimed; the candidate is unfinished rather than refused.',
+            'The national legal-information system was unreachable throughout that reading, answering with a server error at its own root. Nothing was read, so nothing is claimed; the candidate is unfinished rather than refused.',
         },
         {
           slug: 'belgium',
           reason:
-            'Both routes refused in Wave 106 — the consolidated-legislation service with a server error and the police portal with a refusal. No Belgian body could be described from its own primary source.',
-        },
-        {
-          slug: 'italy',
-          reason:
-            'Reachable and unfinished. The official resolver serves the founding statute of the Polizia di Stato, but the customs, maritime and immigration allocations were not read, and a row built on part of the arrangement would have implied the rest.',
+            'Both routes refused on that reading — the consolidated-legislation service with a server error and the police portal with a refusal. No Belgian body could be described from its own primary source.',
         },
       ],
     },

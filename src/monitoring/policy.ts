@@ -12,9 +12,9 @@ import type { AccessLimitation, MonitoringMode, MonitoringPolicy } from './types
  * ONE SIZE DOES NOT FIT ALL SOURCES
  * ---------------------------------------------------------------------------
  * The corpus contains a French statute on a host that answers 403 to anything without a
- * browser, an Irish PDF whose bytes carry a generation timestamp, and a Dutch recruitment page
- * that is ordinary HTML. Fetching all three the same way produces, in order: a false death, a
- * change every single night, and one useful answer.
+ * browser, an Irish recruitment booklet served as a PDF that nothing here can read, and a Dutch
+ * recruitment page that is ordinary HTML. Fetching all three the same way produces, in order: a
+ * false death, a fingerprint of bytes nobody can interpret, and one useful answer.
  *
  * So eligibility and mode are derived per source, from fields the registry already carries,
  * and the derivation is pure so it can be asserted.
@@ -241,10 +241,30 @@ function modeFor(
     return { mode: 'manual-only', limitation: 'Verified offline; there is nothing to fetch.' };
   }
   if (/\.pdf($|\?)/i.test(url.pathname + url.search)) {
+    /*
+     * The limitation here used to say that official PDFs commonly embed a generation timestamp
+     * which changes the bytes without changing the document. That was a claim about PDFs in
+     * general, applied by file extension, and it had never been measured against the nine
+     * documents it governs. It was measured, and it is false of every one of them: all nine are
+     * byte-identical across successive fetches, eight serve an ETag, and all nine serve a
+     * Last-Modified — one of them dated 2015. They are static files.
+     *
+     * The mode is still right, for reasons that survive the correction. There is no PDF reader
+     * here: NORMALIZABLE_TYPES has no entry for it, so there is no text to normalize and no
+     * anchor a record could declare. Fingerprinting the bytes instead would compare reliably
+     * while naming nothing — the shape the observation-surface audit refuses everywhere else,
+     * and the shape that once let five sources share the hash of an empty document. And a byte
+     * difference on a five-megabyte PDF reports that something changed without being able to say
+     * what, so the only response available is the one this mode already asks for: a person reads
+     * the document.
+     *
+     * The measurements, and the six options refused, are in
+     * docs/research/wave-124-binary-monitoring-decision.md.
+     */
     return {
       mode: 'availability',
       limitation:
-        'PDF. Checked for availability only, because official PDFs commonly embed a generation timestamp that changes the bytes without changing the document.',
+        'PDF. Checked for availability only: this monitor has no PDF reader, so there is no text to normalize, no anchor that could be declared, and a fingerprint of the bytes would compare reliably while asserting nothing about the document.',
     };
   }
   /*
@@ -265,11 +285,19 @@ function modeFor(
      * be compared confuses two different questions.
      *
      * This is the mode's existing justification applied to a new instance rather than a new
-     * idea. `availability` was built for documents whose bytes change on every fetch for
-     * reasons that are not editorial — a PDF carrying a generation timestamp is the worked
-     * example. A page whose server streams the same content in a different DOM order on
-     * different requests is exactly that, and Wave 71 measured it: three politiet.no pages
-     * produced two distinct fingerprints across four fetches, with identical lengths.
+     * idea. `availability` is for documents a fingerprint cannot say anything useful about, and
+     * there are two ways that happens: nothing can read the document, or its bytes change
+     * between fetches for reasons that are not editorial.
+     *
+     * A page whose server streams the same content in a different DOM order on different
+     * requests is the second, and it was measured rather than assumed: Wave 71 found three
+     * politiet.no pages producing two distinct fingerprints across four fetches with identical
+     * lengths, and Wave 124 reproduced it on all four — different bytes on two immediate
+     * fetches, and neither an ETag nor a Last-Modified offered.
+     *
+     * These pages are in fact the corpus's ONLY measured instance of byte-instability. The PDFs
+     * were long described as the worked example and are not: all nine are byte-identical across
+     * fetches. See docs/research/wave-124-binary-monitoring-decision.md.
      */
     return {
       mode: 'availability',

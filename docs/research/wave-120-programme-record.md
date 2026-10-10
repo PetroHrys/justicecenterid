@@ -38,9 +38,18 @@ Branch `feat/waves-114-120-evidence-scope-eu-research`, from `64cd5c5f82b699885d
 | Client JavaScript                      | 663,716 B      | 663,716 B | **0**    |
 | CSS                                    | 30,527 B       | 30,527 B  | **0**    |
 | Sitemap URLs                           | 753            | 754       | +1       |
-| Tests                                  | 13,044         | 13,144    | +100     |
+| Tests                                  | 13,044         | 13,161    | +117     |
 
 No fifth comparison. No new dossier. No client JavaScript.
+
+> **Corrected after publication.** Three figures in this record were measured wrongly and are
+> restated above. The test count read 13,144; the repository has since been run independently and
+> the real count at this programme's end was **13,161** — a mis-measurement, not later growth, and
+> not to be counted as tests added by any subsequent programme. The wave-reference figure read 156,
+> which was a file-wide count of the string in `src/content/sources.ts` INCLUDING ITS CODE COMMENTS;
+> the number of reader-facing NOTES carrying one is **52**, with **80** occurrences inside them. And
+> the `<main>` figure counted occurrences as though they were pages: **8** notes carry it, and they
+> render on **13** distinct public pages.
 
 ---
 
@@ -240,14 +249,15 @@ reads "the gazette's own index of issues". Zero rendered pages carry retrieval m
 
 **Two pre-existing findings, recorded rather than absorbed:**
 
-1. **`<main>` appears on 26 rendered pages**, in the notes of `body`-scope records. This is a DOM
-   selector reaching readers — _and the observation-surface audit requires it_, because naming the
-   element is how a record proves its author reasoned about the region. The two rules conflict. This
-   programme did not weaken an existing guard to satisfy its own scanner; the conflict is recorded
-   for a wave that can resolve it properly.
-2. **156 source notes carry a numbered wave reference**, rendering on `/sources` and country pages.
-   The existing guard checks a defined reader-facing set that does not include source notes, and it
-   documents its own carve-outs. **This programme added none.**
+1. **`<main>` appears in 8 source notes, reaching 13 distinct rendered pages**, in the notes of
+   `body`-scope records and of four availability-only Norwegian records. This is a DOM selector
+   reaching readers — _and the observation-surface audit requires it_, because naming the element is
+   how a record proves its author reasoned about the region. The two rules conflict. This programme
+   did not weaken an existing guard to satisfy its own scanner; the conflict is recorded for a wave
+   that can resolve it properly.
+2. **52 source notes carry a numbered wave reference, 80 occurrences in total**, rendering on
+   `/sources` and country pages. The existing guard checks a defined reader-facing set that does not
+   include source notes, and it documents its own carve-outs. **This programme added none.**
 
 Verified on the rendered output: unknown cells render as unknown; coverage disclosures match the real
 universes; the new Spanish route has a unique canonical, metadata and a sitemap entry; reciprocal

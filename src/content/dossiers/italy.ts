@@ -480,17 +480,73 @@ export const ITALY: CountryDossier = {
     },
     {
       moduleId: 'border-and-customs',
-      title: 'Border and customs in Italy',
-      summary: 'Not yet researched.',
-      status: 'draft',
-      review: 'unreviewed',
-      safetyReview: 'pending',
-      updatedOn: '2026-07-26',
+      title: 'Borders, customs and immigration in Italy',
+      summary:
+        'No single body at the border and no statute that gathers them: a border-police directorate inside the public-security department, a customs agency that is a legal person in its own right, a financial-police corps holding the frontier duties, and a sea where the law empowers ships in police service rather than a named coast guard.',
+      status: 'published',
+      review: 'fact-checked',
+      safetyReview: 'cleared',
+      updatedOn: '2026-09-20',
+      reviewedOn: '2026-09-20',
+      factsVerifiedOn: '2026-09-20',
       temporalScope: 'current',
-      sources: [],
-      blocks: [],
-      deferredReason:
-        "Border and customs in Italy involve the Polizia di Stato's border police, the Guardia di Finanza, the Customs Agency, the Schengen and EU customs context, and Italy's central-Mediterranean maritime frontier, and could not be researched to the standard required here.",
+      sources: [
+        'it-legge-189-2002-art35',
+        'it-tui-286-1998-frontiere',
+        'it-dlgs-300-1999-dogane',
+        'it-dlgs-68-2001-gdf',
+        'it-dlgs-27-2021-controlli',
+        'eu-sbc-2016-399-consolidated',
+        'eu-ucc-952-2013-consolidated',
+      ],
+      blocks: [
+        {
+          kind: 'callout',
+          variant: 'scope',
+          title: 'What this page describes, and what it will not',
+          text: 'Which bodies exist at the Italian border, what statute constitutes each, and which function that statute gives it. Every body here is described from the law that governs it rather than from another body’s account of itself. Nothing below describes enforcement practice, detention, rescue at sea, asylum decisions, visa requirements, or how any power is exercised against a person — those are claims of a different kind, needing different evidence, and this platform does not make them.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Italy has no border agency. Four different kinds of body meet at its frontier, each constituted by its own statute, and none of those statutes describes the others. Reading them together is how the arrangement below was assembled; no single Italian instrument sets it out.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Border policing sits inside the police department rather than beside it. Article 35 of legge 189/2002 establishes, at the Department of Public Security of the Ministry of the Interior, the Direzione centrale dell’immigrazione e della polizia delle frontiere, and gives it the tasks of driving and coordinating border-police work and of countering irregular immigration, together with the functions of the public-security authorities over the entry and stay of foreigners. A prefect heads it. The same article renames the directorate that had previously covered road, railway, frontier and postal policing so that frontier work is no longer part of it — the statute moving a function out of one directorate and into a new one.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Above that sits a coordinating duty rather than a command. Article 11 of the consolidated immigration act makes the Minister of the Interior issue the measures needed for the unified coordination of controls on the Italian maritime and land frontier, and promote coordination with the European authorities competent for immigration control under the Schengen Agreement. Between crossings, the act names an office-holder rather than a force: the prefects of the land-border provinces, and the prefects of the regional capitals on the maritime frontier, promote the measures needed to coordinate border controls and maritime and land surveillance, after hearing the questori, the heads of the border-police zones, and the maritime and military authorities.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Goods are administered by a body that is not a police force at all. Article 63 of d.lgs. 300/1999 makes the Agenzia delle dogane e dei monopoli competent for customs duties, for internal taxation on international trade and for excise, operating in close connection with the organs of the European Union, and transfers to it every function formerly held by the finance ministry’s customs department, including those exercised under the Union treaties. Article 61 of the same decree gives the fiscal agencies legal personality in public law, with their own regulatory, organisational, accounting and financial autonomy.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'A second body holds the frontier duties as a policing function. Article 2 of d.lgs. 68/2001 gives the Corps of the Guardia di Finanza the functions of economic and financial policing in protection of the public budget and of the budget of the European Union, and charges it with preventing, investigating and repressing violations concerning customs and frontier duties, other own resources, and Union budget expenditure. Nothing read gives that corps any function over who may cross.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'At sea the statute empowers a capacity rather than a service. Article 12 of the consolidated immigration act lets an Italian ship in police service stop, inspect and seize a vessel reasonably believed to be carrying migrants unlawfully, in the territorial sea or the contiguous zone; allows navy ships to assist; and extends those powers beyond territorial waters within the limits of international law. How naval intervention is to be carried out, and how it joins up with the other units in police service, is left to a decree of four ministers together — Interior, Defence, Economy and Finance, and Infrastructure and Transport. That decree was not read, and no maritime body is named in what was.',
+        },
+        {
+          kind: 'paragraph',
+          text: 'Sanitary and plant-health control is divided again. D.lgs. 27/2021 designates the Ministry of Health, the regions, the autonomous provinces of Trento and Bolzano and the local health authorities as the competent authorities for official controls on food, feed, animal health, animal by-products, animal welfare and plant protection products, and gives the agriculture ministry the measures protecting plants against harmful organisms; the health ministry is the single authority that coordinates with the European Commission. What happens at a particular crossing is a different question, and nothing read here answers it.',
+        },
+        {
+          kind: 'callout',
+          variant: 'analysis',
+          title: 'A border with no body that holds it',
+          text: 'Every system described here is set side by side in [who guards the border](/comparisons/who-guards-the-border), where most of them answer "who is at the border" by naming an organisation rather than, as Italy does, by leaving a statute for each function and no instrument that joins them: a directorate inside the police department for who may cross, a public-law agency for goods, a financial-police corps for the frontier duties, a prefect coordinating the ground between crossings, and — at sea — a power attached to any Italian ship in police service rather than to a service that could be named. Whether that is one arrangement or four operating in the same places is a question the statutes read here do not answer, and this page does not answer it either.',
+        },
+        {
+          kind: 'callout',
+          variant: 'note',
+          title: 'What is not established here',
+          text: 'No border control post is named, and nothing read says which office is present at any crossing. The interministerial decree governing naval intervention was not read, so which service crews a ship in police service is not established. The Polizia di Stato’s own account of its border police was not obtained: this page describes that authority as the statute constitutes it, which is a narrower thing than how it describes itself.',
+        },
+      ],
     },
     {
       moduleId: 'history',

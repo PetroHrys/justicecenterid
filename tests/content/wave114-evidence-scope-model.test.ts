@@ -72,7 +72,19 @@ const unscoped = () => monitored().filter((s) => !s.evidenceScope);
  * MAY FALL. MAY NOT RISE. Wave 112 set it at 141; each wave that re-reads sources lowers it to the
  * real residual count. There is exactly one of these constants in the corpus.
  */
-export const UNSCOPED_MONITORED_CEILING = 43;
+/*
+ * LOWERED TO 23 BY WAVE 128, which resolved thirteen more. Wave 127 had taken it to 36 by closing
+ * the client-rendered family; this wave closed the claim/address family the same way, by re-reading
+ * every page rather than by weakening what a residual has to say.
+ *
+ * Twelve of the thirteen had a blocker that was simply not true of the page today, and the
+ * thirteenth — ca-opp-who-we-are — was carried because a host did not answer during an earlier
+ * programme and answers now. Both are facts with dates on them, which is why they were re-read.
+ *
+ * The number is the ledger's open rows, not a target chosen to fit. The guard below is what makes
+ * that true: a ceiling above the ledger is a ceiling that was loosened rather than lowered.
+ */
+export const UNSCOPED_MONITORED_CEILING = 23;
 
 describe('Wave 114 — the ratchet measures the real thing', () => {
   it('counts monitored sources carrying no evidence scope', () => {
@@ -215,7 +227,7 @@ describe('Wave 114 — the pilot proves the method before it is applied at scale
      * check pass.
      */
     expect(getSource('ca-rcmp-act')!.note!, 'the Canadian narrowing is unrecorded').toMatch(
-      /WAVE 114 RE-READ AND NARROWED THIS RECORD/,
+      /THIS RECORD WAS RE-READ AND NARROWED/,
     );
     expect(
       getSource('ca-rcmp-act')!.note!,
@@ -224,11 +236,11 @@ describe('Wave 114 — the pilot proves the method before it is applied at scale
     expect(
       getSource('ie-garda-act-2005')!.note!,
       'the Irish re-addressing is unrecorded',
-    ).toMatch(/WAVE 114 RE-READ AND RE-ADDRESSED THIS RECORD/);
+    ).toMatch(/THIS RECORD WAS RE-READ AND RE-ADDRESSED/);
     expect(
       getSource('de-bundespolizei-home')!.note!,
       'the German narrowing is unrecorded',
-    ).toMatch(/WAVE 114 NARROWED THIS RECORD ON RE-READING/);
+    ).toMatch(/THIS RECORD WAS NARROWED ON RE-READING/);
     expect(
       getSource('de-bundespolizei-home')!.note!,
       'the reason a navigation link is not evidence is gone',

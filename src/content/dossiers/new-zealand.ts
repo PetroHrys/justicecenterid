@@ -561,7 +561,7 @@ export const NEW_ZEALAND: CountryDossier = {
       ],
       uncertainty: [
         'The selection stages, their order and their content were NOT RESEARCHED.',
-        'The duration and structure of training at the Royal New Zealand Police College were NOT RESEARCHED for this wave.',
+        'The duration and structure of training at the Royal New Zealand Police College were NOT RESEARCHED.',
         'Fitness standards, medical criteria and the assessment of disclosed convictions were deliberately not researched and are not described.',
       ],
     },

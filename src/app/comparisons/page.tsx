@@ -44,9 +44,9 @@ export default function ComparisonsPage() {
           ))}
         </dl>
         <p className="mt-6 max-w-measure text-ink-muted">
-          One comparison, published in Wave 38. This page previously said that none had been
-          published and set out the standard one would have to meet; that standard is the list
-          below, and it is what the comparison above was built against.
+          This page previously said that no comparison had been published, and set out the
+          standard one would have to meet; that standard is the list below, and it is what every
+          comparison above was built against.
         </p>
       </section>
 

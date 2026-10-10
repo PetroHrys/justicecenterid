@@ -57,7 +57,8 @@ const ALL_ENTITY_SOURCES = [
  * the future", which is a defect in the snapshot rather than in the data. The two-year horizon
  * moves with it so the "due at two years" assertion keeps measuring the same interval.
  */
-const AS_OF = { programme: '2026-09-19', twoYears: '2028-09-19' } as const;
+/* Advanced to 2026-09-20 by Wave 125, which verified five Italian statutes that day. */
+const AS_OF = { programme: '2026-09-20', twoYears: '2028-09-20' } as const;
 
 describe('Wave 42 — the entity graph is maintainable', () => {
   it('every source behind every entity is classified for volatility', () => {

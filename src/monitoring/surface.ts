@@ -92,6 +92,58 @@ export const DEFAULT_SCOPE_MODE: ScopeMode = 'document';
  * literals; `anchors` are plain strings compared with `String.prototype.includes`. Nothing here
  * is compiled, evaluated, or passed to a regular-expression constructor.
  */
+/**
+ * Why a source uses a scope region other than the default one.
+ *
+ * ---------------------------------------------------------------------------
+ * WHY THIS IS A FIELD AND NOT A SENTENCE IN THE SOURCE NOTE
+ * ---------------------------------------------------------------------------
+ * `body` includes navigation and chrome by construction, so choosing it has to be argued for — and
+ * the observation-surface audit used to prove that argument existed by requiring the source NOTE to
+ * contain the literal string `<main>`. That worked, and it put a DOM selector on thirteen public
+ * pages, because source notes render to readers.
+ *
+ * Two individually reasonable rules were jointly wrong: one demanded implementation vocabulary, the
+ * other forbade it on the surface where the first put it. The rationale therefore moves off the
+ * reader-facing note into a field that is never rendered.
+ *
+ * ---------------------------------------------------------------------------
+ * WHY NOT INSIDE EvidenceScope
+ * ---------------------------------------------------------------------------
+ * `scopeIdentity` is `mode/version/anchors`. Prose added to the scope would either be folded into
+ * that identity — making two otherwise identical promises about a page incomparable because their
+ * explanations differ — or silently excluded from it, which is a field inside a structure that the
+ * structure's own identity ignores. Both are worse than a sibling field.
+ *
+ * ---------------------------------------------------------------------------
+ * WHY A KIND AND NOT ONLY PROSE
+ * ---------------------------------------------------------------------------
+ * The kinds are the patterns actually found in the corpus, and naming them makes the distinction
+ * machine-checkable rather than a matter of how carefully someone wrote a sentence. A new pattern
+ * gets a new kind, which is a decision somebody has to make on purpose.
+ */
+export const EVIDENCE_SCOPE_REASON_KINDS = [
+  /** The default region exists but is empty: the page assembles its content elsewhere. */
+  'empty-default-region',
+  /** The default region has content, but the cited claim is rendered outside it. */
+  'evidence-outside-default-region',
+] as const;
+
+export type EvidenceScopeReasonKind = (typeof EVIDENCE_SCOPE_REASON_KINDS)[number];
+
+/**
+ * MONITORING METADATA. Never rendered, never serialized into structured data, never sent to a
+ * client. It explains a monitoring decision to whoever maintains monitoring.
+ *
+ * `detail` is prose for a person. It is NOT configuration: it is never parsed, never used as a
+ * selector, and a guard refuses anything shaped like executable configuration so that this field
+ * cannot quietly become one.
+ */
+export interface EvidenceScopeReason {
+  kind: EvidenceScopeReasonKind;
+  detail: string;
+}
+
 export interface EvidenceScope {
   mode: ScopeMode;
   /**

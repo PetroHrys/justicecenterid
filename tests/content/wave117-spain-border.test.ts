@@ -228,6 +228,7 @@ describe('Wave 117 — the comparison absorbed Spain without losing its limits',
       'australia',
       'canada',
       'germany',
+      'italy',
       'netherlands',
       'spain',
       'united-states',
@@ -283,10 +284,17 @@ describe('Wave 117 — the comparison absorbed Spain without losing its limits',
     const html = readFileSync('out/comparisons/who-guards-the-border.html', 'utf8');
     /*
      * The count is rendered through markup, so the assertion allows what sits between the words —
-     * and requires the 6 to be there, derived from the rows rather than written into prose.
+     * and requires the number to be there, derived from the rows rather than written into prose.
+     *
+     * The expected number is COMPUTED from BORDER_STRUCTURES rather than typed. A literal here
+     * would have to be edited by every wave that publishes a row, which makes this guard the one
+     * thing the page deliberately is not: a stored count. Wave 125 took it from six to seven
+     * without touching this line.
      */
+    const rows = BORDER_STRUCTURES.length;
+    expect(rows, 'the row set is empty, so this guard asserts nothing').toBeGreaterThan(1);
     expect(html, 'the rendered comparison does not state its derived row count').toMatch(
-      /This page compares[\s\S]{0,120}?\b6\b[\s\S]{0,40}?systems/,
+      new RegExp(`This page compares[\\s\\S]{0,120}?\\b${rows}\\b[\\s\\S]{0,40}?systems`),
     );
   });
 
@@ -320,15 +328,25 @@ describe('Wave 117 — the comparison absorbed Spain without losing its limits',
 });
 
 describe('Wave 117 — Italy is declined on evidence, and the reason is recorded', () => {
-  it('leaves the Italian module deferred with its reason intact', () => {
+  it('published Italy in the end, by the route the decline said was missing', () => {
+    /*
+     * SUPERSEDED DELIBERATELY, and the supersession is the finding.
+     *
+     * This asserted that the Italian module stayed deferred, which was right while the principal
+     * body could not be read. Wave 125 read it — from legge 189/2002 art. 35 on the state portal
+     * of law in force, rather than from the Polizia di Stato's browser-assembled navigation — and
+     * the module was published.
+     *
+     * The assertion inverts rather than disappearing, because "deferred" and "published without
+     * passing the gate" are different states and only the first was ever the point. The gate
+     * conditions Italy met are written out in wave73-border-gate.test.ts.
+     */
     const italy = getDossier('italy')!.modules.find(
       (m) => m.moduleId === 'border-and-customs',
     )!;
-    expect(italy.status, 'Italy was published without passing the gate').toBe('draft');
-    expect(
-      (italy.deferredReason ?? '').length,
-      'Italy is deferred without a reason',
-    ).toBeGreaterThan(40);
+    expect(italy.status, 'the Italian border module is deferred again').toBe('published');
+    expect(italy.blocks.length, 'Italy is published with no content').toBeGreaterThan(4);
+    expect(italy.sources.length, 'Italy is published citing nothing').toBeGreaterThan(4);
   });
 
   it('records why Italy is unfinished rather than refused', () => {

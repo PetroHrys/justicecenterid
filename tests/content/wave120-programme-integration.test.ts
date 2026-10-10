@@ -68,6 +68,7 @@ describe('Wave 120 — the seams hold', () => {
       'australia',
       'canada',
       'germany',
+      'italy',
       'netherlands',
       'spain',
       'united-states',
@@ -248,7 +249,19 @@ describe('Wave 120 — the programme record keeps its load-bearing parts', () =>
       /did not weaken an existing guard to satisfy its own scanner/,
     );
     expect(record, 'the inherited wave references are no longer recorded').toMatch(
-      /\*\*156 source notes carry a numbered wave reference\*\*/,
+      /\*\*52 source notes carry a numbered wave reference, 80 occurrences in total\*\*/,
+    );
+    /*
+     * The correction itself has to survive, not only the corrected figure. Three numbers in that
+     * record were measured wrongly — the test count, the wave-reference count and the `<main>`
+     * count — and the next programme inherits them as a baseline. A record that quietly showed
+     * the right number would leave a reader unable to tell a correction from test growth.
+     */
+    expect(record, 'the correction notice is gone').toMatch(
+      /Corrected after publication.*\n?.*13,161/s,
+    );
+    expect(record, 'the reason 156 was wrong is no longer stated').toMatch(
+      /INCLUDING ITS CODE COMMENTS/,
     );
     expect(record, 'the record no longer states this programme added none').toMatch(
       /\*\*This programme added none\.\*\*/,

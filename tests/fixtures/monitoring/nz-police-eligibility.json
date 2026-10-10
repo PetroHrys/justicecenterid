@@ -3,7 +3,7 @@
   "transport": {
     "status": 200,
     "contentType": "text/html",
-    "body": "<!doctype html><html><head><title>Fixture</title></head><body><main><p>You must be 18.</p></main></body></html>",
+    "body": "<!doctype html><html><head><title>Fixture</title></head><body><main><p>You must be at least 17 years old to apply and 18 when you start at Police College.</p><p>You must be 18.</p></main></body></html>",
     "finalUrl": "https://www.newcops.govt.nz/can-i-be-a-cop/what-do-i-need",
     "redirects": 1
   }

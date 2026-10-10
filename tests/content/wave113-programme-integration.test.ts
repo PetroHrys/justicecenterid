@@ -50,6 +50,7 @@ describe('Wave 113 — the seams hold', () => {
       'australia',
       'canada',
       'germany',
+      'italy',
       'netherlands',
       'spain',
       'united-states',

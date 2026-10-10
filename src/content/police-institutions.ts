@@ -348,7 +348,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     relatedInstitutions: ['policia-nacional-espana', 'guardia-civil'],
     uncertainty: [
       'The Ertzaintza’s specific competences relative to the state security forces are not established by the sources cited.',
-      'The Mossos d’Esquadra, the equivalent force in Catalonia, could not be sourced this wave and has no page here.',
+      'The Mossos d’Esquadra, the equivalent force in Catalonia, could not be sourced and has no page here.',
     ],
     sources: ['es-ertzaintza-home', 'es-lofcs'],
     contentStatus: 'published',
@@ -443,14 +443,14 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     summary:
       'One of the police forces listed by Italy’s Law 121/1981, alongside the Polizia di Stato and the Carabinieri.',
     whatItIs:
-      'Article 16 of Law No. 121 of 1 April 1981 lists the Corpo della guardia di finanza among the forces of public security. It is published here on that basis and no further: the Corps’ own site could not be read this wave, so its mandate, its ministry and its powers are not described. The entry exists because omitting a force that Italian law names as one of the police forces would misrepresent the Italian system as having two.',
+      'Article 16 of Law No. 121 of 1 April 1981 lists the Corpo della guardia di finanza among the forces of public security. It is published here on that basis and no further: the Corps’ own site could not be read, so its mandate, its ministry and its powers are not described. The entry exists because omitting a force that Italian law names as one of the police forces would misrepresent the Italian system as having two.',
     jurisdictionNote:
       'National. Its specific remit is not established by the source cited and is not described here.',
     responsibilities: ['Named by Law 121/1981 as one of Italy’s forces of public security'],
     relatedInstitutionTypes: ['national-police'],
     relatedInstitutions: ['polizia-di-stato', 'arma-dei-carabinieri'],
     uncertainty: [
-      'The Corps’ own official site could not be read this wave. Its mandate, its supervising ministry and its powers are not established here, and no official URL is published.',
+      'The Corps’ own official site could not be read. Its mandate, its supervising ministry and its powers are not established here, and no official URL is published.',
     ],
     sources: ['it-legge-121-1981'],
     contentStatus: 'published',
@@ -484,7 +484,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     relatedInstitutions: ['koninklijke-marechaussee'],
     uncertainty: [
       'The exact article text of the Politiewet 2012 was not read: the official consolidated-legislation site was unreachable. The statute is named, not quoted.',
-      'politie.nl could not be read this wave, so no official URL is published from a verified page.',
+      'politie.nl could not be read, so no official URL is published from a verified page.',
     ],
     sources: ['nl-gov-police'],
     contentStatus: 'published',
@@ -578,7 +578,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
       'The Chief Commissioner of Police (Komendant Główny Policji) is the central organ of state administration in these matters, subordinate to the Minister of Internal Affairs.',
     relatedInstitutionTypes: ['national-police'],
     uncertainty: [
-      'policja.pl was not read this wave; the entry rests on the consolidated statute, and no official URL is published from a verified page.',
+      'policja.pl was not read; the entry rests on the consolidated statute, and no official URL is published from a verified page.',
     ],
     sources: ['pl-police'],
     contentStatus: 'published',
@@ -610,7 +610,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     relatedInstitutionTypes: ['national-police'],
     relatedInstitutions: ['bundeskriminalamt-osterreich', 'bundespolizei-deutschland'],
     uncertainty: [
-      'polizei.gv.at was not read this wave; the entry rests on the interior ministry’s portal, and no official URL is published from a verified page.',
+      'polizei.gv.at was not read; the entry rests on the interior ministry’s portal, and no official URL is published from a verified page.',
     ],
     sources: ['at-bmi-bundespolizei'],
     contentStatus: 'published',
@@ -672,7 +672,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     ],
     relatedInstitutionTypes: ['national-police'],
     uncertainty: [
-      'No cantonal police force is published here: no cantonal source was verified this wave, and the cantons are twenty-six separate systems.',
+      'No cantonal police force is published here: no cantonal source was verified, and the cantons are twenty-six separate systems.',
     ],
     sources: ['ch-fedpol'],
     contentStatus: 'published',
@@ -963,7 +963,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     summary:
       'One of the three general-competence criminal-police bodies named by Portugal’s Law on the Organisation of Criminal Investigation.',
     whatItIs:
-      'Article 3(1) of Law 49/2008 names the Polícia de Segurança Pública alongside the Polícia Judiciária and the Guarda Nacional Republicana as the bodies of general competence in criminal investigation. Article 2 places all of them under the direction and functional dependence of the competent judicial authority at each stage of the process. The force’s own site could not be read this wave, so this entry goes no further than the statute does.',
+      'Article 3(1) of Law 49/2008 names the Polícia de Segurança Pública alongside the Polícia Judiciária and the Guarda Nacional Republicana as the bodies of general competence in criminal investigation. Article 2 places all of them under the direction and functional dependence of the competent judicial authority at each stage of the process. The force’s own site could not be read, so this entry goes no further than the statute does.',
     jurisdictionNote:
       'National, as a general-competence criminal-police body. Its territorial relationship to the GNR is not established here.',
     responsibilities: [
@@ -972,7 +972,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     relatedInstitutionTypes: ['national-police'],
     relatedInstitutions: ['guarda-nacional-republicana', 'policia-judiciaria'],
     uncertainty: [
-      'psp.pt was unreachable from this network this wave. The force’s structure, its supervising ministry and its non-investigative functions are not established here, and no official URL is published.',
+      'psp.pt was unreachable from this network. The force’s structure, its supervising ministry and its non-investigative functions are not established here, and no official URL is published.',
     ],
     sources: ['pt-loic'],
     contentStatus: 'published',
@@ -1034,7 +1034,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     relatedInstitutions: ['british-transport-police', 'national-crime-agency'],
     uncertainty: [
       'The statute establishing Police Scotland is not named on the page read and is not asserted here.',
-      'The Police Service of Northern Ireland could not be sourced this wave: psni.police.uk refuses automated requests.',
+      'The Police Service of Northern Ireland could not be sourced: psni.police.uk refuses automated requests.',
     ],
     sources: ['uk-police-scotland-about'],
     contentStatus: 'published',
@@ -1072,7 +1072,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
         },
         {
           system: 'northern-ireland',
-          note: 'NOT ESTABLISHED, and deliberately not claimed: section 31 is shown as extending to England, Wales and Scotland only. Nothing read this wave establishes any Northern Ireland jurisdiction, and the railway there is policed under arrangements this platform has not researched.',
+          note: 'NOT ESTABLISHED, and deliberately not claimed: section 31 is shown as extending to England, Wales and Scotland only. Nothing read here establishes any Northern Ireland jurisdiction, and the railway there is policed under arrangements this platform has not researched.',
           sources: ['uk-rtsa-2003-s31'],
         },
       ],
@@ -1192,7 +1192,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     relatedInstitutionTypes: ['national-police'],
     relatedInstitutions: ['new-york-city-police-department', 'california-highway-patrol'],
     uncertainty: [
-      'The Federal Bureau of Investigation has no page in this registry: fbi.gov refused automated requests this wave, and 28 U.S.C. section 533 does not itself name the Bureau.',
+      'The Federal Bureau of Investigation has no page in this registry: fbi.gov refused automated requests, and 28 U.S.C. section 533 does not itself name the Bureau.',
     ],
     sources: ['us-usmarshals-duties'],
     contentStatus: 'published',
@@ -1321,7 +1321,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     relatedInstitutions: ['royal-canadian-mounted-police'],
     uncertainty: [
       'This entry establishes the force’s name and its existence as Quebec’s provincial service. Its structure, its ministry and its competences are not established by the source cited.',
-      'The Ontario Provincial Police could not be sourced this wave: the pages read carried navigation only.',
+      'The Ontario Provincial Police could not be sourced: the pages read carried navigation only.',
     ],
     sources: ['ca-sq', 'ca-rcmp-contract'],
     contentStatus: 'published',
@@ -1586,7 +1586,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     relatedInstitutionTypes: ['municipal-police'],
     relatedInstitutions: ['national-police-agency-japan'],
     uncertainty: [
-      'No official TMPD page was read this wave, so no official URL is published. The entry rests on the National Police Agency’s own English overview.',
+      'No official TMPD page was read, so no official URL is published. The entry rests on the National Police Agency’s own English overview.',
     ],
     sources: ['jp-npa-police-of-japan-2020'],
     contentStatus: 'published',
@@ -1641,7 +1641,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
       'Under the President; the Kapolri is responsible to the President, not to a ministry.',
     relatedInstitutionTypes: ['national-police'],
     uncertainty: [
-      'polri.go.id was not read this wave. The entry rests on the statute, and no official URL is published from a verified page.',
+      'polri.go.id was not read. The entry rests on the statute, and no official URL is published from a verified page.',
     ],
     sources: ['id-polri-law'],
     contentStatus: 'published',
@@ -1787,7 +1787,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
       'The National Police Commissioner answers directly to the Minister of Police, who determines national policing policy under section 206 of the Constitution.',
     relatedInstitutionTypes: ['national-police'],
     uncertainty: [
-      'saps.gov.za could not be read this wave — the host presented a certificate the fetcher could not verify — so no official URL is published.',
+      'saps.gov.za could not be read — the host presented a certificate the fetcher could not verify — so no official URL is published.',
       'Section 205 of the Constitution and the provincial commissioner structure are not established by the page read.',
     ],
     sources: ['za-gov-police-portfolio'],
@@ -1819,7 +1819,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
       'The Internal Affairs Unit reports through an assistant Inspector-General directly to the Inspector-General, and is insulated by statute from the command of the three component services.',
     relatedInstitutionTypes: ['national-police'],
     uncertainty: [
-      'nationalpolice.go.ke was unreachable from this network this wave, so no official URL is published.',
+      'nationalpolice.go.ke was unreachable from this network, so no official URL is published.',
       'The respective functions of the Kenya Police Service, the Administration Police Service and the Directorate of Criminal Investigations are not established by the section cited, and none are described here.',
       'Whether Kenyan counties may run police forces of their own is NOT established here. The constitutional source in the registry does not cover the allocation of policing, and an earlier draft of this page claimed it from that source.',
     ],
@@ -1847,7 +1847,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     responsibilities: ['Policing the Federation as the single constitutionally provided force'],
     relatedInstitutionTypes: ['national-police'],
     uncertainty: [
-      'npf.gov.ng refused automated requests this wave, so no official URL is published and no organisational detail is described.',
+      'npf.gov.ng refused automated requests, so no official URL is published and no organisational detail is described.',
       'The constitutional text verified carries amendments through 2011; later statutory change to the force’s governing Act is not established here.',
     ],
     sources: ['ng-constitution'],
@@ -2168,7 +2168,11 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
       'A Police Academy and a forensic centre were previously described as units of the Directorate. The Act read does not name them, and the body’s own site served navigation rather than a statement, so neither is asserted here.',
       'Croatia has no country dossier on this platform.',
     ],
-    sources: ['hr-ravnateljstvo-policije', 'hr-zakon-o-policiji-2011'],
+    sources: [
+      'hr-ravnateljstvo-policije',
+      'hr-zakon-o-policiji-2011',
+      'hr-zakon-o-policiji-izmjene-2019',
+    ],
     contentStatus: 'published',
     review: 'fact-checked',
     updatedOn: '2026-09-13',

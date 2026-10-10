@@ -65,12 +65,36 @@ describe('eligibility', () => {
     expect(policy.limitation).toMatch(/offline/i);
   });
 
-  it('a PDF is availability-only, with the reason stated', () => {
+  it('a PDF is availability-only, for a reason that is true of this corpus', () => {
+    /*
+     * This asserted /generation timestamp/ until Wave 124 measured the claim. Every PDF in the
+     * corpus is byte-identical across successive fetches, eight of nine serve an ETag and all
+     * nine a Last-Modified, one of them dated 2015 — so none of them is regenerated per request
+     * and the old sentence described nothing here.
+     *
+     * The replacement is asserted on the part that is load-bearing and checkable: there is no
+     * reader, therefore no anchor, therefore a fingerprint that would name nothing. A guard on
+     * the word "PDF" alone would have passed the false sentence too.
+     */
     const policy = policyFor(source({ url: 'https://example.gov/booklet.pdf' }));
     expect(policy.mode).toBe('availability');
     expect(policy.eligible).toBe(true);
     expect(policy.expectedContentTypes).toEqual(['application/pdf']);
-    expect(policy.limitation).toMatch(/generation timestamp/);
+    expect(
+      policy.limitation,
+      'the limitation no longer says why there is nothing to read',
+    ).toMatch(/no PDF reader/);
+    expect(policy.limitation, 'the limitation no longer rules out an anchor').toMatch(
+      /no anchor that could be declared/,
+    );
+    expect(
+      policy.limitation,
+      'the limitation no longer says what a byte fingerprint would be worth',
+    ).toMatch(/asserting nothing about the document/);
+    expect(
+      policy.limitation,
+      'the disproved generation-timestamp claim is back in the policy',
+    ).not.toMatch(/generation timestamp/);
   });
 
   it('a PDF behind a query string is still recognised as a PDF', () => {

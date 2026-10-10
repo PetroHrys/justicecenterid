@@ -110,7 +110,7 @@ describe('Wave 104 — every acceptance names the fact that was checked', () => 
   });
 
   it('no source claims verification later than the day this programme ran', () => {
-    const future = SOURCES.filter((s) => (s.verifiedOn ?? '') > '2026-09-19').map((s) => s.id);
+    const future = SOURCES.filter((s) => (s.verifiedOn ?? '') > '2026-09-20').map((s) => s.id);
     expect(future, 'a source claims to have been verified in the future').toEqual([]);
   });
 });

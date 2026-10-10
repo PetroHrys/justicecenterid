@@ -136,7 +136,7 @@ describe('Wave 112 — the two carried residuals are closed on their own terms',
     expect(
       note,
       'the record no longer distinguishes the narrowed reason from the old one',
-    ).toMatch(/narrower reason than the one this flag was set for/);
+    ).toMatch(/narrowed twice rather than gone/);
   });
 });
 

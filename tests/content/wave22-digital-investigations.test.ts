@@ -992,11 +992,13 @@ describe('the Wave 22 source base is sound', () => {
     'us-18usc-3127-pen-register',
   ] as const;
 
-  it.each(ADDED)('%s exists, is content-confirmed and states its wave', (id) => {
+  it.each(ADDED)('%s exists, is content-confirmed and records a later reading', (id) => {
     const s = getSource(id);
     expect(s, `${id} missing`).toBeDefined();
     expect(s?.verificationMethod).toBe('content-confirmed');
-    expect(s?.note).toMatch(/WAVE 22 ADDITION/);
+    expect(s?.note, `${id} no longer records that its text was read later`).toMatch(
+      /LATER ADDITION/,
+    );
   });
 
   it.each(ADDED)('%s states a limitation and a temporal status', (id) => {
@@ -1009,7 +1011,9 @@ describe('the Wave 22 source base is sound', () => {
 
   it('extends the Japanese record rather than duplicating it', () => {
     const jp = getSource('jp-code-criminal-procedure');
-    expect(jp?.note).toMatch(/WAVE 22 ADDITION/);
+    expect(jp?.note, 'the Japanese record no longer records the later reading').toMatch(
+      /LATER ADDITION/,
+    );
     expect(jp?.note).toMatch(/TEMPORAL LIMITATION/);
     const sameUrl = SOURCES.filter((x) => x.url && x.url === jp?.url);
     expect(sameUrl.length, 'the Japanese record was duplicated').toBe(1);

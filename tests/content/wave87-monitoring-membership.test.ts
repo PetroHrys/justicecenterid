@@ -279,6 +279,20 @@ describe('Wave 87 — the observation round, recorded honestly', () => {
       'ua-sbi-act-794',
       'uk-energy-act-2004-s56',
       'us-bjs-csllea-2018',
+      /*
+       * EXTENDED IN WAVE 123, and for a reason worth distinguishing from the two closures above.
+       * Nobody set out to accept these. Two Police (Northern Ireland) Act 1998 sections had their
+       * ANCHORS replaced during the single-word anchor audit, changing scope identity, and
+       * re-accepting the scope also accepted a fingerprint change that had been waiting on both.
+       *
+       * That is precisely the acceptance-without-reading this guard exists to catch, so the reading
+       * was done rather than assumed: every quotation both records rest on was re-read from the
+       * live page and is present verbatim, and the change is in legislation.gov.uk's
+       * amendment-tracking apparatus rather than in either provision. Recorded per source in
+       * docs/research/wave-123-anchor-audit.md, section 5.
+       */
+      'ni-police-act-1998-s51',
+      'ni-police-act-1998-s55',
     ]);
     const unreviewed = publisherCaused.filter((id) => !REVIEWED.has(id));
     expect(

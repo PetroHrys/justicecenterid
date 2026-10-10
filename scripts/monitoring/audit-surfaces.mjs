@@ -24,9 +24,13 @@ const { SOURCES } = await import(pathToFileURL('./src/content/sources.ts').href)
 const { policyFor, monitoredSources, CLIENT_RENDERED_HOSTS } = await import(
   pathToFileURL('./src/monitoring/policy.ts').href
 );
-const { SCOPE_MODES, resolveTarget, scopeIdentity } = await import(
-  pathToFileURL('./src/monitoring/surface.ts').href
-);
+const {
+  SCOPE_MODES,
+  DEFAULT_SCOPE_MODE,
+  EVIDENCE_SCOPE_REASON_KINDS,
+  resolveTarget,
+  scopeIdentity,
+} = await import(pathToFileURL('./src/monitoring/surface.ts').href);
 const { DEPENDANTS_BY_SOURCE } = await import(
   pathToFileURL('./src/publication/dependencies.ts').href
 );
@@ -46,7 +50,13 @@ let anchored = 0;
 let alternateTargets = 0;
 
 for (const source of SOURCES) {
-  const { id, evidenceScope: scope, observationUrl, observationUrlReason } = source;
+  const {
+    id,
+    evidenceScope: scope,
+    evidenceScopeReason: reason,
+    observationUrl,
+    observationUrlReason,
+  } = source;
 
   /* ---------------------------------------------------------------- */
   /* A scope that names nothing, or a mode this build cannot honour    */
@@ -87,15 +97,63 @@ for (const source of SOURCES) {
       fail(id, 'declares an evidence scope but is in no monitoring programme');
     }
     /*
-     * `body` includes navigation and chrome by construction, so it has to be argued for — and
-     * the argument has to be about the REGION. Matching /body/i alone is satisfied by ordinary
-     * prose: one note in this corpus describes its subject as "the police's specialist body for
-     * developing methods", which explains nothing about where the monitor looks. Naming `<main>`
-     * is the cheapest proof that the author was writing about the choice.
+     * A non-default region includes navigation and chrome by construction, so it has to be
+     * argued for. This rule used to demand the argument in the source NOTE, and require the
+     * literal string `<main>` in it — because matching /body/i alone was satisfied by ordinary
+     * prose ("the police's specialist body for developing methods") and proved nothing.
+     *
+     * That was a correct rule enforced on the wrong surface. Notes render: they reach
+     * /sources, thirteen country pages, the feeds and llms.txt. So the audit was requiring a
+     * DOM selector to appear in text written for readers, while a second rule forbade exactly
+     * that. The rationale now lives in `evidenceScopeReason`, which is monitoring metadata and
+     * is never rendered, and the note is free to say only what a reader needs.
+     *
+     * The KIND is what makes this checkable. Prose alone would leave the audit matching words
+     * again; a closed set means a scope has to name WHICH real pattern it met, and a pattern
+     * that is neither of the two known ones cannot be smuggled in as an adjective.
      */
-    const note = source.note ?? '';
-    if (scope.mode === 'body' && !(/body/i.test(note) && note.includes('<main>'))) {
-      fail(id, 'uses the body scope without explaining, against <main>, why in its note');
+    if (scope.mode !== DEFAULT_SCOPE_MODE && !reason) {
+      fail(id, `uses the ${scope.mode} region with no recorded reason for leaving the default`);
+    }
+    /*
+     * Body mode without anchors would be the worst of both: the widest possible region, and
+     * nothing that has to be in it. The fingerprint would then move whenever the chrome moved.
+     */
+    if (scope.mode !== DEFAULT_SCOPE_MODE && (!scope.anchors || scope.anchors.length === 0)) {
+      fail(id, `uses the ${scope.mode} region without naming anything that must be present`);
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* The rationale is a reason, not configuration                      */
+  /* ---------------------------------------------------------------- */
+  if (reason) {
+    if (!scope) {
+      fail(id, 'explains a scope region it does not declare');
+    } else if (scope.mode === DEFAULT_SCOPE_MODE) {
+      fail(id, 'explains why it left the default region while using the default region');
+    }
+    if (!EVIDENCE_SCOPE_REASON_KINDS.includes(reason.kind)) {
+      fail(id, `declares the unknown scope-reason kind "${reason.kind}"`);
+    }
+    const detail = typeof reason.detail === 'string' ? reason.detail : '';
+    if (detail.trim().length < 40) {
+      fail(id, 'declares a scope reason too short to be an explanation');
+    }
+    /*
+     * The rationale must stay a sentence a person reads. The moment it carries a selector, a
+     * regex or a callback, someone will make the engine execute it, and the field stops being
+     * a record of a judgement and becomes an untested second configuration surface.
+     */
+    if (
+      /<[a-z][^>]*>|=>|function\s*\(|querySelector|\$\(|\/[^\s/]{2,}\/[gimsuy]*\s*$/i.test(
+        detail,
+      )
+    ) {
+      fail(
+        id,
+        'declares a scope reason containing executable configuration rather than a reason',
+      );
     }
   }
 

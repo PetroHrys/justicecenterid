@@ -3180,9 +3180,9 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
    *
    * EVIDENCE. Five systems, content-confirmed to Tier 1 sources: England & Wales, Ireland, Germany
    * (Berlin), the Netherlands, and the United States. France was attempted and returned HTTP 403
-   * on every path and is described NOWHERE in this wave. Ten other systems were not researched.
+   * on every path and is described NOWHERE on this platform. Ten other systems were not researched.
    *
-   * NO PAY. Recruitment material states pay; this wave publishes none of it. `compensation` is a
+   * NO PAY. Recruitment material states pay; this platform publishes none of it. `compensation` is a
    * restricted claim category, and Part AA of the brief defers salary to a dedicated layer.
    */
   {
@@ -3221,7 +3221,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     uncertainty: [
       'Five systems were researched: England and Wales, Ireland, Germany (Berlin only), the Netherlands and the United States. France was attempted and every official path returned HTTP 403, so France is not described here.',
       'The German material is for Berlin only. Each of the sixteen Länder recruits separately, as does the Bundespolizei, and nothing here establishes what any other Land does.',
-      'Nothing here states any country’s entry requirements beyond what the quoted official pages say, and no page in this wave states pay.',
+      'Nothing here states any country’s entry requirements beyond what the quoted official pages say, and no page on this platform states pay.',
     ],
     definition: [
       {
@@ -3357,7 +3357,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
         kind: 'callout',
         variant: 'scope',
         title: 'Scope of these statements',
-        text: 'Each describes the system named and no other. Nothing here establishes what France, Czechia, Poland, Spain, Canada, Australia, New Zealand, Japan, South Africa or Brazil do — none of those was researched for this wave.',
+        text: 'Each describes the system named and no other. Nothing here establishes what France, Czechia, Poland, Spain, Canada, Australia, New Zealand, Japan, South Africa or Brazil do — none of those was researched here.',
       },
     ],
     rightsAndAccountability: [
@@ -3748,7 +3748,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
         kind: 'callout',
         variant: 'uncertainty',
         title: 'What this list is not',
-        text: 'It is not a checklist of eligibility. Entry also involves selection, vetting, medical and other assessments that this wave deliberately did not research, and no page here can tell an individual whether they qualify.',
+        text: 'It is not a checklist of eligibility. Entry also involves selection, vetting, medical and other assessments that this platform deliberately did not research, and no page here can tell an individual whether they qualify.',
       },
     ],
     rightsAndAccountability: [
@@ -3987,7 +3987,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
         kind: 'callout',
         variant: 'safety',
         title: 'What this page describes, and what it deliberately does not',
-        text: 'This page names subjects and states how much time is spent on them. It does not describe how anything is done. There is no technique, no tactic, no procedure and no instruction of any kind here — the difference between "recruits are instructed in defensive tactics" and describing a defensive tactic is the whole boundary of this wave, and this page stays on the first side of it.',
+        text: 'This page names subjects and states how much time is spent on them. It does not describe how anything is done. There is no technique, no tactic, no procedure and no instruction of any kind here — the difference between "recruits are instructed in defensive tactics" and describing a defensive tactic is the whole boundary this platform draws, and this page stays on the first side of it.',
       },
     ],
     whyItExists: [
@@ -4157,7 +4157,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     uncertainty: [
       'The four-way distinction on this page is analysis. It is a way of reading arrangements that exist, not a claim any system makes about itself.',
       'The Dutch entry routes are content-confirmed. Whether "detective" is formally a rank, a role or an assignment was NOT RESEARCHED for any individual system, including the Netherlands and Germany, and no system is described here as using one arrangement rather than another.',
-      'No rank ladder for any country is stated anywhere in this wave. Rank structures differ substantially and a general one would be wrong everywhere.',
+      'No rank ladder for any country is stated anywhere on this platform. Rank structures differ substantially and a general one would be wrong everywhere.',
     ],
     definition: [
       {
@@ -5246,7 +5246,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     uncertainty: [
       'No employer’s shift pattern, working hours, leave arrangement or conditions of service were researched for any country. This describes the shape of the work, not any service’s terms.',
       'What support services provide for exposure to distressing incidents was NOT RESEARCHED for any system, although the exposure itself is inherent to the role.',
-      'No pay, allowance or condition-of-service figure appears anywhere in this wave.',
+      'No pay, allowance or condition-of-service figure appears anywhere on this platform.',
     ],
     definition: [
       {
@@ -5626,7 +5626,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     uncertainty: [
       'Six systems were researched: Ireland, England and Wales, New Zealand, the Netherlands, Germany (Berlin and Bavaria only) and the United States. Everything here is stated as at 6 September 2026.',
       'Czechia was researched and DEFERRED: the only reachable official page redirects into an archive carrying a notice that its content may not be current, and it does not contain the conditions.',
-      'France, Poland, Spain, Canada and Australia were NOT RESEARCHED and are not described anywhere in this wave.',
+      'France, Poland, Spain, Canada and Australia were NOT RESEARCHED and are not described anywhere on this platform.',
     ],
     definition: [
       {
@@ -5718,7 +5718,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
         kind: 'callout',
         variant: 'note',
         title: 'A national police service is not every law-enforcement body',
-        text: 'Even where one service dominates, other bodies with enforcement functions usually recruit separately — border and customs authorities, prison services, military police and specialist investigative bodies among them. A page about joining a national police service does not describe those, and none of the country pages in this wave claims to.',
+        text: 'Even where one service dominates, other bodies with enforcement functions usually recruit separately — border and customs authorities, prison services, military police and specialist investigative bodies among them. A page about joining a national police service does not describe those, and none of the country pages on this platform claims to.',
       },
     ],
     misconceptions: [
@@ -5731,7 +5731,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
         claim:
           'If a country has one national police service, one set of rules covers policing there.',
         reality:
-          'It covers that service. Border, customs, prison and specialist bodies generally recruit separately, and the country pages in this wave state their scope for that reason.',
+          'It covers that service. Border, customs, prison and specialist bodies generally recruit separately, and the country pages on this platform state their scope for that reason.',
       },
       {
         claim: 'National eligibility criteria are the complete requirement.',
@@ -5746,7 +5746,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
       {
         claim: 'A requirement found on a police website applies across that country.',
         reality:
-          'It applies to whoever published it. A Land, a force or a department speaks for itself, and this wave names the recruiter beside every requirement for that reason.',
+          'It applies to whoever published it. A Land, a force or a department speaks for itself, and this platform names the recruiter beside every requirement for that reason.',
       },
     ],
     variation: [
@@ -5864,7 +5864,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
         kind: 'callout',
         variant: 'analysis',
         title: 'Three different legal concepts, one requirement',
-        text: 'Nationality of a group of states, an international-protection status, and a residence history are not variations on a theme — they are separate routes to the same threshold, and a person may satisfy the condition through any one of them. This is the most structurally interesting eligibility rule read for this wave.',
+        text: 'Nationality of a group of states, an international-protection status, and a residence history are not variations on a theme — they are separate routes to the same threshold, and a person may satisfy the condition through any one of them. This is the most structurally interesting eligibility rule read here.',
       },
       {
         kind: 'paragraph',
@@ -5961,7 +5961,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
         kind: 'callout',
         variant: 'uncertainty',
         title: 'What is not claimed',
-        text: 'That these four are representative. Germany and the United States were not researched for this question, and the German and United States pages in this wave state no nationality requirement at all.',
+        text: 'That these four are representative. Germany and the United States were not researched for this question, and the German and United States pages on this platform state no nationality requirement at all.',
       },
     ],
     rightsAndAccountability: [
@@ -6253,7 +6253,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
           {
             term: 'Physical assessment',
             description:
-              'Whether a candidate meets the physical requirement the employer has set. Ireland names a Physical Competence Test; New Zealand states a fitness requirement. No standard, protocol or preparation guidance appears anywhere in this wave.',
+              'Whether a candidate meets the physical requirement the employer has set. Ireland names a Physical Competence Test; New Zealand states a fitness requirement. No standard, protocol or preparation guidance appears anywhere on this platform.',
           },
           {
             term: 'Medical examination',
@@ -6408,7 +6408,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
         kind: 'callout',
         variant: 'analysis',
         title: 'The empty cells are the most useful part',
-        text: 'Germany and the United States have no national entry requirement, so their rows are mostly blank. That is not missing research — it is the finding. A table that filled those cells with one Land’s or one department’s rules would be the exact error this wave exists to prevent.',
+        text: 'Germany and the United States have no national entry requirement, so their rows are mostly blank. That is not missing research — it is the finding. A table that filled those cells with one Land’s or one department’s rules would be the exact error this platform exists to prevent.',
       },
     ],
     howItWorks: [
@@ -6928,7 +6928,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
    * NO COMMERCE, AND NOT MERELY NONE YET. The wave brief permits informational institutional
    * coverage of restricted categories and forbids procurement guidance, product recommendations,
    * operational setup, performance optimisation and tactical configuration around them. There is
-   * no product name anywhere in this wave, no supplier, no price, no protection level, and no
+   * no product name anywhere on this platform, no supplier, no price, no protection level, and no
    * "what to buy" of any kind — for regulated and unregulated items alike.
    *
    * THE SOURCES ARE INSTITUTIONAL BY CONSTRUCTION. An official uniform policy, a police service's
@@ -6964,7 +6964,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     uncertainty: [
       'The itemised list is An Garda Síochána’s, from its own published policy. No other service’s equipment list was researched, and services differ substantially in what they issue.',
       'Nothing here describes how any item is used, carried or configured, and that is a deliberate limit rather than a gap in the research.',
-      'Whether officers routinely carry firearms differs between and within countries and is set nationally. It was NOT RESEARCHED for this wave and is not described.',
+      'Whether officers routinely carry firearms differs between and within countries and is set nationally. It was NOT RESEARCHED and is not described.',
     ],
     definition: [
       {
@@ -7387,7 +7387,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
           {
             term: 'Insignia: which officer, and what rank',
             description:
-              'Epaulettes and similar markings narrow "a police officer" to a particular one with a particular position. Systems differ in what they display and this wave describes no insignia system.',
+              'Epaulettes and similar markings narrow "a police officer" to a particular one with a particular position. Systems differ in what they display and this platform describes no insignia system.',
           },
           {
             term: 'The identity document: proof close up',
@@ -7499,7 +7499,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     uncertainty: [
       'One service’s policy was researched — An Garda Síochána. Whether other services issue on the same terms was NOT RESEARCHED.',
       'What, if anything, an officer may add at their own expense, and under what permission, was NOT ESTABLISHED for any system.',
-      'No supplier, product, specification or cost appears anywhere in this wave, and none was researched.',
+      'No supplier, product, specification or cost appears anywhere on this platform, and none was researched.',
     ],
     definition: [
       {
@@ -7566,7 +7566,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
           {
             term: 'What an individual may add is a separate question',
             description:
-              'Whether and how an officer may use anything they have obtained themselves is governed by each service, and was NOT RESEARCHED here. No page in this wave suggests anything anyone should acquire.',
+              'Whether and how an officer may use anything they have obtained themselves is governed by each service, and was NOT RESEARCHED here. No page on this platform suggests anything anyone should acquire.',
           },
         ],
       },
@@ -7843,7 +7843,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     readingTimeMinutes: 6,
     uncertainty: [
       'One service’s equipment list was researched. What documentation equipment other services issue, and how far digital devices have replaced paper, was NOT RESEARCHED.',
-      'Rules on how records are made, retained, disclosed or used in proceedings were NOT RESEARCHED and are not described — that is procedural ground this wave does not enter.',
+      'Rules on how records are made, retained, disclosed or used in proceedings were NOT RESEARCHED and are not described — that is procedural ground this platform does not enter.',
       'Nothing here describes what an officer writes, how, or in what form.',
     ],
     definition: [
@@ -7929,7 +7929,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
       {
         claim: 'This page will tell you what officers write in their notebooks.',
         reality:
-          'It will not. What is recorded, how, and what happens to it afterwards are procedural questions this wave deliberately does not enter.',
+          'It will not. What is recorded, how, and what happens to it afterwards are procedural questions this platform deliberately does not enter.',
       },
     ],
     variation: [
@@ -10407,7 +10407,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
    *
    * OWNERSHIP. Wave 26 owns what equipment is for, what a uniform is for, how officers are
    * identified, issued versus personal equipment, standards and testing, documentation equipment
-   * and body-worn video. It also declared the gap this wave fills: "uniform design, specification,
+   * and body-worn video. It also declared the gap this platform fills: "uniform design, specification,
    * colour schemes and insignia systems were NOT RESEARCHED for any country". These pages answer
    * the insignia and the change half of that, historically.
    *
@@ -10974,7 +10974,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
    * the scope of institutional training, and who runs one. These pages take what it does not
    * reach - what such a body is constituted AS in law, and what the balance of its work actually
    * is. Neither "zbo" nor the recruit-versus-continuing split appears anywhere in the corpus
-   * before this wave.
+   * before this platform.
    *
    * NO DIRECTORY, AND NO RANKING. Two institutions were verified to the standard a directory would
    * need. Two entries is not a directory, and one that looks like a directory misleads a reader
