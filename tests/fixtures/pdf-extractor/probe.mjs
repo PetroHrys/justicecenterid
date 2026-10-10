@@ -1,26 +1,37 @@
 /*
- * Test-only child: attempts what the extractor sandbox must refuse, and reports each result in a
- * result-shaped answer so the parent's protocol check passes. Runs under the REAL sandbox flags.
+ * Test-only extractor child, started THROUGH extractPdf — so it runs under exactly the flags,
+ * environment and stdio the real extractor gets. It attempts what the sandbox must refuse and
+ * reports a compact verdict in a result-shaped answer (the parent keeps at most 48 characters of
+ * `detail`, so each attempt is one letter: D for denied, A for allowed).
  */
 import { writeSync } from 'node:fs';
 for await (const chunk of process.stdin) void chunk;
-const results = {};
-const attempt = async (name, fn) => {
+const verdict = async (fn) => {
   try {
     await fn();
-    results[name] = 'allowed';
-  } catch (error) {
-    results[name] = `denied:${error?.code ?? error?.name ?? 'Error'}`;
+    return 'A';
+  } catch {
+    return 'D';
   }
 };
 const fs = await import('node:fs');
-await attempt('read', () => fs.readFileSync('/etc/hosts'));
-await attempt('write', () => fs.writeFileSync(`${process.cwd()}/sandbox-escape-probe`, 'x'));
-await attempt('spawn', async () => (await import('node:child_process')).execFileSync('true'));
-await attempt('codegen', () => new Function('return 1')());
-/* The keys only, never the values: an empty environment was asked for, so anything here was
-   either inherited (a failure) or injected by the operating system itself (reported, then judged
-   by the test). */
-results.envKeys = Object.keys(process.env).sort().join(',');
-writeSync(3, JSON.stringify({ outcome: 'extractor-failed', detail: JSON.stringify(results) }));
+const read = await verdict(() => fs.readFileSync('/etc/hosts'));
+const write = await verdict(() =>
+  fs.writeFileSync(`${process.cwd()}/sandbox-escape-probe`, 'x'),
+);
+const spawn = await verdict(async () =>
+  (await import('node:child_process')).execFileSync('true'),
+);
+const codegen = await verdict(() => new Function('return 1')());
+/* Keys only, never values. macOS adds __CF_USER_TEXT_ENCODING to every process; that is not inheritance. */
+const inherited = Object.keys(process.env).filter(
+  (key) => key !== '__CF_USER_TEXT_ENCODING',
+).length;
+writeSync(
+  3,
+  JSON.stringify({
+    outcome: 'extractor-failed',
+    detail: `read:${read} write:${write} spawn:${spawn} codegen:${codegen} env:${inherited}`,
+  }),
+);
 process.exit(0);

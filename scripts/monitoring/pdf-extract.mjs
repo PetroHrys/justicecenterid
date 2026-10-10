@@ -127,14 +127,15 @@ function validated(raw, limits) {
  * Extract the text of one PDF, in a sandboxed child, within hard limits.
  *
  * @param {Uint8Array} bytes the document, already bounded by the transport
- * @param {object} options `limits` (defaults below), and `childScript` / `allowedFlags` for tests
+ * @param {object} options `limits` (defaults below); `childScript`, `allowedFlags` and `pdfjs` exist
+ *   only so tests can put a probe where the child or the library would be
  */
 export function extractPdf(bytes, options = {}) {
   const limits = { ...DEFAULT_LIMITS, ...options.limits };
   if (!sandboxAvailable(options.allowedFlags)) {
     return Promise.resolve({ outcome: 'extractor-unavailable', detail: 'no-permission-model' });
   }
-  const pdfjs = locatePdfjs();
+  const pdfjs = options.pdfjs ?? locatePdfjs();
   if (!pdfjs)
     return Promise.resolve({ outcome: 'extractor-unavailable', detail: 'not-installed' });
   const childScript = options.childScript ?? CHILD_SCRIPT;

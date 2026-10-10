@@ -36,5 +36,7 @@ export declare function extractPdf(
     childScript?: string;
     /** Tests only: the flag set to check for the permission model. */
     allowedFlags?: ReadonlySet<string>;
+    /** Tests only: a stand-in for the library, to observe what the child lets it reach. */
+    pdfjs?: { packageDir: string; moduleUrl: string; cmapDir: string };
   },
 ): Promise<PdfExtraction>;

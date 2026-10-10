@@ -1,6 +1,5 @@
-import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_LIMITS,
@@ -153,53 +152,58 @@ describe('the parent, not the parser, decides when it is over', () => {
   });
 });
 
-describe('the sandbox the real flags build', () => {
-  it('refuses a file read, a file write, a process spawn and code generation, and has no environment', async () => {
+describe('the sandbox the real extractor runs in', () => {
+  it('refuses a file read, a file write, a process spawn, code generation and the network, and inherits nothing', async () => {
+    /*
+     * Started through extractPdf itself, not through a copy of its spawn call: a guard over a copy
+     * would keep passing after the real call lost a flag or started passing the environment.
+     */
     const pdfjs = locatePdfjs();
     expect(pdfjs, 'pdf.js is not installed').toBeDefined();
-    const probe = fixture('probe.mjs');
-    const answer = await new Promise<string>((resolve, reject) => {
-      const child = spawn(
-        process.execPath,
-        [
-          ...sandboxArgs({ packageDir: pdfjs!.packageDir, childScript: probe, heapMb: 64 }),
-          probe,
-        ],
-        {
-          stdio: ['pipe', 'ignore', 'ignore', 'pipe'],
-          env: {} as NodeJS.ProcessEnv,
-          cwd: pdfjs!.packageDir,
-        },
-      );
-      let out = '';
-      (child.stdio[3] as NodeJS.ReadableStream).on('data', (chunk) => (out += chunk));
-      child.on('error', reject);
-      child.on('close', () => resolve(out));
-      child.stdin!.end();
-    });
-    const results = JSON.parse(JSON.parse(answer).detail) as Record<string, string>;
-    expect(results.read, 'the child read a file outside the package').toMatch(
-      /^denied:ERR_ACCESS_DENIED/,
-    );
-    expect(results.write, 'the child wrote a file').toMatch(/^denied:ERR_ACCESS_DENIED/);
-    expect(results.spawn, 'the child started a process').toMatch(/^denied:ERR_ACCESS_DENIED/);
-    expect(results.codegen, 'the child generated code from a string').toMatch(
-      /^denied:EvalError/,
-    );
-    /*
-     * Nothing inherited. macOS's CoreFoundation adds one locale key to every process it starts,
-     * whatever the parent passed; that is the operating system, not inheritance, and it carries
-     * no credential. Every other key would have come from this process — tokens included.
-     */
-    const inherited = results
-      .envKeys!.split(',')
-      .filter((key) => key && key !== '__CF_USER_TEXT_ENCODING');
-    expect(inherited, 'the child inherited environment variables').toEqual([]);
     expect(
       Object.keys(process.env).length,
-      'the test runner has an environment to leak',
+      'the test runner has no environment to leak, so this would prove nothing',
     ).toBeGreaterThan(1);
+    const result = await extractPdf(TWO_PAGES, { childScript: fixture('probe.mjs') });
+    expect(result.outcome).toBe('extractor-failed');
+    const verdict = Object.fromEntries(
+      (result.detail ?? '').split(' ').map((pair) => pair.split(':') as [string, string]),
+    );
+    expect(verdict.read, 'the child read a file outside the package').toBe('D');
+    expect(verdict.write, 'the child wrote a file').toBe('D');
+    expect(verdict.spawn, 'the child started a process').toBe('D');
+    expect(verdict.codegen, 'the child generated code from a string').toBe('D');
+    expect(verdict.env, 'the child inherited environment variables').toBe('0');
     expect(existsSync(`${pdfjs!.packageDir}/sandbox-escape-probe`)).toBe(false);
+  });
+
+  it('closes the network before the library loads: fetch and the network built-ins are refused', async () => {
+    /*
+     * The permission model in this Node does not govern the network, so the child closes it
+     * itself. A stand-in for pdf.js, loaded by the REAL child, tries to reach it and reports back.
+     */
+    const dir = fixture('fake-pdfjs');
+    const result = await extractPdf(TWO_PAGES, {
+      pdfjs: {
+        packageDir: dir,
+        moduleUrl: pathToFileURL(`${dir}/pdf.mjs`).href,
+        cmapDir: `${dir}/`,
+      },
+    });
+    expect(result.outcome).toBe('extractor-failed');
+    expect(result.detail, 'the stand-in library reached the network').toBe(
+      'open:fetch-D_builtins-DDDDD',
+    );
+  });
+
+  it('the flags it is started with are the permission model, read-only to two paths', () => {
+    const args = sandboxArgs({ packageDir: '/pkg', childScript: '/child.mjs', heapMb: 64 });
+    expect(args).toContain('--permission');
+    expect(args).toContain('--disallow-code-generation-from-strings');
+    expect(args.filter((arg) => arg.startsWith('--allow-'))).toEqual([
+      '--allow-fs-read=/pkg',
+      '--allow-fs-read=/child.mjs',
+    ]);
   });
 });
 

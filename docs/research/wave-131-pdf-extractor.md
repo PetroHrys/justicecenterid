@@ -72,29 +72,38 @@ publisher did.
 Every document in the tests is built byte by byte in `tests/monitoring/pdf-fixtures.ts`; no
 official PDF is committed and none is fetched by a test.
 
-| Property                                                                     | Test                                                    |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------- |
-| extraction of every page, deterministic twice                                | `pdf-extract.integration.test.ts`                       |
-| metadata and annotations never reach the text                                | `pdf-extract.integration.test.ts`                       |
-| no text layer, encrypted, truncated, non-PDF bytes                           | `pdf-extract.integration.test.ts`                       |
-| page, character and byte caps                                                | `pdf-extract.integration.test.ts`                       |
-| a child that never answers is killed at the deadline                         | `pdf-extract.integration.test.ts` (`never-answers.mjs`) |
-| the real extractor killed mid-parse                                          | `pdf-extract.integration.test.ts`                       |
-| a dying, a lying and a flooding child                                        | `pdf-extract.integration.test.ts`                       |
-| the real flags refuse read, write, spawn, code generation; nothing inherited | `pdf-extract.integration.test.ts` (`probe.mjs`)         |
-| the bytes reach the extractor untouched by decoding                          | `transport.integration.test.ts`                         |
-| an HTML answer at a PDF address is a wrong media type                        | `transport.integration.test.ts`, `pdf.test.ts`          |
-| every failure: no fingerprint, no acceptance, no lease, the right review     | `pdf.test.ts`                                           |
-| an anchor missing after a clean extraction                                   | `pdf.test.ts`                                           |
-| a pdf.js upgrade is incomparable, not changed                                | `pdf.test.ts`                                           |
-| nothing under `src/` imports the parser                                      | `pdf.test.ts`                                           |
-| no parser code in the built client                                           | `scripts/verify-output.mjs`                             |
+| Property                                                                         | Test                                                     |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| extraction of every page, deterministic twice                                    | `pdf-extract.integration.test.ts`                        |
+| metadata and annotations never reach the text                                    | `pdf-extract.integration.test.ts`                        |
+| no text layer, encrypted, truncated, non-PDF bytes                               | `pdf-extract.integration.test.ts`                        |
+| page, character and byte caps                                                    | `pdf-extract.integration.test.ts`                        |
+| a child that never answers is killed at the deadline                             | `pdf-extract.integration.test.ts` (`never-answers.mjs`)  |
+| the real extractor killed mid-parse                                              | `pdf-extract.integration.test.ts`                        |
+| a dying, a lying and a flooding child                                            | `pdf-extract.integration.test.ts`                        |
+| the real flags refuse read, write, spawn, code generation; nothing inherited     | `pdf-extract.integration.test.ts` (`probe.mjs`)          |
+| the real child closes `fetch` and the network built-ins before the library loads | `pdf-extract.integration.test.ts` (`fake-pdfjs/pdf.mjs`) |
+| the bytes reach the extractor untouched by decoding                              | `transport.integration.test.ts`                          |
+| an HTML answer at a PDF address is a wrong media type                            | `transport.integration.test.ts`, `pdf.test.ts`           |
+| every failure: no fingerprint, no acceptance, no lease, the right review         | `pdf.test.ts`                                            |
+| an anchor missing after a clean extraction                                       | `pdf.test.ts`                                            |
+| a pdf.js upgrade is incomparable, not changed                                    | `pdf.test.ts`                                            |
+| nothing under `src/` imports the parser                                          | `pdf.test.ts`                                            |
+| no parser code in the built client                                               | `scripts/verify-output.mjs`                              |
 
 One measured surprise. The sandbox probe found a single environment variable in a child started
 with an empty environment: `__CF_USER_TEXT_ENCODING`, which macOS's CoreFoundation adds to every
 process it starts. It is the operating system rather than inheritance and carries no credential;
 the test now asserts that nothing else is present, rather than asserting an absolute emptiness the
 platform does not deliver.
+
+Two guards were blind on their first version, and the mutation proofs found both. The sandbox probe
+was spawned by the test with its own copy of the spawn options, so a mutation that made the real
+call inherit the environment passed; the probe now runs through `extractPdf` itself. The
+import guard matched only `from '…'`, so a bare side-effect `import '…'` of the extractor passed;
+it now matches every import form. A third check was added while fixing the first: the permission
+model in Node 24 does not govern the network, so the child closes it itself, and a stand-in for the
+library, loaded by the real child, now observes that closure from the outside.
 
 ---
 

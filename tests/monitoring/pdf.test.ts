@@ -298,11 +298,14 @@ describe('the parser never reaches the site', () => {
   }
 
   it('nothing under src/ imports pdf.js or the extractor', () => {
-    const offenders = walk('src').filter((file) =>
-      /from\s+['"](?:pdfjs-dist[^'"]*|[^'"]*pdf-extract[^'"]*)['"]|import\(\s*['"](?:pdfjs-dist|[^'"]*pdf-extract)/.test(
-        readFileSync(file, 'utf8'),
-      ),
-    );
+    /*
+     * Every import form: `from '…'`, a bare side-effect `import '…'`, a dynamic `import('…')` and a
+     * `require('…')`. The first version matched only `from`, and a mutation proof showed a bare
+     * side-effect import of the extractor passing straight through it.
+     */
+    const forbidden =
+      /(?:from|import|require\()\s*\(?\s*['"](?:pdfjs-dist[^'"]*|[^'"]*pdf-extract[^'"]*)['"]/;
+    const offenders = walk('src').filter((file) => forbidden.test(readFileSync(file, 'utf8')));
     expect(offenders).toEqual([]);
   });
 

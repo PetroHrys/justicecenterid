@@ -103,7 +103,8 @@ try {
     verbosity: 0,
     /* A recoverable error is reported, not papered over into a different document. */
     stopAtErrors: true,
-    /* No rendering of any kind happens here. */
+    /* No rendering of any kind happens here, and no glyph is ever compiled into a function. */
+    isEvalSupported: false,
     disableFontFace: true,
     useSystemFonts: false,
     isOffscreenCanvasSupported: false,
