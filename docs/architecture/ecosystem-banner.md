@@ -143,20 +143,135 @@ is in `docs/architecture/overlay-hierarchy.md` §4.
 
 ---
 
-## 6. Why there is no `/ecosystem` route
+## 6. The Interesting tools directory, and why there is still no `/ecosystem`
 
-Considered and not created in this phase. The brief conditioned it on the registry
-containing "enough legitimate products to justify it" — which it does — but a useful
-`/ecosystem` page needs something to _say_ about each product, and the registry
-deliberately holds no descriptions, no dates, no statuses beyond "listed", and no company
-history. A page built from it today would be a list of names and links, which the drawer
-already is.
+### 6.1 What was declined before, and why that reasoning still stands
 
-Creating it would also invite exactly the fabrication the registry refuses: launch dates,
-user counts, market position, a founding narrative.
+The first version of this record concluded that no directory page could exist. The registry
+then held no descriptions, no dates and no statuses beyond "listed", so a page built from it
+would have been a list of names and links — which the drawer already was. Creating it would
+also have invited the fabrication the registry refuses: launch dates, user counts, market
+position, a founding narrative.
 
-**Revisit when** the owner supplies verified per-product descriptions and, if they exist,
-real launch dates. `/ecosystem` returns 404 today, confirmed in the static HTTP matrix.
+That reasoning was right, and it is kept. What changed is not the standard but the evidence
+available to meet it (§6.6).
+
+### 6.2 Why `/interesting-tools` is justified now
+
+A directory earns a page when it can tell a reader something the drawer cannot: what each
+product is, what it is for, and which kind of destination each link leads to. That is now
+possible, because every entry can carry a neutral one-sentence summary drawn from the
+product's own first-party page or store listing, with the source and the date recorded.
+
+The page is useful without any search engine involved:
+
+- **It says what each product is**, in one sourced sentence, instead of a bare name.
+- **It is organised by purpose** — core and company, web and data products, communication
+  and connectivity, business tools, knowledge platforms, mobile apps — so a reader can find
+  the kind of thing they came for.
+- **It distinguishes destinations.** A website, an App Store listing and a Google Play
+  listing are different places, and each link says which one it is.
+- **It keeps related services with their parent** (§6.7), so four services of two products
+  do not compete with them as unrelated entries.
+- **It says plainly what the list is and is not** (§6.4).
+
+Where a summary cannot be substantiated from the product's own material, the entry shows a
+factual type label ("Mobile app", "Website") instead. A card is never completed with invented
+copy.
+
+### 6.3 Why `/ecosystem` stays a 404
+
+The bar and the drawer use "ecosystem" as a label for the layer, not as an address. One
+directory needs one canonical address, and `/interesting-tools` is it. A second route at
+`/ecosystem`, `/tools` or any other alias would be a duplicate page with a competing
+canonical. `/ecosystem` therefore stays in the route matrix's must-404 list, which is what
+stops an alias appearing quietly.
+
+### 6.4 The relationship disclosure
+
+The page says, near its introduction and in plain English, that:
+
+- it is an owner-curated directory of products and projects presented as part of the HELPERG
+  ecosystem;
+- it is not an independent review, a ranking or a recommendation;
+- being listed records the relationship the owner supplied and a destination that was
+  checked;
+- availability and product details can change, and should be confirmed at the destination.
+
+It does not say that every product is owned or operated by one company, that any product is
+officially endorsed, active or currently supported, or that any is a market leader. None of
+that was independently established, and §1's rule — "listed" means owner-supplied and
+destination-verified, nothing more — governs this page exactly as it governs the drawer.
+
+### 6.5 Links: ordinary, unqualified, and untracked
+
+**Every destination is an ordinary link** — an `<a href="https://…">` to the product's own
+clean URL.
+
+HTML defines qualifiers a site attaches to a link to say something about it. `sponsored`
+marks a paid or otherwise compensated placement. `ugc` marks a link a user contributed.
+`nofollow` says the site does not vouch for the destination. None of them describes an
+unpaid destination the owner supplied, so none is applied to these links. Conversely, there
+is no standard value that asks for the opposite treatment; the non-standard "follow" tokens
+that circulate are not part of HTML, are ignored by consumers that matter, and are never
+added here. How any search engine treats any link is that engine's decision. This repository
+controls the markup, and makes no promise about the rest.
+
+If evidence ever shows that a placement is paid, sponsored, affiliate-driven or given in
+exchange for a link back, that entry must be qualified as `sponsored` — or removed — before
+it is published. It is not published as an ordinary link.
+
+Links open in a new tab, so they carry `rel="noopener noreferrer"` and a visually hidden
+"(opens in a new tab)". Those two tokens are about security and privacy, not endorsement:
+the destination cannot script this page, and is not told which page sent the reader.
+
+**Nothing is tracked and nothing is embedded.** URLs carry no campaign, share or affiliate
+parameters; there are no redirects through a tracker, no store badges, no logos or
+screenshots fetched from elsewhere, no iframes and no third-party scripts. A visitor to the
+page makes no request to any product, App Store or Google Play host until they deliberately
+follow a link.
+
+### 6.6 The description evidence standard
+
+A product appears with a summary only when all of these hold:
+
+1. its **name was supplied by the owner**;
+2. its **destination was content-confirmed** — fetched, and its own title identifies it;
+3. the **summary is neutral and supported** by the product's own first-party page or store
+   listing — its title, its visible description or its listing text;
+4. the **summary's source URL and verification date are recorded** beside it;
+5. the summary contains **no invented launch date, usage count, ranking, availability claim
+   or legal-ownership claim**.
+
+A confirmed title is evidence, not a slogan: it may support a neutral sentence, but it is not
+inflated into marketing. When the standard cannot be met, the entry shows a factual type
+label.
+
+### 6.7 Top-level products, related services, and the current site
+
+Most entries are **top-level**: one card each. A few are **related services** that the
+owner presents as part of a parent product, and they render beneath that parent rather than
+as competing cards — WebmasterID Signal, WebmasterID Models and WebmasterID Agent under
+WebmasterID, and Twin Phone Enterprise under Twin Phone. Every registry identity is
+accounted for exactly once, as top-level, related or current, and a test enforces it.
+
+**JusticeCenterID is the current site.** It is mentioned in the introduction as where the
+reader already is. It gets no card and no link to itself.
+
+### 6.8 Adding a product to the directory
+
+Data edits only; no component changes:
+
+1. add or update the record in `src/content/ecosystem.ts` (§7);
+2. add its presentation entry in `src/content/interesting-tools.ts` — the product id, the
+   sourced summary with its source URL and date (or none, for a type label), its display
+   order, and any related product ids;
+3. run the tests, which refuse an id that does not resolve, an identity left unaccounted
+   for, a product placed twice, a tracking parameter, an unapproved store host, or a link for
+   an unverified record.
+
+The presentation module never repeats a name or a URL from the registry; it refers to
+records by id.
 
 ---
 
