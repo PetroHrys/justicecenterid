@@ -402,8 +402,13 @@ export const BORDER_STRUCTURES: readonly BorderStructure[] = [
       },
       immigrationAdministration: {
         state: 'different-function',
-        note: 'Elsewhere, at two levels — and with a return power left at the border. A temporary residence permit is granted or refused by "wojewoda właściwy ze względu na miejsce pobytu cudzoziemca, w drodze decyzji"; the Head of the Office for Foreigners is the central body for entry, stay and refugee status, supervised by the interior minister. But a decision obliging a foreigner to return is issued by "komendant oddziału Straży Granicznej lub komendant placówki Straży Granicznej".',
-        sources: ['pl-cudzoziemcy-act', 'pl-udsc-zadania'],
+        note: 'Elsewhere, at two levels — and with a return power left at the border. A temporary residence permit is granted or refused by "wojewoda właściwy ze względu na miejsce pobytu cudzoziemca, w drodze decyzji" — as a rule; since 27 April 2026 two kinds of permit go instead to the voivode competent for a host entity’s seat or for where a separated family member lives; the Head of the Office for Foreigners is the central body for entry, stay and refugee status, supervised by the interior minister. But a decision obliging a foreigner to return is issued by "komendant oddziału Straży Granicznej lub komendant placówki Straży Granicznej".',
+        sources: [
+          'pl-cudzoziemcy-act',
+          'pl-cudzoziemcy-zmiana-2025-1794',
+          'pl-mp-2026-370',
+          'pl-udsc-zadania',
+        ],
       },
       betweenPorts: {
         state: 'present',

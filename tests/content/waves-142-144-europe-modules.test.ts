@@ -156,10 +156,17 @@ describe('Wave 142 — the findings that would be easiest to lose', () => {
     expect(prose).toMatch(/raja\.fi, tulli\.fi and migri\.fi/);
   });
 
-  it('Poland states that its consolidated texts predate amending acts it did not read', () => {
+  it('Poland states that its consolidated texts are not the last word, and what was read since', () => {
+    /*
+     * WAVE 152 read the later amending acts for the provisions this page cites, so the notes now
+     * say what was reviewed rather than that nothing was. The warning about the consolidations
+     * stays; tests/content/wave152-poland-amendments.test.ts holds the review itself.
+     */
     const m = moduleOf(PROGRAMME.find((e) => e.slug === 'poland')!);
     expect((m.uncertainty ?? []).join(' ')).toMatch(/CONSOLIDATED TEXTS ARE NOT THE LAST WORD/);
-    expect(getSource('pl-straz-graniczna-act')!.note).toMatch(/CURRENCY:/);
+    expect(getSource('pl-straz-graniczna-act')!.note).toMatch(
+      /CURRENCY, REVIEWED ON 2026-10-10:/,
+    );
   });
 
   it('what was not researched stays visible in the rows', () => {
