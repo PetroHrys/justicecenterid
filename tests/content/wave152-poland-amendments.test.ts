@@ -58,7 +58,7 @@ const claimRows = () =>
     ),
   ].map((m) => ({ id: m[1]!, provision: m[2]!, status: m[3]! }));
 
-const module = () =>
+const borderModule = () =>
   COUNTRY_DOSSIERS.find((d) => d.slug === 'poland')!.modules.find(
     (m) => m.moduleId === 'border-and-customs',
   )!;
@@ -89,7 +89,7 @@ describe('Wave 152 — the amendment record, the notes and the page agree', () =
   it('every cited provision has a status from the four the review allows', () => {
     const rows = claimRows();
     expect(rows.length).toBe(17);
-    const cited = new Set(module().sources);
+    const cited = new Set(borderModule().sources);
     for (const row of rows) {
       expect(STATUSES, `${row.id} ${row.provision}`).toContain(row.status);
       expect(cited.has(row.id), `${row.id} is not cited by the page`).toBe(true);
@@ -100,7 +100,7 @@ describe('Wave 152 — the amendment record, the notes and the page agree', () =
   });
 
   it('the changed rule is stated as amended, on the page and in the row, with its sources', () => {
-    const paragraph = module().blocks.find(
+    const paragraph = borderModule().blocks.find(
       (b) => 'text' in b && /temporary residence permit/.test((b as { text: string }).text),
     ) as { text: string; sources: string[] };
     expect(paragraph.text).toMatch(
@@ -119,7 +119,7 @@ describe('Wave 152 — the amendment record, the notes and the page agree', () =
   });
 
   it('the page says what was and was not reviewed', () => {
-    const uncertainty = (module().uncertainty ?? []).join(' ');
+    const uncertainty = (borderModule().uncertainty ?? []).join(' ');
     expect(uncertainty).toMatch(/nineteen amending acts/);
     expect(uncertainty).toMatch(
       /The rest of each statute was not reviewed against its amendments/,
