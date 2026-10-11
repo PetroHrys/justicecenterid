@@ -101,7 +101,16 @@ describe('Wave 104 — every acceptance names the fact that was checked', () => 
      */
     for (const id of ACCEPTED) {
       const source = getSource(id)!;
-      expect(source.verifiedOn, `${id} was not verified in this closure`).toBe('2026-09-19');
+      /*
+       * WAVE 158 re-read two of these sources after their wording changed at the publisher
+       * (de-berlin-polizei-studium, it-poliziadistato-organizzazione) and moved their verification
+       * forward. The rule this guards is that a closure source was read no earlier than the closure;
+       * a later, recorded re-read does not break it.
+       */
+      expect(
+        (source.verifiedOn ?? '') >= '2026-09-19',
+        `${id} was not verified in this closure`,
+      ).toBe(true);
       expect(
         (source.accessedOn ?? '') >= (source.verifiedOn ?? ''),
         `${id} was verified after it was last accessed`,

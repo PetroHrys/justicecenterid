@@ -2931,7 +2931,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     summary:
       'Jamaica’s national police force, which states a commitment to protecting lives and property, preventing crime and strengthening public confidence.',
     whatItIs:
-      'The force publishes a statement of commitment to protecting lives and property, preventing crime, and strengthening public confidence through professional service and partnership with the communities it serves. Public confidence appearing in a force’s own statement of purpose, beside crime prevention rather than after it, is the part worth recording: it is a claim about the relationship rather than about output.',
+      'The force publishes a statement of commitment to protecting lives and property, preventing crime, and strengthening public confidence through professional service, innovation and meaningful partnerships with the communities it serves. Public confidence appearing in a force’s own statement of purpose, beside crime prevention rather than after it, is the part worth recording: it is a claim about the relationship rather than about output.',
     jurisdictionNote: 'The whole territory of Jamaica.',
     responsibilities: [
       'General policing across Jamaica',
@@ -2947,7 +2947,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     sources: ['jm-jcf-home'],
     contentStatus: 'published',
     review: 'fact-checked',
-    updatedOn: '2026-09-17',
+    updatedOn: '2026-10-10',
     factsVerifiedOn: '2026-09-17',
   },
   {
@@ -3035,7 +3035,7 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     summary:
       'Romania’s specialised state institution for the surveillance and control of crossings of the state border.',
     whatItIs:
-      'The institution states that it is the specialised institution of the state which deals with the surveillance and control of the crossing of the state border. It cites Government Emergency Ordinance 104 of 27 June 2001 on its own organisation and functioning. The page describes a body defined by a function — the border and its crossings — rather than by a territory, which is why it is listed separately from the Romanian Police rather than as a part of it.',
+      'The institution states that it is the specialised institution of the state which deals with the surveillance and control of the crossing of the state border. The page describes a body defined by a function — the border and its crossings — rather than by a territory, which is why it is listed separately from the Romanian Police rather than as a part of it.',
     jurisdictionNote:
       'The Romanian state border and its crossing points, including the maritime border through its coastal component.',
     responsibilities: [
@@ -3048,12 +3048,12 @@ export const POLICE_INSTITUTIONS: readonly PoliceInstitution[] = [
     officialUrl: 'https://www.politiadefrontiera.ro/',
     officialUrlSourceId: 'ro-politia-de-frontiera-atributii',
     uncertainty: [
-      'Government Emergency Ordinance 104/2001 was not fetched; the reference rests on the institution’s own citation of it.',
+      'The page read on 10 October 2026 names no ordinance under which the institution is organised, and its legal basis was not read; an earlier reading had recorded a citation of Government Emergency Ordinance 104/2001 that the page no longer carries.',
     ],
     sources: ['ro-politia-de-frontiera-atributii'],
     contentStatus: 'published',
     review: 'fact-checked',
-    updatedOn: '2026-09-17',
+    updatedOn: '2026-10-10',
     factsVerifiedOn: '2026-09-17',
   },
   {

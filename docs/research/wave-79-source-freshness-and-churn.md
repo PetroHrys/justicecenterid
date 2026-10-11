@@ -120,6 +120,10 @@ interior minister's communiqué that dated one of its provisions. Both are cited
 made and when, not as the current law: an amending act as published does not change, and a later
 change would be a new act. The consolidated Act on Foreigners stays `structural`.
 
+**Added in Wave 162** — `ng-reuters-state-police-bill-2026`, a dated Reuters report of the stage
+the Nigerian state-police amendment had reached on 17 September 2026. It is cited for that date
+only; a later stage is a new report, not a revision of this one.
+
 **Judgments and decisions** — `pl-cjeu-c204-21`, `nz-ellis-v-r`, `nz-borrowdale-2020`,
 `cz-usoud-nouzovy-stav`, `es-tc-estados-excepcionales`, `fr-cc-etats-exception`.
 

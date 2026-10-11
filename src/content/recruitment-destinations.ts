@@ -73,7 +73,7 @@ export const RECRUITMENT_DESTINATIONS: readonly RecruitmentDestination[] = [
     institutionSlug: 'polizei-berlin',
     sourceId: 'de-berlin-polizei-studium',
     whatItCovers:
-      'Berlin’s other entry track: a three-year Studium in fifteen modules, entered on at least the Fachhochschulreife or the Abitur, awarding a Bachelor of Arts on completion.',
+      'Berlin’s other entry track: a three-year Studium in fifteen modules, entered on at least the Fachhochschulreife or the Abitur, or an education recognised as equivalent, awarding a Bachelor of Arts on completion.',
     employerNote: 'The Land of Berlin, as the employer of its own police force.',
     limits: [
       'Berlin only, and one of two tracks. Which track an applicant is eligible for is decided by the qualification they hold.',

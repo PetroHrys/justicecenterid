@@ -215,7 +215,14 @@ export async function observeUrl(url, policy, deps) {
      * repaired: a failure has no fingerprint, so it cannot become accepted evidence.
      */
     const family = textFamily(contentType);
-    if (!family) {
+    /*
+     * JSON is read only for a policy that expects it — the official statute-fragment reader
+     * (Wave 159). Any other source answering JSON is left unread, exactly like any other type it
+     * did not expect: this transport has no general JSON mode.
+     */
+    const jsonUnexpected =
+      family === 'json' && !policy.expectedContentTypes?.includes('application/json');
+    if (!family || jsonUnexpected) {
       await response.body?.cancel().catch(() => {});
       return base;
     }

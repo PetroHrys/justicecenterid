@@ -160,9 +160,13 @@ describe('Wave 114 — the ratchet measures the real thing', () => {
   it('every declared scope uses a mode the monitor implements', () => {
     for (const source of SOURCES) {
       if (!source.evidenceScope) continue;
-      /* `provision` is implemented by src/monitoring/clml.ts since Wave 133. */
+      /*
+       * `provision` is implemented by src/monitoring/clml.ts since Wave 133, and
+       * `statute-fragments` by src/monitoring/esbirka.ts since Wave 159 — first used by enrolled
+       * sources in Wave 160, once the reader had read the live service.
+       */
       expect(
-        ['document', 'body', 'provision'],
+        ['document', 'body', 'provision', 'statute-fragments'],
         `${source.id} declares an unimplemented scope mode`,
       ).toContain(source.evidenceScope.mode);
     }

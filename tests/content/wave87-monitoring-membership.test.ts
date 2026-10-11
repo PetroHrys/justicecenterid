@@ -115,6 +115,11 @@ describe('Wave 87 — the monitoring floor, held in both directions', () => {
      * programme, not drift. Statutes cited by those modules were deliberately not enrolled. The
      * ceiling still exists to force the next decision, and docs/research/wave-154-czechia-border-denmark-forensics.md
      * records this one.
+     *
+     * Wave 160 enrolled seven of those statutes once a reader for the official Collection of Laws
+     * existed, taking the set from 263 to 270 — under the ceiling, which did NOT move. Measured
+     * cost: 30 requests and about 14.6 MB a run for the seven. Three more cited statutes were left
+     * out on that cost; docs/research/wave-160-official-czech-statute-monitoring.md records it.
      */
     expect(
       monitoredSources(SOURCES).length,
@@ -312,6 +317,22 @@ describe('Wave 87 — the observation round, recorded honestly', () => {
        */
       'dk-politiskolen',
     ]);
+    /*
+     * EXTENDED IN WAVES 156–158, the third queue closure — the scheduled monitor's reported
+     * differences, reconciled into a ledger. Every source accepted in it was re-read first (anchors,
+     * every quotation and a claim phrase for each paraphrased claim), and seven had their notes and
+     * consumers corrected before acceptance. The names are read from the ledger itself rather than
+     * copied here, so the list and the record cannot drift: only rows whose disposition says the
+     * page was read and accepted count.
+     */
+    const ledger = readFileSync('docs/research/wave-156-158-review-ledger.md', 'utf8')
+      .split('## 3. The review ledger')[1]!
+      .split('\n## ')[0]!;
+    for (const m of ledger.matchAll(
+      /^\|\s*`([a-z0-9-]+)`\s*\|[^|]*\|[^|]*\|[^|]*\|[^|]*\|\s*(re-read, unchanged claims|corrected|moved)\s*\|/gm,
+    )) {
+      REVIEWED.add(m[1]!);
+    }
     const unreviewed = publisherCaused.filter((id) => !REVIEWED.has(id));
     expect(
       unreviewed,

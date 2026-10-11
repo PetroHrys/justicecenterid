@@ -42,6 +42,7 @@ const fail = (id, message) => problems.push(`${id}: ${message}`);
 const BASELINE = 'data/monitoring/baseline.json';
 const baseline = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, 'utf8')).entries : {};
 
+const { parseEditionAddress } = await import(pathToFileURL('./src/monitoring/esbirka.ts').href);
 const byId = new Map(SOURCES.map((s) => [s.id, s]));
 const monitored = new Set(monitoredSources().map((s) => s.id));
 
@@ -83,6 +84,36 @@ for (const source of SOURCES) {
         !/^(?:E|W|S|N\.I\.)(?:\+(?:E|W|S|N\.I\.))*$/.test(scope.extent)
       ) {
         fail(id, `declares the extent "${scope.extent}", which is not an extent`);
+      }
+    }
+    /*
+     * Declared provisions (Wave 159) select a fixed statute edition's fragments for the official
+     * Czech reader, and mean nothing anywhere else. Each is one whole ELI segment.
+     */
+    if (scope.provisions !== undefined && scope.mode !== 'statute-fragments') {
+      fail(id, `declares provisions under the ${scope.mode} region, which cannot select one`);
+    }
+    if (scope.mode === 'statute-fragments') {
+      const provisions = Array.isArray(scope.provisions) ? scope.provisions : [];
+      if (provisions.length === 0)
+        fail(id, 'reads a statute edition without naming a provision');
+      if (new Set(provisions).size !== provisions.length)
+        fail(id, 'declares a provision twice');
+      for (const p of provisions) {
+        if (typeof p !== 'string' || !/^[a-z]+_[0-9]+[a-z]?$/.test(p)) {
+          fail(id, `declares the provision "${p}", which is not one ELI segment`);
+        }
+      }
+      const edition = source.observationUrl
+        ? parseEditionAddress(source.observationUrl)
+        : undefined;
+      if (!edition) {
+        fail(id, 'reads a statute edition without the document service address of one edition');
+      } else if (source.url !== `https://e-sbirka.gov.cz${edition.edition}`) {
+        fail(id, `observes ${edition.edition} but cites ${source.url}, a different edition`);
+      }
+      if (reason && reason.kind !== 'official-statute-fragments') {
+        fail(id, `reads a statute edition under the scope-reason kind "${reason.kind}"`);
       }
     }
     if (scope.anchors) {

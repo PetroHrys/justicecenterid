@@ -706,7 +706,7 @@ export const INSTITUTION_TYPES: readonly InstitutionType[] = [
       'That being outside the police makes a body independent. Position and independence are different claims; independence rests on statutory basis, appointment, removal and budget.',
       'With a general ombuds or rights institution, whose mandate covers public administration broadly rather than police specifically.',
       'That every country has one. Several do not, and route complaints through commissions, courts or the police themselves.',
-      'With a body whose mandate is criminal only. Norway’s and Czechia’s bodies investigate offences by officers and take no conduct complaints — the first by a statutory duty to reject them, the second because its Act provides for none. Those belong to a different family.',
+      'With a body whose mandate is criminal only. Norway’s and Czechia’s bodies investigate offences by officers and take no conduct complaints about them — the first by a statutory duty to reject them, the second because its Act provides none for the forces it investigates. Those belong to a different family.',
     ],
     governanceNote:
       'Statutory basis is what distinguishes these bodies from an internal unit with an external-sounding name. New Zealand’s Independent Police Conduct Authority was set up by Parliament in 1989 and states that it is not part of the New Zealand Police and is fully independent under law; South Africa’s Independent Police Investigative Directorate was created by Act 1 of 2011; Czechia’s General Inspection of Security Forces rests on Act No. 341/2011 Coll.; Denmark’s Police Complaints Authority was enacted in 2010 and became operational in 2012, with its council chaired by a High Court judge and standing independent of both the police and the prosecution service.',
@@ -785,7 +785,7 @@ export const INSTITUTION_TYPES: readonly InstitutionType[] = [
     ],
     status: 'published',
     review: 'fact-checked',
-    updatedOn: '2026-08-25',
+    updatedOn: '2026-10-10',
     reviewedOn: '2026-08-25',
     factsVerifiedOn: '2026-08-25',
   },
@@ -812,7 +812,7 @@ export const INSTITUTION_TYPES: readonly InstitutionType[] = [
       'Referring the file to a prosecutor, or in a minority of systems deciding the prosecution question directly',
     ],
     commonConfusions: [
-      'That this is the same thing as a police complaints body. Some systems combine them; Norway and Czechia do not, and both are required to turn away matters that disclose no criminal offence.',
+      'That this is the same thing as a police complaints body. Some systems combine them; Norway and Czechia do not. Norway’s body is required to turn away matters that disclose no criminal offence, and Czechia’s Act lets the public raise another force’s officer with its body only for conduct bearing the features of a crime.',
       'That such a body can discipline the officers it investigates. None of the bodies researched for this page can. Discipline runs through the police hierarchy, sometimes under a statutory duty to act on a recommendation.',
       'That investigating crime implies prosecuting it. One of the bodies here prosecutes; the rest must refer to a prosecution service, which takes the charging decision itself.',
       'That the remit is always police-only. Czechia’s body covers the police, the customs administration and the prison service alike.',
@@ -824,7 +824,7 @@ export const INSTITUTION_TYPES: readonly InstitutionType[] = [
     presenceNote:
       'Present in a minority of systems, and by no means the default. Where no such body exists the investigation of a suspected offence by an officer may fall to another police force, to a specialised unit inside the same force, to a prosecutor, or to an investigating judge. Sweden is the clearest case of the alternative: the investigating department sits inside the police authority and a prosecutor outside it directs every case.',
     historyNote:
-      'Several of these bodies replaced an arrangement judged too close to the police. Czechia’s inspection replaced the Inspectorate of the Police of the Czech Republic, which sat in the Interior Ministry, and the 2011 Act moved the whole staff and budget across. Naming a predecessor as though it were current is the recurring error with this family, because the replacements are recent and the names are similar.',
+      'Several of these bodies replaced an earlier arrangement. Czechia’s inspection replaced the Inspectorate of the Police of the Czech Republic, which sat in the Interior Ministry; the 2011 Act transferred to it the property the Inspectorate used, its unfinished criminal proceedings and its staff — its police officers unless either side declined. Naming a predecessor as though it were current is the recurring error with this family, because the replacements are recent and the names are similar.',
     countryExamples: [
       {
         countrySlug: 'norway',
@@ -832,7 +832,7 @@ export const INSTITUTION_TYPES: readonly InstitutionType[] = [
       },
       {
         countrySlug: 'czechia',
-        note: 'The General Inspection of Security Forces is the case that breaks the police-only assumption twice over. It investigates crimes by officers of the police, the customs administration and the prison service; and it is itself an armed security force under section 1(1) of Act No. 341/2011, with powers to detain and to use coercive means. Its Act contains no complaint procedure: a member of the public may alert it to conduct by another force’s officer only where that conduct amounts to a criminal offence. It does not prosecute — the state prosecutor decides that, and offences by the inspection’s own members are investigated by the state prosecutor rather than by itself.',
+        note: 'The General Inspection of Security Forces is the case that breaks the police-only assumption twice over. It investigates crimes by officers of the police, the customs administration and the prison service; and it is itself an armed security force under section 1(1) of Act No. 341/2011, with powers to detain and to use coercive means. Its Act contains no complaint procedure: a member of the public may alert it to conduct by another force’s officer only where that conduct amounts to a criminal offence. It can open the criminal prosecution of an officer it investigates, but it does not take a case to court: the state prosecutor files the indictment. The investigation of offences by the inspection’s own members belongs to the state prosecutor, not to the inspection.',
       },
       {
         countrySlug: 'south-africa',
@@ -1042,6 +1042,7 @@ export const INSTITUTION_TYPES: readonly InstitutionType[] = [
       'no-pataleinstruksen-kap34',
       'no-spesialenheten',
       'cz-act-341-2011-consolidated',
+      'cz-trestni-rad-141-1961',
       'cz-gibs',
       'za-ipid-act-gazette',
       'za-ipid',
@@ -1057,7 +1058,7 @@ export const INSTITUTION_TYPES: readonly InstitutionType[] = [
     ],
     status: 'published',
     review: 'fact-checked',
-    updatedOn: '2026-08-25',
+    updatedOn: '2026-10-10',
     reviewedOn: '2026-08-25',
     factsVerifiedOn: '2026-08-25',
   },

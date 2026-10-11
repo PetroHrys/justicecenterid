@@ -126,8 +126,18 @@ describe('src/monitoring is deterministic and self-contained', () => {
   it('the one clock read in the system is in the runner shell, and is passed inward', () => {
     const runner = readFileSync('scripts/monitoring/run.mjs', 'utf8');
     const clockReads = [...runner.matchAll(/new Date\(\)/g)];
-    /* One for --as-of's default, one for the observation instant. Nowhere else. */
-    expect(clockReads.length).toBeLessThanOrEqual(2);
+    /*
+     * One for --as-of's default, one for a document's observation instant, and (Wave 159) one for
+     * a statute edition's, whose requests also take the shell's clock for their shared deadline.
+     * Nowhere else: the statute observer itself reads no time.
+     */
+    expect(clockReads.length).toBeLessThanOrEqual(3);
+    expect(runner).toMatch(
+      /observeStatute\(\s*address,\s*policy,\s*requestWithRetry,\s*new Date\(\)\.toISOString\(\),\s*Date\.now,?\s*\)/,
+    );
+    expect(readFileSync('scripts/monitoring/esbirka-observe.mjs', 'utf8')).not.toMatch(
+      /Date\.now\(\)|new Date\(/,
+    );
     /* Wave 133: the address is the resolved observation target, not always the citation. */
     expect(runner).toMatch(/buildObservation\(policy, address, result, new Date\(\)/);
   });

@@ -412,6 +412,8 @@ export function normalizeScoped(raw: string, scope?: EvidenceScope): ScopedEvide
   if (!(SCOPE_MODES as readonly string[]).includes(mode)) return unsupportedScope(scope);
   /* `provision` is read from structured XML by the provision model, never from an HTML region. */
   if (mode === 'provision') return unsupportedScope(scope);
+  /* `statute-fragments` is read from e-Sbírka's document service (Wave 159), never from HTML. */
+  if (mode === 'statute-fragments') return unsupportedScope(scope);
   const document = normalizeHtml(raw, mode);
   return resolveScope(document.text, document.signals, scope);
 }

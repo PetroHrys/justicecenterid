@@ -5,6 +5,7 @@ import { resolveTarget } from './surface';
 import { NORMALIZABLE_TYPES } from './normalize';
 import { PDF_MEDIA_TYPE } from './pdf';
 import { CLML_MEDIA_TYPES, readsProvision } from './clml';
+import { ESBIRKA_LIMITS, JSON_MEDIA_TYPES, readsStatuteFragments } from './esbirka';
 import type { AccessLimitation, MonitoringMode, MonitoringPolicy } from './types';
 
 /**
@@ -250,6 +251,13 @@ function modeFor(
   if (readsProvision(source.evidenceScope)) {
     return { mode: 'content', expectedContentTypes: CLML_MEDIA_TYPES };
   }
+  /*
+   * CONTENT, read from the official Czech Collection of Laws' document service by the statute
+   * reader (Wave 159), when the record says so — again decided by the scope, never the host.
+   */
+  if (readsStatuteFragments(source.evidenceScope)) {
+    return { mode: 'content', expectedContentTypes: JSON_MEDIA_TYPES };
+  }
   if (/\.pdf($|\?)/i.test(url.pathname + url.search)) {
     /*
      * CONTENT, when and only when the record declares what the text must contain (Wave 131).
@@ -335,7 +343,10 @@ export function policyFor(source: SourceRecord): MonitoringPolicy {
   const base = {
     sourceId: source.id,
     timeoutMs: LIMITS.timeoutMs,
-    maxBytes: LIMITS.maxBytes,
+    /* The statute reader's own, tighter ceiling per response (Wave 159); everything else unchanged. */
+    maxBytes: readsStatuteFragments(source.evidenceScope)
+      ? ESBIRKA_LIMITS.maxBytes
+      : LIMITS.maxBytes,
     maxRedirects: LIMITS.maxRedirects,
     volatility: source.volatility,
     campaignAnchor: source.campaignAnchor,

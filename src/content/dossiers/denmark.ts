@@ -462,6 +462,7 @@ export const DENMARK: CountryDossier = {
         'dk-politi-hvem-er-nsk',
         'dk-ku-retsmedicin-about',
         'dk-stps-retslaegelig-obduktion',
+        'dk-sundhedsloven-lbk-275-2025',
       ],
       blocks: [
         {
@@ -490,9 +491,13 @@ export const DENMARK: CountryDossier = {
         },
         {
           kind: 'paragraph',
-          text: 'Forensic medicine is also a university function, and the decision to use it belongs to the police. The Danish Patient Safety Authority states that "Det er politiet, der bestemmer, om der skal udføres en retslægelig obduktion af afdøde", and that forensic autopsies are performed at one of the three institutes of forensic medicine, at the University of Southern Denmark, Aarhus University and the University of Copenhagen. The Copenhagen department’s pathology section serves "the police districts in Eastern Denmark".',
+          text: 'Forensic medicine is also a university function, and the decision to use it belongs to the police. The Danish Patient Safety Authority states that "Det er politiet, der bestemmer, om der skal udføres en retslægelig obduktion af afdøde", and that forensic autopsies are performed at one of the three institutes of forensic medicine, at the University of Southern Denmark, Aarhus University and the University of Copenhagen. The Copenhagen department’s pathology section serves "the police districts in Eastern Denmark". The Health Act says the same: "Bestemmelse om retslægelig obduktion træffes af politiet", and the autopsy is performed by an expert doctor designated by the Minister of the Interior and Health (§ 185(1)). Where the next of kin object, the police must put the lawfulness of the decision to a court within 24 hours (§ 186(1)).',
           claim: 'fact',
-          sources: ['dk-stps-retslaegelig-obduktion', 'dk-ku-retsmedicin-about'],
+          sources: [
+            'dk-stps-retslaegelig-obduktion',
+            'dk-ku-retsmedicin-about',
+            'dk-sundhedsloven-lbk-275-2025',
+          ],
         },
         {
           kind: 'callout',
@@ -512,7 +517,7 @@ export const DENMARK: CountryDossier = {
         'Who examines fingerprints, firearms, documents and digital material was NOT RESEARCHED.',
         'The legal basis of the National Forensic Centre and of the National Special Crime Unit was not read.',
         'Accreditation was not researched for any of these bodies, and nothing here says any of them is accredited.',
-        'The Health Act is not cited. The 2025 consolidation found on the legislation site carries an end date of 3 October 2026, and the consolidation in force now was not identified, so forensic autopsy is described from the Patient Safety Authority’s page and the Copenhagen department’s own page.',
+        'The Health Act is read in its consolidation of 12 March 2025, which the legislation service lists as current. Amendments made since then are not consolidated into one text, so each of the seventeen amending acts the service lists was checked; none changes the autopsy sections.',
         'The Aarhus and Odense institutes’ own pages were not read; that they perform forensic autopsies rests on the Patient Safety Authority’s statement.',
         'How a defendant obtains an independent forensic examination in Denmark was not researched.',
         'Nothing on this page says anything about what a forensic technique can establish, how well it works, or whether a court may use a result.',

@@ -756,7 +756,7 @@ export const GERMANY: CountryDossier = {
       status: 'published',
       review: 'fact-checked',
       safetyReview: 'cleared',
-      updatedOn: '2026-09-06',
+      updatedOn: '2026-10-10',
       reviewedOn: '2026-09-06',
       factsVerifiedOn: '2026-09-06',
       temporalScope: 'current',
@@ -799,7 +799,7 @@ export const GERMANY: CountryDossier = {
             {
               term: 'Berlin — two tracks, entered at different education levels',
               description:
-                'The mittlerer Dienst is a Vorbereitungsdienst of "2 ½ Jahre", entered on the erweiterte Berufsbildungsreife, or on the Berufsbildungsreife together with a completed two-year vocational training and two years of work, and leading to appointment as Polizeimeisterin or Polizeimeister. The gehobener Dienst is a course of study: "Das Studium dauert 3 Jahre und ist in 15 abgeschlossene Module gegliedert", requiring "mindestens die Fachhochschulreife bzw. das Abitur" and awarding a Bachelor of Arts.',
+                'The mittlerer Dienst is a Vorbereitungsdienst of "2 ½ Jahre", entered on the erweiterte Berufsbildungsreife, or on the Berufsbildungsreife together with a completed two-year vocational training and two years of work, and leading to appointment as Polizeimeisterin or Polizeimeister. The gehobener Dienst is a course of study: "Das Studium dauert 3 Jahre und ist in 15 abgeschlossene Module gegliedert", requiring "mindestens die Fachhochschulreife/das Abitur oder einen als gleichwertig anerkannten Bildungsstand" — the Fachhochschulreife, the Abitur or a recognised equivalent — and awarding a Bachelor of Arts.',
             },
             {
               term: 'Bavaria — a different structure with different names',

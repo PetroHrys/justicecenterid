@@ -83,7 +83,14 @@ import { assessUrl } from './url-safety';
  * publisher's structured XML — see src/monitoring/clml.ts and
  * docs/research/wave-133-legislation-evidence-model.md. The HTML normalizer refuses it.
  */
-export const SCOPE_MODES = ['document', 'body', 'provision'] as const;
+/*
+ * `statute-fragments` (Wave 159) is not an HTML region either. It reads the cited provisions of
+ * one fixed edition of a Czech statute out of e-Sbírka's own document service, which serves the
+ * text as JSON fragments — see src/monitoring/esbirka.ts and
+ * docs/research/wave-159-official-czech-statute-reader.md. It is a reader for those documents and
+ * not a JSON mode: nothing else is read through it, and the HTML normalizer refuses it.
+ */
+export const SCOPE_MODES = ['document', 'body', 'provision', 'statute-fragments'] as const;
 export type ScopeMode = (typeof SCOPE_MODES)[number];
 
 /** The mode assumed by every source that declares no scope. */
@@ -138,6 +145,12 @@ export const EVIDENCE_SCOPE_REASON_KINDS = [
    * model (Waves 133–134). Not an HTML region at all, which is why it needs a kind of its own.
    */
   'structured-provision',
+  /**
+   * The cited provisions of one fixed edition of a Czech statute, read from the official Collection
+   * of Laws' own document service, with the act's version chain beside them as currency (Waves
+   * 159–160). The cited page is assembled in the browser and carries none of the statute's words.
+   */
+  'official-statute-fragments',
 ] as const;
 
 export type EvidenceScopeReasonKind = (typeof EVIDENCE_SCOPE_REASON_KINDS)[number];
@@ -193,6 +206,15 @@ export interface EvidenceScope {
    * Data, compared for equality; never a pattern.
    */
   extent?: string;
+  /**
+   * The provisions of a fixed statute edition the record relies on, as path segments of the
+   * publisher's ELI identifiers — `par_88`, `par_10` (`statute-fragments` mode only, Wave 159).
+   *
+   * Matched as WHOLE SEGMENTS, so `par_88` never selects `par_88a`. Their order is the order the
+   * record declares, and the fragments under each are kept in the order the publisher serves
+   * them. Data, compared for equality; never a pattern.
+   */
+  provisions?: readonly string[];
 }
 
 /* -------------------------------------------------------------------------- */
@@ -261,7 +283,10 @@ export function scopeIdentity(scope: EvidenceScope | undefined): string {
   const anchors = [...(resolved.anchors ?? [])].sort().join('\u001F');
   /* Appended only when declared, so every identity written before Wave 134 is unchanged. */
   const extent = resolved.extent === undefined ? '' : `/extent=${resolved.extent}`;
-  return `${resolved.mode}/${resolved.version}/${anchors}${extent}`;
+  /* Likewise appended only when declared (Wave 159), and in declared order: it is an identity. */
+  const provisions =
+    resolved.provisions === undefined ? '' : `/provisions=${resolved.provisions.join(',')}`;
+  return `${resolved.mode}/${resolved.version}/${anchors}${extent}${provisions}`;
 }
 
 /* -------------------------------------------------------------------------- */

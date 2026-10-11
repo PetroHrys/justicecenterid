@@ -1554,6 +1554,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     sources: [
       'no-pataleinstruksen-kap34',
       'cz-act-341-2011-consolidated',
+      'cz-trestni-rad-141-1961',
       'za-ipid-act-gazette',
       'ke-ipoa-act-cap86',
       'ie-pscsa-2024-act',
@@ -1564,7 +1565,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     status: 'published',
     review: 'fact-checked',
     safetyReview: 'cleared',
-    updatedOn: '2026-08-25',
+    updatedOn: '2026-10-10',
     publishedOn: '2026-08-25',
     reviewedOn: '2026-08-25',
     factsVerifiedOn: '2026-08-25',
@@ -3604,7 +3605,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     status: 'published',
     review: 'fact-checked',
     safetyReview: 'cleared',
-    updatedOn: '2026-09-06',
+    updatedOn: '2026-10-10',
     publishedOn: '2026-09-06',
     reviewedOn: '2026-09-06',
     factsVerifiedOn: '2026-09-06',
@@ -3660,7 +3661,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
       },
       {
         kind: 'paragraph',
-        text: 'Berlin answers the question twice, because it has two tracks. For the mittlerer Dienst the minimum is the erweiterte Berufsbildungsreife, or the Berufsbildungsreife together with a completed two-year vocational training and two years of work. For the gehobener Dienst, a candidate needs "mindestens die Fachhochschulreife bzw. das Abitur" — a school-leaving qualification, not a degree — and the three-year Studium then awards the Bachelor of Arts.',
+        text: 'Berlin answers the question twice, because it has two tracks. For the mittlerer Dienst the minimum is the erweiterte Berufsbildungsreife, or the Berufsbildungsreife together with a completed two-year vocational training and two years of work. For the gehobener Dienst, a candidate needs "mindestens die Fachhochschulreife/das Abitur oder einen als gleichwertig anerkannten Bildungsstand" — a school-leaving qualification or a recognised equivalent, not a degree — and the three-year Studium then awards the Bachelor of Arts.',
         claim: 'fact',
         sources: ['de-berlin-polizei-ausbildung', 'de-berlin-polizei-studium'],
       },
@@ -3686,7 +3687,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
           {
             term: 'Where a higher qualification does something, it opens a different track, not the only track',
             description:
-              'Berlin’s Fachhochschulreife or Abitur requirement is for the gehobener Dienst specifically. The mittlerer Dienst exists alongside it with a lower requirement. The higher qualification changes which track, not whether entry is possible.',
+              'Berlin’s requirement of the Fachhochschulreife, the Abitur or a recognised equivalent is for the gehobener Dienst specifically. The mittlerer Dienst exists alongside it with a lower requirement. The higher qualification changes which track, not whether entry is possible.',
           },
           {
             term: 'In some systems there is no national answer at all',
@@ -3715,7 +3716,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
       {
         claim: 'Having a degree makes no difference to entry.',
         reality:
-          'It can change which route is open. England and Wales runs a separate Degree Holder Entry Programme, and Berlin’s gehobener Dienst requires the Fachhochschulreife or Abitur, which the mittlerer Dienst does not.',
+          'It can change which route is open. England and Wales runs a separate Degree Holder Entry Programme, and Berlin’s gehobener Dienst requires the Fachhochschulreife, the Abitur or a recognised equivalent, which the mittlerer Dienst does not.',
       },
       {
         claim: 'Requirements are the same across a country.',
@@ -3739,7 +3740,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
           'Level 3 qualification in at least two subjects, or equivalent experience — England and Wales.',
           'Leaving Certificate at grade D3 or O6 in five subjects at Ordinary Level, or an NFQ Level 5 Major award, or a comparable qualification at Level 5 or above — Ireland.',
           'Erweiterte Berufsbildungsreife, or Berufsbildungsreife plus a completed two-year vocational training and two years of work — Berlin, mittlerer Dienst.',
-          'Mindestens die Fachhochschulreife bzw. das Abitur — Berlin, gehobener Dienst.',
+          'Mindestens die Fachhochschulreife/das Abitur oder einen als gleichwertig anerkannten Bildungsstand — Berlin, gehobener Dienst.',
           'Entry at mbo-4 or hbo bachelor level; the specific prior qualification per route was not researched — Netherlands.',
           'No national requirement; set by each state standards body and each employing agency — United States.',
         ],
@@ -4333,7 +4334,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     status: 'published',
     review: 'fact-checked',
     safetyReview: 'cleared',
-    updatedOn: '2026-09-06',
+    updatedOn: '2026-10-10',
     publishedOn: '2026-09-06',
     reviewedOn: '2026-09-06',
     factsVerifiedOn: '2026-09-06',
@@ -4383,7 +4384,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
       },
       {
         kind: 'paragraph',
-        text: 'Berlin separates by service track at entry — mittlerer Dienst and gehobener Dienst, with the latter requiring the Fachhochschulreife or Abitur and awarding a Bachelor of Arts after three years.',
+        text: 'Berlin separates by service track at entry — mittlerer Dienst and gehobener Dienst, with the latter requiring the Fachhochschulreife, the Abitur or a recognised equivalent and awarding a Bachelor of Arts after three years.',
         claim: 'fact',
         sources: ['de-berlin-polizei-studium'],
       },
@@ -6375,7 +6376,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
     status: 'published',
     review: 'fact-checked',
     safetyReview: 'cleared',
-    updatedOn: '2026-09-06',
+    updatedOn: '2026-10-10',
     publishedOn: '2026-09-06',
     reviewedOn: '2026-09-06',
     factsVerifiedOn: '2026-09-06',
@@ -6438,7 +6439,7 @@ export const LAW_ENFORCEMENT_GUIDES: readonly Guide[] = [
           {
             term: 'Germany — no national requirement exists',
             description:
-              'Each Land recruits separately and the federal police separately again. Berlin requires the erweiterte Berufsbildungsreife for the mittlerer Dienst and "mindestens die Fachhochschulreife bzw. das Abitur" for the gehobener Dienst. That is Berlin. No status, age, language or licence requirement is stated here for Germany, because none exists nationally.',
+              'Each Land recruits separately and the federal police separately again. Berlin requires the erweiterte Berufsbildungsreife for the mittlerer Dienst and "mindestens die Fachhochschulreife/das Abitur oder einen als gleichwertig anerkannten Bildungsstand" for the gehobener Dienst. That is Berlin. No status, age, language or licence requirement is stated here for Germany, because none exists nationally.',
           },
           {
             term: 'United States — no national requirement established',

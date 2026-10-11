@@ -135,6 +135,8 @@ other encoding is versioned `html-text-2+<encoding>`, so its old baseline is rep
 
 - Each of the ten was fetched once. The bytes it had been accepted from were rebuilt, and the old
   fingerprint reproduced, so the decoder's effect was **separated** from any publisher change.
+  _Correction (Wave 156): a reproduced fingerprint shows equal normalized, scoped text, not
+  byte-identical responses; see `wave-149-evidence-migration.md`, section 3._
 - **`be-police-law-1998`** was the one source that had also changed at the publisher. It was re-read
   in full before acceptance.
 - **Two anchors** that had been chosen to avoid accents now carry the claim.
@@ -226,6 +228,8 @@ was added.
   unofficial consolidation. The official route found in Wave 151 can replace it once its claims are
   re-read.
 - **Denmark.** The Health Act consolidation in force now was not identified, so it is not cited.
+  > **Correction, Wave 161 (2026-10-10).** The consolidation was current; the "end date" was the
+  > date its record last changed. See `wave-161-denmark-health-act.md`.
 - **Monitoring backlog.** The scheduled monitor's own queue on 2026-10-05 held 58 `content-differs`
   results, none of them accepted. Reading them is the monitoring backlog, and this programme did not
   clear it.

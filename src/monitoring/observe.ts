@@ -26,6 +26,7 @@ import {
   type ProvisionReading,
 } from './clml';
 import { DEFAULT_SCOPE_MODE, scopeIdentity, type EvidenceScope } from './surface';
+import { readsStatuteFragments } from './esbirka';
 import { processingVersion } from './decode';
 import type { MonitoringPolicy, Observation, ObservationOutcome } from './types';
 
@@ -223,6 +224,23 @@ export function classifyOutcome(
       return {
         outcome: 'extraction-failed',
         diagnostic: `clml:wrong-media-type:${media ?? 'none'}`,
+      };
+    }
+    if (result.body === undefined)
+      return { outcome: 'malformed-response', diagnostic: 'no-body' };
+    return { outcome: 'content-observed' };
+  }
+
+  /*
+   * One request of the official statute reader (Wave 159). JSON from the document service is the
+   * only thing it reads; anything else at that address is unreadable evidence, never normalized.
+   * The observation itself is assembled from every request by readStatute in ./esbirka.
+   */
+  if (readsStatuteFragments(policy.evidenceScope)) {
+    if (media !== 'application/json') {
+      return {
+        outcome: 'extraction-failed',
+        diagnostic: `esbirka:wrong-media-type:${media ?? 'none'}`,
       };
     }
     if (result.body === undefined)

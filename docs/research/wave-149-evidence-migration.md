@@ -45,6 +45,13 @@ text, decoded again the way the old transport did, normalized under the same sco
 under `html-text-2`. **Where that reproduces the accepted baseline, the bytes are those the baseline
 was made from, and decoding is the only difference.**
 
+> **Correction (Wave 156, 2026-10-10).** The sentence above says more than the check showed. A
+> reproduced fingerprint establishes that the old reading of today's bytes yields the same
+> **normalized, scoped text** as the accepted baseline — not that the responses were byte-identical,
+> since markup, whitespace and anything outside the evidence region can differ without changing it.
+> The separation of decoder from publisher effects holds at that level, which is the level the
+> evidence is compared at. The original wording is kept as it was written.
+
 | Source                             | Declared in | Old reading reproduces baseline | Replaced characters in the evidence region |
 | ---------------------------------- | ----------- | ------------------------------- | ------------------------------------------ |
 | `be-ar-1971-incc`                  | header      | yes                             | 152                                        |

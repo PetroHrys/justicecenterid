@@ -67,8 +67,14 @@ describe('Wave 66 — the scope vocabulary stays small on purpose', () => {
      * records the measurements, the eight alternatives and the threat model, and the parser it
      * brings is bounded, refuses every declaration, and is not selector-shaped — the provision is
      * found by the citation's own identity.
+     *
+     * `statute-fragments` (Wave 159) is the second argued decision:
+     * docs/research/wave-159-official-czech-statute-reader.md records the publisher's endpoints,
+     * the narrower routes that do not exist, the identity and currency model and the bounds. It
+     * reads one publisher's statute documents and is not a JSON mode; it selects provisions by the
+     * publisher's own ELI segments, never by a pattern.
      */
-    expect([...SCOPE_MODES]).toEqual(['document', 'body', 'provision']);
+    expect([...SCOPE_MODES]).toEqual(['document', 'body', 'provision', 'statute-fragments']);
     expect(DEFAULT_SCOPE_MODE, 'the default stopped being the pre-Wave-66 behaviour').toBe(
       'document',
     );
