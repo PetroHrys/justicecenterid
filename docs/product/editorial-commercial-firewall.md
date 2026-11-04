@@ -3,7 +3,8 @@
 **INTERNAL ARCHITECTURE DOCUMENT. NOT PUBLISHED.** `docs/` is never routed or exported;
 asserted by test, not assumed.
 
-Written in Wave 40, for a platform that currently has **no commercial layer of any kind**. That
+Written in Wave 40, for a platform that then had **no commercial layer of any kind**. Wave 164
+added the first one — travel affiliate links, confined to `/travel` — under the rules below. That
 is exactly when this should be written: the rules are cheap now and expensive later, and the
 worst version of every one of them is the version adopted under revenue pressure.
 
@@ -59,16 +60,17 @@ directory becomes worth nothing precisely to the people it was built for.
 
 Mapped against what now exists, with the risk each carries.
 
-| Layer                                                             | Attaches to                                   | User value                         | Risk                                                        | Verdict                                                                                                                   |
-| ----------------------------------------------------------------- | --------------------------------------------- | ---------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Official recruitment links                                        | `/police-organisations/{slug}`                | High — the reader already wants it | Low, if the link is to the force                            | **Best candidate.** Needs freshness architecture first.                                                                   |
-| Books and study resources                                         | `/police-ranks`, career guides                | Medium                             | Low                                                         | Viable. Must be labelled and must not sit inside an editorial conclusion.                                                 |
-| Verified institution profiles                                     | `/police-organisations`                       | High                               | Medium — the line between "verified" and "endorsed" is thin | Viable only with rule 4 enforced by test.                                                                                 |
-| Recruitment advertising                                           | A recruitment surface that does not exist yet | Medium                             | Medium                                                      | Later. Requires the surface first.                                                                                        |
-| Safe general accessories (bags, notebooks, footwear, flashlights) | A separate shop surface                       | Low                                | Low **if fully separated**                                  | Viable, and only on its own routes. Never on an entity page.                                                              |
-| Sponsored profile enhancement                                     | `/police-organisations`                       | Low                                | **High**                                                    | **Reject.** The easiest to build and the one that destroys the asset.                                                     |
-| Education-provider advertising                                    | Training-institution pages                    | Low                                | **High**                                                    | **Reject.** Nearest thing to selling a ranking.                                                                           |
-| Museum ticketing and travel                                       | `/police-heritage`                            | Low                                | **High**                                                    | **Reject.** Wave 39 built that family with no hours, no prices and no booking links precisely so this could not creep in. |
+| Layer                                                             | Attaches to                                   | User value                         | Risk                                                        | Verdict                                                                                                                                 |
+| ----------------------------------------------------------------- | --------------------------------------------- | ---------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Official recruitment links                                        | `/police-organisations/{slug}`                | High — the reader already wants it | Low, if the link is to the force                            | **Best candidate.** Needs freshness architecture first.                                                                                 |
+| Books and study resources                                         | `/police-ranks`, career guides                | Medium                             | Low                                                         | Viable. Must be labelled and must not sit inside an editorial conclusion.                                                               |
+| Verified institution profiles                                     | `/police-organisations`                       | High                               | Medium — the line between "verified" and "endorsed" is thin | Viable only with rule 4 enforced by test.                                                                                               |
+| Recruitment advertising                                           | A recruitment surface that does not exist yet | Medium                             | Medium                                                      | Later. Requires the surface first.                                                                                                      |
+| Safe general accessories (bags, notebooks, footwear, flashlights) | A separate shop surface                       | Low                                | Low **if fully separated**                                  | Viable, and only on its own routes. Never on an entity page.                                                                            |
+| Sponsored profile enhancement                                     | `/police-organisations`                       | Low                                | **High**                                                    | **Reject.** The easiest to build and the one that destroys the asset.                                                                   |
+| Education-provider advertising                                    | Training-institution pages                    | Low                                | **High**                                                    | **Reject.** Nearest thing to selling a ranking.                                                                                         |
+| Museum ticketing and travel                                       | `/police-heritage`                            | Low                                | **High**                                                    | **Reject.** Wave 39 built that family with no hours, no prices and no booking links precisely so this could not creep in.               |
+| Travel services for work trips (affiliate links)                  | `/travel`, its own platform route             | Medium                             | Low **if confined to that route**                           | **Accepted in Wave 164.** One labelled page, never an entity page and never heritage. docs/research/wave-164-travel-affiliate-layer.md. |
 
 ## 4. What is structurally true today, and worth keeping true
 
@@ -78,8 +80,9 @@ Mapped against what now exists, with the risk each carries.
 - **No entity type has a price, a rating, a review or a sponsor field.** Adding one would be a
   schema change, and the test suites assert their absence against the DATA, so populating a new
   field would fail before it rendered.
-- **No page carries an outbound link to a ticketing, review or affiliate host.** Wave 39 asserts
-  it for heritage; the same pattern extends when a commercial layer arrives.
+- **No page except `/travel` carries an outbound link to an affiliate host, and no page carries
+  one to a ticketing or review host.** Wave 39 asserts it for heritage; Wave 164 asserts that the
+  affiliate host appears in exactly one exported page.
 - **Every external link on an entity page is `rel="nofollow"`** where it is the kind of link an
   organisation would have an interest in acquiring.
 

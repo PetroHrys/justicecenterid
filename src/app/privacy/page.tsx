@@ -97,6 +97,15 @@ export default function PrivacyPage() {
             browser to contact no other company.
           </p>
           <p className="mt-4 text-ink-muted">
+            The <Link href="/travel">travel page</Link> is the one page with affiliate links.
+            Those links are ordinary links too: nothing is loaded from Travelpayouts or any
+            travel company while you read the page. If you follow one, your browser goes to
+            Travelpayouts&rsquo; link service and then to the company&rsquo;s site. Both record
+            the click so that a booking can be attributed to this site, and either may set
+            cookies in your browser under its own privacy terms. JusticeCenterID receives
+            aggregated reports of clicks and bookings, not your name or contact details.
+          </p>
+          <p className="mt-4 text-ink-muted">
             External links in our source lists point to the publishers of the documents we cite
             — legislatures, ministries, archives, and international organisations. If you follow
             one, you are visiting that organisation&rsquo;s site under its own privacy terms.

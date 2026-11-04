@@ -1,4 +1,4 @@
-import type { ProhibitedCommerceCategory } from './types';
+import type { DisclosureLabel, ProhibitedCommerceCategory } from './types';
 
 /**
  * What this platform will never sell, recommend, rank, review, or link to for purchase.
@@ -109,11 +109,63 @@ export function prohibitedCommerceCategory(id: string): ProhibitedCommerceCatego
 }
 
 /**
- * The vocabulary that would mark a paid relationship, and the reason it appears nowhere.
+ * Every commercial relationship this platform has, as a typed record.
  *
- * Exported as a single source for the guard that asserts its absence from published output.
- * Wave 45 introduces no commercial relationship of any kind, so every one of these labels would
- * currently be false — and a false disclosure is worse than a missing one, because it teaches a
- * reader that the label carries no information.
+ * ---------------------------------------------------------------------------
+ * WHY A RECORD AND NOT A FLAG
+ * ---------------------------------------------------------------------------
+ * Wave 45 kept a single boolean and asserted that no disclosure label appeared while it was
+ * false. Wave 164 signs the first relationship, and the rule it inherits is the same rule turned
+ * round: a label may appear only where a relationship record puts it. So each record names the
+ * party, the label its links carry, the ONE route allowed to carry them, and the link hosts that
+ * route may point at. The guards read these fields; nothing else may produce a label.
+ *
+ * ---------------------------------------------------------------------------
+ * WHAT A RECORD MAY NOT DO
+ * ---------------------------------------------------------------------------
+ * A relationship is not a source and not a fact. It carries no `verifiedOn`, no `sources`, no
+ * `status`, and no factual registry in this directory imports the presentation modules that
+ * read it (docs/research/wave-45-disclosure-architecture.md §5). Its route is a platform page,
+ * never an editorial or entity page (docs/product/editorial-commercial-firewall.md rule 1).
  */
-export const COMMERCIAL_RELATIONSHIPS_EXIST = false;
+export interface CommercialRelationship {
+  id: string;
+  /** The party paid through the arrangement, as a reader would recognise it. */
+  party: string;
+  kind: 'affiliate';
+  /** The visible label every link under this relationship carries. */
+  label: DisclosureLabel;
+  /** The only published route allowed to carry links under this relationship. */
+  route: string;
+  /** Hostnames (exact or suffix) the relationship's links may point at. Nothing else may. */
+  linkHosts: readonly string[];
+  /** ISO date the relationship began, which is also the date its disclosure was published. */
+  since: string;
+  /** One plain sentence for the editorial policy: what the arrangement is. */
+  statement: string;
+}
+
+export const COMMERCIAL_RELATIONSHIPS: readonly CommercialRelationship[] = [
+  {
+    id: 'travelpayouts-travel',
+    party: 'Travelpayouts',
+    kind: 'affiliate',
+    label: 'Affiliate link',
+    route: '/travel',
+    linkHosts: ['tpm.li'],
+    since: '2026-11-04',
+    statement:
+      'Links to travel companies on the travel page go through the Travelpayouts affiliate network. If you book after following one, JusticeCenterID may earn a commission from that company. No company paid to be listed, none was tested, and the list is not a ranking.',
+  },
+] as const;
+
+/**
+ * Derived, never set by hand. Wave 45 asserted it was false; it is now true exactly because a
+ * record above exists, and it becomes false again by deleting the record — not by editing a
+ * constant that could drift from the registry it summarises.
+ */
+export const COMMERCIAL_RELATIONSHIPS_EXIST: boolean = COMMERCIAL_RELATIONSHIPS.length > 0;
+
+export function relationshipForRoute(route: string): CommercialRelationship | undefined {
+  return COMMERCIAL_RELATIONSHIPS.find((relationship) => relationship.route === route);
+}

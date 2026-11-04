@@ -48,6 +48,11 @@ export const FOOTER_NAV: readonly NavGroup[] = [
       { href: '/timeline', label: 'Timeline' },
       { href: '/comparisons', label: 'Comparisons' },
       { href: '/sources', label: 'Research and Sources' },
+      /*
+       * Wave 164. The commercial page says it is commercial wherever it is linked from, so a
+       * reader knows before following the link that the page carries affiliate links.
+       */
+      { href: '/travel', label: 'Travel (affiliate links)' },
     ],
   },
   {

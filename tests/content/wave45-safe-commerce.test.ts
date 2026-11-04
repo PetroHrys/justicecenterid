@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   PROHIBITED_COMMERCE_CATEGORIES,
+  COMMERCIAL_RELATIONSHIPS,
   COMMERCIAL_RELATIONSHIPS_EXIST,
   prohibitedCommerceCategory,
 } from '@/content/commerce-boundary';
@@ -79,12 +80,24 @@ function assertedSentences(text: string): string[] {
 /* 1. Nothing is sold, and the code says so                                */
 /* ---------------------------------------------------------------------- */
 
-describe('Wave 45 — no commerce exists', () => {
-  it('no commercial relationship is declared', () => {
-    expect(
-      COMMERCIAL_RELATIONSHIPS_EXIST,
-      'a commercial relationship has been declared without the disclosure architecture being built',
-    ).toBe(false);
+describe('Wave 45 — no commerce exists beyond the declared relationships', () => {
+  it('the relationship flag is derived from the registry, not set by hand', () => {
+    /*
+     * Wave 164 revision. Wave 45 asserted the flag was false. The first relationship now exists,
+     * so the guard asserts the weaker-looking but harder property: the flag agrees with the
+     * registry, every record names exactly one platform route, and that route is not an
+     * editorial family. tests/content/wave164-travel-affiliate.test.ts asserts the rest.
+     */
+    expect(COMMERCIAL_RELATIONSHIPS_EXIST).toBe(COMMERCIAL_RELATIONSHIPS.length > 0);
+    for (const relationship of COMMERCIAL_RELATIONSHIPS) {
+      expect(PUBLIC_ROUTE_PATHS, `${relationship.id} names an unrouted page`).toContain(
+        relationship.route,
+      );
+      expect(
+        relationship.route.split('/').length,
+        `${relationship.id} is not a top-level platform route`,
+      ).toBe(2);
+    }
   });
 
   it('no commercial route family exists', () => {
@@ -271,7 +284,18 @@ describe('Wave 45 — a disclosure never appears without a relationship', () => 
     }
   });
 
-  it('no affiliate mechanics exist anywhere in the application source', () => {
+  it('no affiliate mechanics exist in the application source outside the declared modules', () => {
+    /*
+     * Wave 164 revision. The relationship's links live in ONE module and are rendered by ONE
+     * component; everywhere else the original guard holds unchanged. A tpm.li link or a
+     * sponsored relation appearing in any other file is a commercial link that bypassed the
+     * relationship record, and fails here.
+     */
+    const DECLARED = new Set([
+      'src/content/commerce-boundary.ts',
+      'src/commerce/travel-links.ts',
+      'src/components/commerce/AffiliateLink.tsx',
+    ]);
     const files: string[] = [];
     const collect = (dir: string): void => {
       for (const entry of readdirSync(dir)) {
@@ -284,9 +308,16 @@ describe('Wave 45 — a disclosure never appears without a relationship', () => 
     const PATTERNS: [string, RegExp][] = [
       ['an affiliate tag', /[?&](tag|aff|affid|ref|partner)=/i],
       ['a sponsored link relation', /rel=["'][^"']*sponsored/i],
-      ['an affiliate network host', /amzn\.to|shareasale|awin1|impact-affiliate|cj\.com/i],
+      [
+        'an affiliate network host',
+        /amzn\.to|shareasale|awin1|impact-affiliate|cj\.com|tpm\.li|tp\.media|tp\.st|travelpayouts\.com|tpembars/i,
+      ],
     ];
-    for (const file of files) {
+    expect(
+      [...DECLARED].every((file) => files.includes(file)),
+      'a declared commercial module has moved',
+    ).toBe(true);
+    for (const file of files.filter((f) => !DECLARED.has(f))) {
       const text = readFileSync(file, 'utf8');
       for (const [what, pattern] of PATTERNS) {
         expect(pattern.test(text), `${file} contains ${what}`).toBe(false);

@@ -137,6 +137,12 @@ const PLATFORM_SLUGS = [
   ['disclaimer', 'Disclaimer'],
   /* Waves 135–138: the owner-curated HELPERG ecosystem directory. One address, no aliases. */
   ['interesting-tools', 'Interesting tools'],
+  /*
+   * Wave 164: the one commercial page. A PLATFORM route, never an editorial or entity one
+   * (docs/product/editorial-commercial-firewall.md rule 1), and the only route a commercial
+   * relationship record may name (src/content/commerce-boundary.ts).
+   */
+  ['travel', 'Travel for public-service work'],
 ] as const;
 
 function buildRoutes(): PublicRoute[] {
