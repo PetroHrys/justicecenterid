@@ -3,7 +3,10 @@ import Link from 'next/link';
 import { ContentPage } from '@/components/pages/ContentPage';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { buildMetadata } from '@/lib/metadata';
-import { PROHIBITED_COMMERCE_CATEGORIES } from '@/content/commerce-boundary';
+import {
+  COMMERCIAL_RELATIONSHIPS,
+  PROHIBITED_COMMERCE_CATEGORIES,
+} from '@/content/commerce-boundary';
 
 const PATH = '/editorial-policy';
 const DESCRIPTION =
@@ -247,21 +250,40 @@ export default function EditorialPolicyPage() {
         <section aria-labelledby="commerce">
           <SectionHeading
             id="commerce"
-            description="Nothing on this site is for sale, and no commercial relationship exists with anyone named anywhere on it."
+            description="Nothing on this site is for sale. One affiliate arrangement exists, it is confined to one labelled page, and it is listed below."
           >
             Commerce, and what can never be sold here
           </SectionHeading>
           <p className="text-ink-muted">
-            We carry no advertising, no affiliate links, no sponsored placement and no products.
-            There is no arrangement with any police service, government body, training
-            institution, recruitment service, manufacturer or supplier — and where a page names
-            an organisation, that is a factual description, not a relationship.
+            We carry no advertising, no sponsored placement and no products. There is no
+            arrangement with any police service, government body, training institution,
+            recruitment service, manufacturer or supplier — and where an editorial page names an
+            organisation, that is a factual description, not a relationship.
           </p>
           <p className="mt-4 text-ink-muted">
-            If that ever changes, the arrangement will be labelled on the page that carries it,
-            naming the party and what the arrangement is. Until it changes, no such label
-            appears anywhere, because a disclosure with nothing behind it teaches a reader that
-            the label carries no information.
+            Every commercial arrangement the site has is listed here, naming the party and the
+            one page that carries it. Links under an arrangement are labelled on that page, next
+            to each link and before it. No label appears anywhere else, because a disclosure
+            with nothing behind it teaches a reader that the label carries no information.
+          </p>
+          <dl className="mt-4 space-y-4">
+            {COMMERCIAL_RELATIONSHIPS.map((relationship) => (
+              <div key={relationship.id}>
+                <dt className="font-medium text-ink">
+                  {relationship.party}, on{' '}
+                  <Link href={relationship.route} className="link-inline">
+                    {relationship.route}
+                  </Link>{' '}
+                  since {relationship.since}
+                </dt>
+                <dd className="mt-1 text-ink-muted">{relationship.statement}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-ink-muted">
+            No arrangement reaches an editorial page. Guides, country pages, institution, rank,
+            heritage, training and recruitment pages carry no commercial link, and no commercial
+            arrangement can change what any of them says.
           </p>
           <p className="mt-4 text-ink-muted">
             Some things would stay excluded whatever the arrangement. These are not for sale
